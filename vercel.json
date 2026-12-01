@@ -54,7 +54,7 @@
     "rewrites":  [
                      {
                          "source":  "/humantic/contact",
-                         "destination":  "/contact/index.html"
+                         "destination":  "/humantic-digital.html"
                      },
                      {
                          "source":  "/humantic/presence",
