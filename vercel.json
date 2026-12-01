@@ -53,6 +53,10 @@
                   ],
     "rewrites":  [
                      {
+                         "source":  "/humantic/contact",
+                         "destination":  "/contact/index.html"
+                     },
+                     {
                          "source":  "/humantic/presence",
                          "destination":  "/humantic-digital.html"
                      },
