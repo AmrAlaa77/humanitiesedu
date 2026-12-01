@@ -54,9 +54,11 @@
       <p class="px-form-h">Prefer we reach out? Leave your details.</p>
       <div class="px-form-row">
         <label>I&rsquo;m interested in<select name="topic" required>
-          <option value="a PRESENCE™ session">PRESENCE&trade;</option>
-          <option value="Organisational Behaviour">Organisational Behaviour</option>
-          <option value="Healthcare Transformation">Healthcare Transformation</option>
+          <option value="Executive Programme in Leadership Presence (PRESENCE™)">Executive Programme in Leadership Presence (PRESENCE&trade;)</option>
+          <option value="High-Potential Leaders Development Programme">High-Potential Leaders Development Programme</option>
+          <option value="Executive Programme for Women in Leadership">Executive Programme for Women in Leadership</option>
+          <option value="Executive Programme in Workplace Wellbeing">Executive Programme in Workplace Wellbeing</option>
+          <option value="Executive Programme in AI-Enabled Patient Experience">Executive Programme in AI-Enabled Patient Experience</option>
         </select></label>
         <label>Name<input name="name" type="text" autocomplete="name" required placeholder="Your full name"></label>
         <label>WhatsApp number<input name="wa" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+966 5X XXX XXXX"></label>
@@ -79,7 +81,7 @@
     else if (m && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)) bad = f.email;
     if (bad) { bad.setAttribute('aria-invalid', 'true'); bad.focus(); msg.textContent = bad === f.name ? 'Please add your name.' : bad === f.wa ? 'Please add a valid WhatsApp number.' : 'Please check your email address.'; return; }
     var t = f.topic ? f.topic.value : 'a PRESENCE\u2122 session';
-      var text = 'Hello Humantic, I\u2019d like ' + (/PRESENCE/.test(t) ? 'to book ' + t : 'to know more about ' + t) + '.\nName: ' + n + '\nWhatsApp: ' + w + (m ? '\nEmail: ' + m : '');
+      var text = 'Hello Humantic, I\u2019d like to know more about the ' + t + '.\nName: ' + n + '\nWhatsApp: ' + w + (m ? '\nEmail: ' + m : '');
     var url = 'https://wa.me/966595909212?text=' + encodeURIComponent(text);
     var win = window.open(url, '_blank', 'noopener'); if (!win) location.href = url;
     msg.textContent = 'WhatsApp is opening with your details. Just press send.';
