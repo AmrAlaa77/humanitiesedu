@@ -27,6 +27,8 @@
 #presence .px-form label { display: flex; flex-direction: column; gap: .35rem; font-size: .85rem; font-weight: 500; color: var(--ivory); }
 #presence .px-opt { align-self: flex-start; font-style: normal; font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #0e758c; background: #e3f6f6; border: 1px solid #bfe6e8; border-radius: 999px; padding: .15rem .6rem; }
 #presence .px-form input { font: inherit; font-size: .95rem; padding: .7rem .9rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ivory); }
+#presence .px-form select { font: inherit; font-size: .95rem; padding: .7rem .9rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ivory); }
+#presence .px-form select:focus { outline: 2px solid #0e758c; outline-offset: 1px; border-color: #0e758c; }
 #presence .px-form input:focus { outline: 2px solid #0e758c; outline-offset: 1px; border-color: #0e758c; }
 #presence .px-form input[aria-invalid="true"] { border-color: #c2410c; }
 #presence .px-form button.px-cta-btn { border: 0; cursor: pointer; font-family: inherit; }
@@ -51,6 +53,11 @@
     <form class="px-form" id="px-form" novalidate>
       <p class="px-form-h">Prefer we reach out? Leave your details.</p>
       <div class="px-form-row">
+        <label>I&rsquo;m interested in<select name="topic" required>
+          <option value="a PRESENCE™ session">PRESENCE&trade;</option>
+          <option value="Organisational Behaviour">Organisational Behaviour</option>
+          <option value="Healthcare Transformation">Healthcare Transformation</option>
+        </select></label>
         <label>Name<input name="name" type="text" autocomplete="name" required placeholder="Your full name"></label>
         <label>WhatsApp number<input name="wa" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+966 5X XXX XXXX"></label>
         <label>Email<input name="email" type="email" autocomplete="email" placeholder="you@company.com" aria-describedby="px-email-opt"><em class="px-opt" id="px-email-opt">Optional</em></label>
@@ -71,7 +78,8 @@
     else if (!/^\+?[0-9 ()-]{7,}$/.test(w)) bad = f.wa;
     else if (m && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)) bad = f.email;
     if (bad) { bad.setAttribute('aria-invalid', 'true'); bad.focus(); msg.textContent = bad === f.name ? 'Please add your name.' : bad === f.wa ? 'Please add a valid WhatsApp number.' : 'Please check your email address.'; return; }
-    var text = 'Hello Humantic, I\u2019d like to book a PRESENCE\u2122 session.\nName: ' + n + '\nWhatsApp: ' + w + (m ? '\nEmail: ' + m : '');
+    var t = f.topic ? f.topic.value : 'a PRESENCE\u2122 session';
+      var text = 'Hello Humantic, I\u2019d like ' + (/PRESENCE/.test(t) ? 'to book ' + t : 'to know more about ' + t) + '.\nName: ' + n + '\nWhatsApp: ' + w + (m ? '\nEmail: ' + m : '');
     var url = 'https://wa.me/966595909212?text=' + encodeURIComponent(text);
     var win = window.open(url, '_blank', 'noopener'); if (!win) location.href = url;
     msg.textContent = 'WhatsApp is opening with your details. Just press send.';
