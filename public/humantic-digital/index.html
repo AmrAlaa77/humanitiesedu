@@ -433,7 +433,7 @@ h3 { font-size: 1.65rem; }
     <div class="head">
       <p class="eyebrow">What sets our programmes apart</p>
       <h2>Our Edge: Our Medical Sciences</h2>
-      <p class="lede" style="max-width:62ch">A neuroscience-based edge, redefining organisational growth and leadership in a way that feels deeply human.</p>
+      <p class="lede" style="max-width:62ch"><b>Our Neuro-Human Advantage:</b> a neurobiological edge, redefining organisational growth and leadership in a way that feels deeply human.</p>
     </div>
     <div class="grid g2"><article class="pcard"><h4>One team, many disciplines</h4><p>Our multidisciplinary team, standing together for the common good, brings together expertise in medicine, physiology, technology, behavioural analysis, and learning and development, powered by a broad global network of collaborators.</p></article><article class="pcard"><h4>An approach to the whole human</h4><p>Merging human biology, cognitive reframing and interpersonal neurobiology, our approach integrates every aspect of the human experience: interactions, emotions, perceptions and thoughts.</p></article></div>
   </div>
@@ -2049,7 +2049,7 @@ c.querySelectorAll('.dp-actions,.dp-foot-actions').forEach(function(e){e.remove(
         panel.hidden = !on;
         if (!on && wasOpen) panel.querySelectorAll('video[data-sound]').forEach(function (v) { v.dataset.viewerMuted = v.muted ? '1' : ''; v.pause(); });
         if (on) panel.querySelectorAll('video').forEach(function (v) {
-          if (v.hasAttribute('data-sound') && !wasOpen) { v.muted = v.dataset.viewerMuted === '1'; v.currentTime = 0; }
+          if (v.hasAttribute('data-sound') && !wasOpen) { v.muted = v.dataset.viewerMuted !== ''; v.currentTime = 0; }
           var p = v.play(); if (p && p.catch) p.catch(function () { if (v.hasAttribute('data-sound')) { v.muted = true; v.play(); } });
         });
       });
