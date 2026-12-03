@@ -258,7 +258,7 @@ const NarrativeReel: React.FC<{ onCta: () => void }> = ({ onCta }) => {
 
         {/* Pledge + Vision 2030 Contribution, side by side — still on this same
             glowing/twinkling section, between Who We Are and the bio-vitality title */}
-        <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start mb-20">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-stretch mb-20">
           <Pledge />
           <Vision2030Contribution />
         </div>

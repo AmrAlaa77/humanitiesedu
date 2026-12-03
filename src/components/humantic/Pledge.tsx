@@ -69,10 +69,13 @@ const Pledge: React.FC = () => (
 
       <div className="mt-8 grid gap-px bg-white/10 border border-white/10 rounded-2xl overflow-hidden">
         {pledgeItems.map((p) => (
-          <div key={p.label} className="bg-white/[0.05] p-6 transition-colors duration-300 hover:bg-emerald-500/[0.08]">
-            <p className="text-emerald-400 text-xs font-bold uppercase tracking-widest mb-2">{p.label}</p>
-            <p className="text-slate-300 text-sm leading-relaxed">{p.desc}</p>
-          </div>
+          <details key={p.label} className="group/item bg-white/[0.05] p-6 transition-colors duration-300 hover:bg-emerald-500/[0.08]">
+            <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+              <p className="text-emerald-400 text-xs font-bold uppercase tracking-widest mb-2">{p.label}</p>
+              <div className="text-slate-300 text-sm leading-relaxed line-clamp-2 group-open/item:line-clamp-none">{p.desc}</div>
+              <span className="mt-1 block text-[11px] font-semibold text-cyan-400 group-open/item:hidden">+ Read more</span>
+            </summary>
+          </details>
         ))}
       </div>
 

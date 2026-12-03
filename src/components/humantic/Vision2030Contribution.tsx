@@ -15,12 +15,12 @@ const onSpotlightMove = (e: React.MouseEvent<HTMLElement>) => {
  * more" disclosures are unchanged, just re-wrapped as its own section.
  */
 const Vision2030Contribution: React.FC = () => (
-  <section className="relative py-16 sm:py-20">
-    <div className="max-w-3xl mx-auto px-5 sm:px-8">
+  <section className="relative py-16 sm:py-20 lg:h-full">
+    <div className="max-w-3xl mx-auto px-5 sm:px-8 lg:h-full">
       <div
         onMouseMove={onSpotlightMove}
         style={{ '--sx': '50%', '--sy': '50%' } as React.CSSProperties}
-        className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-7"
+        className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-7 lg:h-full"
       >
         <div
           aria-hidden

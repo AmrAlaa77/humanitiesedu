@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 
 /**
  * A cinematic on-load open: a full-screen black plate with the wordmark. The wordmark fades in,
- * beats twice like a pulse (glow + soft rings), then zooms toward the viewer and dissolves while
- * the plate fades -- pulling the visitor straight into the hero reel.
+ * beats twice like a pulse (glow + soft rings), then flares in a final brilliant pulse of light
+ * and dissolves while the plate fades onto the hero reel.
  *
  * Runs ONCE per browser session (sessionStorage), skipped entirely under prefers-reduced-motion,
  * locks scroll while up, and always self-clears even if a timer is missed.
@@ -82,6 +82,16 @@ const IntroSequence: React.FC = () => {
           45% { transform: scale(1.04); text-shadow: 0 0 20px rgba(52,211,153,0.6), 0 0 44px rgba(34,211,238,0.25); }
           60% { transform: scale(1); text-shadow: 0 0 0 rgba(52,211,153,0); }
         }
+        @keyframes hdBurst {
+          0% { transform: scale(1); opacity: 1; filter: brightness(1) blur(0); text-shadow: 0 0 10px rgba(52,211,153,0.3); }
+          35% { transform: scale(1.06); opacity: 1; filter: brightness(1.8) blur(0); text-shadow: 0 0 18px rgba(255,255,255,0.95), 0 0 48px rgba(52,211,153,0.95), 0 0 110px rgba(34,211,238,0.7); }
+          100% { transform: scale(1.1); opacity: 0; filter: brightness(2.2) blur(5px); text-shadow: 0 0 30px rgba(255,255,255,0.9), 0 0 90px rgba(52,211,153,0.8), 0 0 160px rgba(34,211,238,0.6); }
+        }
+        @keyframes hdFlash {
+          0% { transform: translate(-50%, -50%) scale(0.1); opacity: 0; }
+          30% { opacity: 0.95; }
+          100% { transform: translate(-50%, -50%) scale(4); opacity: 0; }
+        }
         @keyframes hdRing {
           0% { transform: translate(-50%, -50%) scale(0.4); opacity: 0.55; }
           100% { transform: translate(-50%, -50%) scale(2.6); opacity: 0; }
@@ -92,7 +102,7 @@ const IntroSequence: React.FC = () => {
           straight into the hero reel underneath. */}
       <div
         className="absolute inset-0 bg-black transition-opacity duration-[1300ms] ease-[cubic-bezier(0.65,0,0.35,1)]"
-        style={{ opacity: isOut ? 0 : 1, transitionDelay: isOut ? '250ms' : '0ms' }}
+        style={{ opacity: isOut ? 0 : 1, transitionDelay: isOut ? '350ms' : '0ms' }}
       />
 
       {/* Pulse rings: a soft heartbeat glow radiating from the wordmark. */}
@@ -109,15 +119,21 @@ const IntroSequence: React.FC = () => {
         </>
       )}
 
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-4">
-        {/* Zoom layer: on 'out' the wordmark rushes toward the viewer and dissolves. */}
-        <div
-          className="transition-all duration-[1400ms] ease-[cubic-bezier(0.7,0,0.84,0)]"
+      {isOut && (
+        <span
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[60vmin] w-[60vmin] rounded-full"
           style={{
-            transform: isOut ? 'scale(14)' : 'scale(1)',
-            opacity: isOut ? 0 : 1,
-            filter: isOut ? 'blur(6px)' : 'blur(0)',
+            background: 'radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(167,243,208,0.7) 18%, rgba(52,211,153,0.45) 38%, rgba(34,211,238,0.18) 58%, transparent 72%)',
+            animation: 'hdFlash 1.3s cubic-bezier(0.22,1,0.36,1) both',
           }}
+        />
+      )}
+
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-4">
+        {/* Exit: a final brilliant pulse -- the wordmark flares with light and dissolves while a
+            burst of emerald light opens onto the hero reel. */}
+        <div
+          style={{ animation: isOut ? 'hdBurst 1.1s cubic-bezier(0.22,1,0.36,1) both' : 'none' }}
         >
           <span
             className="inline-block"
