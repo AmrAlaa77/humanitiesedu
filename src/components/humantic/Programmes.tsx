@@ -166,9 +166,9 @@ const Programmes: React.FC = () => {
           <span className="bg-gradient-to-r from-emerald-300 to-cyan-300 bg-clip-text text-transparent">2030</span>
         </h2>
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-3 lg:items-start">
+        <div className="mt-10 grid gap-6 lg:grid-cols-3">
           {/* Programme 01 */}
-          <article className={`${cardClass} lg:p-6`}>
+          <article className={`${cardClass} lg:p-6 flex flex-col`}>
             <p className={monoClass}>Programme 01</p>
             <h3 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-2xl font-bold text-white">Humantic AI – Align</h3>
             <p className="mt-2 text-lg text-sky-200">Applied Agentic AI for Organizational Transformation</p>
@@ -192,7 +192,7 @@ const Programmes: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-4">
+            <div className="mt-auto pt-8 flex flex-wrap gap-4">
               <button type="button" onClick={() => setAlignOpen((v) => !v)} aria-expanded={alignOpen} className={outlineBtn}>
                 Learn more {alignOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
               </button>
@@ -235,7 +235,7 @@ const Programmes: React.FC = () => {
           </article>
 
           {/* Programme 02 */}
-          <article className={`${cardClass} lg:p-6`}>
+          <article className={`${cardClass} lg:p-6 flex flex-col`}>
             <p className={monoClass}>Programme 02</p>
             <h3 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-2xl font-bold text-white">Present with Human-AI Intelligence</h3>
             <p className="mt-2 text-lg text-sky-200">Executive Presence Assessed</p>
@@ -262,7 +262,7 @@ const Programmes: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-4">
+            <div className="mt-auto pt-8 flex flex-wrap gap-4">
               <a href="/present-with-intelligence" target="_blank" rel="noopener noreferrer" className={solidBtn}>
                 Learn more <ArrowUpRight className="w-4 h-4" />
               </a>
@@ -270,7 +270,7 @@ const Programmes: React.FC = () => {
           </article>
 
           {/* Programme 03 */}
-          <article className={`${cardClass} lg:p-6`}>
+          <article className={`${cardClass} lg:p-6 flex flex-col`}>
             <p className={monoClass}>Programme 03</p>
             <h3 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-2xl font-bold text-white">Humantic BPI Intelligence™</h3>
             <p className="mt-2 text-lg text-sky-200">AI-Enabled Behavioural &amp; Performance Analytics</p>
@@ -299,24 +299,7 @@ const Programmes: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-6 rounded-2xl bg-gradient-to-br from-teal-600/70 to-cyan-700/60 p-6 sm:p-8 lg:p-5">
-              <p className={monoClass}>BPI enables</p>
-              <h4 className="mt-3 text-2xl sm:text-3xl lg:text-xl font-bold text-white">KPIs Measure Outcomes. BPIs Reveal What Drives Them.</h4>
-              <p className="mt-3 max-w-3xl text-white/90">
-                KPIs tell you what performance delivered. BPIs reveal the behavioural signals shaping what performance delivers next.
-              </p>
-              <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-                {bpiEnables.map((b) => (
-                  <div key={b.step} className="rounded-2xl border border-white/25 bg-white/10 p-5">
-                    <p className="font-mono text-xs tracking-[0.2em] uppercase text-emerald-200">{b.step}</p>
-                    <h5 className="mt-2 font-semibold text-white">{b.title}</h5>
-                    <p className="mt-2 text-sm text-white/85">{b.text}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-8 flex flex-wrap gap-4">
+            <div className="mt-auto pt-8 flex flex-wrap gap-4">
               <button type="button" onClick={() => setBpiOpen((v) => !v)} aria-expanded={bpiOpen} className={outlineBtn}>
                 Learn more {bpiOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
               </button>
@@ -324,6 +307,22 @@ const Programmes: React.FC = () => {
 
             {bpiOpen && (
               <div className="mt-8 max-w-3xl animate-in fade-in-0 slide-in-from-bottom-2 duration-300">
+                <div className="mb-8 rounded-2xl bg-gradient-to-br from-teal-600/70 to-cyan-700/60 p-6 sm:p-8 lg:p-5">
+                  <p className={monoClass}>BPI enables</p>
+                  <h4 className="mt-3 text-2xl sm:text-3xl lg:text-xl font-bold text-white">KPIs Measure Outcomes. BPIs Reveal What Drives Them.</h4>
+                  <p className="mt-3 max-w-3xl text-white/90">
+                    KPIs tell you what performance delivered. BPIs reveal the behavioural signals shaping what performance delivers next.
+                  </p>
+                  <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                    {bpiEnables.map((b) => (
+                      <div key={b.step} className="rounded-2xl border border-white/25 bg-white/10 p-5">
+                        <p className="font-mono text-xs tracking-[0.2em] uppercase text-emerald-200">{b.step}</p>
+                        <h5 className="mt-2 font-semibold text-white">{b.title}</h5>
+                        <p className="mt-2 text-sm text-white/85">{b.text}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
                 <div className="flex flex-wrap gap-2">
                   {['Productivity', 'Behavior', 'Risk'].map((t) => (
                     <span key={t} className="rounded-full border border-emerald-300/40 bg-emerald-300/10 px-4 py-1 text-xs font-semibold text-emerald-200">{t}</span>
