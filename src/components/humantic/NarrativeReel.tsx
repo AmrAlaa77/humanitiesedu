@@ -113,13 +113,21 @@ const NarrativeReel: React.FC<{ onCta: () => void }> = ({ onCta }) => {
           backgroundImage:
             'linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px)',
           backgroundSize: '120px 120px',
+          // Fade in from the top so there's no hard seam under the hero reel
+          WebkitMaskImage: 'linear-gradient(to bottom, transparent 0, black 260px)',
+          maskImage: 'linear-gradient(to bottom, transparent 0, black 260px)',
         }}
       />
       {/* Faint emerald glow — deepest parallax layer */}
       <div
         ref={glowRef}
         className="pointer-events-none absolute -top-10 left-1/2 h-[40rem] w-[40rem] rounded-full bg-emerald-500/[0.04] blur-3xl will-change-transform"
-        style={{ transform: 'translate3d(-50%, 0, 0)' }}
+        style={{
+          transform: 'translate3d(-50%, 0, 0)',
+          // Soft top edge: the glow used to be cut off flat where this section begins
+          WebkitMaskImage: 'linear-gradient(to bottom, transparent 0, black 280px)',
+          maskImage: 'linear-gradient(to bottom, transparent 0, black 280px)',
+        }}
       />
 
       {/* Starfield — twinkling glitter that glows then darkens, drifts with the cursor */}
@@ -190,7 +198,7 @@ const NarrativeReel: React.FC<{ onCta: () => void }> = ({ onCta }) => {
             <details className="group mt-5">
               <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
                 <span className="line-clamp-2 text-sm sm:text-base leading-relaxed text-slate-300 group-open:hidden">
-                  Built on a 17-year foundation of international strategic joint ventures across the United
+                  Built on a 10-year foundation of international strategic joint ventures across the United
                   Kingdom and the GCC &mdash; including our legacy as the exclusive MENA educational arm for the
                   British College City Oxford &mdash; we are transitioning from the college&rsquo;s humanitarian
                   and development division into Humantic Digital: a medical-digital entity dedicated
@@ -198,7 +206,7 @@ const NarrativeReel: React.FC<{ onCta: () => void }> = ({ onCta }) => {
                   People and Culture education, with direct affiliation to the Saudi Vision 2030 portal (Invest Saudi).
                 </span>
                 <span className="hidden text-sm sm:text-base leading-relaxed text-slate-300 group-open:inline">
-                  Built on a 17-year foundation of international strategic joint ventures across the United
+                  Built on a 10-year foundation of international strategic joint ventures across the United
                   Kingdom and the GCC &mdash; including our legacy as the exclusive MENA educational arm for the
                   British College City Oxford &mdash; we are transitioning from the college&rsquo;s humanitarian
                   and development division into <span className="font-semibold text-white">Humantic Digital</span>:

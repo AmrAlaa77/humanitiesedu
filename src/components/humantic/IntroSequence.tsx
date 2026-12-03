@@ -76,16 +76,16 @@ const IntroSequence: React.FC = () => {
     <div aria-hidden className="fixed inset-0 z-[200] overflow-hidden" style={{ pointerEvents: isOut ? 'none' : 'auto' }}>
       <style>{`
         @keyframes hdPulse {
-          0%, 100% { transform: scale(1); text-shadow: 0 0 0 rgba(52,211,153,0); }
-          15% { transform: scale(1.07); text-shadow: 0 0 28px rgba(52,211,153,0.75), 0 0 60px rgba(34,211,238,0.35); }
-          30% { transform: scale(1); text-shadow: 0 0 6px rgba(52,211,153,0.25); }
-          45% { transform: scale(1.04); text-shadow: 0 0 20px rgba(52,211,153,0.6), 0 0 44px rgba(34,211,238,0.25); }
-          60% { transform: scale(1); text-shadow: 0 0 0 rgba(52,211,153,0); }
+          0%, 100% { transform: scale(1); text-shadow: 0 0 0 rgba(45,212,191,0); }
+          15% { transform: scale(1.07); text-shadow: 0 0 28px rgba(45,212,191,0.75), 0 0 60px rgba(34,211,238,0.35); }
+          30% { transform: scale(1); text-shadow: 0 0 6px rgba(45,212,191,0.25); }
+          45% { transform: scale(1.04); text-shadow: 0 0 20px rgba(45,212,191,0.6), 0 0 44px rgba(34,211,238,0.25); }
+          60% { transform: scale(1); text-shadow: 0 0 0 rgba(45,212,191,0); }
         }
         @keyframes hdBurst {
-          0% { transform: scale(1); opacity: 1; filter: brightness(1) blur(0); text-shadow: 0 0 10px rgba(52,211,153,0.3); }
-          35% { transform: scale(1.06); opacity: 1; filter: brightness(1.8) blur(0); text-shadow: 0 0 18px rgba(255,255,255,0.95), 0 0 48px rgba(52,211,153,0.95), 0 0 110px rgba(34,211,238,0.7); }
-          100% { transform: scale(1.1); opacity: 0; filter: brightness(2.2) blur(5px); text-shadow: 0 0 30px rgba(255,255,255,0.9), 0 0 90px rgba(52,211,153,0.8), 0 0 160px rgba(34,211,238,0.6); }
+          0% { transform: scale(1); opacity: 1; filter: brightness(1) blur(0); text-shadow: 0 0 10px rgba(45,212,191,0.3); }
+          35% { transform: scale(1.06); opacity: 1; filter: brightness(1.8) blur(0); text-shadow: 0 0 18px rgba(255,255,255,0.95), 0 0 48px rgba(45,212,191,0.95), 0 0 110px rgba(34,211,238,0.7); }
+          100% { transform: scale(1.1); opacity: 0; filter: brightness(2.2) blur(5px); text-shadow: 0 0 30px rgba(255,255,255,0.9), 0 0 90px rgba(45,212,191,0.8), 0 0 160px rgba(34,211,238,0.6); }
         }
         @keyframes hdFlash {
           0% { transform: translate(-50%, -50%) scale(0.1); opacity: 0; }
@@ -109,11 +109,11 @@ const IntroSequence: React.FC = () => {
       {phase === 'in' && (
         <>
           <span
-            className="pointer-events-none absolute left-1/2 top-1/2 h-[38vmin] w-[38vmin] rounded-full border border-emerald-400/40"
+            className="pointer-events-none absolute left-1/2 top-1/2 h-[38vmin] w-[38vmin] rounded-full border border-teal-400/40"
             style={{ animation: 'hdRing 1.1s ease-out 1.1s 2 both' }}
           />
           <span
-            className="pointer-events-none absolute left-1/2 top-1/2 h-[38vmin] w-[38vmin] rounded-full bg-emerald-400/10 blur-2xl"
+            className="pointer-events-none absolute left-1/2 top-1/2 h-[38vmin] w-[38vmin] rounded-full bg-teal-400/10 blur-2xl"
             style={{ animation: 'hdRing 1.1s ease-out 1.2s 2 both' }}
           />
         </>
@@ -123,7 +123,7 @@ const IntroSequence: React.FC = () => {
         <span
           className="pointer-events-none absolute left-1/2 top-1/2 h-[60vmin] w-[60vmin] rounded-full"
           style={{
-            background: 'radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(167,243,208,0.7) 18%, rgba(52,211,153,0.45) 38%, rgba(34,211,238,0.18) 58%, transparent 72%)',
+            background: 'radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(153,246,228,0.7) 18%, rgba(45,212,191,0.45) 38%, rgba(34,211,238,0.18) 58%, transparent 72%)',
             animation: 'hdFlash 1.3s cubic-bezier(0.22,1,0.36,1) both',
           }}
         />
@@ -131,7 +131,7 @@ const IntroSequence: React.FC = () => {
 
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-4">
         {/* Exit: a final brilliant pulse -- the wordmark flares with light and dissolves while a
-            burst of emerald light opens onto the hero reel. */}
+            burst of teal light opens onto the hero reel. */}
         <div
           style={{ animation: isOut ? 'hdBurst 1.1s cubic-bezier(0.22,1,0.36,1) both' : 'none' }}
         >
@@ -152,7 +152,7 @@ const IntroSequence: React.FC = () => {
           </span>
         </div>
         <span
-          className="block h-px bg-gradient-to-r from-transparent via-emerald-400/80 to-transparent transition-all duration-[1700ms] ease-out"
+          className="block h-px bg-gradient-to-r from-transparent via-teal-400/80 to-transparent transition-all duration-[1700ms] ease-out"
           style={{ width: phase === 'in' ? '58vw' : phase === 'out' ? '100vw' : '0vw', opacity: isOut ? 0 : 1 }}
         />
       </div>
