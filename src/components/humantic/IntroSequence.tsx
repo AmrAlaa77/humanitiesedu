@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
 
 /**
- * A quiet, elegant on-load open: the wordmark's letters settle in one by one out of a soft blur,
- * a fine hairline draws beneath, then the word gently breathes outward and fades while the black
+ * A quiet on-load open: the wordmark fades in softly as one, holds, then fades while the black
  * plate dissolves onto the hero reel.
  *
  * Runs ONCE per browser session (sessionStorage), skipped entirely under prefers-reduced-motion,
@@ -69,7 +68,6 @@ const IntroSequence: React.FC = () => {
 
   if (phase === 'hidden') return null;
 
-  const resolved = phase === 'in' || phase === 'out';
   const isOut = phase === 'out';
   const word = 'HumanticDigital';
 
@@ -82,38 +80,16 @@ const IntroSequence: React.FC = () => {
       />
 
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-5">
-        {/* Letters settle in one by one out of a soft blur; on exit the word gently breathes
-            outward (a touch of extra letter-spacing) and fades. No glow, no flash. */}
+        {/* The whole word fades in calmly as one, holds, then fades onto the hero. */}
         <span
-          className="font-serif text-3xl sm:text-5xl font-semibold text-white transition-all duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
-          style={{
-            letterSpacing: isOut ? '0.08em' : '-0.01em',
-            opacity: isOut ? 0 : 1,
-            transform: isOut ? 'translateY(-6px)' : 'translateY(0)',
-          }}
+          className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-white transition-opacity duration-[1200ms] ease-in-out"
+          style={{ opacity: phase === 'in' ? 1 : 0 }}
         >
-          {word.split('').map((ch, i) => (
-            <span
-              key={i}
-              className="inline-block transition-all duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
-              style={{
-                opacity: resolved ? 1 : 0,
-                filter: resolved ? 'blur(0)' : 'blur(8px)',
-                transform: resolved ? 'translateY(0)' : 'translateY(10px)',
-                transitionDelay: isOut ? '0ms' : `${200 + i * 55}ms`,
-              }}
-            >
-              {ch}
-            </span>
-          ))}
+          {word}
         </span>
         <span
-          className="block h-px bg-gradient-to-r from-transparent via-white/40 to-transparent transition-all duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
-          style={{
-            width: resolved ? '22vw' : '0vw',
-            opacity: isOut ? 0 : 1,
-            transitionDelay: isOut ? '0ms' : '700ms',
-          }}
+          className="block h-px w-[22vw] bg-gradient-to-r from-transparent via-white/30 to-transparent transition-opacity duration-[1200ms] ease-in-out"
+          style={{ opacity: phase === 'in' ? 1 : 0 }}
         />
       </div>
     </div>
