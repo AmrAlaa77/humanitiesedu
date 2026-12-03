@@ -166,11 +166,11 @@ const Programmes: React.FC = () => {
           <span className="bg-gradient-to-r from-emerald-300 to-cyan-300 bg-clip-text text-transparent">2030</span>
         </h2>
 
-        <div className="mt-10 flex flex-col gap-6">
+        <div className="mt-10 grid gap-6 lg:grid-cols-3 lg:items-start">
           {/* Programme 01 */}
-          <article className={cardClass}>
+          <article className={`${cardClass} lg:p-6`}>
             <p className={monoClass}>Programme 01</p>
-            <h3 className="mt-3 font-serif text-3xl sm:text-4xl font-bold text-white">Humantic AI – Align</h3>
+            <h3 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-2xl font-bold text-white">Humantic AI – Align</h3>
             <p className="mt-2 text-lg text-sky-200">Applied Agentic AI for Organizational Transformation</p>
 
             <div className="relative mt-8 overflow-hidden rounded-2xl bg-teal-900">
@@ -182,10 +182,10 @@ const Programmes: React.FC = () => {
                 playsInline
                 preload="metadata"
                 aria-label="Humantic AI Align: an AI reading a live performance signal"
-                className="block h-[280px] w-full object-cover sm:h-[460px]"
+                className="block h-[280px] w-full object-cover sm:h-[460px] lg:h-[240px]"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-teal-950/85 to-transparent p-5 sm:p-8">
-                <h4 className="text-2xl sm:text-4xl font-bold text-white">Teams from misalignment to cohesion.</h4>
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-teal-950/85 to-transparent p-5 sm:p-8 lg:p-4">
+                <h4 className="text-2xl sm:text-4xl lg:text-xl font-bold text-white">Teams from misalignment to cohesion.</h4>
                 <p className="mt-4 inline-block rounded-full border border-white/50 px-5 py-2 font-mono text-[11px] sm:text-xs tracking-[0.2em] uppercase text-white">
                   Real-time visibility · Intelligent streamlining · Operational control
                 </p>
@@ -205,7 +205,7 @@ const Programmes: React.FC = () => {
               <div className="mt-8 animate-in fade-in-0 slide-in-from-bottom-2 duration-300">
                 <h4 className="font-serif text-2xl font-bold text-white">Humantic AI – Align</h4>
                 <p className="mt-1 text-slate-300">Core features: what the team actually sees</p>
-                <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
                   {alignFeatures.map((f) => (
                     <div key={f.title} className="rounded-2xl border border-white/10 bg-white/5 p-5">
                       <h5 className="font-semibold text-white">{f.title}</h5>
@@ -218,7 +218,7 @@ const Programmes: React.FC = () => {
                     <span key={t} className="rounded-full border border-emerald-300/40 bg-emerald-300/10 px-4 py-1 text-xs font-semibold text-emerald-200">{t}</span>
                   ))}
                 </div>
-                <p className="mt-6 max-w-3xl font-serif text-2xl sm:text-3xl font-bold leading-snug text-white">
+                <p className="mt-6 max-w-3xl font-serif text-2xl sm:text-3xl lg:text-xl font-bold leading-snug text-white">
                   We bring organisational psychology, human behaviour and machine intelligence together in one system.
                 </p>
                 <h4 className="mt-8 text-xl font-semibold text-white">Protecting Performance and the People Behind It</h4>
@@ -235,9 +235,9 @@ const Programmes: React.FC = () => {
           </article>
 
           {/* Programme 02 */}
-          <article className={cardClass}>
+          <article className={`${cardClass} lg:p-6`}>
             <p className={monoClass}>Programme 02</p>
-            <h3 className="mt-3 font-serif text-3xl sm:text-4xl font-bold text-white">Present with Human-AI Intelligence</h3>
+            <h3 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-2xl font-bold text-white">Present with Human-AI Intelligence</h3>
             <p className="mt-2 text-lg text-sky-200">Executive Presence Assessed</p>
 
             {/* Hero taken from the latest Programme 02 page (/present-with-intelligence); the full
@@ -251,11 +251,11 @@ const Programmes: React.FC = () => {
                 playsInline
                 preload="metadata"
                 aria-label="A presenter on stage in front of live charts"
-                className="block h-[280px] w-full object-cover sm:h-[460px]"
+                className="block h-[280px] w-full object-cover sm:h-[460px] lg:h-[240px]"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 to-transparent p-5 sm:p-8">
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 to-transparent p-5 sm:p-8 lg:p-4">
                 <p className="font-mono text-[11px] sm:text-xs tracking-[0.2em] uppercase text-white/85">Executive Presence · Humantic Digital</p>
-                <h4 className="mt-3 text-2xl sm:text-4xl font-bold text-white">Present with AI guidance.</h4>
+                <h4 className="mt-3 text-2xl sm:text-4xl lg:text-xl font-bold text-white">Present with AI guidance.</h4>
                 <p className="mt-4 inline-block rounded-full border border-white/50 px-5 py-2 font-mono text-[11px] sm:text-xs tracking-[0.2em] uppercase text-white">
                   Presence · Story · Room
                 </p>
@@ -270,9 +270,9 @@ const Programmes: React.FC = () => {
           </article>
 
           {/* Programme 03 */}
-          <article className={cardClass}>
+          <article className={`${cardClass} lg:p-6`}>
             <p className={monoClass}>Programme 03</p>
-            <h3 className="mt-3 font-serif text-3xl sm:text-4xl font-bold text-white">Humantic BPI Intelligence™</h3>
+            <h3 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-2xl font-bold text-white">Humantic BPI Intelligence™</h3>
             <p className="mt-2 text-lg text-sky-200">AI-Enabled Behavioural &amp; Performance Analytics</p>
 
             <div className="relative mt-8 overflow-hidden rounded-2xl bg-teal-900">
@@ -284,11 +284,11 @@ const Programmes: React.FC = () => {
                 playsInline
                 preload="metadata"
                 aria-hidden="true"
-                className="block h-[280px] w-full object-cover sm:h-[460px]"
+                className="block h-[280px] w-full object-cover sm:h-[460px] lg:h-[240px]"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-teal-950/85 to-transparent p-5 sm:p-8">
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-teal-950/85 to-transparent p-5 sm:p-8 lg:p-4">
                 <p className="font-mono text-[11px] sm:text-xs tracking-[0.2em] uppercase text-white/85">AI-evaluated · Humantic Digital</p>
-                <h4 className="mt-3 text-2xl sm:text-4xl text-white">
+                <h4 className="mt-3 text-2xl sm:text-4xl lg:text-xl text-white">
                   <span className="font-bold">Behavioral Performance Indicators,</span>
                   <br />
                   evaluated by AI.
@@ -299,13 +299,13 @@ const Programmes: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-6 rounded-2xl bg-gradient-to-br from-teal-600/70 to-cyan-700/60 p-6 sm:p-8">
+            <div className="mt-6 rounded-2xl bg-gradient-to-br from-teal-600/70 to-cyan-700/60 p-6 sm:p-8 lg:p-5">
               <p className={monoClass}>BPI enables</p>
-              <h4 className="mt-3 text-2xl sm:text-3xl font-bold text-white">KPIs Measure Outcomes. BPIs Reveal What Drives Them.</h4>
+              <h4 className="mt-3 text-2xl sm:text-3xl lg:text-xl font-bold text-white">KPIs Measure Outcomes. BPIs Reveal What Drives Them.</h4>
               <p className="mt-3 max-w-3xl text-white/90">
                 KPIs tell you what performance delivered. BPIs reveal the behavioural signals shaping what performance delivers next.
               </p>
-              <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                 {bpiEnables.map((b) => (
                   <div key={b.step} className="rounded-2xl border border-white/25 bg-white/10 p-5">
                     <p className="font-mono text-xs tracking-[0.2em] uppercase text-emerald-200">{b.step}</p>
@@ -329,7 +329,7 @@ const Programmes: React.FC = () => {
                     <span key={t} className="rounded-full border border-emerald-300/40 bg-emerald-300/10 px-4 py-1 text-xs font-semibold text-emerald-200">{t}</span>
                   ))}
                 </div>
-                <p className="mt-6 font-serif text-2xl sm:text-3xl font-bold text-white">Humantic BPI Intelligence™</p>
+                <p className="mt-6 font-serif text-2xl sm:text-3xl lg:text-xl font-bold text-white">Humantic BPI Intelligence™</p>
                 <p className={`mt-8 ${monoClass}`}>Our unique approach</p>
                 <p className="mt-3 text-slate-300">
                   We deploy proprietary intellectual property that integrates organisational behaviour, modern neuroscience and AI-powered predictive analytics. Immersive experiential learning and behavioural simulations equip leaders with actionable strategies to optimise team dynamics and deliver measurable business impact.
