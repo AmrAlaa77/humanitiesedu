@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 
 /**
- * A cinematic on-load open: a full-screen black plate with the wordmark. A hairline under the
- * wordmark grows outward from the centre to both edges, then the whole plate zooms in and fades
- * to reveal the hero -- so the site feels like it's being pushed into, not just uncovered.
+ * A cinematic on-load open: a full-screen black plate with the wordmark. The wordmark fades in,
+ * beats twice like a pulse (glow + soft rings), then zooms toward the viewer and dissolves while
+ * the plate fades -- pulling the visitor straight into the hero reel.
  *
  * Runs ONCE per browser session (sessionStorage), skipped entirely under prefers-reduced-motion,
  * locks scroll while up, and always self-clears even if a timer is missed.
@@ -52,11 +52,11 @@ const IntroSequence: React.FC = () => {
       setPhase('out');
       (window as unknown as { __humanticIntroActive?: boolean }).__humanticIntroActive = false;
       window.dispatchEvent(new Event('humantic-intro-done'));
-    }, 2900);
+    }, 3400);
     const tEnd = window.setTimeout(() => {
       setPhase('hidden');
       document.body.style.overflow = '';
-    }, 4500);
+    }, 5000);
 
     return () => {
       cancelAnimationFrame(raf1);
@@ -74,34 +74,70 @@ const IntroSequence: React.FC = () => {
 
   return (
     <div aria-hidden className="fixed inset-0 z-[200] overflow-hidden" style={{ pointerEvents: isOut ? 'none' : 'auto' }}>
-      {/* Two black panels that slide apart on 'out', like doors opening onto the hero
-          underneath -- a literal opening instead of a zoom/fade. */}
+      <style>{`
+        @keyframes hdPulse {
+          0%, 100% { transform: scale(1); text-shadow: 0 0 0 rgba(52,211,153,0); }
+          15% { transform: scale(1.07); text-shadow: 0 0 28px rgba(52,211,153,0.75), 0 0 60px rgba(34,211,238,0.35); }
+          30% { transform: scale(1); text-shadow: 0 0 6px rgba(52,211,153,0.25); }
+          45% { transform: scale(1.04); text-shadow: 0 0 20px rgba(52,211,153,0.6), 0 0 44px rgba(34,211,238,0.25); }
+          60% { transform: scale(1); text-shadow: 0 0 0 rgba(52,211,153,0); }
+        }
+        @keyframes hdRing {
+          0% { transform: translate(-50%, -50%) scale(0.4); opacity: 0.55; }
+          100% { transform: translate(-50%, -50%) scale(2.6); opacity: 0; }
+        }
+      `}</style>
+
+      {/* Black plate: fades away while the wordmark zooms through it, so the visitor is pulled
+          straight into the hero reel underneath. */}
       <div
-        className="absolute inset-x-0 top-0 h-1/2 bg-black transition-transform duration-[1200ms] ease-[cubic-bezier(0.65,0,0.35,1)]"
-        style={{ transform: isOut ? 'translateY(-100%)' : 'translateY(0)' }}
-      />
-      <div
-        className="absolute inset-x-0 bottom-0 h-1/2 bg-black transition-transform duration-[1200ms] ease-[cubic-bezier(0.65,0,0.35,1)]"
-        style={{ transform: isOut ? 'translateY(100%)' : 'translateY(0)' }}
+        className="absolute inset-0 bg-black transition-opacity duration-[1300ms] ease-[cubic-bezier(0.65,0,0.35,1)]"
+        style={{ opacity: isOut ? 0 : 1, transitionDelay: isOut ? '250ms' : '0ms' }}
       />
 
-      <div
-        className="absolute inset-0 flex flex-col items-center justify-center gap-4 transition-opacity duration-500 ease-out"
-        style={{ opacity: isOut ? 0 : 1 }}
-      >
-        <span
-          className="font-serif text-3xl sm:text-5xl font-extrabold tracking-tight text-white transition-all duration-[1200ms] ease-out"
+      {/* Pulse rings: a soft heartbeat glow radiating from the wordmark. */}
+      {phase === 'in' && (
+        <>
+          <span
+            className="pointer-events-none absolute left-1/2 top-1/2 h-[38vmin] w-[38vmin] rounded-full border border-emerald-400/40"
+            style={{ animation: 'hdRing 1.1s ease-out 1.1s 2 both' }}
+          />
+          <span
+            className="pointer-events-none absolute left-1/2 top-1/2 h-[38vmin] w-[38vmin] rounded-full bg-emerald-400/10 blur-2xl"
+            style={{ animation: 'hdRing 1.1s ease-out 1.2s 2 both' }}
+          />
+        </>
+      )}
+
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-4">
+        {/* Zoom layer: on 'out' the wordmark rushes toward the viewer and dissolves. */}
+        <div
+          className="transition-all duration-[1400ms] ease-[cubic-bezier(0.7,0,0.84,0)]"
           style={{
-            opacity: resolved ? 1 : 0,
-            transform: resolved ? 'translateY(0)' : 'translateY(16px)',
-            filter: resolved ? 'blur(0)' : 'blur(12px)',
+            transform: isOut ? 'scale(14)' : 'scale(1)',
+            opacity: isOut ? 0 : 1,
+            filter: isOut ? 'blur(6px)' : 'blur(0)',
           }}
         >
-          HumanticDigital
-        </span>
+          <span
+            className="inline-block"
+            style={{ animation: phase === 'in' ? 'hdPulse 1.1s ease-in-out 1.1s 2 both' : 'none' }}
+          >
+            <span
+              className="inline-block font-serif text-3xl sm:text-5xl font-extrabold tracking-tight text-white transition-all duration-[1100ms] ease-out"
+              style={{
+                opacity: resolved ? 1 : 0,
+                transform: resolved ? 'translateY(0)' : 'translateY(16px)',
+                filter: resolved ? 'blur(0)' : 'blur(12px)',
+              }}
+            >
+              HumanticDigital
+            </span>
+          </span>
+        </div>
         <span
-          className="block h-px bg-gradient-to-r from-transparent via-emerald-400/80 to-transparent transition-[width] duration-[1700ms] ease-out"
-          style={{ width: phase === 'in' ? '58vw' : phase === 'out' ? '100vw' : '0vw' }}
+          className="block h-px bg-gradient-to-r from-transparent via-emerald-400/80 to-transparent transition-all duration-[1700ms] ease-out"
+          style={{ width: phase === 'in' ? '58vw' : phase === 'out' ? '100vw' : '0vw', opacity: isOut ? 0 : 1 }}
         />
       </div>
     </div>
