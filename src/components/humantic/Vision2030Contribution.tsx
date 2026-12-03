@@ -15,7 +15,7 @@ const onSpotlightMove = (e: React.MouseEvent<HTMLElement>) => {
  * more" disclosures are unchanged, just re-wrapped as its own section.
  */
 const Vision2030Contribution: React.FC = () => (
-  <section className="relative py-16 sm:py-20 lg:h-full">
+  <section className="relative pt-0 pb-16 sm:pb-20 lg:h-full">
     <div className="max-w-3xl mx-auto px-5 sm:px-8 lg:h-full">
       <div
         onMouseMove={onSpotlightMove}

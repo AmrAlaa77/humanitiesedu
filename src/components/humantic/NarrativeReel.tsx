@@ -212,9 +212,9 @@ const NarrativeReel: React.FC<{ onCta: () => void }> = ({ onCta }) => {
               </summary>
             </details>
             <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-300">
-              Led by <span className="font-semibold text-white">Dr. Abraham</span> &mdash; Medical
-              Doctor, Entrepreneurial Investor (MISA Licensed), former partner at the British College in Oxford, and Chair
-              &amp; CEO of Humantic Digital, licensed by the Ministry of Investment Saudi Arabia.
+              Chaired and led by <span className="font-semibold text-white">Dr. Sherina Abraham</span> &mdash;
+              Medical Doctor, Entrepreneurial Investor (MISA Licensed) and former partner at the British College in
+              Oxford. Humantic Digital is licensed by the Ministry of Investment, Saudi Arabia.
             </p>
           </div>
 

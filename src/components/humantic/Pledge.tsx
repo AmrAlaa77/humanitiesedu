@@ -30,7 +30,7 @@ const pledgeItems = [
 ];
 
 const Pledge: React.FC = () => (
-  <section id="pledge" className="relative py-16 sm:py-20">
+  <section id="pledge" className="relative pt-0 pb-16 sm:pb-20">
     <div className="max-w-7xl mx-auto px-5 sm:px-8">
       <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 px-4 py-1.5 text-emerald-300 text-xs font-semibold uppercase tracking-widest">
         MISA Licensed &middot; HCDP Aligned &middot; Vision 2030 Portal
