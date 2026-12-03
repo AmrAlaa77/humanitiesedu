@@ -74,7 +74,7 @@ const Navbar: React.FC<{ onCta: () => void }> = ({ onCta }) => {
         <button onClick={() => go('#top')} className="flex items-center gap-2 group">
           {/* Latest 3D Humantic Digital badge (same mark as the Align app). */}
           <img
-            src="/humantic-logo.svg"
+            src="/humantic-logo.png"
             alt=""
             aria-hidden
             className="h-10 w-auto drop-shadow-[0_6px_16px_rgba(16,185,129,0.35)] transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3"

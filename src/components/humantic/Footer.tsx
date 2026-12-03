@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Activity, Instagram, Twitter, Linkedin, Youtube, Mail, Loader2, Check } from 'lucide-react';
+import { Instagram, Twitter, Linkedin, Youtube, Mail, Loader2, Check } from 'lucide-react';
 
 const Footer: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -36,9 +36,7 @@ const Footer: React.FC = () => {
         <div className="grid lg:grid-cols-5 gap-12">
           <div className="lg:col-span-2">
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center">
-                <Activity className="w-5 h-5 text-slate-950" />
-              </div>
+              <img src="/humantic-logo.png" alt="" aria-hidden className="w-9 h-9 object-contain" />
               <span className="text-white font-semibold text-lg">Humantic Digital</span>
             </div>
             <p className="text-slate-400 text-sm max-w-sm mb-6">
