@@ -1,22 +1,22 @@
 import React from 'react';
 import { useInView } from '@/hooks/use-in-view';
 
-const LivingMatrix: React.FC = () => {
+const LivingMatrix: React.FC<{ compact?: boolean }> = ({ compact = false }) => {
   const head = useInView<HTMLDivElement>({ once: false });
   const compare = useInView<HTMLDivElement>({ once: false });
   const quote = useInView<HTMLQuoteElement>({ once: false });
 
   return (
-    <section id="living-matrix" className="relative py-24">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+    <section id="living-matrix" className={compact ? 'relative rounded-3xl border border-white/10 bg-gradient-to-br from-slate-900 via-slate-950 to-black p-8 sm:p-12' : 'relative py-24'}>
+      <div className={compact ? '' : 'max-w-7xl mx-auto px-5 sm:px-8'}>
         <div
           ref={head.ref}
           className={`transition-all duration-700 ease-out ${head.inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
         >
           <span className="text-emerald-400 text-sm font-semibold uppercase tracking-widest">The Living Matrix &middot; Platform Positioning</span>
           <h2 className="mt-4 text-3xl sm:text-5xl font-bold text-white tracking-tight max-w-2xl">
-            <span className="text-white">Behavioral-</span><span className="text-emerald-400">First.</span>{' '}
-            <span className="text-slate-500">Cognitive Neuroscience and Physiology-</span><span className="text-slate-500">Second.</span>
+            <span className="text-white">Cognitive Neuroscience and Physiology-</span><span className="text-emerald-400">First.</span>{' '}
+            <span className="text-slate-500">Behavioral-</span><span className="text-slate-500">Second.</span>
           </h2>
         </div>
 

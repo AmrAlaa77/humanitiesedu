@@ -2,7 +2,6 @@ import React, { useEffect, useRef } from 'react';
 import { ArrowRight, ArrowUpRight, Instagram, Dribbble } from 'lucide-react';
 import Vision2030Contribution from './Vision2030Contribution';
 import Pledge from './Pledge';
-import LivingMatrix from './LivingMatrix';
 import { useInView } from '@/hooks/use-in-view';
 import { useCountUp } from '@/hooks/use-count-up';
 
@@ -327,10 +326,7 @@ const NarrativeReel: React.FC<{ onCta: () => void }> = ({ onCta }) => {
           </div>
         </a>
 
-        {/* Living Matrix */}
-        <div className="mt-20">
-          <LivingMatrix />
-        </div>
+        {/* Living Matrix moved into the homepage teaser tabs (TeaserTabs) per request. */}
 
       </div>
 

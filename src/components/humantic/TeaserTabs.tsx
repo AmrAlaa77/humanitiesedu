@@ -3,9 +3,13 @@ import HeroLink from './HeroLink';
 import QualityOfLifeLink from './QualityOfLifeLink';
 import JourneyLink from './JourneyLink';
 import AwarenessJourneyLink from './AwarenessJourneyLink';
+import LivingMatrix from './LivingMatrix';
+
+const LivingMatrixPanel: React.FC = () => <LivingMatrix compact />;
 
 const tabs = [
   { label: 'Wellbeing Index', Card: HeroLink },
+  { label: 'Living Matrix', Card: LivingMatrixPanel },
   { label: 'QoL 2030', Card: QualityOfLifeLink },
   { label: 'Journey', Card: JourneyLink },
   { label: 'Aurion', Card: AwarenessJourneyLink },

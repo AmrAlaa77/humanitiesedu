@@ -53,6 +53,14 @@
                   ],
     "rewrites":  [
                      {
+                         "source":  "/deliverables",
+                         "destination":  "/humantic-digital/index.html"
+                     },
+                     {
+                         "source":  "/deliverables/",
+                         "destination":  "/humantic-digital/index.html"
+                     },
+                     {
                          "source":  "/humantic/contact",
                          "destination":  "/humantic-digital.html"
                      },
