@@ -39,7 +39,7 @@ const FounderLink: React.FC = () => {
                 Dr. Sherina Abraham
               </h3>
               <p className="mt-3 text-slate-400 max-w-lg leading-relaxed">
-                Medical Doctor &middot; Investor &middot; C-Suite Executive &mdash; 17 years building
+                Medical Doctor &middot; Investor &middot; C-Suite Executive &mdash; 10 years building
                 Humantic Digital across 15+ markets and 120+ organisations.
               </p>
             </div>

@@ -5,7 +5,7 @@ import { useCountUp, parseCountTarget } from '@/hooks/use-count-up';
 import { useTilt } from '@/hooks/use-tilt';
 
 const stats = [
-  { value: '17', label: 'Years building HumanticDigital' },
+  { value: '10', label: 'Years building HumanticDigital' },
   { value: '15+', label: 'Markets across 5 continents' },
   { value: '2018–2026', label: 'British accreditation' },
   { value: '5', label: 'Royal Saudi hospital partnerships' },
