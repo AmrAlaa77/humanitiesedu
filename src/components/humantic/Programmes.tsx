@@ -173,7 +173,7 @@ const Programmes: React.FC = () => {
             <h3 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-2xl font-bold text-white">Humantic AI – Align</h3>
             <p className="mt-2 text-lg text-sky-200">Applied Agentic AI for Organizational Transformation</p>
 
-            <div className="relative mt-8 overflow-hidden rounded-2xl bg-teal-900">
+            <div className="relative mt-8">
               <video
                 src="/videos/humantic-align.mp4"
                 autoPlay
@@ -182,9 +182,9 @@ const Programmes: React.FC = () => {
                 playsInline
                 preload="metadata"
                 aria-label="Humantic AI Align: an AI reading a live performance signal"
-                className="block h-[280px] w-full object-cover sm:h-[460px] lg:h-[240px]"
+                className="block h-[280px] w-full rounded-2xl object-cover sm:h-[460px] lg:h-[240px]"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-teal-950/85 to-transparent p-5 sm:p-8 lg:p-4">
+              <div className="pt-5">
                 <h4 className="text-2xl sm:text-4xl lg:text-xl font-bold text-white">Teams from misalignment to cohesion.</h4>
                 <p className="mt-4 inline-block rounded-full border border-white/50 px-5 py-2 font-mono text-[11px] sm:text-xs tracking-[0.2em] uppercase text-white">
                   Real-time visibility · Intelligent streamlining · Operational control
@@ -242,7 +242,7 @@ const Programmes: React.FC = () => {
 
             {/* Hero taken from the latest Programme 02 page (/present-with-intelligence); the full
                 programme detail lives there, so "Learn more" opens that page. */}
-            <div className="relative mt-8 overflow-hidden rounded-2xl bg-slate-950">
+            <div className="relative mt-8">
               <video
                 src="/videos/present-stage.mp4"
                 autoPlay
@@ -251,9 +251,9 @@ const Programmes: React.FC = () => {
                 playsInline
                 preload="metadata"
                 aria-label="A presenter on stage in front of live charts"
-                className="block h-[280px] w-full object-cover sm:h-[460px] lg:h-[240px]"
+                className="block h-[280px] w-full rounded-2xl object-cover sm:h-[460px] lg:h-[240px]"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 to-transparent p-5 sm:p-8 lg:p-4">
+              <div className="pt-5">
                 <p className="font-mono text-[11px] sm:text-xs tracking-[0.2em] uppercase text-white/85">Executive Presence · Humantic Digital</p>
                 <h4 className="mt-3 text-2xl sm:text-4xl lg:text-xl font-bold text-white">Present with AI guidance.</h4>
                 <p className="mt-4 inline-block rounded-full border border-white/50 px-5 py-2 font-mono text-[11px] sm:text-xs tracking-[0.2em] uppercase text-white">
@@ -275,7 +275,7 @@ const Programmes: React.FC = () => {
             <h3 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-2xl font-bold text-white">Humantic BPI Intelligence™</h3>
             <p className="mt-2 text-lg text-sky-200">AI-Enabled Behavioural &amp; Performance Analytics</p>
 
-            <div className="relative mt-8 overflow-hidden rounded-2xl bg-teal-900">
+            <div className="relative mt-8">
               <video
                 src="/videos/bpi-intelligence.mp4"
                 autoPlay
@@ -284,9 +284,9 @@ const Programmes: React.FC = () => {
                 playsInline
                 preload="metadata"
                 aria-hidden="true"
-                className="block h-[280px] w-full object-cover sm:h-[460px] lg:h-[240px]"
+                className="block h-[280px] w-full rounded-2xl object-cover sm:h-[460px] lg:h-[240px]"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-teal-950/85 to-transparent p-5 sm:p-8 lg:p-4">
+              <div className="pt-5">
                 <p className="font-mono text-[11px] sm:text-xs tracking-[0.2em] uppercase text-white/85">AI-evaluated · Humantic Digital</p>
                 <h4 className="mt-3 text-2xl sm:text-4xl lg:text-xl text-white">
                   <span className="font-bold">Behavioral Performance Indicators,</span>
