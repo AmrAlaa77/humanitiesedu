@@ -194,7 +194,7 @@ const NarrativeReel: React.FC<{ onCta: () => void }> = ({ onCta }) => {
                   Built on a 17-year foundation of international strategic joint ventures across the United
                   Kingdom and the GCC &mdash; including our legacy as the exclusive MENA educational arm for the
                   British College City Oxford &mdash; we are transitioning from the college&rsquo;s humanitarian
-                  and development division into Humantic Digital: a sovereign medical-digital entity dedicated
+                  and development division into Humantic Digital: a medical-digital entity dedicated
                   to Behaviorometric Engineering, Bio-Organizational Development, and British-accredited Executive,
                   People and Culture education, with direct affiliation to the Saudi Vision 2030 portal (Invest Saudi).
                 </span>
@@ -203,7 +203,7 @@ const NarrativeReel: React.FC<{ onCta: () => void }> = ({ onCta }) => {
                   Kingdom and the GCC &mdash; including our legacy as the exclusive MENA educational arm for the
                   British College City Oxford &mdash; we are transitioning from the college&rsquo;s humanitarian
                   and development division into <span className="font-semibold text-white">Humantic Digital</span>:
-                  a sovereign medical-digital entity dedicated to Behaviorometric Engineering, Bio-Organizational
+                  a medical-digital entity dedicated to Behaviorometric Engineering, Bio-Organizational
                   Development, and British-accredited Executive, People and Culture education, with direct
                   affiliation to the Saudi Vision 2030 portal (Invest Saudi).
                 </span>
