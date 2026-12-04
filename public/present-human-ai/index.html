@@ -252,113 +252,6 @@ const MOBILE = matchMedia('(max-width: 820px)').matches;
   addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), { passive: true });
 })();
 
-/* ---------- palette: same family as the Experience brain ---------- */
-const C = {
-  dim: new THREE.Color('#0e3a4a'), mid: new THREE.Color('#3fc2c9'),
-  bright: new THREE.Color('#eafffa'), gold: new THREE.Color('#ffd57a'),
-};
-
-/* ---------- humanoid bust as a signed-distance field ---------- */
-const sdSphereE = (p, c, r) => { // ellipsoid (approx)
-  const x = (p[0]-c[0])/r[0], y = (p[1]-c[1])/r[1], z = (p[2]-c[2])/r[2];
-  const k0 = Math.hypot(x, y, z);
-  const k1 = Math.hypot(x/r[0], y/r[1], z/r[2]);
-  return k1 === 0 ? -Math.min(...r) : k0*(k0-1)/k1;
-};
-const sdCapsule = (p, a, b, r) => {
-  const pa = [p[0]-a[0], p[1]-a[1], p[2]-a[2]], ba = [b[0]-a[0], b[1]-a[1], b[2]-a[2]];
-  const h = Math.max(0, Math.min(1, (pa[0]*ba[0]+pa[1]*ba[1]+pa[2]*ba[2])/(ba[0]*ba[0]+ba[1]*ba[1]+ba[2]*ba[2])));
-  return Math.hypot(pa[0]-ba[0]*h, pa[1]-ba[1]*h, pa[2]-ba[2]*h) - r;
-};
-const smin = (a, b, k) => { const h = Math.max(k-Math.abs(a-b), 0)/k; return Math.min(a, b) - h*h*k*0.25; };
-const smax = (a, b, k) => -smin(-a, -b, k);
-
-function sdBody(p){
-  // cranium + face
-  let d = sdSphereE(p, [0, 1.72, 0.00], [0.44, 0.60, 0.54]);
-  d = smin(d, sdSphereE(p, [0, 1.84, -0.14], [0.43, 0.48, 0.50]), 0.20);           // back of skull
-  d = smin(d, sdSphereE(p, [0, 1.36, 0.10], [0.32, 0.32, 0.36]), 0.24);            // jaw
-  d = smin(d, sdSphereE(p, [0, 1.14, 0.22], [0.16, 0.12, 0.16]), 0.16);            // chin
-  d = smin(d, sdSphereE(p, [0, 1.58, 0.55], [0.065, 0.15, 0.11]), 0.09);           // nose
-  d = smin(d, sdSphereE(p, [0, 1.86, 0.40], [0.36, 0.08, 0.14]), 0.10);            // brow
-  d = smin(d, sdSphereE(p, [0, 1.44, 0.46], [0.13, 0.05, 0.06]), 0.06);            // lips
-  d = smin(d, sdSphereE(p, [ 0.48, 1.62, -0.04], [0.05, 0.13, 0.09]), 0.05);       // ears
-  d = smin(d, sdSphereE(p, [-0.48, 1.62, -0.04], [0.05, 0.13, 0.09]), 0.05);
-  d = smax(d, -sdSphereE(p, [ 0.17, 1.72, 0.52], [0.11, 0.065, 0.09]), 0.05);      // eye sockets
-  d = smax(d, -sdSphereE(p, [-0.17, 1.72, 0.52], [0.11, 0.065, 0.09]), 0.05);
-  // neck + trapezius slope
-  d = smin(d, sdCapsule(p, [0, 0.70, -0.06], [0, 1.28, -0.05], 0.20), 0.14);
-  d = smin(d, sdCapsule(p, [0, 0.88, -0.10], [ 0.92, 0.46, -0.06], 0.15), 0.22);
-  d = smin(d, sdCapsule(p, [0, 0.88, -0.10], [-0.92, 0.46, -0.06], 0.15), 0.22);
-  // shoulders, chest, arms
-  d = smin(d, sdSphereE(p, [ 0.98, 0.32, -0.04], [0.28, 0.27, 0.28]), 0.22);       // deltoids
-  d = smin(d, sdSphereE(p, [-0.98, 0.32, -0.04], [0.28, 0.27, 0.28]), 0.22);
-  d = smin(d, sdSphereE(p, [0, -0.28, -0.02], [0.84, 0.95, 0.40]), 0.34);          // torso
-  d = smin(d, sdSphereE(p, [ 0.36, 0.14, 0.22], [0.34, 0.24, 0.16]), 0.18);        // chest
-  d = smin(d, sdSphereE(p, [-0.36, 0.14, 0.22], [0.34, 0.24, 0.16]), 0.18);
-  d = smin(d, sdCapsule(p, [ 1.04, 0.22, -0.04], [ 1.12, -1.05, 0.00], 0.20), 0.18);
-  d = smin(d, sdCapsule(p, [-1.04, 0.22, -0.04], [-1.12, -1.05, 0.00], 0.20), 0.18);
-  return d;
-}
-
-/* ---------- build the point cloud ---------- */
-const N_SURF = REDUCED ? 26000 : (MOBILE ? 32000 : 62000);
-const N_NEURAL = MOBILE ? 2200 : 4200, N_SPINE = MOBILE ? 900 : 1800, N_FIRE = 18, N_STARS = MOBILE ? 700 : 1400;
-const total = N_SURF + N_NEURAL + N_SPINE + N_FIRE;
-const pos = new Float32Array(total*3), col = new Float32Array(total*3);
-const size = new Float32Array(total), phase = new Float32Array(total), kind = new Float32Array(total);
-const dir = new Float32Array(total*3);
-let n = 0;
-const rnd = (a, b) => a + Math.random()*(b-a);
-const push = (x, y, z, c, s, k) => {
-  pos[n*3] = x; pos[n*3+1] = y; pos[n*3+2] = z;
-  col[n*3] = c.r; col[n*3+1] = c.g; col[n*3+2] = c.b;
-  size[n] = s; phase[n] = Math.random()*Math.PI*2; kind[n] = k;
-  const L = Math.hypot(x, y-0.6, z) || 1;
-  dir[n*3] = x/L + rnd(-.4, .4); dir[n*3+1] = (y-0.6)/L + rnd(-.4, .4); dir[n*3+2] = z/L + rnd(-.4, .4);
-  n++;
-};
-const tmp = new THREE.Color();
-// surface stipple (with a soft fade toward the bottom of the bust)
-while (n < N_SURF){
-  const p = [rnd(-1.45, 1.45), rnd(-1.30, 2.45), rnd(-0.75, 0.80)];
-  const d = sdBody(p);
-  if (Math.abs(d) > 0.022) continue;
-  const fade = Math.min(1, Math.max(0, (p[1] + 1.25) / 1.1));
-  if (Math.random() > fade) continue;
-  // surface normal from the SDF: edges (rim) glow brightest, like light catching a contour
-  const e = 0.01;
-  const nx = sdBody([p[0]+e,p[1],p[2]]) - sdBody([p[0]-e,p[1],p[2]]);
-  const ny = sdBody([p[0],p[1]+e,p[2]]) - sdBody([p[0],p[1]-e,p[2]]);
-  const nz = sdBody([p[0],p[1],p[2]+e]) - sdBody([p[0],p[1],p[2]-e]);
-  const nl = Math.hypot(nx, ny, nz) || 1;
-  const rim = 1 - Math.abs(nz/nl);
-  const t = Math.min(1, Math.max(0, 0.18 + rim*0.55 + (p[1] > 1.0 ? 0.12 : 0) + rnd(-.15, .15)));
-  if (t < 0.5) tmp.copy(C.dim).lerp(C.mid, t*2); else tmp.copy(C.mid).lerp(C.bright, (t-0.5)*1.6);
-  push(p[0], p[1], p[2], tmp, rnd(0.6, 1.25) * (Math.random() < 0.02 ? 2.2 : 1), 0);
-}
-// neural field inside the head
-let nodes = [];
-while (n < N_SURF + N_NEURAL){
-  const p = [rnd(-0.45, 0.45), rnd(1.25, 2.15), rnd(-0.55, 0.45)];
-  if (sdSphereE(p, [0, 1.70, -0.06], [0.44, 0.48, 0.50]) > 0) continue;
-  tmp.copy(C.mid).lerp(C.bright, Math.random()*0.5);
-  push(p[0], p[1], p[2], tmp, rnd(0.5, 1.0), 1);
-  if (nodes.length < 140 && Math.random() < 0.05) nodes.push(p);
-}
-// spine / core line
-while (n < N_SURF + N_NEURAL + N_SPINE){
-  const y = rnd(-1.3, 1.3), p = [rnd(-0.05, 0.05), y, -0.28 + rnd(-0.05, 0.05) - (y > 0.5 ? 0 : 0.04)];
-  tmp.copy(C.mid).lerp(C.bright, Math.random()*0.4);
-  push(p[0], p[1], p[2], tmp, rnd(0.5, 1.0), 1);
-}
-// golden firing spots (head + heart)
-while (n < total){
-  const inHead = Math.random() < 0.7;
-  const p = inHead ? [rnd(-0.35, 0.35), rnd(1.4, 2.05), rnd(-0.4, 0.35)] : [rnd(-0.35, 0.15), rnd(-0.2, 0.25), rnd(0.05, 0.3)];
-  push(p[0], p[1], p[2], C.gold, rnd(2.4, 3.4), 2);
-}
-
 /* ---------- renderer / scene ---------- */
 const canvas = document.getElementById('scene');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -366,110 +259,173 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, MOBILE ? 1.5 : 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(38, innerWidth/innerHeight, 0.1, 400);
-camera.position.set(0, 0.35, 9);
+const camera = new THREE.PerspectiveCamera(36, innerWidth/innerHeight, 0.1, 400);
+camera.position.set(0, 0.1, 9.5);
 
 const world = new THREE.Group(); scene.add(world);
 const body = new THREE.Group(); world.add(body);
 
-const geo = new THREE.BufferGeometry();
-geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-geo.setAttribute('aSize', new THREE.BufferAttribute(size, 1));
-geo.setAttribute('aPhase', new THREE.BufferAttribute(phase, 1));
-geo.setAttribute('aKind', new THREE.BufferAttribute(kind, 1));
-geo.setAttribute('aDir', new THREE.BufferAttribute(dir, 3));
-
-const uniforms = {
-  uTime: { value: 0 }, uScatter: { value: 0 }, uFire: { value: 1 },
-  uPx: { value: renderer.getPixelRatio() }, uScale: { value: innerHeight / 2 },
-};
-const mat = new THREE.ShaderMaterial({
-  uniforms, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexColors: true,
-  vertexShader: `
-    attribute float aSize; attribute float aPhase; attribute float aKind; attribute vec3 aDir;
-    uniform float uTime, uScatter, uFire, uPx, uScale;
-    varying vec3 vColor; varying float vAlpha;
-    void main(){
-      vec3 p = position;
-      float breathe = sin(uTime*0.9 + p.y*1.4) * 0.012;
-      p += normalize(aDir) * (breathe + uScatter * (0.35 + 0.65*fract(aPhase*3.17)));
-      vec4 mv = modelViewMatrix * vec4(p, 1.0);
-      float tw = 0.65 + 0.35*sin(uTime*1.6 + aPhase*6.0);
-      float a = tw;
-      if (aKind > 1.5) {              // golden firing: brief flashes
-        float f = pow(max(0.0, sin(uTime*(0.7+fract(aPhase)*0.9)*uFire + aPhase*9.0)), 18.0);
-        a = f;
-      } else if (aKind > 0.5) {       // inner neural field: softer
-        a = 0.45 + 0.35*sin(uTime*2.3 + aPhase*5.0);
-      }
-      vAlpha = a * (1.0 - uScatter*0.55);
-      vColor = color;
-      gl_PointSize = aSize * uPx * (uScale * 0.018) / -mv.z;
-      gl_Position = projectionMatrix * mv;
-    }`,
-  fragmentShader: `
-    varying vec3 vColor; varying float vAlpha;
-    void main(){
-      vec2 c = gl_PointCoord - 0.5; float d = length(c);
-      if (d > 0.5) discard;
-      float soft = smoothstep(0.5, 0.0, d);
-      gl_FragColor = vec4(vColor * soft, soft * vAlpha);
-    }`,
-});
-const points = new THREE.Points(geo, mat);
-body.add(points);
-
-// faint neural connections inside the head
-{
-  const seg = [];
-  for (let i = 0; i < nodes.length; i++) for (let j = i+1; j < nodes.length; j++){
-    const a = nodes[i], b = nodes[j];
-    const dd = Math.hypot(a[0]-b[0], a[1]-b[1], a[2]-b[2]);
-    if (dd < 0.28 && Math.random() < 0.6) seg.push(...a, ...b);
-  }
-  const lg = new THREE.BufferGeometry();
-  lg.setAttribute('position', new THREE.Float32BufferAttribute(seg, 3));
-  const lm = new THREE.LineBasicMaterial({ color: 0x3fc2c9, transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false });
-  body.add(new THREE.LineSegments(lg, lm));
+/* ---------- holographic x-ray materials ----------
+   Skin: translucent glass with an iridescent blue-violet rim (fresnel), fading toward the
+   centre so the inside shows through. Inner anatomy: warm red-magenta, brighter as the page
+   "reveals" it. A thin scan line sweeps up and down the figure. */
+const U = { uTime: { value: 0 }, uReveal: { value: 0 }, uScan: { value: 0 } };
+function holoMat(opts){
+  const { a, b, c, base, rim, inner = 0 } = opts;
+  return new THREE.ShaderMaterial({
+    uniforms: { ...U, uA: { value: new THREE.Color(a) }, uB: { value: new THREE.Color(b) }, uC: { value: new THREE.Color(c) },
+                uBase: { value: base }, uRim: { value: rim }, uInner: { value: inner } },
+    transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.NormalBlending,
+    vertexShader: `
+      varying vec3 vN; varying vec3 vV; varying float vY;
+      void main(){
+        vec4 wp = modelMatrix * vec4(position, 1.0);
+        vN = normalize(mat3(modelMatrix) * normal);
+        vV = normalize(cameraPosition - wp.xyz);
+        vec4 lp = vec4(position,1.0);
+        vY = (modelMatrix * lp).y;
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }`,
+    fragmentShader: `
+      uniform vec3 uA, uB, uC; uniform float uBase, uRim, uInner, uTime, uReveal, uScan;
+      varying vec3 vN; varying vec3 vV; varying float vY;
+      void main(){
+        float f = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 2.2);
+        // iridescent shift across the rim
+        float shift = 0.5 + 0.5*sin(vY*2.2 + f*3.0 + uTime*0.35);
+        vec3 col = mix(uA, uB, shift);
+        // thermal look: warm centre, cool blue-violet edges
+        col = mix(col, uC, smoothstep(0.12, 0.85, f));
+        // scan line
+        float scan = smoothstep(0.06, 0.0, abs(vY - uScan)) * 0.9;
+        float vis = uInner > 0.5 ? (0.35 + 0.65*uReveal) : (1.0 - 0.6*uReveal);
+        float alpha = (uBase + f*uRim) * vis + scan*0.35;
+        gl_FragColor = vec4(col + scan*vec3(0.6,0.9,1.0), clamp(alpha, 0.0, 1.0));
+      }`,
+  });
 }
+const SKIN   = holoMat({ a:'#ff3d6e', b:'#ff7a9c', c:'#3a63ff', base:0.55, rim:0.45 });
+const MUSCLE = holoMat({ a:'#ff2d55', b:'#ff5f8f', c:'#7a4dff', base:0.30, rim:0.6, inner:1 });
+const ORGAN  = holoMat({ a:'#ff5a3c', b:'#ff2d8a', c:'#ffd1a8', base:0.22, rim:0.7, inner:1 });
+const BONE   = holoMat({ a:'#9fc2ff', b:'#c6a6ff', c:'#3a63ff', base:0.18, rim:0.8, inner:1 });
+const mats = [SKIN, MUSCLE, ORGAN, BONE];
 
-// starfield
+/* ---------- full-body figure from smooth primitives ---------- */
+const SEG = MOBILE ? 24 : 40;
+const sphere = new THREE.SphereGeometry(1, SEG, Math.round(SEG*0.75));
+function ell(mat, x, y, z, rx, ry, rz, parent = body){
+  const m = new THREE.Mesh(sphere, mat); m.position.set(x, y, z); m.scale.set(rx, ry, rz); parent.add(m); return m;
+}
+function limb(mat, a, b, r, parent = body){
+  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b);
+  const len = A.distanceTo(B);
+  const g = new THREE.CapsuleGeometry(r, len, 8, SEG);
+  const m = new THREE.Mesh(g, mat);
+  m.position.copy(A).add(B).multiplyScalar(0.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), B.clone().sub(A).normalize());
+  parent.add(m); return m;
+}
+// outer body (skin)
+ell(SKIN, 0, 1.74, 0.0, 0.20, 0.25, 0.22);                // head
+limb(SKIN, [0,1.36,-0.01], [0,1.52,-0.01], 0.075);        // neck
+ell(SKIN, 0, 0.98, 0.0, 0.37, 0.40, 0.21);                // chest
+ell(SKIN, 0, 0.48, 0.0, 0.29, 0.30, 0.18);                // abdomen
+ell(SKIN, 0, 0.10, 0.0, 0.33, 0.22, 0.20);                // pelvis
+for (const s of [1,-1]){
+  ell(SKIN, 0.41*s, 1.22, 0, 0.12, 0.11, 0.12);           // shoulder
+  limb(SKIN, [0.44*s,1.18,0], [0.50*s,0.64,0.02], 0.072); // upper arm
+  limb(SKIN, [0.50*s,0.60,0.02], [0.55*s,0.06,0.06], 0.058); // forearm
+  ell(SKIN, 0.56*s, -0.08, 0.06, 0.05, 0.10, 0.03);       // hand
+  limb(SKIN, [0.16*s,0.02,0], [0.18*s,-0.92,0.01], 0.11); // thigh
+  limb(SKIN, [0.18*s,-0.95,0.01], [0.18*s,-1.83,-0.02], 0.075); // shin
+  ell(SKIN, 0.18*s, -1.93, 0.06, 0.06, 0.04, 0.12);       // foot
+  ell(SKIN, 0.50*s, 0.62, 0.02, 0.068, 0.068, 0.068);     // elbow
+  ell(SKIN, 0.18*s, -0.935, 0.01, 0.09, 0.09, 0.09);      // knee
+  ell(SKIN, 0.16*s, 0.02, 0, 0.12, 0.12, 0.12);           // hip
+}
+// muscles (red, inside the limbs, like the reference)
+for (const s of [1,-1]){
+  limb(MUSCLE, [0.45*s,1.12,0.01], [0.49*s,0.70,0.03], 0.05);
+  limb(MUSCLE, [0.51*s,0.54,0.03], [0.54*s,0.14,0.05], 0.038);
+  limb(MUSCLE, [0.16*s,-0.06,0.03], [0.18*s,-0.84,0.04], 0.08);
+  limb(MUSCLE, [0.18*s,-1.02,-0.01], [0.18*s,-1.70,-0.03], 0.05);
+  ell(MUSCLE, 0.17*s, 1.02, 0.08, 0.15, 0.10, 0.06);      // chest muscles
+}
+// skeleton
+ell(BONE, 0, 1.75, 0.0, 0.17, 0.21, 0.19);                // skull
+for (let i = 0; i < 18; i++){ const y = 0.15 + i*0.075; ell(BONE, 0, y, -0.12 + Math.sin(i*0.35)*0.02, 0.028, 0.026, 0.028); } // spine
+const ribGeo = new THREE.TorusGeometry(1, 0.035, 8, SEG*2);
+for (let i = 0; i < 6; i++){
+  const r = new THREE.Mesh(ribGeo, BONE); const y = 1.22 - i*0.09, w = 0.24 + Math.sin((i+1)/7*Math.PI)*0.08;
+  r.position.set(0, y, 0); r.rotation.x = Math.PI/2 + 0.18; r.scale.set(w, 0.16, 1); body.add(r);
+}
+{ const pv = new THREE.Mesh(new THREE.TorusGeometry(1, 0.06, 10, SEG*2), BONE); pv.position.set(0, 0.10, 0); pv.rotation.x = Math.PI/2; pv.scale.set(0.24, 0.15, 1); body.add(pv); }
+// organs
+ell(ORGAN, 0.05, 0.98, 0.06, 0.07, 0.085, 0.06);          // heart
+ell(ORGAN, 0.15, 1.00, -0.01, 0.12, 0.20, 0.11);          // lungs
+ell(ORGAN, -0.15, 1.00, -0.01, 0.12, 0.20, 0.11);
+ell(ORGAN, 0, 0.45, 0.02, 0.20, 0.17, 0.11);              // abdomen organs
+ell(ORGAN, 0, 1.76, 0.01, 0.14, 0.15, 0.15);              // brain
+body.children.forEach(m => { m.renderOrder = m.material === SKIN ? 2 : 1; });
+
+/* ---------- soft halftone-dot backdrop + stars ---------- */
 {
-  const sp = new Float32Array(N_STARS*3);
-  for (let i = 0; i < N_STARS; i++){
+  const N = MOBILE ? 600 : 1200, sp = new Float32Array(N*3);
+  for (let i = 0; i < N; i++){
     const r = rnd(18, 60), th = Math.random()*Math.PI*2, ph = Math.acos(rnd(-1, 1));
     sp[i*3] = r*Math.sin(ph)*Math.cos(th); sp[i*3+1] = r*Math.cos(ph); sp[i*3+2] = -Math.abs(r*Math.sin(ph)*Math.sin(th));
   }
   const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
-  const sm = new THREE.PointsMaterial({ color: 0x9fdcdc, size: 1.4, sizeAttenuation: false, transparent: true, opacity: 0.55, depthWrite: false });
-  scene.add(new THREE.Points(sg, sm));
+  scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ color: 0x9fb8ff, size: 1.3, sizeAttenuation: false, transparent: true, opacity: 0.5, depthWrite: false })));
+}
+function rnd(a, b){ return a + Math.random()*(b-a); }
+// halftone dot field behind the figure (dots shrink toward the edge of a soft circle)
+{
+  const pts = [], sz = [];
+  const step = MOBILE ? 0.12 : 0.09;
+  for (let x = -2.6; x <= 2.6; x += step) for (let y = -2.4; y <= 2.6; y += step){
+    const r = Math.hypot(x*0.9, y*0.75);
+    if (r > 2.2) continue;
+    pts.push(x, y, -0.9); sz.push(1 - r/2.2);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+  g.setAttribute('aS', new THREE.Float32BufferAttribute(sz, 1));
+  const m = new THREE.ShaderMaterial({
+    uniforms: { uPx: { value: renderer.getPixelRatio() }, uTime: U.uTime },
+    transparent: true, depthWrite: false,
+    vertexShader: `attribute float aS; uniform float uPx, uTime; varying float vS;
+      void main(){ vS = aS; vec4 mv = modelViewMatrix*vec4(position,1.0);
+        gl_PointSize = (1.0 + 4.0*aS*(0.85+0.15*sin(uTime*0.8+position.y*2.0))) * uPx; gl_Position = projectionMatrix*mv; }`,
+    fragmentShader: `varying float vS; void main(){ if(length(gl_PointCoord-0.5)>0.5) discard;
+      gl_FragColor = vec4(mix(vec3(0.23,0.39,1.0), vec3(0.62,0.72,1.0), vS), 0.10 + 0.35*vS); }`,
+  });
+  world.add(new THREE.Points(g, m));
 }
 
 /* ---------- bloom ---------- */
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
-const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), MOBILE ? 0.55 : 0.75, 0.6, 0.12);
-composer.addPass(bloom);
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), MOBILE ? 0.35 : 0.5, 0.5, 0.2));
 composer.addPass(new OutputPass());
 
 /* ---------- scroll choreography: the figure responds along the whole page ----------
-   Each section has a pose: where the figure sits, how big, which way it faces, and how much
-   its particles loosen. Between sections it glides smoothly from one pose to the next.     */
+   Each section has a pose: where the figure stands, how big, which way it faces, and how far
+   the x-ray "reveal" goes (skin fades and the muscles, organs and skeleton light up).     */
 const POSES = MOBILE ? [
-  { x: 0,    y: -0.6, s: 0.95, ry: 0.0,  sc: 0.00 },
-  { x: 0,    y: -0.4, s: 0.85, ry: -0.6, sc: 0.10 },
-  { x: 0,    y: 0.2,  s: 0.70, ry: 0.4,  sc: 0.35 },
-  { x: 0,    y: -0.3, s: 0.85, ry: -0.3, sc: 0.04 },
-  { x: 0,    y: -0.3, s: 0.90, ry: 0.5,  sc: 0.00 },
-  { x: 0,    y: -0.2, s: 0.80, ry: 0.0,  sc: 0.18 },
+  { x: 0, y: -0.4, s: 0.80, ry: 0.0,  rv: 0.0 },
+  { x: 0, y: -0.2, s: 0.75, ry: -0.6, rv: 0.4 },
+  { x: 0, y: 0.0,  s: 0.70, ry: 0.5,  rv: 1.0 },
+  { x: 0, y: -0.2, s: 0.75, ry: -0.3, rv: 0.2 },
+  { x: 0, y: -0.2, s: 0.80, ry: 0.6,  rv: 0.0 },
+  { x: 0, y: -0.1, s: 0.70, ry: 0.0,  rv: 0.6 },
 ] : [
-  { x: 1.75, y: -0.55, s: 1.05, ry: -0.35, sc: 0.00 },  // hero: figure on the right, facing the copy
-  { x: -1.9, y: -0.45, s: 1.00, ry: 0.55,  sc: 0.06 },  // the gap: moves left, turns to the text
-  { x: 0,    y: 0.55,  s: 0.70, ry: 0.0,   sc: 0.42 },  // rooms: rises behind the cards, particles loosen
-  { x: 2.0,  y: -0.45, s: 1.00, ry: -0.6,  sc: 0.03 },  // method: re-forms on the right
-  { x: -1.9, y: -0.50, s: 1.05, ry: 0.7,   sc: 0.00 },  // assessment: left, fully composed
-  { x: 0,    y: -0.30, s: 0.85, ry: 0.0,   sc: 0.20 },  // CTA: centred behind the card, gently radiant
+  { x: 1.9,  y: -0.10, s: 1.00, ry: -0.35, rv: 0.0 },  // hero: on the right, facing the title
+  { x: -2.1, y: -0.05, s: 0.98, ry: 0.55,  rv: 0.4 },  // the gap: left, the inside begins to show
+  { x: 0,    y: 0.05,  s: 0.85, ry: 0.0,   rv: 1.0 },  // rooms: centred behind the cards, full x-ray
+  { x: 2.1,  y: -0.05, s: 0.98, ry: -0.6,  rv: 0.25 }, // method: right
+  { x: -2.1, y: -0.10, s: 1.00, ry: 0.7,   rv: 0.0 },  // assessment: left, fully composed
+  { x: 0,    y: -0.05, s: 0.85, ry: 0.0,   rv: 0.6 },  // CTA: centred, glowing from within
 ];
 const sections = [...document.querySelectorAll('[data-scene]')];
 function scrollPose(){
@@ -482,15 +438,11 @@ function scrollPose(){
   t = t*t*(3-2*t);
   const A = POSES[Math.min(i, POSES.length-1)], B = POSES[Math.min(i+1, POSES.length-1)];
   const L = (k) => A[k] + (B[k]-A[k])*t;
-  return { x: L('x'), y: L('y'), s: L('s'), ry: L('ry'), sc: L('sc') };
+  return { x: L('x'), y: L('y'), s: L('s'), ry: L('ry'), rv: L('rv') };
 }
 
-// cursor: the figure turns slightly toward the visitor
 let mx = 0, my = 0;
 addEventListener('pointermove', e => { mx = (e.clientX/innerWidth)*2-1; my = (e.clientY/innerHeight)*2-1; }, { passive: true });
-
-// scroll speed briefly quickens the golden "firing"
-let lastY = scrollY, vel = 0;
 
 const cur = { ...POSES[0], intro: REDUCED ? 0 : 1 };
 const clock = new THREE.Clock();
@@ -498,19 +450,16 @@ function frame(){
   const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
   const target = scrollPose();
   const k = 1 - Math.pow(0.0025, dt);
-  for (const key of ['x','y','s','ry','sc']) cur[key] += (target[key] - cur[key]) * k;
-  // assemble from a loose cloud on load
-  cur.intro += (0 - cur.intro) * (1 - Math.pow(0.25, dt));
+  for (const key of ['x','y','s','ry','rv']) cur[key] += (target[key] - cur[key]) * k;
+  cur.intro += (0 - cur.intro) * (1 - Math.pow(0.2, dt));
 
-  vel += (Math.abs(scrollY - lastY) - vel) * 0.1; lastY = scrollY;
-
-  world.position.set(cur.x, cur.y, 0);
-  world.scale.setScalar(cur.s);
-  body.rotation.y = cur.ry + (REDUCED ? 0 : Math.sin(t*0.18)*0.22) + mx*0.18;
-  body.rotation.x = my*0.06;
-  uniforms.uTime.value = REDUCED ? 0 : t;
-  uniforms.uScatter.value = cur.sc + cur.intro*1.4;
-  uniforms.uFire.value = 1 + Math.min(vel, 60)/25;
+  world.position.set(cur.x, cur.y - cur.intro*0.6, 0);
+  world.scale.setScalar(cur.s * (1 - cur.intro*0.08));
+  body.rotation.y = cur.ry + (REDUCED ? 0 : t*0.25) + mx*0.15;
+  body.rotation.x = my*0.05;
+  U.uTime.value = REDUCED ? 0 : t;
+  U.uReveal.value = Math.min(1, cur.rv + cur.intro);
+  U.uScan.value = REDUCED ? -9 : Math.sin(t*0.6) * 2.1;
 
   composer.render();
   if (!REDUCED) requestAnimationFrame(frame);
@@ -521,7 +470,6 @@ if (REDUCED) addEventListener('scroll', () => requestAnimationFrame(frame), { pa
 addEventListener('resize', () => {
   camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight);
-  uniforms.uScale.value = innerHeight/2;
 });
 </script>
 </body>
