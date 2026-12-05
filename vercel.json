@@ -53,6 +53,14 @@
                   ],
     "rewrites":  [
                      {
+                         "source":  "/hudoor",
+                         "destination":  "/hudoor/index.html"
+                     },
+                     {
+                         "source":  "/hudoor/",
+                         "destination":  "/hudoor/index.html"
+                     },
+                     {
                          "source":  "/present-human-ai",
                          "destination":  "/present-human-ai/index.html"
                      },
