@@ -344,10 +344,11 @@ body > header, body > section, body > main, body > footer{position:relative;z-in
 @media (max-width:760px){#hd-brain{opacity:.35}}
 </style>
 <script type="importmap">
-{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js" } }
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/" } }
 </script>
 <script type="module">
 import * as THREE from 'three';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 const canvas=document.getElementById('hd-brain');
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer;
@@ -384,7 +385,7 @@ function shape(n,scale){
  v.y-=t*.44; v.x*=1+t*.17; v.z+=t*.12; return {v,d};
 }
 /* pale, softly lit cortex */
-const geo=new THREE.IcosahedronGeometry(R0,64);
+let geo=new THREE.IcosahedronGeometry(R0,64); geo.deleteAttribute('normal'); geo.deleteAttribute('uv'); geo=mergeVertices(geo);
 {const p=geo.attributes.position,f=new Float32Array(p.count),q=new THREE.Vector3();
  for(let i=0;i<p.count;i++){q.fromBufferAttribute(p,i);const {v,d}=shape(q.clone().normalize(),1);p.setXYZ(i,v.x,v.y,v.z);f[i]=C(d*3+.5,0,1);}
  geo.setAttribute('aFold',new THREE.BufferAttribute(f,1)); geo.computeVertexNormals();}
