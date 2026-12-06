@@ -337,113 +337,251 @@ h3 { font-size: 1.65rem; }
 <style>img{max-width:100%}</style>
 </head>
 <body>
-<canvas id="hd-brain" aria-hidden="true"></canvas>
+<div id="hd-stage" aria-hidden="true"></div>
 <style>
-#hd-brain{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:.72;transition:opacity .6s ease}
+#hd-stage{position:fixed;inset:0;z-index:0;pointer-events:none}
+#hd-stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;opacity:0;transition:opacity 1.8s cubic-bezier(.22,1,.36,1)}
+#hd-stage canvas.on{opacity:1}
 body > header, body > section, body > main, body > footer{position:relative;z-index:1}
-@media (max-width:760px){#hd-brain{opacity:.35}}
 </style>
-<script type="importmap">
-{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/" } }
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script>
+/* 3D brain: same model, texture and lighting as the "Executive Presence 3D · Diagnostics" page, with a brain stem, scroll-choreographed from top to bottom */
+{
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stage = document.getElementById('hd-stage');
+  const isMob = () => innerWidth < 768;
+  const KF_DESK = [ {p:0,x:0.45,y:-0.1,s:0.6,o:1}, {p:0.25,x:-0.5,y:0,s:0.5,o:0.85}, {p:0.5,x:0.5,y:0,s:0.5,o:0.8}, {p:0.75,x:-0.5,y:0,s:0.5,o:0.7}, {p:1,x:0.45,y:0,s:0.55,o:0.6} ];
+  const KF_MOB  = [ {p:0,x:0,y:0.75,s:0.3,o:0.9}, {p:0.3,x:0,y:0.4,s:0.34,o:0.5}, {p:1,x:0,y:0.2,s:0.38,o:0.35} ];
+  const ease = t => t * t * (3 - 2 * t);
+  function targetPose() {
+    const KF = isMob() ? KF_MOB : KF_DESK;
+    const max = document.documentElement.scrollHeight - innerHeight, p = Math.min(1, Math.max(0, max > 0 ? scrollY / max : 0));
+    for (let i = 0; i < KF.length - 1; i++) { const a = KF[i], b = KF[i + 1];
+      if (p <= b.p) { const t = ease((p - a.p) / (b.p - a.p)), o = {}; for (const k of ['x','y','s','o']) o[k] = a[k] + (b[k] - a[k]) * t; return o; } }
+    const l = KF[KF.length - 1]; return { x: l.x, y: l.y, s: l.s, o: l.o };
+  }
+  if (window.THREE) {
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    stage.appendChild(renderer.domElement);
+    requestAnimationFrame(() => requestAnimationFrame(() => renderer.domElement.classList.add('on')));
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+    camera.position.set(0, 0, 6);
+    const CONFIG = { dim: '#a9d3de', mid: '#1ea7b5', bright: '#2f4fd8', rim: '#4f6fe8', fireSpot: '#f0962a', sparkle: '#3455de',
+      spin: 0.05, points: isMob() ? 42000 : 76000, sparkleCount: 46, fireSpotCount: 14 };
+    const uO = { value: 1 };
+    const root = new THREE.Group(); scene.add(root);
+    const turn = new THREE.Group(); root.add(turn);
+    const brainGroup = new THREE.Group(); turn.add(brainGroup);
+    function hash(x, y, z) { const n = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return n - Math.floor(n); }
+    function vnoise(x, y, z) {
+      const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
+      const xf = x - xi, yf = y - yi, zf = z - zi;
+      const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf), w = zf * zf * (3 - 2 * zf);
+      const L = (a, b, t) => a + (b - a) * t;
+      return L(L(L(hash(xi, yi, zi), hash(xi + 1, yi, zi), u), L(hash(xi, yi + 1, zi), hash(xi + 1, yi + 1, zi), u), v),
+               L(L(hash(xi, yi, zi + 1), hash(xi + 1, yi, zi + 1), u), L(hash(xi, yi + 1, zi + 1), hash(xi + 1, yi + 1, zi + 1), u), v), w);
+    }
+    function fbm(x, y, z) { return 0.6 * vnoise(x, y, z) + 0.3 * vnoise(x * 2.03 + 5.1, y * 2.03, z * 2.03) + 0.1 * vnoise(x * 4.1 + 9, y * 4.1, z * 4.1); }
+    function gyri(x, y, z) { const f = fbm(x * 4.6 + 3.7, y * 4.6 + 1.3, z * 4.6 + 8.1); return Math.pow(0.5 + 0.5 * Math.cos(2 * Math.PI * 5.5 * f), 0.45); }
+    function smoothNormals(g) {
+      const p = g.attributes.position; g.computeVertexNormals();
+      const nr = g.attributes.normal, acc = new Map(), keys = new Array(p.count);
+      for (let i = 0; i < p.count; i++) { const k = p.getX(i).toFixed(4) + ',' + p.getY(i).toFixed(4) + ',' + p.getZ(i).toFixed(4); keys[i] = k;
+        const a = acc.get(k) || [0, 0, 0]; a[0] += nr.getX(i); a[1] += nr.getY(i); a[2] += nr.getZ(i); acc.set(k, a); }
+      for (let i = 0; i < p.count; i++) { const a = acc.get(keys[i]), l = Math.hypot(a[0], a[1], a[2]) || 1; nr.setXYZ(i, a[0] / l, a[1] / l, a[2] / l); }
+      nr.needsUpdate = true;
+    }
+    const geos = [];
+    {
+      const R0 = 1.9, ST = [1.12, 1.12, 1.42], cl = THREE.MathUtils.clamp;
+      const bGyri = n => { const f = fbm(n.x * 2.2 + 3.7, n.y * 2.2 + 1.3, n.z * 2.2 + 8.1); return Math.pow(0.5 + 0.5 * Math.cos(2 * Math.PI * 6.5 * f), 0.45); };
+      const g = new THREE.IcosahedronGeometry(1, isMob() ? 44 : 64);
+      const p = g.attributes.position, fold = new Float32Array(p.count), n = new THREE.Vector3();
+      for (let i = 0; i < p.count; i++) {
+        n.fromBufferAttribute(p, i).normalize();
+        const gy = bGyri(n);
+        const topMask = cl(n.y * 1.1 + 0.7, 0, 1);
+        const fissure = Math.exp(-Math.pow(n.x / 0.075, 2)) * 0.22 * topMask;
+        const sylv = Math.exp(-Math.pow((Math.abs(n.x) - 0.58) / 0.11, 2)) * Math.exp(-Math.pow((n.y - 0.02) / 0.16, 2)) * 0.1;
+        const flat = Math.max(0, -n.y - 0.5) * 0.3;
+        const frontBulge = Math.max(0, n.z) * 0.11 * cl(1 - Math.abs(n.x) * 0.6, 0, 1);
+        const occipitalTaper = Math.max(0, -n.z) * 0.14 * cl(1 - n.y * 0.4, 0, 1);
+        const disp = (gy - 0.55) * 0.085 - fissure - sylv - flat + frontBulge - occipitalTaper;
+        const rad = R0 * (1 + disp);
+        const v = new THREE.Vector3(n.x * ST[0], n.y * ST[1], n.z * ST[2]).multiplyScalar(rad);
+        const cb = Math.exp(-((v.x * v.x) / 1.0 + Math.pow(v.y + 1.55, 2) / 0.45 + Math.pow(v.z + 2.0, 2) / 0.6));
+        v.multiplyScalar(1 + cb * 0.24);
+        const side = Math.min(1, Math.abs(n.x) / 0.78), low = cl(-n.y * 1.15 + 0.22, 0, 1), tp = Math.pow(side, 1.4) * low;
+        v.y -= tp * 0.44; v.x *= 1 + tp * 0.17; v.z += tp * 0.12;
+        p.setXYZ(i, v.x, v.y, v.z); fold[i] = gy;
+      }
+      g.setAttribute('aFold', new THREE.BufferAttribute(fold, 1));
+      smoothNormals(g);
+      geos.push(g);
+    }
+    // brain stem: pons + medulla, tucked under the brain and curving back as it descends
+    {
+      const H = 2.0, g = new THREE.CylinderGeometry(0.42, 0.15, H, 36, 24, true), p = g.attributes.position, q = new THREE.Vector3();
+      for (let i = 0; i < p.count; i++) { q.fromBufferAttribute(p, i); const t = (q.y + H / 2) / H;
+        const k = 1 + Math.exp(-Math.pow((t - 0.8) / 0.1, 2)) * 0.12 + Math.exp(-Math.pow((t - 0.55) / 0.12, 2)) * 0.05;
+        q.x *= k; q.z *= k; q.z -= Math.pow(Math.max(0, 0.6 - t), 1.4) * 0.45; p.setXYZ(i, q.x, q.y, q.z); }
+      g.translate(0, -1.95, -0.75);
+      const ng = g.toNonIndexed(); smoothNormals(ng); geos.push(ng);
+    }
+    const shellMat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, depthFunc: THREE.LessEqualDepth, side: THREE.FrontSide,
+      uniforms: { uColor: { value: new THREE.Color(CONFIG.mid) }, uRim: { value: new THREE.Color(CONFIG.rim) }, uO },
+      vertexShader: `attribute float aFold; varying float vFold; varying vec3 vN; varying vec3 vView;
+        void main(){ vFold=aFold; vec4 mv=modelViewMatrix*vec4(position,1.0); vView=-mv.xyz; vN=normalize(normalMatrix*normal); gl_Position=projectionMatrix*mv; }`,
+      fragmentShader: `varying float vFold; varying vec3 vN; varying vec3 vView; uniform vec3 uColor; uniform vec3 uRim; uniform float uO;
+        void main(){
+          vec3 nd=normalize(vN), vd=normalize(vView);
+          if (dot(nd, vd) < 0.0) nd = -nd;
+          vec3 L = normalize(vec3(-0.4, 0.7, 0.6));
+          float diff = max(dot(nd, L), 0.0), fill = max(dot(nd, normalize(vec3(0.6, -0.2, 0.5))), 0.0);
+          float spec = pow(max(dot(reflect(-L, nd), vd), 0.0), 28.0);
+          float fres = pow(1.0-max(dot(nd,vd),0.0), 1.8);
+          float groove = smoothstep(0.62, 0.2, vFold);
+          vec3 tissue = mix(vec3(0.88, 0.96, 0.98), uColor, 0.25 + groove*0.5);
+          vec3 col = tissue * (0.6 + 0.4*diff + 0.15*fill) + vec3(1.0)*spec*0.3;
+          col = mix(col, uRim, fres*0.7);
+          gl_FragColor = vec4(col, (0.62 + fres*0.35) * uO);
+        }`
+    });
+    const depthMat = new THREE.MeshBasicMaterial({ colorWrite: false });
+    const areas = [];
+    geos.forEach(g => {
+      const p = g.attributes.position;
+      if (!g.attributes.aFold) {
+        const n = g.attributes.normal, fold = new Float32Array(p.count);
+        for (let i = 0; i < p.count; i++) {
+          const x = p.getX(i), y = p.getY(i), z = p.getZ(i), f = gyri(x, y, z), d = (f - 0.55) * 0.016;
+          p.setXYZ(i, x + n.getX(i) * d, y + n.getY(i) * d, z + n.getZ(i) * d); fold[i] = f;
+        }
+        g.setAttribute('aFold', new THREE.BufferAttribute(fold, 1));
+        smoothNormals(g);
+      }
+      const dm = new THREE.Mesh(g, depthMat); dm.renderOrder = -1; brainGroup.add(dm);
+      const sm = new THREE.Mesh(g, shellMat); sm.renderOrder = 1; brainGroup.add(sm);
+      const idx = g.index ? g.index.array : null, tri = idx ? idx.length / 3 : p.count / 3, cum = new Float32Array(tri);
+      const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(); let tot = 0;
+      for (let t = 0; t < tri; t++) {
+        const i0 = idx ? idx[t * 3] : t * 3, i1 = idx ? idx[t * 3 + 1] : t * 3 + 1, i2 = idx ? idx[t * 3 + 2] : t * 3 + 2;
+        a.fromBufferAttribute(p, i0); b.fromBufferAttribute(p, i1); c.fromBufferAttribute(p, i2);
+        tot += b.sub(a).cross(c.sub(a)).length() * 0.5; cum[t] = tot;
+      }
+      areas.push({ g, idx, cum, tot });
+    });
+    const totalArea = areas.reduce((s, x) => s + x.tot, 0);
+    const pa = new THREE.Vector3(), pb = new THREE.Vector3(), pv = new THREE.Vector3(), na = new THREE.Vector3(), nb = new THREE.Vector3(), nc = new THREE.Vector3();
+    function surfacePoint(lift) {
+      let r = Math.random() * totalArea, k = 0;
+      while (k < areas.length - 1 && r > areas[k].tot) { r -= areas[k].tot; k++; }
+      const A = areas[k], cum = A.cum; let lo = 0, hi = cum.length - 1;
+      while (lo < hi) { const m = (lo + hi) >> 1; if (cum[m] < r) lo = m + 1; else hi = m; }
+      const idx = A.idx, t = lo, i0 = idx ? idx[t * 3] : t * 3, i1 = idx ? idx[t * 3 + 1] : t * 3 + 1, i2 = idx ? idx[t * 3 + 2] : t * 3 + 2;
+      const P = A.g.attributes.position, N = A.g.attributes.normal, F = A.g.attributes.aFold;
+      let u = Math.random(), v = Math.random(); if (u + v > 1) { u = 1 - u; v = 1 - v; } const w = 1 - u - v;
+      pa.fromBufferAttribute(P, i0); pb.fromBufferAttribute(P, i1); pv.fromBufferAttribute(P, i2);
+      na.fromBufferAttribute(N, i0); nb.fromBufferAttribute(N, i1); nc.fromBufferAttribute(N, i2);
+      const v3 = pa.multiplyScalar(w).add(pb.multiplyScalar(u)).add(pv.multiplyScalar(v));
+      const n3 = na.multiplyScalar(w).add(nb.multiplyScalar(u)).add(nc.multiplyScalar(v)).normalize();
+      return { v: v3.clone().add(n3.multiplyScalar(lift)), weight: F.getX(i0) * w + F.getX(i1) * u + F.getX(i2) * v };
+    }
+    const total = CONFIG.points;
+    const bpos = new Float32Array(total * 3), bseed = new Float32Array(total), bweight = new Float32Array(total);
+    for (let i = 0; i < total; i++) {
+      const { v, weight } = surfacePoint(0.008 + Math.random() * 0.004);
+      bpos[i * 3] = v.x; bpos[i * 3 + 1] = v.y; bpos[i * 3 + 2] = v.z; bweight[i] = weight; bseed[i] = Math.random() * 10;
+    }
+    const uRes = { value: new THREE.Vector2(innerWidth, innerHeight) }, uTime = { value: 0 };
+    const brainGeo = new THREE.BufferGeometry();
+    brainGeo.setAttribute('position', new THREE.BufferAttribute(bpos, 3));
+    brainGeo.setAttribute('seed', new THREE.BufferAttribute(bseed, 1));
+    brainGeo.setAttribute('weight', new THREE.BufferAttribute(bweight, 1));
+    const brainMat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false,
+      uniforms: { uTime, uRes, uO, uDim: { value: new THREE.Color(CONFIG.dim) }, uMid: { value: new THREE.Color(CONFIG.mid) }, uBright: { value: new THREE.Color(CONFIG.bright) } },
+      vertexShader: `attribute float seed; attribute float weight; uniform float uTime; uniform vec2 uRes; varying float vW; varying float vTw;
+        void main(){ vW = weight; vTw = 0.55 + 0.45*sin(uTime*0.8 + seed*6.28);
+          vec4 mv = modelViewMatrix*vec4(position,1.0); float base = 0.7 + pow(weight,2.0)*1.8;
+          gl_PointSize = max(base*vTw*uRes.y/900.0*(6.0/max(-mv.z,1.0)), 1.0); gl_Position = projectionMatrix*mv; }`,
+      fragmentShader: `uniform vec3 uDim; uniform vec3 uMid; uniform vec3 uBright; uniform float uO; varying float vW; varying float vTw;
+        void main(){ vec2 p=gl_PointCoord-0.5; float l=length(p); if(l>0.5) discard;
+          float core = smoothstep(0.5,0.0,l);
+          vec3 col = mix(uDim, uMid, clamp(vW*1.3,0.0,1.0)); col = mix(col, uBright, pow(vW,3.0)*0.7);
+          float a = core * (0.03 + pow(vW,2.1)*0.45) * (0.75+0.25*vTw);
+          gl_FragColor = vec4(col, a*uO); }`
+    });
+    const cloud = new THREE.Points(brainGeo, brainMat); cloud.renderOrder = 2; brainGroup.add(cloud);
+    const brainPoint = s => surfacePoint(0.012 * s);
+    const starShape = `vec2 p=(gl_PointCoord-0.5)*2.0; float ax=abs(p.x), ay=abs(p.y);`;
+    const mkSpots = (count, color, vs, fs, scale) => {
+      const g = new THREE.BufferGeometry(), pos = [], sd = [], spd = [];
+      for (let i = 0; i < count; i++) { const { v } = brainPoint(scale); pos.push(v.x, v.y, v.z); sd.push(Math.random() * 10); spd.push(0.35 + Math.random() * 0.55); }
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('seed', new THREE.Float32BufferAttribute(sd, 1)); g.setAttribute('fspeed', new THREE.Float32BufferAttribute(spd, 1));
+      const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uTime, uRes, uO, uColor: { value: new THREE.Color(color) } }, vertexShader: vs, fragmentShader: fs });
+      const pts = new THREE.Points(g, m); pts.renderOrder = 3; brainGroup.add(pts);
+    };
+    mkSpots(CONFIG.sparkleCount, CONFIG.sparkle,
+      `attribute float seed; uniform float uTime; uniform vec2 uRes; varying float vTw;
+       void main(){ vec4 mv=modelViewMatrix*vec4(position,1.0); vTw = pow(0.5+0.5*sin(uTime*0.6+seed*6.28), 3.0);
+         gl_PointSize = max((7.0+vTw*10.0)*uRes.y/900.0*(6.0/max(-mv.z,1.0)), 2.0); gl_Position = projectionMatrix*mv; }`,
+      `uniform vec3 uColor; uniform float uO; varying float vTw; void main(){ ${starShape}
+         float cross = max(smoothstep(0.9,0.0, ay*5.0+ax*0.25), smoothstep(0.9,0.0, ax*5.0+ay*0.25));
+         float core = smoothstep(0.5,0.0, length(p)); gl_FragColor = vec4(uColor, max(cross*0.7, core)*(0.4+0.6*vTw)*uO); }`, 1.0);
+    mkSpots(CONFIG.fireSpotCount, CONFIG.fireSpot,
+      `attribute float seed; attribute float fspeed; uniform float uTime; uniform vec2 uRes; varying float vTw;
+       void main(){ vec4 mv=modelViewMatrix*vec4(position,1.0); vTw = pow(0.5+0.5*sin(uTime*fspeed+seed*6.28), 10.0);
+         gl_PointSize = max((9.0+vTw*34.0)*uRes.y/900.0*(6.0/max(-mv.z,1.0)), 2.0); gl_Position = projectionMatrix*mv; }`,
+      `uniform vec3 uColor; uniform float uO; varying float vTw; void main(){ ${starShape}
+         float cross = max(smoothstep(0.95,0.0, ay*6.0+ax*0.2), smoothstep(0.95,0.0, ax*6.0+ay*0.2));
+         float core = smoothstep(0.5,0.0, length(p)); gl_FragColor = vec4(uColor, max(cross*0.85, core)*vTw*uO); }`, 1.01);
+    const halo = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, uniforms: { uO },
+      vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+      fragmentShader: `uniform float uO; varying vec2 vUv; void main(){ vec2 p=vUv-0.5; float d=length(p)*2.0;
+        float a=pow(clamp(1.0-d,0.0,1.0),2.4); vec3 c=mix(vec3(0.65,0.86,0.95), vec3(0.94,0.74,0.85), smoothstep(-0.3,0.4,p.x+p.y));
+        gl_FragColor=vec4(c, a*0.35*uO); }`
+    }));
+    halo.scale.setScalar(5.6); halo.position.z = -2.5; root.add(halo);
+    let px = 0, cpx = 0;
+    addEventListener('pointermove', e => { px = e.clientX / innerWidth * 2 - 1; }, { passive: true });
+    const resize = () => { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); uRes.value.set(innerWidth, innerHeight); };
+    addEventListener('resize', resize); resize();
+    const cur = targetPose();
+    const clock = new THREE.Clock(), entryStart = performance.now(), ENTRY_DUR = 1.9, ENTRY_START_Y = -6.5;
+    let curP = 0, spinPhase = 0;
+    function frame() {
+      const dt = Math.min(clock.getDelta(), 0.05), t = performance.now() / 1000;
+      uTime.value = t;
+      const tgt = targetPose(), k = reduced ? 1 : 1 - Math.exp(-dt * 3.2);
+      for (const key in tgt) cur[key] += (tgt[key] - cur[key]) * k;
+      cpx += (px - cpx) * (reduced ? 1 : 1 - Math.exp(-dt * 2.5));
+      const scrollable = document.documentElement.scrollHeight - innerHeight;
+      const pT = Math.min(1, Math.max(0, scrollable > 0 ? scrollY / scrollable : 0));
+      curP += (pT - curP) * Math.min(1, dt * 4.5);
+      let entryY = 0;
+      if (!reduced) { const e = Math.min(1, Math.max(0, (performance.now() - entryStart) / 1000 / ENTRY_DUR)); entryY = ENTRY_START_Y * Math.pow(1 - e, 3); }
+      const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z, halfW = halfH * camera.aspect;
+      root.position.set(cur.x * halfW, cur.y + entryY, 0);
+      root.scale.setScalar(cur.s);
+      if (!reduced) spinPhase += dt * CONFIG.spin;
+      brainGroup.rotation.y = 2.07 + spinPhase + curP * Math.PI * 1.6;
+      turn.rotation.y = cpx * 0.25;
+      uO.value = cur.o;
+      renderer.render(scene, camera);
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+}
 </script>
-<script type="module">
-import * as THREE from 'three';
-import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
-const canvas=document.getElementById('hd-brain');
-const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let renderer;
-try{ renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true}); }catch(e){ canvas.remove(); throw e; }
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.setSize(innerWidth,innerHeight);
-renderer.outputColorSpace=THREE.SRGBColorSpace;
-const scene=new THREE.Scene();
-const camera=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,0.1,100);
-camera.position.set(0,0,8);
-const world=new THREE.Group(); scene.add(world);
-const brain=new THREE.Group(); brain.rotation.z=0.28; world.add(brain);
 
-/* anatomical displacement (same family as the /experience brain) */
-function hash(x,y,z){let n=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return n-Math.floor(n);}
-function vnoise(x,y,z){const xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z);let xf=x-xi,yf=y-yi,zf=z-zi;
- const u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),w=zf*zf*(3-2*zf);const L=(a,b,t)=>a+(b-a)*t;
- return L(L(L(hash(xi,yi,zi),hash(xi+1,yi,zi),u),L(hash(xi,yi+1,zi),hash(xi+1,yi+1,zi),u),v),
-          L(L(hash(xi,yi,zi+1),hash(xi+1,yi,zi+1),u),L(hash(xi,yi+1,zi+1),hash(xi+1,yi+1,zi+1),u),v),w);}
-function ridged(x,y,z,oct){let s=0,a=.55,f=1,nm=0;for(let o=0;o<oct;o++){let n=vnoise(x*f+o*17.3,y*f-o*9.1,z*f+o*4.7)*2-1;n=1-Math.abs(n);n=n*n;s+=n*a;nm+=a;f*=2.02;a*=.5;}return s/nm;}
-function soft(x,y,z){let s=0,a=1,f=1,nm=0;for(let o=0;o<2;o++){let n=1-Math.abs(vnoise(x*f+o*17.3,y*f-o*9.1,z*f+o*4.7)*2-1);n=n*n*(3-2*n);s+=n*a;nm+=a;f*=1.9;a*=.4;}return s/nm;}
-const C=THREE.MathUtils.clamp, STRETCH=[1.34,0.94,1.12], R0=1.9;
-function disp(n){
- const folds=(soft(n.x*3.8+11,n.y*3.8,n.z*3.8)-.62)*.24+(soft(n.x*7.5+3,n.y*7.5,n.z*7.5)-.62)*.04;
- const top=C(n.y*1.1+.7,0,1), fis=Math.exp(-Math.pow(n.x/.06,2))*.27*top;
- const syl=Math.exp(-Math.pow((Math.abs(n.x)-.58)/.11,2))*Math.exp(-Math.pow((n.y-.02)/.16,2))*.16;
- const flat=Math.max(0,-n.y-.5)*.3, fb=Math.max(0,n.z)*.11*C(1-Math.abs(n.x)*.6,0,1), oc=Math.max(0,-n.z)*.14*C(1-n.y*.4,0,1);
- return folds-fis-syl-flat+fb-oc;
-}
-function shape(n,scale){
- const d=disp(n), r=R0*(1+d)*scale;
- const v=new THREE.Vector3(n.x*STRETCH[0],n.y*STRETCH[1],n.z*STRETCH[2]).multiplyScalar(r);
- const cb=Math.exp(-((v.x*v.x)/1.05+Math.pow(v.y+1.6,2)/.5+Math.pow(v.z+1.55,2)/.65)); v.multiplyScalar(1+cb*.24);
- const side=Math.min(1,Math.abs(n.x)/.78), low=C(-n.y*1.15+.22,0,1), t=Math.pow(side,1.4)*low;
- v.y-=t*.44; v.x*=1+t*.17; v.z+=t*.12; return {v,d};
-}
-/* pale, softly lit cortex */
-let geo=new THREE.IcosahedronGeometry(R0,64); geo.deleteAttribute('normal'); geo.deleteAttribute('uv'); geo=mergeVertices(geo);
-{const p=geo.attributes.position,f=new Float32Array(p.count),q=new THREE.Vector3();
- for(let i=0;i<p.count;i++){q.fromBufferAttribute(p,i);const {v,d}=shape(q.clone().normalize(),1);p.setXYZ(i,v.x,v.y,v.z);f[i]=C(d*3+.5,0,1);}
- geo.setAttribute('aFold',new THREE.BufferAttribute(f,1)); geo.computeVertexNormals();}
-const mat=new THREE.ShaderMaterial({transparent:true,
- uniforms:{uBase:{value:new THREE.Color('#eef5fb')},uDeep:{value:new THREE.Color('#9fcbe0')},uRim:{value:new THREE.Color('#8fe3e6')},uL:{value:new THREE.Vector3(.4,.8,.6).normalize()}},
- vertexShader:`attribute float aFold;varying float vF;varying vec3 vN;varying vec3 vV;void main(){vF=aFold;vec4 mv=modelViewMatrix*vec4(position,1.);vV=-mv.xyz;vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*mv;}`,
- fragmentShader:`varying float vF;varying vec3 vN;varying vec3 vV;uniform vec3 uBase,uDeep,uRim,uL;
-  void main(){vec3 n=normalize(vN),v=normalize(vV);float dif=clamp(dot(n,uL),0.,1.)*.38+.68;
-   float sul=smoothstep(.6,.15,vF);vec3 c=mix(uBase,uDeep,sul*.9)*dif;
-   float fr=pow(1.-abs(dot(n,v)),2.2);c=mix(c,uRim,fr*.55);
-   float sp=pow(clamp(dot(reflect(-uL,n),v),0.,1.),24.)*.35;c+=sp;
-   gl_FragColor=vec4(c,.97);}`});
-brain.add(new THREE.Mesh(geo,mat));
-/* brain stem (pons + medulla), curving back as it descends */
-{const H=2.05,g=new THREE.CylinderGeometry(.46,.15,H,40,24,true),p=g.attributes.position,f=new Float32Array(p.count),q=new THREE.Vector3();
- for(let i=0;i<p.count;i++){q.fromBufferAttribute(p,i);const t=(q.y+H/2)/H;
-  const pons=Math.exp(-Math.pow((t-.8)/.1,2))*.12, med=Math.exp(-Math.pow((t-.55)/.12,2))*.05, k=1+pons+med;
-  q.x*=k;q.z*=k;q.z-=Math.pow(Math.max(0,.6-t),1.4)*.4;p.setXYZ(i,q.x,q.y,q.z);f[i]=C((pons+med)*3+.55,0,1);}
- g.setAttribute('aFold',new THREE.BufferAttribute(f,1));g.computeVertexNormals();
- const m=new THREE.Mesh(g,mat);m.position.set(.02,-1.78,-.3);brain.add(m);}
-/* blue speckle stipple on the surface */
-{const N=innerWidth<760?5000:9000,pos=new Float32Array(N*3);
- for(let i=0;i<N;i++){const z=Math.random()*2-1,t=Math.random()*Math.PI*2,rr=Math.sqrt(1-z*z);
-  const {v}=shape(new THREE.Vector3(rr*Math.cos(t),z,rr*Math.sin(t)),1.006);pos.set([v.x,v.y,v.z],i*3);}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
- brain.add(new THREE.Points(g,new THREE.PointsMaterial({color:'#6f86e6',size:.018,transparent:true,opacity:.7,depthWrite:false})));}
-/* a few sparkle crosses (blue, one warm gold) */
-function crossTex(col){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');
- const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');
- x.fillStyle=g;x.fillRect(30,2,4,60);x.fillRect(2,30,60,4);x.beginPath();x.arc(32,32,4,0,7);x.fill();return new THREE.CanvasTexture(c);}
-const sparks=[];
-[['#5b74e0',6],['#e8a23a',2]].forEach(([col,k])=>{const tex=crossTex(col);for(let i=0;i<k;i++){
- const z=Math.random()*2-1,t=Math.random()*Math.PI*2,rr=Math.sqrt(1-z*z);const {v}=shape(new THREE.Vector3(rr*Math.cos(t),z,rr*Math.sin(t)),1.03);
- const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));s.position.copy(v);s.scale.setScalar(.22);s.userData.ph=Math.random()*6;brain.add(s);sparks.push(s);}});
-
-/* scroll choreography: top -> bottom, like /experience */
-const SX=[{p:0,v:2.3},{p:.3,v:-2.2},{p:.6,v:2.2},{p:1,v:-1.2}];
-const SY=[{p:0,v:-.1},{p:.3,v:-.3},{p:.6,v:-.2},{p:1,v:-.5}];
-const SS=[{p:0,v:.62},{p:.3,v:.5},{p:.6,v:.5},{p:1,v:.58}];
-const sm=t=>t*t*(3-2*t);
-function at(st,p){if(p<=st[0].p)return st[0].v;for(let i=0;i<st.length-1;i++){const a=st[i],b=st[i+1];if(p<=b.p){return a.v+(b.v-a.v)*sm((p-a.p)/(b.p-a.p));}}return st[st.length-1].v;}
-let cp=0,cx=SX[0].v,cy=SY[0].v,cs=SS[0].v,spin=0,last=performance.now();
-function frame(now){
- const dt=Math.min(.05,(now-last)/1000);last=now;
- const max=Math.max(1,document.documentElement.scrollHeight-innerHeight),p=C(scrollY/max,0,1);
- cp+=(p-cp)*Math.min(1,dt*4);
- const narrow=innerWidth<760, side=narrow?0:1;
- cx+=(at(SX,cp)*side-cx)*Math.min(1,dt*3); cy+=(at(SY,cp)-cy)*Math.min(1,dt*3); cs+=(at(SS,cp)*(narrow?.8:1)-cs)*Math.min(1,dt*3);
- world.position.set(cx,cy,0); world.scale.setScalar(cs);
- if(!REDUCED){spin+=dt*.08;}
- brain.rotation.y=spin+cp*Math.PI*1.6; brain.rotation.x=.12+Math.sin(cp*Math.PI)*.18;
- sparks.forEach(s=>{s.material.opacity=.55+.45*Math.sin(now*.002+s.userData.ph);});
- renderer.render(scene,camera); requestAnimationFrame(frame);
-}
-requestAnimationFrame(frame);
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
-</script>
 
 <nav class="nav" aria-label="Sections">
   <div class="nav-inner">
