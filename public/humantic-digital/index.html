@@ -372,7 +372,7 @@ function ridged(x,y,z,oct){let s=0,a=.55,f=1,nm=0;for(let o=0;o<oct;o++){let n=v
 function soft(x,y,z){let s=0,a=1,f=1,nm=0;for(let o=0;o<2;o++){let n=1-Math.abs(vnoise(x*f+o*17.3,y*f-o*9.1,z*f+o*4.7)*2-1);n=n*n*(3-2*n);s+=n*a;nm+=a;f*=1.9;a*=.4;}return s/nm;}
 const C=THREE.MathUtils.clamp, STRETCH=[1.34,0.94,1.12], R0=1.9;
 function disp(n){
- const folds=(soft(n.x*3.2+11,n.y*3.2,n.z*3.2)-.62)*.15+(soft(n.x*6.5+3,n.y*6.5,n.z*6.5)-.62)*.03;
+ const folds=(soft(n.x*3.8+11,n.y*3.8,n.z*3.8)-.62)*.24+(soft(n.x*7.5+3,n.y*7.5,n.z*7.5)-.62)*.04;
  const top=C(n.y*1.1+.7,0,1), fis=Math.exp(-Math.pow(n.x/.06,2))*.27*top;
  const syl=Math.exp(-Math.pow((Math.abs(n.x)-.58)/.11,2))*Math.exp(-Math.pow((n.y-.02)/.16,2))*.16;
  const flat=Math.max(0,-n.y-.5)*.3, fb=Math.max(0,n.z)*.11*C(1-Math.abs(n.x)*.6,0,1), oc=Math.max(0,-n.z)*.14*C(1-n.y*.4,0,1);
@@ -391,11 +391,11 @@ let geo=new THREE.IcosahedronGeometry(R0,64); geo.deleteAttribute('normal'); geo
  for(let i=0;i<p.count;i++){q.fromBufferAttribute(p,i);const {v,d}=shape(q.clone().normalize(),1);p.setXYZ(i,v.x,v.y,v.z);f[i]=C(d*3+.5,0,1);}
  geo.setAttribute('aFold',new THREE.BufferAttribute(f,1)); geo.computeVertexNormals();}
 const mat=new THREE.ShaderMaterial({transparent:true,
- uniforms:{uBase:{value:new THREE.Color('#eef5fb')},uDeep:{value:new THREE.Color('#b9d7e8')},uRim:{value:new THREE.Color('#8fe3e6')},uL:{value:new THREE.Vector3(.4,.8,.6).normalize()}},
+ uniforms:{uBase:{value:new THREE.Color('#eef5fb')},uDeep:{value:new THREE.Color('#9fcbe0')},uRim:{value:new THREE.Color('#8fe3e6')},uL:{value:new THREE.Vector3(.4,.8,.6).normalize()}},
  vertexShader:`attribute float aFold;varying float vF;varying vec3 vN;varying vec3 vV;void main(){vF=aFold;vec4 mv=modelViewMatrix*vec4(position,1.);vV=-mv.xyz;vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*mv;}`,
  fragmentShader:`varying float vF;varying vec3 vN;varying vec3 vV;uniform vec3 uBase,uDeep,uRim,uL;
-  void main(){vec3 n=normalize(vN),v=normalize(vV);float dif=clamp(dot(n,uL),0.,1.)*.55+.45;
-   float sul=smoothstep(.6,.15,vF);vec3 c=mix(uBase,uDeep,sul*.75)*dif;
+  void main(){vec3 n=normalize(vN),v=normalize(vV);float dif=clamp(dot(n,uL),0.,1.)*.38+.68;
+   float sul=smoothstep(.6,.15,vF);vec3 c=mix(uBase,uDeep,sul*.9)*dif;
    float fr=pow(1.-abs(dot(n,v)),2.2);c=mix(c,uRim,fr*.55);
    float sp=pow(clamp(dot(reflect(-uL,n),v),0.,1.),24.)*.35;c+=sp;
    gl_FragColor=vec4(c,.97);}`});
