@@ -235,7 +235,7 @@
 (function(){
 var EN={
 cta:"Book your assessment on WhatsApp",
-h1:"Leadership Presence",
+h1:"Executive Presence",
 sub:"A programme that qualifies you for the <strong>Executive Certificate in Strategic Leadership and Organizational Behavior</strong>, accredited in the United Kingdom",
 measure:"Your presence is measured by AI, and assessed by doctors and behavioural science experts.",
 b1:"Entrepreneurial licence from the Saudi Ministry of Investment",
@@ -285,7 +285,7 @@ els.forEach(function(e){if(!(e.dataset.t in AR))AR[e.dataset.t]=e.innerHTML});
 function setLang(l){var d=document.documentElement;d.lang=l;d.dir=l==="ar"?"rtl":"ltr";var D=l==="en"?EN:AR;
  els.forEach(function(e){if(D[e.dataset.t]!=null)e.innerHTML=D[e.dataset.t]});
  [].forEach.call(document.querySelectorAll(".lang button"),function(b){b.setAttribute("aria-pressed",String(b.dataset.lang===l))});
- document.title=l==="en"?"Leadership Presence | Humantic Digital · Saudi Arabia":"الحضور القيادي | Humantic Digital · Saudi Arabia";
+ document.title=l==="en"?"Executive Presence | Humantic Digital · Saudi Arabia":"الحضور القيادي | Humantic Digital · Saudi Arabia";
  try{localStorage.setItem("hd-lang",l)}catch(e){}}
 [].forEach.call(document.querySelectorAll(".lang button"),function(b){b.addEventListener("click",function(){setLang(b.dataset.lang)})});
 setLang(document.documentElement.lang==="en"?"en":"ar");
