@@ -339,7 +339,7 @@ h3 { font-size: 1.65rem; }
 <body>
 <canvas id="hd-brain" aria-hidden="true"></canvas>
 <style>
-#hd-brain{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:.9;transition:opacity .6s ease}
+#hd-brain{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:.85;transition:opacity .6s ease}
 body > header, body > section, body > main, body > footer{position:relative;z-index:1}
 @media (max-width:760px){#hd-brain{opacity:.35}}
 </style>
@@ -369,9 +369,10 @@ function vnoise(x,y,z){const xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z);
  return L(L(L(hash(xi,yi,zi),hash(xi+1,yi,zi),u),L(hash(xi,yi+1,zi),hash(xi+1,yi+1,zi),u),v),
           L(L(hash(xi,yi,zi+1),hash(xi+1,yi,zi+1),u),L(hash(xi,yi+1,zi+1),hash(xi+1,yi+1,zi+1),u),v),w);}
 function ridged(x,y,z,oct){let s=0,a=.55,f=1,nm=0;for(let o=0;o<oct;o++){let n=vnoise(x*f+o*17.3,y*f-o*9.1,z*f+o*4.7)*2-1;n=1-Math.abs(n);n=n*n;s+=n*a;nm+=a;f*=2.02;a*=.5;}return s/nm;}
+function soft(x,y,z){let s=0,a=1,f=1,nm=0;for(let o=0;o<2;o++){let n=1-Math.abs(vnoise(x*f+o*17.3,y*f-o*9.1,z*f+o*4.7)*2-1);n=n*n*(3-2*n);s+=n*a;nm+=a;f*=1.9;a*=.4;}return s/nm;}
 const C=THREE.MathUtils.clamp, STRETCH=[1.34,0.94,1.12], R0=1.9;
 function disp(n){
- const folds=(ridged(n.x*2.5+11,n.y*2.5,n.z*2.5,4)-.52)*.5+(ridged(n.x*5.4+3,n.y*5.4,n.z*5.4,3)-.5)*.12;
+ const folds=(soft(n.x*3.2+11,n.y*3.2,n.z*3.2)-.62)*.15+(soft(n.x*6.5+3,n.y*6.5,n.z*6.5)-.62)*.03;
  const top=C(n.y*1.1+.7,0,1), fis=Math.exp(-Math.pow(n.x/.06,2))*.27*top;
  const syl=Math.exp(-Math.pow((Math.abs(n.x)-.58)/.11,2))*Math.exp(-Math.pow((n.y-.02)/.16,2))*.16;
  const flat=Math.max(0,-n.y-.5)*.3, fb=Math.max(0,n.z)*.11*C(1-Math.abs(n.x)*.6,0,1), oc=Math.max(0,-n.z)*.14*C(1-n.y*.4,0,1);
@@ -415,9 +416,9 @@ const sparks=[];
  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));s.position.copy(v);s.scale.setScalar(.22);s.userData.ph=Math.random()*6;brain.add(s);sparks.push(s);}});
 
 /* scroll choreography: top -> bottom, like /experience */
-const SX=[{p:0,v:1.9},{p:.3,v:-1.6},{p:.6,v:1.7},{p:1,v:-.4}];
+const SX=[{p:0,v:2.3},{p:.3,v:-2.2},{p:.6,v:2.2},{p:1,v:-1.2}];
 const SY=[{p:0,v:-.1},{p:.3,v:-.3},{p:.6,v:-.2},{p:1,v:-.5}];
-const SS=[{p:0,v:.95},{p:.3,v:.7},{p:.6,v:.72},{p:1,v:.85}];
+const SS=[{p:0,v:.62},{p:.3,v:.5},{p:.6,v:.5},{p:1,v:.58}];
 const sm=t=>t*t*(3-2*t);
 function at(st,p){if(p<=st[0].p)return st[0].v;for(let i=0;i<st.length-1;i++){const a=st[i],b=st[i+1];if(p<=b.p){return a.v+(b.v-a.v)*sm((p-a.p)/(b.p-a.p));}}return st[st.length-1].v;}
 let cp=0,cx=SX[0].v,cy=SY[0].v,cs=SS[0].v,spin=0,last=performance.now();
