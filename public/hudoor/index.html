@@ -86,6 +86,24 @@
   html[lang=en] body{font-family:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.7}
   @media (max-width:560px){header.top .btn.ghost{display:none}.lang{margin-inline-end:0}}
 
+
+  .gets{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+  .gets div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+  .gets svg{width:28px;height:28px;color:var(--teal);display:block;margin-bottom:10px}
+  .gets b{display:block;font-size:17px;margin-bottom:4px}
+  .gets span{color:var(--muted);font-size:15px}
+  .v30{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;align-items:start}
+  .v30 details.wide{grid-column:1/-1}
+  .v30 summary{grid-template-columns:auto 1fr auto;align-items:center;padding:16px 18px}
+  .v30 summary .no{font-size:13px;color:var(--teal);font-weight:600}
+  .v30 summary i{display:block;font-style:normal;font-size:12.5px;color:var(--teal)}
+  .v30 summary b{display:block;font-size:16px}
+  .v30 summary::after{content:"+";color:var(--teal);font-size:20px}
+  .v30 details[open] summary::after{content:"–"}
+  .v30 details>p{margin:0;padding:0 18px 14px;color:var(--ink)}
+  .v30 .sites{list-style:none;margin:0;padding:0 18px 16px;display:flex;flex-wrap:wrap;gap:8px}
+  .v30 .sites li{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px}
+  @media (max-width:640px){.gets,.v30{grid-template-columns:1fr}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>(function(){try{var l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("hd-lang");if(l==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr"}}catch(e){}})();</script>
@@ -130,6 +148,19 @@
     <p data-t="sp9">كلها إشارات…</p>
     <p class="q" data-t="sp10">والسؤال هنا: وش تقول عنك؟</p>
     <p class="answer" data-t="sp11">دكاترتنا ومختصّينا السلوكيين، وذكاؤنا الاصطناعي اللي يقرأ الإنسان، بيجاوبونك.</p>
+  </div>
+</section>
+
+<section class="offer">
+  <div class="wrap">
+    <p class="eyebrow" data-t="oE">وش تطلع فيه</p>
+    <h2 data-t="oT">استثمار في حضورك، بنتيجة تشوفها.</h2>
+    <div class="gets">
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.4"/></g></svg><b data-t="g1">تقييم حضورك بالذكاء الاصطناعي</b><span data-t="g1d">قياس دقيق لحضورك في عرضين تقديميين</span></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></g></svg><b data-t="g2">تقييم سلوكي من أطبائنا</b><span data-t="g2d">يقرؤون اللي ورا الأرقام، ويوصلون لجذور التحدي</span></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20a6 6 0 0 1 12 0"/><path d="M14 20a4.5 4.5 0 0 1 8 0"/></g></svg><b data-t="g3">عضوية سنة في نادي هيومانتك</b><span data-t="g3d">وتقدر تدعو شخص من أهلك أو أصدقائك كل شهر</span></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L8 21l4-2 4 2-1-7.5"/></g></svg><b data-t="g4">أهلية للشهادات البريطانية</b><span data-t="g4d">لك، أو لموهبة حقيقية من أهلك</span></div>
+    </div>
   </div>
 </section>
 
@@ -223,6 +254,21 @@
   </div>
 </section>
 
+<section class="vision">
+  <div class="wrap">
+    <p class="eyebrow" data-t="vE">ليش هيومانتك</p>
+    <h2 data-t="vT">بصمتنا في رؤية ٢٠٣٠</h2>
+    <p class="hint" data-t="vH">وين قدّمنا برامجنا في المملكة · اضغط على كل بطاقة</p>
+    <div class="v30">
+      <details><summary><span class="no">01</span><span><i data-t="v1g">التعليم</i><b data-t="v1">قطاع التعليم</b></span></summary><p data-t="v1d">نشتغل مع الجامعات السعودية، ومنها جامعة الملك سعود بن عبدالعزيز للعلوم الصحية، في برنامج التدريب العملي لاحتضان المواهب.</p></details>
+      <details><summary><span class="no">02</span><span><i data-t="v2g">تنمية القدرات البشرية</i><b data-t="v2">برنامج التطوير المهني السعودي</b></span></summary><p data-t="v2d">توسّع استراتيجي لأكثر من ٧٠ شهادة بريطانية معتمدة في التطوير المهني، ممولة بالكامل، ومرتبطة بمبادرة قوية للسعودة.</p></details>
+      <details><summary><span class="no">03</span><span><i data-t="v3g">الجيل القادم ٢٠٣٠</i><b data-t="v3">برنامج التدريب العملي للشباب السعودي</b></span></summary><p data-t="v3d">أطلقته وزارة الحرس الوطني – الشؤون الصحية، بالتعاون مع جامعة الأمير سطام بن عبدالعزيز.</p></details>
+      <details><summary><span class="no">04</span><span><i data-t="v4g">السياحة والتراث</i><b data-t="v4">الهيئة الملكية لمحافظة العلا</b></span></summary><p data-t="v4d">برامج تعليمية جهّزت الرواة، شباب وبنات من أهل العلا يقودون التجربة في مواقعها السياحية.</p></details>
+      <details class="wide"><summary><span class="no">05</span><span><i data-t="v5g">الرعاية الصحية</i><b data-t="v5">مبادرة التحول الصحي</b></span></summary><p data-t="v5d">خلال ٢٠٢٤–٢٠٢٥ في أنحاء المملكة: الرياض وجدة والطائف والأحساء.</p><ul class="sites"><li data-t="hs1">مستشفى الملك سلمان التخصصي</li><li data-t="hs2">مستشفى الملك عبدالله التخصصي للأطفال</li><li data-t="hs3">مدينة الملك عبدالعزيز الطبية</li><li data-t="hs4">مدينة الملك عبدالعزيز الطبية – مراكز الرعاية الصحية الأولية</li></ul></details>
+    </div>
+  </div>
+</section>
+
 <section class="cta">
   <div class="wrap">
     <a class="btn" href="https://wa.me/966595909212" target="_blank" rel="noopener" data-t="cta">احجز تقييمك على واتساب</a>
@@ -234,6 +280,7 @@
 <script>
 (function(){
 var EN={
+oE:"What you walk away with",oT:"An investment in your presence, with results you can see.",g1:"AI presence assessment",g1d:"Precise measurement across two presentations",g2:"Behavioural assessment by our doctors",g2d:"They read what’s behind the numbers and reach the root of the challenge",g3:"One-year Humantic Club membership",g3d:"Invite one family member or friend every month",g4:"Eligibility for British certifications",g4d:"For you, or a true talent in your family",vE:"Why Humantic",vT:"Our Vision 2030 contribution",vH:"Where our programmes have been delivered in the Kingdom · tap each card",v1g:"Education",v1:"Education sector",v1d:"Working with Saudi universities, including King Saud bin Abdulaziz University for Health Sciences, through the Talent Incubation Internship Programme.",v2g:"Human Capability Development",v2:"Saudi Career Development Programme",v2d:"A strategic expansion of 70+ fully funded British CPD certifications in career development, integrated with a strong Saudization initiative.",v3g:"NextGen 2030 · Saudi Youth",v3:"Internship Development Programme",v3d:"Launched by the Ministry of National Guard – Health Affairs, in collaboration with Prince Sattam bin Abdulaziz University.",v4g:"Tourism & Heritage",v4:"Royal Commission for AlUla",v4d:"Educational programmes equipping Rawis, young local talents who lead visitors through AlUla’s sites.",v5g:"Healthcare",v5:"Healthcare Transformation Initiative",v5d:"Throughout 2024–2025, Kingdom-wide: Riyadh, Jeddah, Taif and Al-Ahsa.",hs1:"King Salman Specialized Hospital",hs2:"King Abdullah Specialized Children’s Hospital",hs3:"King Abdulaziz Medical City",hs4:"KAMC – Primary Health Care Centers",
 cta:"Book your assessment on WhatsApp",
 h1:"Executive Presence",
 sub:"A programme that qualifies you for the <strong>Executive Certificate in Strategic Leadership and Organizational Behavior</strong>, accredited in the United Kingdom",
