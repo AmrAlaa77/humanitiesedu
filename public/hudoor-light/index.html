@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#f7f8fb">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الحضور القيادي | Humantic Digital · Saudi Arabia</title>
+<meta name="description" content="برنامج الحضور القيادي من هيومانتك ديجيتال: حضورك يُقاس بالذكاء الاصطناعي، ويقيّمه أطباء وخبراء في علوم السلوك.">
+<link rel="icon" href="/humantic-logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#061a22; --bg2:#0a2731; --card:#0d2f3a; --line:rgba(94,234,212,.18);
+    --teal:#5eead4; --teal2:#2dd4bf; --ink:#eaf6f5; --muted:#9fbfc0;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:880px;margin:0 auto;padding:0 22px}
+  header.top{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;max-width:1100px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .brand img{height:34px;width:auto}
+  .brand b{font-weight:600;letter-spacing:.2px;direction:ltr}
+  .brand small{display:block;color:var(--teal);letter-spacing:4px;font-size:11px;direction:ltr}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#04231f;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:999px;transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(94,234,212,.25)}
+  .btn.ghost{background:transparent;color:var(--teal);border:1px solid var(--teal)}
+
+  .hero{position:relative;overflow:hidden;padding:72px 0 64px;text-align:center;
+    background:radial-gradient(ellipse 70% 60% at 50% 35%,rgba(45,212,191,.18),transparent 70%),linear-gradient(180deg,var(--bg2),var(--bg))}
+  .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(94,234,212,.22) 1px,transparent 1.4px);background-size:18px 18px;mask-image:radial-gradient(ellipse 60% 70% at 50% 40%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 60% 70% at 50% 40%,#000 20%,transparent 75%);opacity:.55}
+  .hero .wrap{position:relative}
+  .hero h1{font-size:clamp(40px,8vw,72px);line-height:1.25;margin:0 0 14px;font-weight:700}
+  .hero .sub{font-size:clamp(17px,2.6vw,21px);max-width:680px;margin:0 auto 18px;color:var(--ink)}
+  .hero .sub strong{color:var(--teal)}
+  .hero .measure{font-size:clamp(16px,2.3vw,19px);color:var(--muted);margin:0 auto 30px;max-width:620px}
+  .badges{list-style:none;padding:0;margin:34px auto 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:820px}
+  .badges li{border:1px solid var(--line);background:rgba(13,47,58,.6);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--ink)}
+
+  section{padding:64px 0}
+  .eyebrow{color:var(--teal);font-size:14px;letter-spacing:1px;margin:0 0 10px;font-weight:600}
+  h2{font-size:clamp(26px,4.4vw,38px);line-height:1.35;margin:0 0 18px}
+  .speaks{background:var(--bg2);border-block:1px solid var(--line)}
+  .speaks .lead{font-size:clamp(26px,4.6vw,40px);font-weight:700;line-height:1.4;margin:0 0 18px}
+  .speaks p{font-size:18px;margin:0 0 10px}
+  .speaks .diff{color:var(--teal);font-weight:700;font-size:22px;margin:18px 0 8px}
+  .speaks ul{list-style:none;padding:0;margin:14px 0 18px}
+  .speaks ul li{padding:8px 0;border-bottom:1px dashed var(--line);font-size:18px}
+  .speaks .q{font-size:clamp(22px,3.6vw,30px);font-weight:700;color:var(--teal);margin:22px 0 10px}
+  .speaks .answer{color:var(--muted);font-size:17px}
+
+  .journey .lines{font-size:clamp(18px,2.6vw,21px)}
+  .journey .lines p{margin:0 0 6px}
+  .journey .lines b{color:var(--teal)}
+
+  .acc{display:flex;flex-direction:column;gap:12px;margin-top:26px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .2s}
+  details[open]{border-color:rgba(94,234,212,.5)}
+  summary{list-style:none;cursor:pointer;padding:20px 22px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start}
+  summary::-webkit-details-marker{display:none}
+  .num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(94,234,212,.12);color:var(--teal);font-weight:700;font-size:17px;flex:none}
+  .sum h3{margin:2px 0 8px;font-size:19px;line-height:1.5}
+  .sum .vis{color:var(--ink);opacity:.9;font-size:16px;margin:0}
+  .chev{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;margin-top:5px;transition:transform .25s;color:var(--teal);font-size:14px}
+  details[open] .chev{transform:rotate(180deg)}
+  .more{padding:0 22px 22px 22px;margin-inline-start:52px;border-top:1px solid var(--line);padding-top:16px;color:var(--ink);font-size:16px}
+  .more p{margin:0 0 10px}
+  .more small,.sum small{display:block;color:var(--muted);font-size:13.5px;line-height:1.8;margin-top:10px}
+  .hint{color:var(--muted);font-size:14px;margin-top:6px}
+
+  .cta{text-align:center;background:linear-gradient(180deg,var(--bg),var(--bg2))}
+  .cta p{color:var(--muted);margin:0 auto 24px;max-width:560px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 22px 40px;border-top:1px solid var(--line)}
+  @media (max-width:560px){
+    summary{grid-template-columns:auto 1fr;padding:18px}
+    .chev{display:none}
+    .more{margin-inline-start:0;padding:14px 18px 18px}
+    section{padding:48px 0}
+  }
+
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-inline-start:auto;margin-inline-end:12px}
+  .lang button{font:inherit;font-weight:700;font-size:13px;color:var(--ink);background:none;border:0;min-width:48px;min-height:38px;cursor:pointer}
+  .lang button[aria-pressed=true]{background:var(--teal);color:#04231f}
+  html[lang=en] body{font-family:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.7}
+  @media (max-width:560px){header.top .btn.ghost{display:none}.lang{margin-inline-end:0}}
+
+
+  .gets{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+  .gets div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+  .gets svg{width:28px;height:28px;color:var(--teal);display:block;margin-bottom:10px}
+  .gets b{display:block;font-size:17px;margin-bottom:4px}
+  .gets span{color:var(--muted);font-size:15px}
+  .v30{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;align-items:start}
+  .v30 details.wide{grid-column:1/-1}
+  .v30 summary{grid-template-columns:auto 1fr auto;align-items:center;padding:16px 18px}
+  .v30 summary .no{font-size:13px;color:var(--teal);font-weight:600}
+  .v30 summary i{display:block;font-style:normal;font-size:12.5px;color:var(--teal)}
+  .v30 summary b{display:block;font-size:16px}
+  .v30 summary::after{content:"+";color:var(--teal);font-size:20px}
+  .v30 details[open] summary::after{content:"–"}
+  .v30 details>p{margin:0;padding:0 18px 14px;color:var(--ink)}
+  .v30 .sites{list-style:none;margin:0;padding:0 18px 16px;display:flex;flex-wrap:wrap;gap:8px}
+  .v30 .sites li{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px}
+  @media (max-width:640px){.gets,.v30{grid-template-columns:1fr}}
+
+  /* ---- Light edition ---- */
+  :root{--bg:#f7f8fb;--bg2:#ffffff;--card:rgba(255,255,255,.78);--line:rgba(30,41,59,.10);--teal:#0f8f80;--teal2:#14b8a6;--ink:#1f2328;--muted:#6b7280}
+  body{background:
+     radial-gradient(60% 40% at 85% 8%,rgba(236,212,233,.55),transparent 70%),
+     radial-gradient(55% 45% at 10% 30%,rgba(205,220,247,.7),transparent 70%),
+     radial-gradient(50% 40% at 80% 70%,rgba(214,232,250,.7),transparent 70%),#f7f8fb;background-attachment:fixed}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(rgba(100,116,139,.13) 1px,transparent 1.3px);background-size:16px 16px;-webkit-mask-image:linear-gradient(120deg,#000,transparent 60%);mask-image:linear-gradient(120deg,#000,transparent 60%);z-index:0}
+  header.top,section,footer{position:relative;z-index:1}
+  .hero{background:none;padding:90px 0 70px}
+  .hero::before{display:none}
+  .hero h1,h2,.speaks .lead{font-weight:300;letter-spacing:-.02em}
+  html[lang=en] .hero h1,html[lang=en] h2,html[lang=en] .speaks .lead,html[lang=en] .tag h2{font-family:"Inter",system-ui,sans-serif;font-weight:300;letter-spacing:-.035em}
+  .hero h1{font-size:clamp(46px,9vw,96px);line-height:1.05;color:var(--ink)}
+  .hero .sub strong{color:var(--ink);font-weight:600}
+  .btn{background:#1f2328;color:#fff}
+  .btn:hover{box-shadow:0 10px 26px rgba(15,23,42,.18)}
+  .btn.ghost{background:transparent;color:#1f2328;border-color:#1f2328}
+  .lang button[aria-pressed=true]{background:#1f2328;color:#fff}
+  .brand small{color:var(--muted)}
+  .brand img{filter:invert(1) brightness(.2)}
+  .badges li{background:rgba(255,255,255,.7);color:#374151}
+  .speaks{background:rgba(255,255,255,.55);backdrop-filter:blur(6px)}
+  .speaks .diff,.speaks .q,.journey .lines b,.eyebrow{color:var(--teal)}
+  .eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:12.5px;font-weight:500;color:var(--muted)}
+  html[lang=ar] .eyebrow{letter-spacing:0;font-size:14px}
+  details,.gets div{background:var(--card);backdrop-filter:blur(8px);box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  details[open]{border-color:rgba(15,143,128,.45)}
+  .num{background:rgba(15,143,128,.10)}
+  .cta{background:none}
+  footer{border-top-color:var(--line)}
+  .tag{padding:84px 0}
+  .tag h2{font-size:clamp(38px,7.5vw,76px);line-height:1.08;margin:0 0 22px}
+  .tag h2 em{font-style:normal;color:#8a9099}
+  .tag p{font-size:clamp(17px,2.4vw,20px);color:var(--muted);max-width:620px;margin:0 0 6px}
+  .sign{text-align:center;padding:70px 0 40px}
+  .sign p{margin:0;font-size:clamp(18px,2.6vw,22px);color:#4b5563}
+  .sign p+p{color:#9ca3af}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>(function(){try{var l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("hd-lang");if(l==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr"}}catch(e){}})();</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="/" aria-label="Humantic Digital" dir="ltr">
+    <img src="/humantic-logo.svg" alt="">
+    <span><b>Humantic</b><small>DIGITAL</small></span>
+  </a>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="ar" aria-pressed="true">عربي</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  <a class="btn ghost" href="https://wa.me/966595909212" target="_blank" rel="noopener" data-t="cta">احجز تقييمك على واتساب</a>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1 data-t="h1">الحضور القيادي</h1>
+    <p class="sub" data-t="sub">برنامج يؤهّلك للحصول على <strong>الشهادة التنفيذية في القيادة الاستراتيجية والسلوك المؤسسي</strong>، المعتمدة من المملكة المتحدة</p>
+    <p class="measure" data-t="measure">حضورك يُقاس بالذكاء الاصطناعي، ويقيّمه أطباء وخبراء في علوم السلوك.</p>
+    <a class="btn" href="https://wa.me/966595909212" target="_blank" rel="noopener" data-t="cta">احجز تقييمك على واتساب</a>
+    <ul class="badges">
+      <li data-t="b1">ترخيصنا ريادي من وزارة الاستثمار السعودية</li>
+      <li data-t="b2">من خلال بوابة رؤية ٢٠٣٠</li>
+      <li data-t="b3">اعتمادنا من الهيئة البريطانية للتطوير المهني المستمر</li>
+    </ul>
+  </div>
+</section>
+
+<section class="tag">
+  <div class="wrap">
+    <p class="eyebrow" data-t="tE">٠١ / ميزة الإنسان</p>
+    <h2 data-t="tH">نمكّن الإنسان<br><em>يصنع بكرة بإيده.</em></h2>
+    <p data-t="tP1">تقنيتنا وُجدت عشان تقدّمك لقدّام.</p>
+    <p data-t="tP2">نحوّل التعقيد لوضوح، عشان فكرتك الكبيرة الجاية تصير إنجازك الكبير الجاي.</p>
+  </div>
+</section>
+
+<section class="speaks">
+  <div class="wrap">
+    <p class="lead" data-t="sp1">حضورك يتكلّم قبل لا تنطق.</p>
+    <p data-t="sp2">العادة يقولون لك: اضبط نظرتك، وصوتك، ووقفتك، وحركة يدينك… وخلاص، ينضبط كل شيء.</p>
+    <p class="diff" data-t="sp3">بس إحنا غير.</p>
+    <p data-t="sp4">نقرأ اللي ما يبان، اللي صاير جوّاك.</p>
+    <p data-t="sp5">اللي بسببه الكلام يضيع منك وقت ما تحتاجه.</p>
+    <ul>
+      <li data-t="sp6">رسالتك دايم ما توصل، صح؟</li>
+      <li data-t="sp7">تعرف الجواب، بس ما ودّك تطلع بالواجهة؟</li>
+      <li data-t="sp8">تطوّل بالشرح عشان يقتنعون؟</li>
+    </ul>
+    <p data-t="sp9">كلها إشارات…</p>
+    <p class="q" data-t="sp10">والسؤال هنا: وش تقول عنك؟</p>
+    <p class="answer" data-t="sp11">دكاترتنا ومختصّينا السلوكيين، وذكاؤنا الاصطناعي اللي يقرأ الإنسان، بيجاوبونك.</p>
+  </div>
+</section>
+
+<section class="offer">
+  <div class="wrap">
+    <p class="eyebrow" data-t="oE">وش تطلع فيه</p>
+    <h2 data-t="oT">استثمار في حضورك، بنتيجة تشوفها.</h2>
+    <div class="gets">
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.4"/></g></svg><b data-t="g1">تقييم حضورك بالذكاء الاصطناعي</b><span data-t="g1d">قياس دقيق لحضورك في عرضين تقديميين</span></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></g></svg><b data-t="g2">تقييم سلوكي من أطبائنا</b><span data-t="g2d">يقرؤون اللي ورا الأرقام، ويوصلون لجذور التحدي</span></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20a6 6 0 0 1 12 0"/><path d="M14 20a4.5 4.5 0 0 1 8 0"/></g></svg><b data-t="g3">عضوية سنة في نادي هيومانتك</b><span data-t="g3d">وتقدر تدعو شخص من أهلك أو أصدقائك كل شهر</span></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L8 21l4-2 4 2-1-7.5"/></g></svg><b data-t="g4">أهلية للشهادات البريطانية</b><span data-t="g4d">لك، أو لموهبة حقيقية من أهلك</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="journey">
+  <div class="wrap">
+    <p class="eyebrow" data-t="jE">رحلتك معنا</p>
+    <h2 data-t="jT">رحلة متكاملة: تعلّم · تطبيق · استدامة</h2>
+    <div class="lines">
+      <p data-t="j1">لأن الحضور يبدأ من الداخل…</p>
+      <p data-t="j2"><b>بالعلم</b> نساعدك تشوفه في نفسك،</p>
+      <p data-t="j3"><b>وبالتطبيق</b> نمشي معك لين يصير حضورك واقع تعيشه، <b>ويستمر</b> أثرك ويفرق معك ومع اللي حولك.</p>
+    </div>
+    <p class="hint" data-t="hint">اضغط على كل مرحلة لتعرف أكثر</p>
+
+    <div class="acc">
+      <details>
+        <summary>
+          <span class="num" data-t="n1">١</span>
+          <span class="sum">
+            <h3 data-t="c1t">محاضرات حضورية في الرياض لمدة ٣ أيام (خلال ٢–٣ أسابيع)</h3>
+            <span class="vis" data-t="c1v">تجربتنا قائمة على فهم أسس علوم الإنسان من أكثر من تخصص، توعّيك بكل جانب يحقّق لك الحضور الحقيقي… علم يظل معك.<br>مو نصايح جاهزة تنقال وتنتسى،<br>ولا حركات تحفظها وتقلّد فيها غيرك،<br>ولا حماس يطلع معك من القاعة ويروح بعد أيام.</span>
+          </span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </summary>
+        <div class="more">
+          <p data-t="c1m">واللي يميّزنا: مساحة تطبيق بين كل لقاء والثاني، تطبّق فيها اللي تعلّمته في واقعك، وبعدها نرجع لتقييم مفصّل.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="num" data-t="n2">٢</span>
+          <span class="sum">
+            <h3 data-t="c2t">تقييم ذكي لعرضين تقديميين</h3>
+            <span class="vis" data-t="c2v">الذكاء الاصطناعي يقيس حضورك، وأطباؤنا وخبراؤنا السلوكيون يحلّلون اللي وراه.</span>
+          </span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </summary>
+        <div class="more">
+          <p data-t="c2m">تقدّم عرضين قدّام لجنة من مختصّينا ولوحة الحضور الذكية المدعومة بالذكاء الاصطناعي. نقيّم حضورك بدقة، وفي جلستك الفردية نحوّل النتائج معك إلى ممارسات عملية تقوّي حضورك.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="num" data-t="n3">٣</span>
+          <span class="sum">
+            <h3 data-t="c3t">استشارة فردية</h3>
+            <span class="vis" data-t="c3v">نقرأ نتائج تقييمك مع مختصّينا، ونوصل لجذور التحدي، لأن لكل إنسان قصة، ولكل تحدٍّ سبب.</span>
+          </span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </summary>
+        <div class="more">
+          <p data-t="c3m1">في جلسة فردية بثقة وخصوصية تامة، نعطي تجربتك اهتمام متخصّص، ونكتشف وين أصل التحدي: هل هو في أفكارك؟ في انفعالاتك؟ ولا في تجربة ثقيلة بقيت جوّاك وتأثّر على حضورك اليوم؟</p>
+          <p data-t="c3m2">ما فيه حلول جاهزة هنا. كل خطوة تنبني على واقعك أنت، وتطلع بفهم أعمق لنفسك، وممارسات عملية تكون أول خطوة في طريق التغيير.</p>
+          <small data-t="c3s">الجلسة الفردية مشمولة لكل مشارك ضمن البرنامج، ويقدر يضيف باقات جلسات إضافية لاحقاً حسب احتياجه.</small>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="num" data-t="n4">٤</span>
+          <span class="sum">
+            <h3 data-t="c4t">نادي هيومانتك</h3>
+            <span class="vis" data-t="c4v">ما نخلّيك بعد البرنامج. صرت منّا وفينا، وتطوّرك يكمل معنا في مجتمع يتكلّم لغتك ويشاركك خطوات التغيير.</span>
+          </span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </summary>
+        <div class="more">
+          <p data-t="c4m1">الحضور الحقيقي يحتاج ممارسة وبيئة تحفظه، عشان كذا عضويتك في نادينا تكمّل معك بعد البرنامج، بلقاءات دورية، حضورية أو عن بُعد، وتجارب نعيشها سوا.</p>
+          <p data-t="c4m2">غيرنا يعطيك تطبيقات ويتركك تحوس فيها لحالك… وإحنا معك، نتابعك ونعطيك ملاحظات مستمرة لين تتقنها.</p>
+          <p data-t="c4m3"><b>اشترك اليوم، وانضم لنادي هيومانتك مع نخبة من المهنيين السعوديين.</b> عضوية سنة كاملة، ترجع لنا متى ما احتجت، ونساندك في رحلتك.</p>
+          <small data-t="c4s">العضوية تفتح لك: حضور اليوم الثالث من كل دورة قادمة كعضو VIP، ولقاءات دورية، وأولوية في حجز الجلسات الفردية متى ما احتجتها، ورعاية منّا لتحصل على شهادات بريطانية ومؤهلات معتمدة رسمياً، لك ولأهلك وأصدقائك المشاركين معك.</small>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="num" data-t="n5">٥</span>
+          <span class="sum">
+            <h3 data-t="c5t">مسار تأهيلي للشهادات التنفيذية البريطانية</h3>
+            <span class="vis" data-t="c5v">الشهادة التنفيذية في القيادة الاستراتيجية والسلوك المؤسسي، للسعوديين حصرياً، بتمويل جزئي ومقاعد محدودة.</span>
+          </span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </summary>
+        <div class="more">
+          <p data-t="c5m">حضورك وإتقانك لهذا البرنامج هو أساس تأهيلك للانضمام للشهادة التنفيذية في القيادة الاستراتيجية والسلوك المؤسسي، المعتمدة من المملكة المتحدة، والمتوقع إطلاقها في السعودية بعد الربع الثاني من ٢٠٢٧. سجّل الحين واحجز مقعدك.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="vision">
+  <div class="wrap">
+    <p class="eyebrow" data-t="vE">ليش هيومانتك</p>
+    <h2 data-t="vT">بصمتنا في رؤية ٢٠٣٠</h2>
+    <p class="hint" data-t="vH">وين قدّمنا برامجنا في المملكة · اضغط على كل بطاقة</p>
+    <div class="v30">
+      <details><summary><span class="no">01</span><span><i data-t="v1g">التعليم</i><b data-t="v1">قطاع التعليم</b></span></summary><p data-t="v1d">نشتغل مع الجامعات السعودية، ومنها جامعة الملك سعود بن عبدالعزيز للعلوم الصحية، في برنامج التدريب العملي لاحتضان المواهب.</p></details>
+      <details><summary><span class="no">02</span><span><i data-t="v2g">تنمية القدرات البشرية</i><b data-t="v2">برنامج التطوير المهني السعودي</b></span></summary><p data-t="v2d">توسّع استراتيجي لأكثر من ٧٠ شهادة بريطانية معتمدة في التطوير المهني، ممولة بالكامل، ومرتبطة بمبادرة قوية للسعودة.</p></details>
+      <details><summary><span class="no">03</span><span><i data-t="v3g">الجيل القادم ٢٠٣٠</i><b data-t="v3">برنامج التدريب العملي للشباب السعودي</b></span></summary><p data-t="v3d">أطلقته وزارة الحرس الوطني – الشؤون الصحية، بالتعاون مع جامعة الأمير سطام بن عبدالعزيز.</p></details>
+      <details><summary><span class="no">04</span><span><i data-t="v4g">السياحة والتراث</i><b data-t="v4">الهيئة الملكية لمحافظة العلا</b></span></summary><p data-t="v4d">برامج تعليمية جهّزت الرواة، شباب وبنات من أهل العلا يقودون التجربة في مواقعها السياحية.</p></details>
+      <details class="wide"><summary><span class="no">05</span><span><i data-t="v5g">الرعاية الصحية</i><b data-t="v5">مبادرة التحول الصحي</b></span></summary><p data-t="v5d">خلال ٢٠٢٤–٢٠٢٥ في أنحاء المملكة: الرياض وجدة والطائف والأحساء.</p><ul class="sites"><li data-t="hs1">مستشفى الملك سلمان التخصصي</li><li data-t="hs2">مستشفى الملك عبدالله التخصصي للأطفال</li><li data-t="hs3">مدينة الملك عبدالعزيز الطبية</li><li data-t="hs4">مدينة الملك عبدالعزيز الطبية – مراكز الرعاية الصحية الأولية</li></ul></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <a class="btn" href="https://wa.me/966595909212" target="_blank" rel="noopener" data-t="cta">احجز تقييمك على واتساب</a>
+  </div>
+</section>
+
+<section class="sign">
+  <div class="wrap">
+    <p data-t="sg1">إنسان بطبعك.</p>
+    <p data-t="sg2">وبلا حدود مع ذكاء اصطناعي يقرأك.</p>
+  </div>
+</section>
+
+<footer dir="ltr">Humantic Digital · Saudi Arabia</footer>
+
+<script>
+(function(){
+var EN={
+tE:"01 / The human advantage",tH:"Empowering humans<br><em>to shape their tomorrow.</em>",tP1:"Our technology should move you forward.",tP2:"We turn complexity into clarity, so your next big idea can become your next big thing.",sg1:"Human by nature.",sg2:"Limitless with AI that reads you.",
+oE:"What you walk away with",oT:"An investment in your presence, with results you can see.",g1:"AI presence assessment",g1d:"Precise measurement across two presentations",g2:"Behavioural assessment by our doctors",g2d:"They read what’s behind the numbers and reach the root of the challenge",g3:"One-year Humantic Club membership",g3d:"Invite one family member or friend every month",g4:"Eligibility for British certifications",g4d:"For you, or a true talent in your family",vE:"Why Humantic",vT:"Our Vision 2030 contribution",vH:"Where our programmes have been delivered in the Kingdom · tap each card",v1g:"Education",v1:"Education sector",v1d:"Working with Saudi universities, including King Saud bin Abdulaziz University for Health Sciences, through the Talent Incubation Internship Programme.",v2g:"Human Capability Development",v2:"Saudi Career Development Programme",v2d:"A strategic expansion of 70+ fully funded British CPD certifications in career development, integrated with a strong Saudization initiative.",v3g:"NextGen 2030 · Saudi Youth",v3:"Internship Development Programme",v3d:"Launched by the Ministry of National Guard – Health Affairs, in collaboration with Prince Sattam bin Abdulaziz University.",v4g:"Tourism & Heritage",v4:"Royal Commission for AlUla",v4d:"Educational programmes equipping Rawis, young local talents who lead visitors through AlUla’s sites.",v5g:"Healthcare",v5:"Healthcare Transformation Initiative",v5d:"Throughout 2024–2025, Kingdom-wide: Riyadh, Jeddah, Taif and Al-Ahsa.",hs1:"King Salman Specialized Hospital",hs2:"King Abdullah Specialized Children’s Hospital",hs3:"King Abdulaziz Medical City",hs4:"KAMC – Primary Health Care Centers",
+cta:"Book your assessment on WhatsApp",
+h1:"Executive Presence",
+sub:"A programme that qualifies you for the <strong>Executive Certificate in Strategic Leadership and Organizational Behavior</strong>, accredited in the United Kingdom",
+measure:"Your presence is measured by AI, and assessed by doctors and behavioural science experts.",
+b1:"Entrepreneurial licence from the Saudi Ministry of Investment",
+b2:"Through the Vision 2030 portal",
+b3:"Accredited by the British body for Continuing Professional Development",
+sp1:"Your presence speaks before you say a word.",
+sp2:"The usual advice: fix your gaze, your voice, your stance, your hands… and everything falls into place.",
+sp3:"We're different.",
+sp4:"We read what doesn't show: what's happening inside you.",
+sp5:"The thing that makes the words slip away right when you need them.",
+sp6:"Your message never quite lands, right?",
+sp7:"You know the answer, but you'd rather not be in the spotlight?",
+sp8:"You over-explain to win them over?",
+sp9:"They're all signals…",
+sp10:"So the question is: what do they say about you?",
+sp11:"Our doctors and behavioural specialists, and our AI that reads people, will answer you.",
+jE:"Your journey with us",
+jT:"A complete journey: Learn · Apply · Sustain",
+j1:"Because presence starts from within…",
+j2:"<b>Through science</b>, we help you see it in yourself.",
+j3:"<b>Through practice</b>, we walk with you until your presence becomes something you live, and its impact <b>lasts</b>, for you and the people around you.",
+hint:"Tap each stage to learn more",
+n1:"1",n2:"2",n3:"3",n4:"4",n5:"5",
+c1t:"Three days of in-person sessions in Riyadh (over 2–3 weeks)",
+c1v:"Our approach is built on the foundations of human science across several disciplines, making you aware of every side of real presence… knowledge that stays with you.<br>Not ready-made tips that are said and forgotten,<br>not moves you memorise to copy someone else,<br>not a burst of motivation that walks out of the room with you and fades in days.",
+c1m:"What sets us apart: time to apply between each session, so you put what you learned into practice in your real life, then come back for a detailed assessment.",
+c2t:"AI assessment of two presentations",
+c2v:"AI measures your presence, and our doctors and behavioural experts analyse what lies behind it.",
+c2m:"You deliver two presentations to a panel of our specialists and our AI-powered Presence Dashboard. We assess your presence precisely, and in your one-to-one session we turn the results into practical habits that strengthen your presence.",
+c3t:"One-to-one consultation",
+c3v:"We go through your assessment results with our specialists and get to the root of the challenge, because every person has a story, and every challenge has a reason.",
+c3m1:"In a private, trusted session, we give your experience specialist attention and find where the challenge really starts: your thoughts? your emotions? or a heavy experience that stayed inside you and still affects your presence today?",
+c3m2:"No ready-made answers here. Every step is built on your reality, and you leave with a deeper understanding of yourself and practical habits that mark the first step of change.",
+c3s:"One one-to-one session is included for every participant. Additional session packages can be added later as needed.",
+c4t:"Humantic Club",
+c4v:"We don't leave you after the programme. You're one of us now, and your growth continues in a community that speaks your language and shares your path to change.",
+c4m1:"Real presence needs practice and a place that keeps it alive. That's why your club membership continues after the programme, with regular gatherings, in person or online, and experiences we live together.",
+c4m2:"Others hand you an app and leave you to figure it out alone… we stay with you, following up and giving ongoing feedback until you master it.",
+c4m3:"<b>Sign up today and join Humantic Club alongside a select group of Saudi professionals.</b> A full year of membership: come back whenever you need us, and we'll support you on your journey.",
+c4s:"Membership gives you: VIP access to day three of every upcoming cohort, regular gatherings, priority booking for one-to-one sessions whenever you need them, and our sponsorship towards British certifications and regulated qualifications, for you and the friends and family who join you.",
+c5t:"Qualifying pathway to British executive certificates",
+c5v:"The Executive Certificate in Strategic Leadership and Organizational Behavior: exclusively for Saudis, partially funded, limited seats.",
+c5m:"Completing and mastering this programme is your qualifying foundation for the Executive Certificate in Strategic Leadership and Organizational Behavior, accredited in the United Kingdom and expected to launch in Saudi Arabia after Q2 2027. Register now to reserve your seat."
+};
+var els=[].slice.call(document.querySelectorAll("[data-t]")),AR={};
+els.forEach(function(e){if(!(e.dataset.t in AR))AR[e.dataset.t]=e.innerHTML});
+function setLang(l){var d=document.documentElement;d.lang=l;d.dir=l==="ar"?"rtl":"ltr";var D=l==="en"?EN:AR;
+ els.forEach(function(e){if(D[e.dataset.t]!=null)e.innerHTML=D[e.dataset.t]});
+ [].forEach.call(document.querySelectorAll(".lang button"),function(b){b.setAttribute("aria-pressed",String(b.dataset.lang===l))});
+ document.title=l==="en"?"Executive Presence | Humantic Digital · Saudi Arabia":"الحضور القيادي | Humantic Digital · Saudi Arabia";
+ try{localStorage.setItem("hd-lang",l)}catch(e){}}
+[].forEach.call(document.querySelectorAll(".lang button"),function(b){b.addEventListener("click",function(){setLang(b.dataset.lang)})});
+setLang(document.documentElement.lang==="en"?"en":"ar");
+document.querySelectorAll('.acc details').forEach(function(d){
+  d.addEventListener('toggle',function(){
+    if(!d.open) return;
+    document.querySelectorAll('.acc details').forEach(function(o){ if(o!==d) o.open=false; });
+  });
+});
+})();
+</script>
+</body>
+</html>

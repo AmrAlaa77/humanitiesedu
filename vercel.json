@@ -53,6 +53,14 @@
                   ],
     "rewrites":  [
                      {
+                         "source":  "/hudoor-light",
+                         "destination":  "/hudoor-light/index.html"
+                     },
+                     {
+                         "source":  "/hudoor-light/",
+                         "destination":  "/hudoor-light/index.html"
+                     },
+                     {
                          "source":  "/hudoor",
                          "destination":  "/hudoor/index.html"
                      },
