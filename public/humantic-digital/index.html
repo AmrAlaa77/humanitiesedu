@@ -400,6 +400,13 @@ const mat=new THREE.ShaderMaterial({transparent:true,
    float sp=pow(clamp(dot(reflect(-uL,n),v),0.,1.),24.)*.35;c+=sp;
    gl_FragColor=vec4(c,.97);}`});
 brain.add(new THREE.Mesh(geo,mat));
+/* brain stem (pons + medulla), curving back as it descends */
+{const H=2.05,g=new THREE.CylinderGeometry(.46,.15,H,40,24,true),p=g.attributes.position,f=new Float32Array(p.count),q=new THREE.Vector3();
+ for(let i=0;i<p.count;i++){q.fromBufferAttribute(p,i);const t=(q.y+H/2)/H;
+  const pons=Math.exp(-Math.pow((t-.8)/.1,2))*.12, med=Math.exp(-Math.pow((t-.55)/.12,2))*.05, k=1+pons+med;
+  q.x*=k;q.z*=k;q.z-=Math.pow(Math.max(0,.6-t),1.4)*.4;p.setXYZ(i,q.x,q.y,q.z);f[i]=C((pons+med)*3+.55,0,1);}
+ g.setAttribute('aFold',new THREE.BufferAttribute(f,1));g.computeVertexNormals();
+ const m=new THREE.Mesh(g,mat);m.position.set(.02,-1.78,-.3);brain.add(m);}
 /* blue speckle stipple on the surface */
 {const N=innerWidth<760?5000:9000,pos=new Float32Array(N*3);
  for(let i=0;i<N;i++){const z=Math.random()*2-1,t=Math.random()*Math.PI*2,rr=Math.sqrt(1-z*z);
