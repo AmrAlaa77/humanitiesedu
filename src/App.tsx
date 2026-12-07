@@ -35,6 +35,7 @@ const App = () => (
               <Route path="/journey" element={<JourneyPage />} />
               <Route path="/qol-2030" element={<QoLPage />} />
               <Route path="/wellbeing-index" element={<WellbeingIndexPage />} />
+              <Route path="/healthcare" element={<WellbeingIndexPage />} />
               <Route path="/nextgen-2030" element={<NextGenPage />} />
               <Route path="/deliverables" element={<DeliverablesPage />} />
               <Route path="/deliverables-programmes" element={<DeliverablesPage />} />
