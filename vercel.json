@@ -382,5 +382,16 @@
       "source": "/((?!present-human-ai|human-ai-intelligence-ar|humantic-digital|experience|amex-role-cards|AmEx-Role-Cards|amex-storytelling|AmEx-Storytelling|amex-proposal|amex-partnership|game-on-kits|who-we-are|align|b2b-b2g|B2B-B2G).*)",
       "destination": "/index.html"
     }
+  ],
+  "headers": [
+    {
+      "source": "/healthcare/:path*",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "script-src 'self' 'unsafe-inline';"
+        }
+      ]
+    }
   ]
 }
