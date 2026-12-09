@@ -45,28 +45,6 @@
       "permanent": false
     },
     {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "humanticdigital.sa"
-        }
-      ],
-      "destination": "/healthcare/",
-      "permanent": false
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.humanticdigital.sa"
-        }
-      ],
-      "destination": "/healthcare/",
-      "permanent": false
-    },
-    {
       "source": "/assessment",
       "destination": "https://humantic-online-functional-v2.vercel.app",
       "permanent": false
@@ -118,6 +96,26 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "humanticdigital.sa"
+        }
+      ],
+      "destination": "/humantic-digital/index.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.humanticdigital.sa"
+        }
+      ],
+      "destination": "/humantic-digital/index.html"
+    },
     {
       "source": "/healthcare",
       "has": [
