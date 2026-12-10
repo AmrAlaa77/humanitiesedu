@@ -188,6 +188,14 @@
   .brand .mark{fill:url(#shine)}
   @keyframes shine{0%{background-position:100% 0}60%,100%{background-position:0 0}}
   @media (prefers-reduced-motion:reduce){.brand b,.s2 strong em,h2 b:not(:has(.flow)),.flow:not(.warm),.pulse-line i,.item button span{animation:none}}
+  .pulse.top{width:100%;max-width:440px;margin:14px auto 0;padding:0 20px;align-self:center}.pulse.top svg{margin-bottom:0}
+  .badges{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:0;padding:2px 20px 8px;list-style:none;position:relative;z-index:4}
+  .badges li{display:flex;align-items:center;gap:7px;border:1px solid #333;border-radius:99px;padding:4px 12px;font-size:11.5px;line-height:1.4;color:#bdb8b3;background:#111}
+  .badges li::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:#f07a32}
+  .badges li.slogan{border:0;background:none;color:#f07a32;font-size:14px;padding-right:6px}
+  .badges li.slogan::before{display:none}
+  @media (min-width:901px){.hero{height:calc(100svh - 88px - 40px)}}
+  @media (max-width:900px){.badges{gap:6px;padding-top:10px}.badges li{font-size:10.5px;padding:3px 10px}.badges li.slogan{flex-basis:100%;justify-content:center;font-size:13px;padding:0}}
   .stats{display:none}.proof{grid-template-columns:1fr;text-align:center}.proof .tags{justify-content:center}.proof .more{margin-top:26px}
 </style>
 </head>
@@ -198,12 +206,21 @@
   <span></span>
 </header>
 <main>
+  <ul class="badges" aria-label="Slogan and registrations">
+    <li class="slogan">Intelligence, Made Human.</li>
+    <li>Entrepreneurial licence from the Saudi Ministry of Investment</li>
+    <li>Through the Vision 2030 portal</li>
+    <li>Accredited by the British body for Continuing Professional Development</li>
+  </ul>
   <section class="hero">
     <h1><span class="l1">– the future –</span> <span class="l2">of human presence</span></h1>
     <div class="stage"><canvas id="c" role="img" aria-label="A glossy helmet with liquid flowing over the visor, uncovering the person inside"></canvas></div>
     <p class="side s1"><strong>A little more human.<br>A lot more possible.</strong></p>
     <div class="side s2"><strong>Intelligence with a <em>human pulse.</em></strong>Our AI reads beyond the metrics, into the human systems that shape health, wellbeing and growth.</div>
   </section>
+  <div class="pulse top" data-reveal>
+      <svg viewBox="0 0 1200 110" aria-hidden="true"><path class="base" pathLength="1000" d="M0 62H1200"/><path class="live" pathLength="1000" d="M0 62H1200"/></svg>
+    </div>
 
   <section class="proof" aria-label="At a glance">
     <div>
@@ -220,9 +237,6 @@
 
   <section class="belief" aria-labelledby="belief-title">
     <i class="aurora" aria-hidden="true"></i>
-    <div class="pulse" data-reveal>
-      <svg viewBox="0 0 1200 110" aria-hidden="true"><path class="base" pathLength="1000" d="M0 62H1200"/><path class="live" pathLength="1000" d="M0 62H1200"/></svg>
-    </div>
     <p class="eyebrow" data-scramble data-reveal>Our belief</p>
     <h2 id="belief-title"><span data-reveal style="display:block">The future of AI</span> <b data-reveal style="--d:.18s"><span class="flow warm">is more human.</span></b></h2>
     <p class="copy" data-reveal style="--d:.32s">Technology can see more. Understanding helps it mean more. We connect machine intelligence with human insight to turn possibility into meaningful progress.</p>
@@ -461,7 +475,7 @@ float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mi
 float smax(float a,float b,float k){return -smin(-a,-b,k);}
 // one continuous ribbon of liquid: tapered segments melted together, never separate drops
 float fluid(vec2 p){
-  vec2 q=p+4.5*vec2(sin(p.y/23.+uT*1.7), sin(p.x/27.-uT*1.4));
+  vec2 q=p;
   float d=1e4;
   for(int i=0;i<N-1;i++){
     vec3 a=uTrail[i], b=uTrail[i+1];
@@ -516,7 +530,7 @@ const wander=t=>{
 
 // one connected wave of liquid, wandering from eye to eye with no fixed loop.
 // After every third crossing it dips to the mouth.
-const SPEED=135;
+const SPEED=105;
 const ROUTE=(()=>{
   let c=0; const u=(a,b)=>a+(b-a)*(rnd(++c*1.37+11)+1)/2;          // seeded, new on every visit
   const eye=side=>[515+side*103+u(-12,12), 478+u(-9,9), 50];
@@ -569,16 +583,22 @@ function onRoute(s){
   return [a.x+dx*k, a.y+dy*k, a.r+(b.r-a.r)*k, -dy/m, dx/m];
 }
 const ease=(a,b,x)=>{const v=Math.max(0,Math.min(1,(x-a)/(b-a))); return v*v*(3-2*v);};
+// where along the path each visit to the lips begins
+const LIPS=ROUTE.S.filter((p,i)=>p.y>=700&&i>0&&ROUTE.S[i-1].y<700).map(p=>p.s);
+function chinGate(h,s,y){
+  if(y<=625) return 1;
+  let best=1e9; for(const l of LIPS){const d=((s-l)%ROUTE.total+ROUTE.total*1.5)%ROUTE.total-ROUTE.total/2; if(Math.abs(d)<Math.abs(best)) best=d;}
+  const age=((h-(s-best))%ROUTE.total+ROUTE.total*1.5)%ROUTE.total-ROUTE.total/2;
+  const t=age/SPEED+.8;                                   // opens .8s before the stroke reaches the lips
+  return ease(0,.3,t)*(1-ease(1.6,2,t));
+}
 function reveal(t,buf){
   const {total,STEP}=ROUTE, h=((t*SPEED)%total+total)%total, i0=Math.min(ROUTE.tail.length-2,h/STEP|0);
   const tail=ROUTE.tail[i0]+(ROUTE.tail[i0+1]-ROUTE.tail[i0])*(h/STEP-i0);
   for(let i=0;i<N;i++){
-    const age=i/(N-1), s=h+(tail-h)*age, [x,y,r,nx,ny]=onRoute(s);
-    const eye=Math.min(Math.hypot(x-410,y-478),Math.hypot(x-618,y-478));
-    const amp=3+17*ease(25,110,eye);                       // calmer over the eyes
-    const w=amp*Math.sin(s*.027-t*2.6);
-    const rr=r*(1+.012*amp*Math.sin(s*.047-t*3.6))*(.45+.55*ease(0,.14,1-age));
-    buf.set([x+nx*w, y+ny*w, rr], i*3);
+    const age=i/(N-1), s=h+(tail-h)*age, [x,y,r]=onRoute(s);
+    const rr=r*1.12*(.3+.7*Math.pow(1-age,.85));
+    buf.set([x, y, rr*chinGate(h,s,y)], i*3);
   }
 }
 
@@ -637,7 +657,7 @@ function reveal(t,buf){
   const demo=new URLSearchParams(location.search).get('demo');
   const replay=t=>{reveal(t,trail.buf); draw(t,trail.buf);};
   if(demo!==null||calm){
-    const paint=()=>replay(demo!==null?+demo:(ROUTE.mouth+80)/SPEED); paint(); addEventListener('resize',paint);
+    const paint=()=>replay(demo!==null?+demo:(ROUTE.mouth+20)/SPEED); paint(); addEventListener('resize',paint);
     return;
   }
   let seen=true, prev=0; new IntersectionObserver(([e])=>seen=e.isIntersecting).observe(cv);
@@ -693,6 +713,9 @@ function reveal(t,buf){
 
   /* one heartbeat in the middle of a flat line, built at the real width so it never stretches: sharp spikes, matching the user's picture */
   const svg=document.querySelector('.pulse svg');
+  const phone=matchMedia('(max-width:900px)'), line=document.querySelector('.pulse.top'), hero=document.querySelector('.hero');
+  const place=()=>phone.matches?(line.style.order=3,hero.insertBefore(line,hero.querySelector('.s1'))):hero.after(line);
+  place(); phone.addEventListener('change',place);
   const trace=()=>{
     const w=Math.round(svg.clientWidth); if(!w)return;
     const k=Math.min(1,w/230);
