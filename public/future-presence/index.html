@@ -216,6 +216,18 @@
   @media (prefers-reduced-motion:reduce){.trust .badges li span,.brand b{animation:none}}
   .stats{display:none}.proof{grid-template-columns:1fr;text-align:center}.proof .tags{justify-content:center}.proof .more{margin-top:26px}
 </style>
+<style id="presence-hero">
+  h1 .l2{margin-top:.2cm}
+  @media (max-width:900px){ .stage{margin-top:1vw} }
+  @media (min-width:901px){
+    .hero{display:flex;flex-direction:column;height:auto!important;max-height:none;min-height:0}
+    h1{display:contents}
+    h1 span{position:static}
+    h1 .l1{order:1;font-size:min(15vw,25vh);margin-top:-3vh}
+    .stage{order:2;position:relative;left:auto;bottom:auto;transform:none;align-self:center;height:min(53vh,52vw);margin-top:-.5vh}
+    h1 .l2{order:3;margin-top:.2cm;font-size:min(8vw,11vh);padding-bottom:18px}
+  }
+</style>
 </head>
 <body>
 <header id="home">
@@ -570,7 +582,7 @@ void main(){
     // one whole face behind visor and chin shield: the nose sits just above the strap, the mouth just
     // below it in the chin shield. The head is bowed and seen from above: forehead nearer and wider,
     // jaw smaller and falling away, nose tip dropping towards the lips.
-    vec2 fp=(q-vec2(515.,487.))/.73+vec2(1023.,574.);
+    vec2 fp=(q-vec2(515.,487.))/.73+vec2(1023.,602.);
     
     
     
@@ -668,30 +680,43 @@ const VIEWS=[
   [515,470,232,114, .82],     // blink: both eyes
   [552,562,215,112, 2.09],    // the right side, other diagonal
   [515,492,232,128, .82],     // intense: back across, mouth out of sight
-  [458,565,240,125, 1.95],    // smile: forehead, one eye, nose and mouth, other diagonal
+  [462,592,272,134, 1.93],    // smile: forehead, one eye, nose and mouth, other diagonal
   [572,565,240,125, 1.19],    // the closing clip: half the face, back across
 ];
-const CLOSED=.2, OPEN=.6, SHUT=3.0;        // the face fades in; at the end the mask comes back slowly
+for(const v of VIEWS) v[1]-=20;                              // the faces sit a little higher
+const CLOSED=.2, OPEN=.6, SHUT=2.4, REST=20;   // the face fades in; the helmet closes, then rests intact
 const SEQ=[ [3.2,1.2],    // blink                     [time held, time to swing to the next]
             [2.2,1.2],    // right side
             [2.8,1.2],    // intense
             [2.2,1.2],    // smile
-            [3.0,0] ];    // the closing clip, slowed, with its sound
-const LOOP=CLOSED+OPEN+SEQ.reduce((a,[h,f])=>a+h+f,0)+SHUT;       // closes fully only here
+            [1.0,0] ];    // the closing clip, slowed, with its sound
+const LOOP=CLOSED+OPEN+SEQ.reduce((a,[h,f])=>a+h+f,0)+SHUT+REST;       // closes fully only here
 const SOUND=(()=>{
   let ctx=null, on=false, voice=null, last=0;
-  const END=CLOSED+OPEN+SEQ.slice(0,4).reduce((a,[h,f])=>a+h+f,0), SHUTS=END+SEQ[4][0];
+  const END=CLOSED+OPEN+SEQ.slice(0,4).reduce((a,[h,f])=>a+h+f,0);
   // [loop time, loudness]; loudness 0 marks the voice
-  const EVENTS=[[END+.2,0],[END+.2,1],[END+.95,1],[END+1.7,1],[END+2.45,1],[SHUTS+.2,.85],[SHUTS+1.3,.65],[SHUTS+2.65,.45]];
+  const EVENTS=[[END+.1,0],[END+.2,1],[END+.35,-1],[END+1.05,.8],[END+2.1,.6]];   // [time, loudness]; 0 the clip's sound, -1 a breath
   let out=null;
-  const thump=(at,f,a)=>{ if(!out){ out=ctx.createDynamicsCompressor(); out.threshold.value=-10; out.ratio.value=8; out.attack.value=.003; out.connect(ctx.destination); }
-    for(const [mul,am,type] of [[1,.8,'sine'],[2,1,'sine'],[3,.7,'triangle'],[5,.3,'triangle']]){ const o=ctx.createOscillator(), v=ctx.createGain(); o.type=type;
-    o.frequency.setValueAtTime(f*mul*1.35,at); o.frequency.exponentialRampToValueAtTime(f*mul*.8,at+.12);
-    v.gain.setValueAtTime(0,at); v.gain.linearRampToValueAtTime(a*am*.62,at+.01); v.gain.exponentialRampToValueAtTime(.001,at+.24);
-    o.connect(v).connect(out); o.start(at); o.stop(at+.26); } };
+  let hiss=null;
+  const bus=()=>{ if(!out){ out=ctx.createDynamicsCompressor(); out.threshold.value=-10; out.ratio.value=8; out.attack.value=.003; out.connect(ctx.destination);
+      hiss=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate); const d=hiss.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; } };
+  // a body-like thud: round tones with a short muffled knock
+  const thump=(at,f,a)=>{ bus();
+    for(const [mul,am] of [[1,1],[2,.85],[3,.35]]){ const o=ctx.createOscillator(), v=ctx.createGain();
+      o.frequency.setValueAtTime(f*mul*1.3,at); o.frequency.exponentialRampToValueAtTime(f*mul*.7,at+.13);
+      v.gain.setValueAtTime(0,at); v.gain.linearRampToValueAtTime(a*am*.62,at+.016); v.gain.exponentialRampToValueAtTime(.001,at+.22); o.connect(v).connect(out); o.start(at); o.stop(at+.24); }
+    const n=ctx.createBufferSource(), lp=ctx.createBiquadFilter(), v=ctx.createGain(); n.buffer=hiss; lp.type='lowpass'; lp.frequency.value=320;
+    v.gain.setValueAtTime(0,at); v.gain.linearRampToValueAtTime(a*.9,at+.008); v.gain.exponentialRampToValueAtTime(.001,at+.11); n.connect(lp).connect(v).connect(out); n.start(at,0,.13); };
+  // one quiet breath: in, then out
+  const breath=at=>{ bus(); for(const [t,len,hz,a] of [[0,.8,1500,.07],[.95,1.1,800,.1]]){
+      const n=ctx.createBufferSource(), bp=ctx.createBiquadFilter(), v=ctx.createGain(); n.buffer=hiss; bp.type='bandpass'; bp.Q.value=.9;
+      bp.frequency.setValueAtTime(hz,at+t); bp.frequency.linearRampToValueAtTime(hz*.7,at+t+len);
+      v.gain.setValueAtTime(0,at+t); v.gain.linearRampToValueAtTime(a,at+t+len*.45); v.gain.linearRampToValueAtTime(0,at+t+len);
+      n.connect(bp).connect(v).connect(out); n.start(at+t,t,len+.05); } };
   const play=loud=>{ const now=ctx.currentTime;
-    if(loud){ const f=.7+.3*loud; thump(now,62*f,loud); thump(now+.17/f,52*f,loud*.65); }
-    else if(voice){ const src=ctx.createBufferSource(); src.buffer=voice; src.playbackRate.setValueAtTime(1,now); src.playbackRate.linearRampToValueAtTime(.5,now+1);
+    if(loud<0) breath(now);
+    else if(loud){ const f=.7+.3*loud; thump(now,62*f,loud); thump(now+.17/f,52*f,loud*.65); }
+    else if(voice){ const src=ctx.createBufferSource(); src.buffer=voice;
       const lift=ctx.createGain(); lift.gain.value=4; src.connect(lift).connect(ctx.destination); src.start(now); } };
   return {
     tick(m){ if(on) for(const [t,loud] of EVENTS) if(last<t&&m>=t&&m-t<.25) play(loud); last=m; },
@@ -715,7 +740,7 @@ function reveal(t,buf){
   let o=1, view=VIEWS[0], u=m-CLOSED-OPEN, i=0, since=0;
   for(;i<SEQ.length;i++){
     const [h,f]=SEQ[i]; view=VIEWS[i]; since=u;
-    if(i===SEQ.length-1){ SHOW*=1-ease((u-h)/SHUT); break; }
+    if(i===SEQ.length-1){ o*=1-ease((u-h)/SHUT); break; }
     if(u<h) break;
     if(u<h+f){ const x=(u-h)/f, k=ease(x); view=VIEWS[i].map((v,j)=>v+(VIEWS[i+1][j]-v)*k); o*=1-.78*Math.pow(Math.sin(Math.PI*x),2); break; }
     u-=h+f;
@@ -724,7 +749,7 @@ function reveal(t,buf){
   const hold=SEQ[i][0], flow=SEQ[i][1], across=i<SEQ.length-1&&since>hold?(since-hold)/flow:0;
   const p=across>=.5?i+1:i;
   const bf=Math.min(65,Math.max(0,Math.floor(since*30)));
-  const vf=i===4?Math.round(Math.min(1,Math.max(0,(since-.2)/5.4))*64)/4:0;
+  const vf=i===4?Math.round(Math.min(1,Math.max(0,(since-.2)/3.2))*64)/4:0;
   EXPR=p===0?[bf+1,8,0,0,0]:p===1?[0,0,0,0,0]:p===2?[0,0,1,8,0]:p===3?[0,0,2,8,0]:[0,0,3,8,vf];
   const still=i===0?ease((since+.4)/.4)*(1-ease((since-2.5)/.5)):0;   // the edge holds still for the blink
   buf.fill(0);
