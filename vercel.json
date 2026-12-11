@@ -293,6 +293,14 @@
                          "destination":  "/amex-partnership/preview/ar/index.html"
                      },
                      {
+                         "source":  "/Presence",
+                         "destination":  "/future-presence/index.html"
+                     },
+                     {
+                         "source":  "/Presence/",
+                         "destination":  "/future-presence/index.html"
+                     },
+                     {
                          "source":  "/((?!future|present-human-ai|human-ai-intelligence-ar|humantic-digital|experience|amex-role-cards|AmEx-Role-Cards|amex-storytelling|AmEx-Storytelling|amex-proposal|amex-partnership|game-on-kits|who-we-are|align|b2b-b2g|B2B-B2G).*)",
                          "destination":  "/index.html"
                      }
