@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>رواية القصص بالبيانات ومهارات العرض · للجامعات السعودية</title>
+<meta name="claude:search" content="Arabic, right-to-left proposal page for a two-day data storytelling and presentation skills programme for high-potential students at Saudi universities. Readers scroll through the programme outcomes, the AI-assisted practice day, a timetable and next steps. Dark teal and navy page with photos and evaluation board images. Also known as a training proposal or course brochure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Arabic, right-to-left edition of the Data Storytelling & Presentation Skills proposal, written for any Saudi university. */
+  :root {
+    --ink: #0a4368;
+    --ink-2: #083a5e;
+    --ink-3: #062f4d;
+    --text: #f1f5f9;
+    --body: #cbd5e1;
+    --dim: #9fb4cc;
+    --line: rgba(255,255,255,.11);
+    --glass: rgba(255,255,255,.035);
+    --emerald: #34d399;
+    --cyan: #67e8f9;
+    --aqua: #22f1cc;
+    --paper: #eef4f6;
+    --display: 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, sans-serif;
+    --sans: 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, sans-serif;
+    --num: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; direction: rtl; background: var(--ink); color: var(--body); font: 400 17px/1.85 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  h1, h2, h3, h4 { margin: 0; color: var(--text); text-wrap: balance; font-family: var(--display); }
+  p { margin: 0; }
+  :focus-visible { outline: 2px solid var(--aqua); outline-offset: 3px; }
+  .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+  .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding-inline: 20px; }
+  .eyebrow { display: flex; align-items: center; gap: 10px; font: 700 14px var(--sans); color: var(--emerald); }
+  .eyebrow::before { content: ""; width: 24px; height: 1px; background: rgba(52,211,153,.55); }
+  .grad { background: linear-gradient(270deg, #6ee7b7, #67e8f9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  section { position: relative; padding-block: 84px; }
+  .sec-head { display: grid; gap: 14px; max-width: 46rem; margin-bottom: 40px; }
+  .sec-head h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); font-weight: 700; line-height: 1.45; }
+  .sec-head p { color: var(--body); max-width: 62ch; }
+
+  /* ---------- top strip ---------- */
+  .strip { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: var(--paper); color: var(--ink); border-bottom: 3px solid var(--aqua); }
+  .strip .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 18px; padding-block: 10px; }
+  .strip b { font: 700 15px var(--sans); }
+  .strip span { font: 700 13px var(--sans); color: #0d7f70; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; isolation: isolate; overflow: hidden; padding-block: 80px 72px; }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: linear-gradient(242deg, rgba(45,212,191,.92) 0%, rgba(20,184,166,.80) 30%, rgba(8,145,178,.72) 58%, var(--ink) 92%); }
+  .hero::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 200px; z-index: -1; background: linear-gradient(to bottom, rgba(10,67,104,0), var(--ink)); }
+  .hero-grid { display: grid; gap: 48px; align-items: center; }
+  @media (min-width: 940px) { .hero-grid { grid-template-columns: 1.05fr .95fr; gap: 64px; } }
+  .kicker.brow { display: inline-flex; align-items: center; gap: 12px; font: 600 13px var(--num); letter-spacing: .2em; text-transform: uppercase; color: #fff; direction: ltr; }
+  .kicker.brow::after { content: ""; width: 28px; height: 2px; background: var(--aqua); }
+  .hero h1 { margin-top: 18px; font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; line-height: 1.3; color: #fff; }
+  .hero h1 em { display: block; font-style: normal; font-weight: 600; color: rgba(255,255,255,.82); }
+  .hero .lead { margin-top: 22px; max-width: 36rem; font-size: 1.12rem; color: rgba(255,255,255,.92); }
+  .hero .lead-strong { margin-top: 22px; margin-bottom: 4px; font-weight: 600; color: #fff; }
+  .hero .lead strong { font-weight: 700; color: #c4fff3; }
+  .ai-badge { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 6px 16px 6px 14px; border-radius: 999px; background: rgba(6,47,77,.6); border: 1px solid var(--aqua); color: #fff; font: 700 14px var(--sans); }
+  .ai-badge .ai-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--aqua); box-shadow: 0 0 0 4px rgba(34,241,204,.3); }
+  .ai-chip { display: flex; align-items: center; gap: 14px; width: 100%; max-width: 36rem; margin-top: 18px; padding: 14px 18px; border-radius: 16px; background: var(--paper); color: var(--ink); text-decoration: none; box-shadow: 0 14px 30px -14px rgba(2,20,33,.8); }
+  .ai-chip:hover { background: #ddecec; }
+  .ai-chip .ai-dot { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--aqua); box-shadow: 0 0 0 5px rgba(34,241,204,.3); }
+  .ai-chip span:last-child { display: grid; gap: 2px; }
+  .ai-chip small { font: 700 13px var(--sans); background: linear-gradient(270deg, #0d9488, #0891b2 50%, #6d28d9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ai-chip b { font: 700 18px var(--sans); color: var(--ink); }
+  .hero-photo { margin: 0; border-radius: 22px; overflow: hidden; border: 1px solid rgba(255,255,255,.25); box-shadow: 0 30px 60px -30px rgba(2,20,33,.8); }
+  .hero-photo img { display: block; width: 100%; height: auto; }
+
+  /* ---------- board showcase ---------- */
+  #board-showcase { padding-block: 48px 40px; background: linear-gradient(180deg, var(--ink-3), var(--ink)); }
+  .showcase { display: grid; gap: 16px; }
+  @media (min-width: 900px) { .showcase { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .showcase figure { margin: 0; border-radius: 18px; overflow: hidden; border: 1px solid rgba(34,241,204,.35); background: var(--ink-3); box-shadow: 0 24px 50px -28px rgba(2,20,33,.9); }
+  .showcase img { display: block; width: 100%; height: auto; border-radius: 14px; }
+  .showcase figcaption { padding: 10px 14px; font: 600 14px var(--sans); color: var(--dim); }
+  .showcase-note { margin-top: 12px; font-size: 14px; color: var(--dim); }
+
+  /* ---------- why ---------- */
+  .film-grid { display: grid; gap: 36px; align-items: center; }
+  @media (min-width: 900px) { .film-grid { grid-template-columns: 1.2fr .8fr; gap: 56px; } }
+  .film { position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: var(--ink-3); aspect-ratio: 16 / 9; max-width: 100%; }
+  .film img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .film-copy h2 { font-size: clamp(1.5rem, 2.8vw, 2.05rem); font-weight: 700; line-height: 1.5; margin-top: 14px; }
+  .film-copy p { margin-top: 16px; }
+
+  /* ---------- outcomes ---------- */
+  .arc { margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: step; }
+  @media (min-width: 760px) { .arc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1080px) { .arc { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .arc li { list-style: none; position: relative; display: grid; align-content: start; gap: 8px; padding: 22px 20px 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--glass); min-width: 0; }
+  .arc li::before { counter-increment: step; content: "0" counter(step); font: 600 12px var(--num); color: var(--emerald); }
+  .arc .stage { font: 700 14px var(--sans); color: var(--cyan); }
+  .arc h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.7; }
+  .arc-rail { display: none; }
+  @media (min-width: 1080px) { .arc-rail { display: block; height: 2px; margin: 0 0 18px; border-radius: 2px; background: linear-gradient(270deg, rgba(203,213,225,.25) 0%, var(--emerald) 55%, var(--cyan) 100%); } }
+
+  /* ---------- AI ---------- */
+  .ai-flow { margin: 0; padding: 0; display: grid; gap: 14px; }
+  @media (min-width: 700px) { .ai-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1040px) { .ai-flow { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .ai-flow li { list-style: none; display: grid; align-content: start; gap: 8px; padding: 22px; border-radius: 18px; border: 1px solid rgba(34,241,204,.35); background: linear-gradient(180deg, rgba(34,241,204,.09), rgba(255,255,255,.02)); min-width: 0; }
+  .ai-flow small { font: 700 14px var(--sans); color: var(--aqua); }
+  .ai-flow h3 { font-size: 1.12rem; font-weight: 700; line-height: 1.6; }
+  .ai-flow p { font-size: 15px; }
+
+  /* ---------- days ---------- */
+  .days { display: grid; gap: 16px; }
+  .bridge { display: grid; gap: 6px; padding: 20px; border-radius: 18px; border: 1px dashed rgba(34,241,204,.5); text-align: center; min-width: 0; }
+  .bridge small { font: 700 14px var(--sans); color: var(--aqua); }
+  .bridge h4 { font-size: 1.1rem; font-weight: 700; }
+  .bridge p { font-size: 15px; }
+  .bridge::before { content: "↓"; font: 700 1.6rem var(--sans); color: var(--aqua); }
+  .day { border: 1px solid var(--line); border-radius: 20px; padding: 26px 26px 28px; background: var(--glass); min-width: 0; }
+  .day-2 { border-color: rgba(34,241,204,.4); background: linear-gradient(180deg, rgba(34,241,204,.10), rgba(255,255,255,.02) 60%); }
+  .day-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .day-n { font: 800 2rem/1.3 var(--display); color: var(--text); }
+  .day-k { font: 700 14px var(--sans); padding: 4px 14px; border-radius: 999px; border: 1px solid var(--cyan); color: var(--cyan); }
+  .day-2 .day-k { background: var(--aqua); border-color: var(--aqua); color: var(--ink-3); }
+  .day h3 { margin-top: 14px; font-size: 1.25rem; font-weight: 700; }
+  .day ul { margin: 0; padding: 0; display: grid; gap: 10px; }
+  .day li { list-style: none; display: grid; grid-template-columns: 10px 1fr; gap: 12px; align-items: baseline; font-size: 16px; }
+  .day li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); transform: translateY(-2px); }
+  .block { margin-top: 18px; }
+  .block-t { display: block; font: 700 15px var(--sans); color: var(--cyan); margin-bottom: 8px; }
+  .block-p { margin: 0 0 8px; font-size: 15px; color: var(--dim); }
+  .li-note { display: block; margin-top: 2px; font-size: 14.5px; color: var(--dim); line-height: 1.7; }
+  @media (min-width: 900px) {
+    .day:not(.day-2) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; align-items: start; }
+    .day:not(.day-2) > .day-top, .day:not(.day-2) > h3 { grid-column: 1 / -1; }
+  }
+  .tt { margin: 16px 0 0; padding: 0; display: grid; gap: 0; }
+  .tt li { list-style: none; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); align-items: start; }
+  .tt li::before { content: none; }
+  .tt li:first-child { border-top: 0; padding-top: 4px; }
+  .tt time { font: 700 14px var(--num); color: var(--aqua); font-variant-numeric: tabular-nums; padding-top: 4px; direction: ltr; text-align: right; }
+  .tt b { display: block; color: var(--text); font-size: 16px; }
+  .tt span { display: block; margin-top: 4px; font-size: 15px; }
+  .tt .brk b { color: var(--dim); font-weight: 600; }
+
+  /* ---------- method ---------- */
+  .method { display: grid; gap: 28px; }
+  @media (min-width: 900px) { .method { grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: start; } }
+  .method-lead h2 { font-size: clamp(1.6rem, 3vw, 2.15rem); font-weight: 700; line-height: 1.45; margin-top: 14px; }
+  .method-lead p { margin-top: 16px; }
+  .schedule { margin-top: 26px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .schedule div { display: flex; justify-content: space-between; gap: 16px; padding: 13px 18px; border-top: 1px solid var(--line); }
+  .schedule div:first-child { border-top: 0; }
+  .schedule small { font: 600 14px var(--sans); color: var(--dim); }
+  .schedule span { color: var(--text); font-weight: 600; text-align: left; }
+  .tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  @media (max-width: 520px) { .tools { grid-template-columns: 1fr; } }
+  .tools div { background: var(--ink-2); padding: 22px 22px 24px; min-width: 0; }
+  .tools .ai-tile { background: linear-gradient(180deg, rgba(34,241,204,.12), var(--ink-2) 70%); }
+  .tools .tag { display: inline-block; margin-bottom: 10px; font: 700 11px var(--num); letter-spacing: .14em; padding: 4px 8px; border-radius: 6px; background: var(--aqua); color: var(--ink-3); }
+  .tools h4 { font-size: 1.05rem; font-weight: 700; }
+  .tools p { margin-top: 8px; font-size: 15px; }
+
+  /* ---------- platform ---------- */
+  .alt { background: var(--ink-2); }
+  .assess { position: relative; border: 1px solid rgba(103,232,249,.35); border-radius: 24px; padding: clamp(24px, 4vw, 44px); background: linear-gradient(180deg, rgba(103,232,249,.08), rgba(255,255,255,.015)); overflow: hidden; }
+  .assess::before { content: ""; position: absolute; inset-inline: 0; top: 0; height: 3px; background: linear-gradient(270deg, var(--emerald), var(--cyan)); }
+  .assess-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .assess-head h2 { margin-top: 10px; font-size: clamp(1.5rem, 3vw, 2.15rem); font-weight: 800; line-height: 1.4; }
+  .pill { font: 700 14px var(--sans); padding: 5px 16px; border-radius: 999px; background: var(--paper); color: var(--ink); }
+  .assess-intro { margin-top: 18px; max-width: 70ch; }
+  .assess h3 { margin: 32px 0 16px; font-size: 1.1rem; font-weight: 700; }
+  .feat { margin: 0; padding: 0; display: grid; gap: 10px; }
+  .feat li { list-style: none; display: grid; grid-template-columns: 12px 1fr; gap: 14px; align-items: baseline; color: var(--text); font-size: 16px; }
+  .feat li::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--aqua); box-shadow: 0 0 0 4px rgba(34,241,204,.2); transform: translateY(-1px); }
+
+  /* ---------- next steps ---------- */
+  .steps { display: grid; gap: 14px; }
+  @media (min-width: 820px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .steps div { border-top: 2px solid var(--emerald); padding: 18px 4px 0; }
+  .steps small { font: 600 14px var(--sans); color: var(--dim); }
+  .steps h4 { margin-top: 6px; font-size: 1.15rem; font-weight: 700; }
+  .steps p { margin-top: 8px; font-size: 15px; }
+  .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-top: 32px; max-width: 46rem; background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.22); border-radius: 16px; overflow: hidden; }
+  .facts div { background: rgba(6,47,77,.55); padding: 14px 16px; min-width: 0; }
+  .facts small { display: block; font: 700 13px var(--sans); color: var(--cyan); }
+  .facts span { display: block; margin-top: 4px; font-weight: 700; color: #fff; }
+  footer { border-top: 1px solid var(--line); padding-block: 26px; font: 500 14px var(--sans); color: var(--dim); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
+</style>
+</head>
+<body>
+
+<div class="strip">
+  <div class="wrap">
+    <b>رواية القصص بالبيانات ومهارات العرض &middot; مدعوم بالذكاء الاصطناعي</b>
+    <span>للطلاب المتميزين في الجامعات السعودية</span>
+  </div>
+</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker brow">Present with Intelligence</p>
+      <h1>رواية القصص بالبيانات<em>ومهارات العرض والتقديم</em></h1>
+      <span class="ai-badge"><span class="ai-dot" aria-hidden="true"></span>مدعوم بالذكاء الاصطناعي</span>
+      <p class="lead">لطلاب الجامعات السعودية من ذوي الإمكانات العالية: الطلاب الذين سيعرضون البيانات والأبحاث والمشاريع أمام الأساتذة ولجان التحكيم وأصحاب العمل في المستقبل. هؤلاء هم الأكثر وقوفًا للعرض والتقديم: في مناقشات الرسائل العلمية والمسابقات والمقابلات والفعاليات المهنية. عملهم قويّ أصلًا، لكن وضوح عرضهم وثقتهم فيه هما ما يحدد إن كان سيُفهم ويُدعم ويبقى في الذاكرة.</p>
+      <p class="lead lead-strong">تستثمر الجامعة في بناء هذه المهارة مبكرًا، قبل أن يدخل خريجوها سوق العمل، ليبقوا <strong>بمستوى تميّز جامعتهم</strong>، و<strong>بطموح رؤية السعودية 2030</strong> التي تدعو إلى إعداد الشباب السعودي لسوق العمل. فيستعدون لمقابلات التوظيف، ويصلون جاهزين للقيادة من اليوم الأول.</p>
+      <a class="ai-chip" href="#assessment"><span class="ai-dot" aria-hidden="true"></span><span><small>تقدّمها Humantic Digital</small><b>منصة Present with Intelligence</b></span></a>
+    </div>
+
+    <figure class="hero-photo"><img src="/saudi-university-ar/media/hero-photo.jpg" alt="مقدّم عرض يتلقى تصفيق لجنة بعد عرض بيانات في قاعة اجتماعات"></figure>
+  </div>
+</header>
+
+<!-- ================= BOARD SHOWCASE ================= -->
+<section id="board-showcase">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">مبادرة للجيل Z بروح رؤية السعودية 2030</div>
+      <h2>كيف يُقيَّم كل عرض، مباشرةً.</h2>
+      <p>يقدّم كل طالب عرضه على لوحة Present with Intelligence: المقدّم في المنتصف، وكل نقطة تقييم مرتبطة بما يراه الجمهور ويسمعه، مع النتيجة المباشرة وتقييم الذكاء الاصطناعي إلى جانبها.</p>
+    </div>
+    <div class="showcase">
+      <figure><img src="/saudi-university-ar/media/board-1.jpg" alt="لوحة تقييم Present with Intelligence وفي منتصفها مقدّمة عرض، مرتبطة بلوحات الحضور والثقة والصوت والإيماءات والحركة والقصة والبيانات"><figcaption>عرض اللوحة، مقدّمة</figcaption></figure>
+      <figure><img src="/saudi-university-ar/media/board-2.jpg" alt="لوحة تقييم Present with Intelligence وفي منتصفها مقدّم عرض، مرتبطة بلوحات التقييم نفسها، مع النتيجة المباشرة وتقييم الذكاء الاصطناعي على اليمين"><figcaption>عرض اللوحة، مقدّم</figcaption></figure>
+    </div>
+    <p class="showcase-note">صور توضيحية للوحة. محتوى اللوحات مموّه.</p>
+  </div>
+</section>
+
+<!-- ================= WHY ================= -->
+<section>
+  <div class="wrap film-grid">
+    <div class="film">
+      <img src="/saudi-university-ar/media/why-photo.jpg" alt="مقدّمة عرض تشرح رسمًا بيانيًا للجنة بثقة في قاعة اجتماعات">
+    </div>
+    <div class="film-copy">
+      <div class="eyebrow">لماذا هذا البرنامج</div>
+      <h2>التقارير ولوحات المؤشرات لا قيمة لها ما لم يُبنَ عليها قرار.</h2>
+      <p>معظم الطلاب يملكون البيانات. لكن ما يحدد نجاح المشروع أو الرسالة أو العرض هو وضوح صياغته، وملاءمته للجمهور، وهدوء تقديمه حين تبدأ الأسئلة.</p>
+      <p>على مدى يومين، يعمل الطلاب على مشاريعهم وعروضهم الخاصة، فيكون ما يتدربون عليه هو ما سيقدمونه لاحقًا في القاعة الدراسية، أو في مناقشة علمية، أو أمام لجنة من القطاع.</p>
+      <p>يتعلم الطلاب استخراج الفكرة الأساسية من البيانات، وبناء القصة حولها، وعرضها بوضوح وثقة. والذكاء الاصطناعي جزء من يوم التطبيق: يُقيَّم كل طالب مباشرةً بالذكاء الاصطناعي على منصة Present with Intelligence، ويحصل على تقرير شخصي بفجوات الأداء.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OUTCOMES ================= -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">مخرجات التعلّم</div>
+      <h2>من الأرقام الخام إلى رسالة <span class="grad">يتحرّك الناس بناءً عليها.</span></h2>
+      <p>تتبع المخرجات الستة مسار العرض، من البيانات إلى القاعة، وتنتهي بالمقدّم نفسه.</p>
+    </div>
+    <div class="arc-rail" aria-hidden="true"></div>
+    <ol class="arc">
+      <li><span class="stage">البيانات</span><h3>تحويل البيانات إلى قصص مؤثرة ورؤى قابلة للتنفيذ.</h3></li>
+      <li><span class="stage">الوضوح</span><h3>تحويل التقارير ولوحات المؤشرات إلى فكرة واحدة واضحة لا تفوت الجمهور. الوضوح هو الأساس.</h3></li>
+      <li><span class="stage">البناء</span><h3>بناء العروض بما يؤثر في الممتحنين ولجان التحكيم وصنّاع القرار.</h3></li>
+      <li><span class="stage">الإلقاء</span><h3>شدّ الانتباه من الكلمة الأولى حتى الأخيرة في عصر كثير المشتتات: معرفة متى يضعف الانتباه وكيف تُستعاد الطاقة، والتخطيط للحظات التجديد التي تُبقي القاعة معك.</h3></li>
+      <li><span class="stage">ديناميكيات الجمهور</span><h3>تكييف الرسالة بفاعلية: الفكرة نفسها لجماهير مختلفة، سواء كان أستاذًا أو مستثمرًا أو لجنة توظيف.</h3></li>
+      <li><span class="stage">الثقة بالنفس</span><h3>تولَّ زمام حديثك الداخلي: افهم الناقد الداخلي الذي يقول إن الأمور لن تسير جيدًا أو إنك لا تنتمي إلى المنصة، وقدّم أفكارك بثقة وحضور.</h3></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= AI ================= -->
+<section id="ai">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">مدعوم بالذكاء الاصطناعي</div>
+      <h2>أين يدخل الذكاء الاصطناعي في البرنامج.</h2>
+      <p>الذكاء الاصطناعي جزء من طريقة تدرّب كل طالب وتقييمه، وليس وحدة منفصلة.</p>
+    </div>
+    <ol class="ai-flow">
+      <li><small>تدرّب</small><h3>بروفة مع الذكاء الاصطناعي</h3><p>يتدرّب الطلاب على عرضهم مع الذكاء الاصطناعي قبل تقديم مشروعهم النهائي، تليها دقيقتان مع المدرّب.</p></li>
+      <li><small>تعمّق</small><h3>أسئلة تذهب أعمق</h3><p>في منتصف العرض، يطرح الذكاء الاصطناعي الأسئلة التي قد تطرحها لجنة فضولية، فيتعلم الطلاب التفكير بسرعة والتوسع في إجاباتهم.</p></li>
+      <li><small>قيّم</small><h3>منصة Present with Intelligence</h3><p>تُقرأ درجة الاتزان، وثقة الصوت، والتوتر أثناء العرض المباشر.</p></li>
+      <li><small>تقرير</small><h3>تقرير فجوات الأداء</h3><p>يحصل كل طالب على تقرير شخصي يوضح أين يتحسّن بعد ذلك.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= TWO DAYS ================= -->
+<section id="days" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">هيكل البرنامج</div>
+      <h2>يومان: <span class="grad">تعلّم، ثم طبّق.</span></h2>
+      <p>اليوم الأول للتعلّم. وبين اليومين، يُعدّ كل طالب عرضًا واحدًا مدته 8 دقائق في المنزل. أما اليوم الثاني فللتطبيق: أول 5 دقائق من العرض في بروفة مع الذكاء الاصطناعي، ثم العرض كاملًا أمام لجنة التحكيم النهائية. ويشرح دليل منفصل للمقدّم كل موقف ضاغط وكيفية التعامل معه.</p>
+    </div>
+    <div class="days">
+      <article class="day">
+        <div class="day-top"><span class="day-n">اليوم الأول</span><span class="day-k">محاضرة</span></div>
+        <h3>الأطر وعلم النفس</h3>
+        <div class="block"><span class="block-t">رواية القصص</span><ul>
+          <li><span>اجعل رقمًا واحدًا إنسانيًا: قصة خلف الإحصائية<small class="li-note">تصبح البيانات لا تُنسى حين تُربط بالإنسان.</small></span></li>
+          <li><span>ابدأ بالسبب: قدّم الهدف قبل البيانات<small class="li-note">قبل عرض أي رقم، أخبر الجمهور لماذا يهمّهم الموضوع. لا ينتبه الناس للبيانات إلا حين يعرفون الغاية منها.</small></span></li>
+          <li><span>ابدأ بالنتيجة، ثم الدليل<small class="li-note">قدّم استنتاجك أولًا، ثم البرهان. الممتحنون ولجان التحكيم وأصحاب العمل يريدون الفكرة مباشرة.</small></span></li>
+          <li><span>امتلك القاعة: مهارات الإلقاء التي يعتمد عليها أفضل المتحدثين<small class="li-note">طريقة إلقائك تحدد إن كان الناس سيستمعون.</small></span></li>
+          <li><span>طرق الإقناع الثلاث: المصداقية والعاطفة والمنطق<small class="li-note">يقتنع الناس بمن أنت، وبما تجعلهم يشعرون به، وبمدى تماسك منطقك.</small></span></li>
+          <li><span>الأقل أكثر: التصميم بما يناسب مدى الانتباه<small class="li-note">كلما قلّ ما تضعه على الشريحة، زاد ما يتذكره الجمهور.</small></span></li>
+        </ul></div>
+        <div class="block"><span class="block-t">علم المقدّم</span><p class="block-p">قائم على ثلاثة علوم إنسانية.</p><ul>
+          <li>حدود الثقة بالنفس: من أين تأتي وكيف تُخفَّف</li>
+          <li>عوائق التأثير: لماذا قد لا تصل رسالة قوية</li>
+          <li>الهدوء تحت الضغط: ما يحدث في الجسم عند التوتر، وكيف تستعيد توازنك حين تُستثار</li>
+          <li>قوة الحديث الداخلي</li>
+          <li>من التفكير الزائد إلى الجاهزية: حين تُبطئ المعايير العالية والشك الذاتي التحضير، وكيف تتحول إلى إلقاء واثق</li>
+          <li>اعرف ما يعرقلك: الأسباب الجذرية للعادات التي تعيق المقدّمين الأقوياء</li>
+        </ul></div>
+        <div class="block"><span class="block-t">القاعة</span><ul>
+          <li>ما قد تفعله القاعة بعرضك: المواقف الأكثر شيوعًا وديناميكيات الجمهور</li>
+          <li>الترحيب بالأسئلة والتعامل مع المقاطعات: تحويل التحدي إلى فرصة للتعمّق</li>
+          <li>تمثيل أدوار: الجمهور مقابل المقدّم</li>
+        </ul></div>
+      </article>
+      <div class="bridge"><small>في المنزل</small><h4>إعداد عرض مدته 8 دقائق</h4><p>يُعدّ كل طالب عرضًا واحدًا مدته 8 دقائق عن بياناته أو مشروعه أو بحثه، ويتدرّب عليه استعدادًا لليوم الثاني.</p></div>
+      <article class="day day-2">
+        <div class="day-top"><span class="day-n">اليوم الثاني</span><span class="day-k">تطبيق</span></div>
+        <h3>كيف يسير اليوم</h3>
+        <p class="block-p" style="margin-top:6px">خمس ساعات من العروض والمراجعة، مُوقّتة لدفعة كاملة من 15 طالبًا، ليُكمل كل طالب العرضين والتقييمين في اليوم نفسه.</p>
+        <ol class="tt">
+          <li><time>10:00</time><div><b>الإحماء وترتيب العروض</b><span>10 دقائق</span></div></li>
+          <li><time>10:10</time><div><b>الجولة الأولى: بروفة مع الذكاء الاصطناعي</b><span>15 طالبًا، 7 دقائق لكل منهم: أول 5 دقائق من العرض في بروفة مع الذكاء الاصطناعي، مع أسئلة تذهب أعمق، وملاحظات من القاعة، ثم مراجعة خبير لمدة دقيقتين من المدرّب.</span></div></li>
+          <li class="brk"><time>11:55</time><div><b>استراحة الصلاة والغداء</b></div></li>
+          <li><time>12:40</time><div><b>الجولة الثانية: لجنة التحكيم النهائية</b><span>15 طالبًا، 12 دقيقة لكل منهم: عرض مدته 8 دقائق يختتم البرنامج بعد تحسينه وفق ملاحظات الجولة الأولى، مع نحو دقيقتين من الأسئلة المفاجئة من الذكاء الاصطناعي في منتصف العرض، ثم مراجعة خبير لمدة دقيقتين.</span></div></li>
+          <li><time>15:40</time><div><b>المراجعة الجماعية والختام</b><span>20 دقيقة: الأنماط المشتركة والخطوات التالية. ويحصل كل طالب بنهاية اليوم على تقرير شخصي بفجوات الأداء، يُقرأ في ضوء ستة أسباب جذرية لضعف الثقة.</span></div></li>
+        </ol>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= METHOD ================= -->
+<section>
+  <div class="wrap method">
+    <div class="method-lead">
+      <div class="eyebrow">منهجية التقديم</div>
+      <h2>يوم للتعلّم، ويوم للتطبيق.</h2>
+      <p>يومان من التدريب الحضوري: الأول للتعليم، والثاني مخصص للتطبيق. والجلسات مبنية على الممارسة: يتدرّب الطلاب مع الذكاء الاصطناعي، ويعرضون مباشرة، ويتلقون الملاحظات، ثم يعرضون مجددًا. تقرأ منصة Present with Intelligence العروض المباشرة، فتأتي نقاط التطوير من الذكاء الاصطناعي ومن مراجعة المدرّب الخبير، بينما تقدّم القاعة ملاحظات إيجابية.</p>
+      <div class="schedule">
+        <div><small>المدة</small><span>يومان</span></div>
+        <div><small>الساعات</small><span>من 10:00 إلى 16:00 يوميًا</span></div>
+        <div><small>البيئة</small><span>قاعة تدريب</span></div>
+      </div>
+    </div>
+    <div class="tools">
+      <div class="ai-tile"><span class="tag">AI</span><h4>التدرّب على العرض مع الذكاء الاصطناعي</h4><p>يتدرّب الطلاب مع الذكاء الاصطناعي قبل العرض في القاعة. وفي منتصف العرض، يطرح الذكاء الاصطناعي الأسئلة التي قد تطرحها لجنة فضولية، ويقيّم كيف يتوسع كل طالب في إجاباته. الملاحظات فورية، فتكون كل محاولة أدق من سابقتها.</p></div>
+      <div><h4>أطر رواية القصص</h4><p>هياكل عملية لافتتاح العرض وبنائه وختامه حتى تصل الرسالة الأساسية.</p></div>
+      <div><h4>دراسات حالة حقيقية</h4><p>مشاريع وأبحاث وبيانات من بيئات أكاديمية ومهنية حقيقية، تُناقش ضمن مجموعات.</p></div>
+      <div><h4>تمارين تطبيقية</h4><p>مهام قصيرة وعملية تحوّل كل إطار إلى عادة قبل نهاية البرنامج.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLATFORM ================= -->
+<section class="alt" id="assessment">
+  <div class="wrap">
+    <div class="assess">
+      <div class="assess-head">
+        <div>
+          <div class="eyebrow">جزء من البرنامج</div>
+          <h2>منصة Present with Intelligence</h2>
+        </div>
+        <span class="pill">مشمولة</span>
+      </div>
+      <p class="assess-intro">الذكاء الاصطناعي والخبراء: ذكاء بشري وآلي يعملان معًا لإرشادك. تقرأ المنصة الحضور والثقة من خلال تواصل المقدّم مع جمهوره وثباته تحت الضغط، وتتجاوز لغة الجسد إلى طريقة استجابته للجمهور وللضغط أثناء العرض. يطرح الذكاء الاصطناعي أسئلة في منتصف العرض، وتقرأ المنصة مدى صمود الاتزان وأين يحدّ التوتر من الأداء. ويحصل كل طالب على تقرير شخصي بفجوات الأداء.</p>
+      <h3>ما الذي تقيّمه المنصة</h3>
+      <ul class="feat">
+        <li>أسئلة الذكاء الاصطناعي في منتصف العرض، لتقييم كيف يفكر المقدّمون بسرعة ويعمّقون إجاباتهم في الوقت الفعلي</li>
+        <li>تقييم مباشر أثناء العروض الحية، بما في ذلك الأسئلة المفاجئة من الذكاء الاصطناعي</li>
+        <li>الاتزان تحت الضغط، يُقرأ مباشرة حين يُواجَه المقدّم بتحدٍّ</li>
+        <li>ثقة الصوت: النبرة والسرعة والثبات تحت الضغط</li>
+        <li>أين يعيق التوتر الأداء، وبأي قدر</li>
+        <li>تقرير شخصي بفجوات الأداء</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NEXT STEPS ================= -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">الخطوات التالية</div>
+      <h2>ثلاثة قرارات لجدولة الدفعة الأولى.</h2>
+    </div>
+    <div class="steps">
+      <div><small>الدفعات</small><h4>الطلاب وحجم المجموعة</h4><p>تأكيد الطلاب المتميزين المختارين لكل دفعة، والكليات التي ينتمون إليها، واعتماد دفعات تصل إلى 15 طالبًا.</p></div>
+      <div><small>التقويم</small><h4>المواعيد</h4><p>الاتفاق على اليومين لكل دفعة خلال الفصل الدراسي.</p></div>
+      <div><small>اللغة</small><h4>العربية أو الإنجليزية</h4><p>اختيار لغة التقديم لكل دفعة. المحتوى وتقرير فجوات الأداء متطابقان في اللغتين.</p></div>
+    </div>
+    <div class="facts">
+      <div><small>الصيغة</small><span>يومان: محاضرة + تطبيق</span></div>
+      <div><small>الساعات اليومية</small><span>من 10:00 إلى 16:00</span></div>
+      <div><small>الفئة المستهدفة</small><span>حتى 15 طالبًا متميزًا تختارهم الجامعة</span></div>
+      <div><small>التقييم</small><span>ذكاء اصطناعي وخبير، مباشرة</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>رواية القصص بالبيانات ومهارات العرض &middot; مدعوم بالذكاء الاصطناعي</span>
+    <span>أُعدّ للجامعات السعودية</span>
+  </div>
+</footer>
+</body>
+</html>
