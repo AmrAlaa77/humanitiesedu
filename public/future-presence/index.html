@@ -377,6 +377,14 @@
   }
   @media (max-width:640px){ .nx-gains{grid-template-columns:1fr} }
   @media (prefers-reduced-motion:reduce){ .nx *{transition:none!important;animation:none!important} .nx-join path{stroke-dasharray:none} }
+
+  /* the floating robot, left, just under the "gap" title */
+  .gap .two.has-bot{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto;align-content:center;column-gap:clamp(20px,4vw,60px);row-gap:22px}
+  .gap .two.has-bot .bridge{display:none}
+  .gap .two.has-bot>canvas.bot{grid-column:1;grid-row:1/3;display:block;width:100%;max-width:640px;height:auto;aspect-ratio:800/719;justify-self:start}
+  .gap .two.has-bot>p{grid-column:2}
+  .gap .two.has-bot>p:first-of-type{grid-row:1;align-self:end} .gap .two.has-bot>p:last-of-type{grid-row:2;align-self:start}
+  @media (max-width:900px){ .gap .two.has-bot{grid-template-columns:1fr;grid-template-rows:none} .gap .two.has-bot>*{grid-column:1!important;grid-row:auto!important} .gap .two.has-bot>canvas.bot{justify-self:center} }
 </style>
 
 </head>
@@ -479,7 +487,7 @@
       <ol class="nx-steps">
         <li class="on nx-r"><button type="button" aria-current="step"><span class="n">01</span><span class="t">Smart Screen.</span><span class="s">Measurement before anyone interprets it.</span><span class="m"><span><span>Ninety minutes. You are recorded in real leadership moments: a board briefing, a tough question, a quiet room. Voice, pace, words and facial expression are scored across twelve presence markers, then compared with leaders at your level in the Gulf and the UK.</span></span></span></button></li>
         <li class="nx-r" style="--d:.1s"><button type="button"><span class="n">02</span><span class="t">Human + AI reading.</span><span class="s">Specialists read it back exactly as it is.</span><span class="m"><span><span>Two hours with a behavioural specialist, a person rather than a program. Together you see where your presence slips, what that means in a particular room, and the three changes likely to lift your score soonest. You leave with a written plan.</span></span></span></button></li>
-        <li class="nx-r" style="--d:.2s"><button type="button"><span class="n">03</span><span class="t">Root. Not Symptom.</span><span class="s">Where it really started.</span><span class="m"><span><span>Not here to fix how you sound or how you look.<br><br>We read why you shrink, or puff up — the connected lost or built — the pattern underneath it all. One-to-one. Root, not symptom.</span></span></span></button></li>
+        <li class="nx-r" style="--d:.2s"><button type="button"><span class="n">03</span><span class="t">Root. Not Symptom.</span><span class="s">Where it really started.</span><span class="m"><span><span>Not here to fix how you sound or how you look.<br><br>We read why you shrink, or puff up — the connection lost or built — the pattern underneath it all. One-to-one. Root, not symptom.</span></span></span></button></li>
         <li class="nx-r" style="--d:.3s"><button type="button"><span class="n">04</span><span class="t">Practice that holds.</span><span class="s">Three days in Riyadh, in a small senior group.</span><span class="m"><span><span>You speak, you are filmed, and you repeat the same moment until the new habit stays with you under pressure. Senior participants only, with no observers.</span></span></span></button></li>
         <li class="nx-r" style="--d:.4s"><button type="button"><span class="n">05</span><span class="t">You. Kept Close.</span><span class="s">A year of Majlis that never lets go.</span><span class="m"><span><span>Twelve months of private, one-to-one work with your specialist, with a fresh reading every three months against your own starting point. The measure stays the same; you move.<br><br>When you complete the programme, you are certified against the Executive Presence standard and join the Humantic Club, a private network across Riyadh and London, keeping access to your profile and your specialist.</span></span></span></button></li>
       </ol>
@@ -1183,6 +1191,87 @@ function reveal(t,buf){
       c.style.setProperty('--ry',(x-.5)*7+'deg'); c.style.setProperty('--rx',(.5-y)*7+'deg');});
     c.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg');});
   });
+})();
+</script>
+<script id="nx-bot">
+(()=>{
+  const two=document.querySelector('.gap .two'); if(!two) return;
+  const SRC='https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/d0f628cf-26bf-473d-81b9-50e422c51521_3840w.png';
+  const W=900, H=719, k=1.125;                       // outlines below were traced on an 800px picture
+  const JACKET=[[85,175],[300,175],[300,222],[478,178],[490,218],[392,274],[300,270],[283,264],[332,330],[372,303],[348,335],[300,370],[262,420],[328,492],[310,502],[255,456],[226,440],[215,462],[130,447],[133,418],[176,398],[186,360],[150,344],[128,300],[118,400],[114,515],[76,515],[72,380],[82,290]];
+  const KEEP=[ [[142,24],[266,24],[266,150],[232,156],[222,188],[196,196],[150,190],[150,160],[142,100]],   // head and neck
+               [[452,182],[480,204],[550,150],[550,110],[505,112]],                                          // raised hand
+               [[78,515],[116,508],[142,628],[92,634]] ];                                                    // resting hand
+  const mask=polys=>{ const c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d'); g.filter='blur(2px)'; g.fillStyle='#fff';
+    polys.forEach(p=>{ g.beginPath(); p.forEach(([x,y],i)=>i?g.lineTo(x*k,y*k):g.moveTo(x*k,y*k)); g.closePath(); g.fill(); }); return g.getImageData(0,0,W,H).data; };
+  const ramp=stops=>{ const lut=new Uint8ClampedArray(256*3); for(let i=0;i<256;i++){ const v=i/255; let j=1; while(j<stops.length-1&&v>stops[j][0]) j++;
+      const a=stops[j-1], b=stops[j], f=Math.max(0,Math.min(1,(v-a[0])/(b[0]-a[0]))); for(let c=0;c<3;c++) lut[i*3+c]=a[c+1]+(b[c+1]-a[c+1])*f; } return lut; };
+  // fully black, with silver where the light hits
+  const BLACK=ramp([[0,2,2,3],[.36,9,9,11],[.6,23,23,28],[.76,34,34,41],[.88,74,76,88],[1,176,180,194]]);
+
+  function dress(img){
+    const c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d',{willReadFrequently:true}); g.drawImage(img,0,0,W,H);
+    const im=g.getImageData(0,0,W,H), d=im.data;
+    // keep only the largest connected shape: the laptop floats apart from the robot
+    const lab=new Int32Array(W*H), stack=new Int32Array(W*H), size=[0];
+    for(let s=0;s<W*H;s++){ if(lab[s]||d[s*4+3]<12) continue; const id=size.length; let n=0, top=0; stack[top++]=s; lab[s]=id;
+      while(top){ const q=stack[--top]; n++; const x=q%W; for(const r of [x>0?q-1:-1, x<W-1?q+1:-1, q-W, q+W]) if(r>=0&&r<W*H&&!lab[r]&&d[r*4+3]>=12){ lab[r]=id; stack[top++]=r; } }
+      size.push(n); }
+    const main=size.indexOf(Math.max(...size)), face=mask([KEEP[0]]);
+    const sh=g.createImageData(W,H), z=sh.data;     // the highlights on their own, for the passing glint
+    for(let i=0;i<W*H;i++){ const o=i*4; if(!d[o+3]) continue;
+      if(lab[i]!==main&&(lab[i]||(i%W>430*k&&i/W<260*k))){ d[o+3]=0; continue; }
+      const r=d[o], gr=d[o+1], b=d[o+2], hi=Math.max(r,gr,b), lo=Math.min(r,gr,b), sat=hi?(hi-lo)/hi:0, L=Math.min(255,(r*.3+gr*.59+b*.11))|0;
+      const V=Math.max(0,Math.min(255,((L-142)*1.18+128)))|0;
+      const hint=(face[o+3]/255)*Math.max(0,Math.min(1,(sat-.25)*2.2));      // only the lit lines of the face and neck turn orange
+      const warm=[hi,hi*.46,hi*.1];
+      // wet-look gloss on the suit: deeper blacks, hard white highlights
+      const wet=1-face[o+3]/255, spec=Math.pow(Math.max(0,Math.min(1,(L-146)/92)),1.7)*wet;
+      for(let n=0;n<3;n++) d[o+n]=Math.min(255,BLACK[V*3+n]*(1-hint*.52)*(1-.18*wet)+warm[n]*hint*.52+spec*(n===2?225:212));
+      z[o]=z[o+1]=z[o+2]=255; z[o+3]=Math.pow(Math.max(0,Math.min(1,(L-112)/118)),1.5)*255*wet*(d[o+3]/255); }
+    g.putImageData(im,0,0);
+    const layer=()=>{ const x=document.createElement('canvas'); x.width=W; x.height=H; return x; };
+    c.shine=layer(); c.shine.getContext('2d').putImageData(sh,0,0); c.glint=layer(); return c;
+  }
+
+  // the robot, with a band of light sliding across the glossy suit
+  function paint(g,bot,time,x,y){ g.drawImage(bot,x,y);
+    const t=bot.glint.getContext('2d'), p=((time*.24)%1)*(W+520)-260;
+    t.globalCompositeOperation='copy'; t.drawImage(bot.shine,0,0);
+    const band=t.createLinearGradient(p-150,0,p+150,90); band.addColorStop(0,'rgba(255,255,255,0)'); band.addColorStop(.5,'rgba(255,255,255,1)'); band.addColorStop(1,'rgba(255,255,255,0)');
+    t.globalCompositeOperation='destination-in'; t.fillStyle=band; t.fillRect(0,0,W,H);
+    g.save(); g.shadowColor='transparent'; g.globalCompositeOperation='lighter'; g.globalAlpha=.8; g.drawImage(bot.glint,x,y); g.restore(); }
+
+  // three orbits of orange dust that turn and slowly tip over, half behind the robot and half in front
+  const dust=[]; for(let i=0;i<1500;i++){ const n=Math.sin(i*127.1)*43758.5453, r=n-Math.floor(n), m=Math.sin(i*311.7)*24634.6345, q=m-Math.floor(m);
+    dust.push({o:i%3, a:q*Math.PI*2, j:(r-.5)*(q>.9?40:14), s:.6+r*r*2.4, v:.4+q*.6, big:r>.985}); }
+  const ORBIT=[ {rx:372,ry:128,t:-.42,w:.34}, {rx:152,ry:338,t:-.38,w:-.27}, {rx:330,ry:215,t:.62,w:.21} ];
+  function ring(g,time,front){ g.save(); g.globalCompositeOperation='lighter';
+    for(const p of dust){ const o=ORBIT[p.o], an=p.a+time*o.w; if((Math.sin(an)>0)!==front) continue;
+      const tip=o.t+Math.sin(time*.23+p.o*2.1)*.14, ry=o.ry*(1+Math.sin(time*.37+p.o*1.7)*.13);
+      const x=Math.cos(an)*(o.rx+p.j), y=Math.sin(an)*(ry+p.j), px=420+x*Math.cos(tip)-y*Math.sin(tip), py=365+x*Math.sin(tip)+y*Math.cos(tip);
+      const a=p.v*(front?1:.55)*(.75+.25*Math.sin(time*2.4+p.a*9)), rad=p.big?p.s*1.9:p.s;
+      g.fillStyle=p.big?'#fff1e4':p.s>1.8?'#ffc89c':'#f07a32';
+      if(p.big){ g.fillStyle='#f07a32'; g.globalAlpha=a*.16; g.beginPath(); g.arc(px,py,rad*2.4,0,7); g.fill(); g.fillStyle='#fff1e4'; }
+      g.globalAlpha=a; g.beginPath(); g.arc(px,py,rad,0,7); g.fill(); }
+    g.restore(); }
+
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let started=false, seen=false, raf=0;
+  const start=()=>{ started=true; const img=new Image(); img.crossOrigin='anonymous';
+    img.onload=()=>{ const bot=dress(img), cv=document.createElement('canvas'); cv.className='bot'; cv.width=800; cv.height=H; cv.setAttribute('role','img');
+      cv.setAttribute('aria-label','A black robot floating');
+      two.insertBefore(cv,two.firstChild); two.classList.add('has-bot');
+      const g=cv.getContext('2d');
+      const draw=ms=>{ const time=calm?2:ms/1000; g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,800,H); g.translate(-60,0);
+        ring(g,time,false);
+        g.save(); g.translate(370,380); g.rotate(Math.sin(time*.5)*.02); g.shadowColor='rgba(240,122,50,.5)'; g.shadowBlur=22; paint(g,bot,time,-370,-380+Math.sin(time*.9)*11); g.restore();
+        ring(g,time,true); };
+      const loop=ms=>{ raf=0; draw(ms); if(seen&&!calm) raf=requestAnimationFrame(loop); };
+      new IntersectionObserver(es=>{ seen=es[0].isIntersecting; if(seen&&!raf) raf=requestAnimationFrame(loop); },{rootMargin:'100px'}).observe(cv);
+      draw(2000); };
+    img.src=SRC; };
+  new IntersectionObserver((es,io)=>{ if(es[0].isIntersecting&&!started){ io.disconnect(); start(); } },{rootMargin:'900px'}).observe(two);
 })();
 </script>
 </body>
