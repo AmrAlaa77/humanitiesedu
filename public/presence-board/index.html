@@ -6,10 +6,12 @@
  *{box-sizing:border-box;margin:0;padding:0}
  body{background:var(--bg);color:var(--text);font:300 14px/1.45 Outfit,system-ui,'Segoe UI',sans-serif;padding:28px}
  .board{max-width:1220px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;align-items:start}
- .top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
- .kicker{color:#fff;font-size:12px;letter-spacing:.34em;text-transform:uppercase;font-weight:500}
- h1{font-weight:200;font-size:clamp(28px,4.2vw,52px);line-height:1.1;margin-top:8px;letter-spacing:-.01em}
- h1 strong{font-weight:500;color:var(--orange)}
+ .top{grid-column:1/-1;display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+ .row{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%}
+ .kicker{color:#fff;font-size:12px;letter-spacing:.34em;text-transform:uppercase;font-weight:500;text-align:right}
+ .pill{max-width:100%;padding:2px;border-radius:999px;background:linear-gradient(90deg,#4a1c00,#ff7a1a 25%,#ffc08a 35%,#ff7a1a 45%,#4a1c00) 0 0/200% 100%;animation:flow 4.5s linear infinite}
+ @keyframes flow{to{background-position:200% 0}}
+ h1{font-weight:300;font-size:clamp(20px,3vw,36px);line-height:1.25;color:#fff;background:#0c0c0c;border-radius:999px;padding:12px 32px 14px}
  .brand{display:flex;align-items:center;gap:10px}
  .mark{width:62px;height:36px}
  .brand div{font-size:20px;font-weight:500;color:var(--orange);line-height:1}
@@ -24,18 +26,21 @@
  .screen::after{content:"";position:absolute;inset:8px;border-radius:15px;z-index:5;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,.07),transparent 28% 74%,rgba(255,255,255,.03))}
  .word{position:absolute;left:0;right:0;top:50%;z-index:2;text-align:center;font-weight:700;font-size:min(13vw,142px);line-height:1;letter-spacing:.02em;
    background:linear-gradient(180deg,#fff,#cfc7bf 55%,#8a827b);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
- #bot{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
- #bot.behind{z-index:1}
  .tag{position:absolute;left:24px;top:20px;z-index:4;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
  .tag b{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--orange);margin-right:9px;animation:beat 1.4s ease-in-out infinite}
  @keyframes beat{50%{opacity:.25;transform:scale(.7)}}
+
+ .cue{position:absolute;inset:8px;border-radius:15px;z-index:4;display:none;align-items:center;justify-content:center;background:rgba(8,8,8,.5);font-size:clamp(76px,13vw,170px);font-weight:200;color:var(--orange);line-height:1}
+ .cue.on{display:flex} .cue span{animation:pop .75s cubic-bezier(.2,.7,.3,1) both}
+ @keyframes pop{from{transform:scale(1.5);opacity:0}35%{opacity:1}to{transform:scale(1);opacity:1}}
 
  /* the sub-panel under the screen: record and read */
  .sub{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
  .stats{display:flex;gap:20px}
  .stats p{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)} .stats strong{display:block;font-size:22px;font-weight:300;color:var(--text);font-variant-numeric:tabular-nums;letter-spacing:0}
  #wave{width:100%;height:46px;display:block}
- .play{grid-column:1/-1;width:100%;height:36px} .note{grid-column:1/-1;font-size:11px;color:var(--dim)}
+ #live{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:cover;border-radius:15px;z-index:3;display:none;transform:scaleX(-1);background:#000} #live.on{display:block}
+ .play{grid-column:1/-1;width:100%;max-height:320px;border-radius:10px;background:#000} .play[hidden]{display:none} .note{grid-column:1/-1;font-size:11px;color:var(--dim)}
 
  /* glass buttons with an orange wave passing through */
  .glass{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:11px 22px;width:100%;cursor:pointer;
@@ -70,35 +75,24 @@
  .low .box ul{padding:0} .low li{border-top:1px solid var(--line)} .low li span{flex:1}
  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 
- /* the opening count */
- #intro{position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .5s}
- #intro.gone{opacity:0;pointer-events:none}
- #intro span{position:absolute;width:210px;height:210px;border-radius:50%;border:2px solid var(--orange);animation:ring 1.2s cubic-bezier(.2,.6,.3,1) infinite}
- #intro span+span{animation-delay:.6s}
- @keyframes ring{from{transform:scale(.62);opacity:.9}to{transform:scale(1.55);opacity:0}}
- #intro strong{font-size:96px;font-weight:200;line-height:1;color:var(--orange);font-variant-numeric:tabular-nums;animation:thump .6s ease-in-out infinite}
- @keyframes thump{30%{transform:scale(1.05)}}
-
- @media(max-width:900px){ body{padding:14px} .board{grid-template-columns:minmax(0,1fr)} .three,.two,.sub{grid-template-columns:minmax(0,1fr)} .low{grid-column:auto} .stats{justify-content:space-between} .screen{height:380px} }
- @media(prefers-reduced-motion:reduce){ #intro{display:none} .glass::before,.tag b{animation:none} }
+ @media(max-width:900px){ body{padding:14px} .board{grid-template-columns:minmax(0,1fr)} .three,.two,.sub{grid-template-columns:minmax(0,1fr)} .low{grid-column:auto} .stats{justify-content:space-between} .screen{height:380px} .pill,h1{border-radius:26px} h1{padding:12px 20px} }
+ @media(prefers-reduced-motion:reduce){ .glass::before,.tag b,.pill{animation:none} }
 </style>
-<script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }</script>
 </head><body>
-<div id="intro" aria-hidden="true"><span></span><span></span><strong>0</strong></div>
 <main class="board">
  <div class="top">
-  <div><p class="kicker">Presence Board</p><h1>The AI board that gets <strong>your inner world.</strong></h1></div>
-  <div class="brand"><svg class="mark" fill="#ff7a1a" viewBox="36 70 1100 624" aria-hidden="true"><path d="M40 472 L42 474 L45 475 L47 476 L50 477 L53 478 L55 479 L59 479 L62 480 L65 481 L69 482 L72 483 L76 484 L80 485 L84 486 L88 487 L92 488 L97 489 L101 490 L106 491 L110 492 L115 493 L120 494 L125 495 L130 496 L135 497 L140 498 L145 499 L150 500 L156 500 L161 501 L166 502 L171 502 L177 503 L182 503 L188 504 L193 504 L199 504 L204 505 L210 505 L215 505 L221 505 L226 504 L232 504 L237 503 L243 503 L248 502 L254 501 L259 500 L264 499 L270 498 L275 496 L280 494 L286 492 L291 490 L296 488 L301 485 L306 482 L311 479 L315 476 L320 472 L325 468 L330 463 L334 458 L338 452 L342 447 L346 441 L349 435 L353 429 L356 422 L359 415 L362 409 L365 402 L368 394 L371 387 L373 380 L376 372 L379 364 L381 356 L384 348 L386 340 L388 332 L391 324 L393 316 L395 308 L398 300 L400 292 L402 284 L404 276 L406 268 L408 260 L410 252 L412 244 L414 237 L416 230 L418 222 L420 215 L422 209 L424 202 L426 196 L428 190 L430 184 L431 179 L433 174 L435 169 L437 165 L438 162 L440 158 L441 156 L442 154 L443 153 L443 152 L443 153 L442 154 L439 156 L435 158 L430 160 L423 161 L416 161 L411 159 L407 157 L404 155 L403 154 L403 154 L403 155 L405 158 L407 162 L409 166 L411 171 L413 177 L415 184 L418 191 L420 199 L423 207 L426 215 L428 225 L431 234 L434 244 L436 254 L439 265 L442 276 L445 287 L448 298 L451 310 L454 321 L457 333 L460 345 L463 358 L466 370 L469 382 L472 394 L475 407 L478 419 L481 431 L484 444 L487 456 L490 468 L493 480 L497 491 L500 503 L503 514 L506 526 L509 536 L513 547 L516 558 L519 568 L522 578 L526 587 L529 596 L533 605 L536 613 L539 622 L543 629 L547 637 L551 644 L555 651 L560 658 L565 665 L572 671 L580 678 L590 684 L603 688 L616 689 L628 688 L640 684 L649 679 L657 674 L663 668 L669 662 L674 656 L678 650 L682 644 L685 637 L689 631 L692 624 L696 617 L699 609 L702 602 L705 594 L708 586 L711 578 L713 570 L716 561 L719 553 L722 544 L724 535 L727 526 L730 517 L732 508 L735 498 L738 489 L740 480 L743 470 L745 461 L748 452 L750 443 L753 433 L755 424 L758 415 L760 407 L762 398 L765 390 L767 381 L769 373 L771 365 L774 358 L776 351 L778 344 L780 337 L782 331 L784 325 L786 320 L788 315 L790 311 L792 307 L793 304 L794 302 L795 301 L795 300 L795 301 L793 302 L791 303 L789 304 L786 304 L783 305 L778 305 L774 305 L771 303 L768 302 L765 300 L764 299 L763 299 L763 298 L764 298 L764 299 L765 300 L766 302 L767 304 L768 306 L769 308 L771 311 L772 314 L773 317 L775 321 L776 324 L778 328 L779 332 L781 336 L782 341 L784 345 L785 349 L787 354 L789 359 L791 363 L792 368 L794 373 L796 378 L798 382 L800 387 L802 392 L804 397 L806 402 L808 406 L810 411 L812 416 L815 421 L817 425 L820 430 L822 434 L825 438 L828 443 L831 447 L834 451 L838 455 L841 459 L845 462 L849 466 L854 469 L858 472 L863 475 L869 477 L873 479 L878 480 L882 481 L887 482 L892 483 L896 483 L901 484 L906 484 L911 484 L915 484 L920 484 L925 484 L930 483 L935 483 L940 482 L945 482 L950 481 L955 480 L960 479 L965 478 L970 477 L975 476 L980 475 L985 474 L991 473 L996 472 L1001 470 L1006 469 L1011 468 L1016 466 L1021 465 L1026 463 L1031 462 L1036 460 L1040 459 L1045 457 L1050 456 L1055 454 L1059 453 L1064 451 L1068 450 L1072 448 L1077 446 L1081 445 L1085 443 L1089 442 L1093 440 L1097 439 L1100 438 L1104 436 L1107 435 L1110 433 L1113 432 L1116 431 L1119 430 L1122 428 L1124 427 L1126 426 L1128 425 L1130 422 L1130 418 L1127 416 L1125 415 L1122 415 L1119 415 L1116 415 L1113 415 L1109 415 L1106 415 L1102 415 L1099 415 L1095 416 L1091 416 L1087 416 L1083 417 L1079 417 L1074 418 L1070 418 L1065 419 L1061 419 L1056 420 L1052 421 L1047 421 L1042 422 L1037 422 L1032 423 L1028 424 L1023 424 L1018 425 L1013 426 L1008 426 L1003 427 L998 427 L993 428 L988 428 L983 429 L978 429 L974 430 L969 430 L964 430 L959 430 L955 431 L950 431 L946 431 L941 431 L937 431 L933 431 L929 431 L925 430 L921 430 L918 430 L914 429 L911 429 L908 428 L905 428 L902 427 L899 426 L897 425 L895 425 L893 424 L891 423 L891 422 L890 422 L889 421 L888 420 L887 419 L886 417 L884 416 L883 414 L882 411 L880 409 L879 406 L877 403 L876 400 L874 397 L873 393 L872 390 L870 386 L869 382 L867 378 L866 373 L865 369 L863 365 L862 360 L861 356 L860 351 L858 347 L857 342 L856 337 L855 333 L853 328 L852 323 L851 319 L849 314 L848 310 L847 305 L846 301 L844 296 L843 292 L841 287 L840 283 L838 279 L836 275 L835 271 L833 266 L831 262 L828 258 L826 254 L823 250 L819 246 L815 242 L810 238 L805 234 L798 231 L791 229 L783 228 L774 228 L767 229 L759 232 L753 235 L747 238 L741 243 L736 248 L731 254 L727 259 L724 265 L721 270 L718 276 L715 282 L712 288 L709 295 L706 302 L703 309 L700 316 L697 324 L694 331 L691 339 L689 348 L686 356 L683 364 L680 373 L677 382 L674 391 L671 400 L668 409 L666 418 L663 427 L660 436 L657 445 L654 454 L651 463 L648 472 L645 481 L643 490 L640 499 L637 507 L634 515 L631 523 L628 531 L626 539 L623 546 L620 553 L617 560 L615 566 L612 572 L610 578 L607 583 L605 587 L603 591 L601 594 L599 597 L598 599 L597 600 L597 600 L597 599 L599 598 L603 596 L609 594 L616 593 L623 594 L630 596 L634 599 L637 601 L638 602 L637 601 L636 599 L634 596 L632 593 L630 588 L628 583 L625 577 L623 570 L620 563 L617 555 L614 546 L611 538 L608 528 L605 519 L602 509 L599 498 L596 488 L593 477 L590 466 L587 454 L584 443 L581 431 L577 419 L574 407 L571 395 L568 383 L565 371 L561 358 L558 346 L555 334 L552 322 L548 310 L545 298 L542 286 L539 274 L535 262 L532 251 L529 240 L526 229 L522 218 L519 208 L516 198 L512 188 L509 178 L506 169 L503 160 L499 152 L496 144 L493 136 L489 129 L486 122 L482 115 L478 108 L473 102 L468 95 L461 89 L453 83 L444 78 L434 75 L422 74 L411 76 L400 79 L392 84 L385 89 L379 95 L375 100 L371 106 L368 112 L365 117 L362 123 L360 129 L357 135 L355 141 L353 147 L351 154 L350 160 L348 167 L346 174 L344 181 L343 189 L341 196 L340 203 L338 211 L336 219 L335 227 L333 235 L332 243 L330 251 L329 259 L327 267 L326 275 L324 283 L323 291 L321 299 L319 307 L318 315 L316 322 L315 330 L313 338 L311 345 L309 352 L308 359 L306 366 L304 373 L302 379 L300 385 L298 391 L296 396 L294 401 L292 406 L290 411 L288 415 L287 418 L285 421 L283 424 L281 426 L280 428 L278 430 L276 432 L273 434 L271 436 L268 437 L265 439 L262 441 L259 442 L256 444 L253 445 L249 447 L245 448 L241 449 L238 451 L233 452 L229 453 L225 454 L221 455 L216 455 L211 456 L207 457 L202 457 L197 458 L193 458 L188 459 L183 459 L178 459 L173 460 L168 460 L163 460 L158 460 L153 460 L148 460 L143 460 L138 460 L133 460 L128 460 L124 460 L119 460 L114 460 L109 460 L105 460 L100 460 L96 460 L91 460 L87 460 L83 460 L79 460 L75 460 L71 461 L67 461 L64 461 L60 461 L57 462 L53 462 L50 463 L47 463 L45 464 L42 465 L40 468 Z"/></svg><div>Humantic.<small>Digital</small></div></div>
+  <div class="row"><div class="brand"><svg class="mark" fill="#ff7a1a" viewBox="36 70 1100 624" aria-hidden="true"><path d="M40 472 L42 474 L45 475 L47 476 L50 477 L53 478 L55 479 L59 479 L62 480 L65 481 L69 482 L72 483 L76 484 L80 485 L84 486 L88 487 L92 488 L97 489 L101 490 L106 491 L110 492 L115 493 L120 494 L125 495 L130 496 L135 497 L140 498 L145 499 L150 500 L156 500 L161 501 L166 502 L171 502 L177 503 L182 503 L188 504 L193 504 L199 504 L204 505 L210 505 L215 505 L221 505 L226 504 L232 504 L237 503 L243 503 L248 502 L254 501 L259 500 L264 499 L270 498 L275 496 L280 494 L286 492 L291 490 L296 488 L301 485 L306 482 L311 479 L315 476 L320 472 L325 468 L330 463 L334 458 L338 452 L342 447 L346 441 L349 435 L353 429 L356 422 L359 415 L362 409 L365 402 L368 394 L371 387 L373 380 L376 372 L379 364 L381 356 L384 348 L386 340 L388 332 L391 324 L393 316 L395 308 L398 300 L400 292 L402 284 L404 276 L406 268 L408 260 L410 252 L412 244 L414 237 L416 230 L418 222 L420 215 L422 209 L424 202 L426 196 L428 190 L430 184 L431 179 L433 174 L435 169 L437 165 L438 162 L440 158 L441 156 L442 154 L443 153 L443 152 L443 153 L442 154 L439 156 L435 158 L430 160 L423 161 L416 161 L411 159 L407 157 L404 155 L403 154 L403 154 L403 155 L405 158 L407 162 L409 166 L411 171 L413 177 L415 184 L418 191 L420 199 L423 207 L426 215 L428 225 L431 234 L434 244 L436 254 L439 265 L442 276 L445 287 L448 298 L451 310 L454 321 L457 333 L460 345 L463 358 L466 370 L469 382 L472 394 L475 407 L478 419 L481 431 L484 444 L487 456 L490 468 L493 480 L497 491 L500 503 L503 514 L506 526 L509 536 L513 547 L516 558 L519 568 L522 578 L526 587 L529 596 L533 605 L536 613 L539 622 L543 629 L547 637 L551 644 L555 651 L560 658 L565 665 L572 671 L580 678 L590 684 L603 688 L616 689 L628 688 L640 684 L649 679 L657 674 L663 668 L669 662 L674 656 L678 650 L682 644 L685 637 L689 631 L692 624 L696 617 L699 609 L702 602 L705 594 L708 586 L711 578 L713 570 L716 561 L719 553 L722 544 L724 535 L727 526 L730 517 L732 508 L735 498 L738 489 L740 480 L743 470 L745 461 L748 452 L750 443 L753 433 L755 424 L758 415 L760 407 L762 398 L765 390 L767 381 L769 373 L771 365 L774 358 L776 351 L778 344 L780 337 L782 331 L784 325 L786 320 L788 315 L790 311 L792 307 L793 304 L794 302 L795 301 L795 300 L795 301 L793 302 L791 303 L789 304 L786 304 L783 305 L778 305 L774 305 L771 303 L768 302 L765 300 L764 299 L763 299 L763 298 L764 298 L764 299 L765 300 L766 302 L767 304 L768 306 L769 308 L771 311 L772 314 L773 317 L775 321 L776 324 L778 328 L779 332 L781 336 L782 341 L784 345 L785 349 L787 354 L789 359 L791 363 L792 368 L794 373 L796 378 L798 382 L800 387 L802 392 L804 397 L806 402 L808 406 L810 411 L812 416 L815 421 L817 425 L820 430 L822 434 L825 438 L828 443 L831 447 L834 451 L838 455 L841 459 L845 462 L849 466 L854 469 L858 472 L863 475 L869 477 L873 479 L878 480 L882 481 L887 482 L892 483 L896 483 L901 484 L906 484 L911 484 L915 484 L920 484 L925 484 L930 483 L935 483 L940 482 L945 482 L950 481 L955 480 L960 479 L965 478 L970 477 L975 476 L980 475 L985 474 L991 473 L996 472 L1001 470 L1006 469 L1011 468 L1016 466 L1021 465 L1026 463 L1031 462 L1036 460 L1040 459 L1045 457 L1050 456 L1055 454 L1059 453 L1064 451 L1068 450 L1072 448 L1077 446 L1081 445 L1085 443 L1089 442 L1093 440 L1097 439 L1100 438 L1104 436 L1107 435 L1110 433 L1113 432 L1116 431 L1119 430 L1122 428 L1124 427 L1126 426 L1128 425 L1130 422 L1130 418 L1127 416 L1125 415 L1122 415 L1119 415 L1116 415 L1113 415 L1109 415 L1106 415 L1102 415 L1099 415 L1095 416 L1091 416 L1087 416 L1083 417 L1079 417 L1074 418 L1070 418 L1065 419 L1061 419 L1056 420 L1052 421 L1047 421 L1042 422 L1037 422 L1032 423 L1028 424 L1023 424 L1018 425 L1013 426 L1008 426 L1003 427 L998 427 L993 428 L988 428 L983 429 L978 429 L974 430 L969 430 L964 430 L959 430 L955 431 L950 431 L946 431 L941 431 L937 431 L933 431 L929 431 L925 430 L921 430 L918 430 L914 429 L911 429 L908 428 L905 428 L902 427 L899 426 L897 425 L895 425 L893 424 L891 423 L891 422 L890 422 L889 421 L888 420 L887 419 L886 417 L884 416 L883 414 L882 411 L880 409 L879 406 L877 403 L876 400 L874 397 L873 393 L872 390 L870 386 L869 382 L867 378 L866 373 L865 369 L863 365 L862 360 L861 356 L860 351 L858 347 L857 342 L856 337 L855 333 L853 328 L852 323 L851 319 L849 314 L848 310 L847 305 L846 301 L844 296 L843 292 L841 287 L840 283 L838 279 L836 275 L835 271 L833 266 L831 262 L828 258 L826 254 L823 250 L819 246 L815 242 L810 238 L805 234 L798 231 L791 229 L783 228 L774 228 L767 229 L759 232 L753 235 L747 238 L741 243 L736 248 L731 254 L727 259 L724 265 L721 270 L718 276 L715 282 L712 288 L709 295 L706 302 L703 309 L700 316 L697 324 L694 331 L691 339 L689 348 L686 356 L683 364 L680 373 L677 382 L674 391 L671 400 L668 409 L666 418 L663 427 L660 436 L657 445 L654 454 L651 463 L648 472 L645 481 L643 490 L640 499 L637 507 L634 515 L631 523 L628 531 L626 539 L623 546 L620 553 L617 560 L615 566 L612 572 L610 578 L607 583 L605 587 L603 591 L601 594 L599 597 L598 599 L597 600 L597 600 L597 599 L599 598 L603 596 L609 594 L616 593 L623 594 L630 596 L634 599 L637 601 L638 602 L637 601 L636 599 L634 596 L632 593 L630 588 L628 583 L625 577 L623 570 L620 563 L617 555 L614 546 L611 538 L608 528 L605 519 L602 509 L599 498 L596 488 L593 477 L590 466 L587 454 L584 443 L581 431 L577 419 L574 407 L571 395 L568 383 L565 371 L561 358 L558 346 L555 334 L552 322 L548 310 L545 298 L542 286 L539 274 L535 262 L532 251 L529 240 L526 229 L522 218 L519 208 L516 198 L512 188 L509 178 L506 169 L503 160 L499 152 L496 144 L493 136 L489 129 L486 122 L482 115 L478 108 L473 102 L468 95 L461 89 L453 83 L444 78 L434 75 L422 74 L411 76 L400 79 L392 84 L385 89 L379 95 L375 100 L371 106 L368 112 L365 117 L362 123 L360 129 L357 135 L355 141 L353 147 L351 154 L350 160 L348 167 L346 174 L344 181 L343 189 L341 196 L340 203 L338 211 L336 219 L335 227 L333 235 L332 243 L330 251 L329 259 L327 267 L326 275 L324 283 L323 291 L321 299 L319 307 L318 315 L316 322 L315 330 L313 338 L311 345 L309 352 L308 359 L306 366 L304 373 L302 379 L300 385 L298 391 L296 396 L294 401 L292 406 L290 411 L288 415 L287 418 L285 421 L283 424 L281 426 L280 428 L278 430 L276 432 L273 434 L271 436 L268 437 L265 439 L262 441 L259 442 L256 444 L253 445 L249 447 L245 448 L241 449 L238 451 L233 452 L229 453 L225 454 L221 455 L216 455 L211 456 L207 457 L202 457 L197 458 L193 458 L188 459 L183 459 L178 459 L173 460 L168 460 L163 460 L158 460 L153 460 L148 460 L143 460 L138 460 L133 460 L128 460 L124 460 L119 460 L114 460 L109 460 L105 460 L100 460 L96 460 L91 460 L87 460 L83 460 L79 460 L75 460 L71 461 L67 461 L64 461 L60 461 L57 462 L53 462 L50 463 L47 463 L45 464 L42 465 L40 468 Z"/></svg><div>Humantic.<small>Digital</small></div></div><p class="kicker">Presence Board</p></div>
+  <div class="pill"><h1>The AI board that gets your inner world.</h1></div>
  </div>
  <div class="main">
-  <section class="screen" aria-label="AI screen: a figure in a glossy black suit walks over the word Presence and jumps behind it">
-   <p class="tag"><b></b>AI screen</p><div class="word">PRESENCE</div><canvas id="bot"></canvas>
+  <section class="screen" aria-label="AI screen">
+   <p class="tag"><b></b>AI screen</p><div class="word">PRESENCE</div><video id="live" muted playsinline aria-label="Your camera"></video><div class="cue" id="cue" aria-live="assertive"></div>
   </section>
   <section class="sub" aria-label="Recording">
-   <button class="glass" type="button" id="rec"><i></i><em style="font-style:normal">Record</em></button>
+   <button class="glass" type="button" id="rec"><i></i><em style="font-style:normal">Film</em></button>
    <canvas id="wave" aria-hidden="true"></canvas>
    <div class="stats"><p>Time<strong id="time">0:00</strong></p><p>Voice level<strong id="level">0%</strong></p><p>Pauses<strong id="pauses">0</strong></p></div>
-   <audio class="play" id="play" controls hidden></audio>
+   <video class="play" id="play" controls playsinline hidden></video>
    <p class="note" id="note" aria-live="polite">Your recording stays on this device. Nothing is uploaded.</p>
   </section>
   <div class="three">
@@ -156,127 +150,47 @@
   one('[data-run]').addEventListener('click',play);
   one('[data-clear]').addEventListener('click',()=>{ waits.forEach(clearTimeout); ticks.forEach(t=>set(t,false)); });
 
-  // the opening count, 0 to 100
-  const intro=one('#intro'), num=intro.querySelector('strong'); let done=false;
-  const finish=()=>{ if(done) return; done=true; intro.classList.add('gone'); setTimeout(()=>intro.remove(),600); play(); };
-  intro.addEventListener('click',finish);
-  if(calm) finish(); else { const start=performance.now();
-    const count=now=>{ if(done) return; const t=Math.min(1,(now-start)/2400); num.textContent=Math.round(100*(1-Math.pow(1-t,2)));
-      if(t<1) requestAnimationFrame(count); else setTimeout(finish,350); };
-    requestAnimationFrame(count); setTimeout(finish,4000); }
+  play();
 
   // recording: kept in the page's memory only
   const rec=one('#rec'), label=rec.querySelector('em'), cv=one('#wave'), g=cv.getContext('2d'), note=one('#note'), player=one('#play');
   let media=null, chunks=[], ac=null, an=null, stream=null, began=0, quiet=0, spoke=false, pauses=0, raf=0, url='', busy=false;
-  function draw(data){ const w=cv.clientWidth, h=cv.clientHeight, r=Math.min(devicePixelRatio||1,2); if(!w) return;
+  let hist=[], soft=0, stamp=0;
+  function draw(level){ const w=cv.clientWidth, h=cv.clientHeight, r=Math.min(devicePixelRatio||1,2); if(!w) return;
     if(cv.width!==Math.round(w*r)){ cv.width=Math.round(w*r); cv.height=Math.round(h*r); }
-    g.setTransform(r,0,0,r,0,0); g.clearRect(0,0,w,h); const n=Math.floor(w/6);
-    for(let i=0;i<n;i++){ const v=data?Math.abs(data[Math.floor(i*data.length/n)]):0, bh=Math.max(2,Math.min(h,v*h*3));
-      g.fillStyle=data?'rgba(255,'+(122+Math.round(v*200))+',26,.95)':'#34302d'; g.fillRect(i*6,(h-bh)/2,3,bh); } }
+    g.setTransform(r,0,0,r,0,0); g.clearRect(0,0,w,h); const n=Math.floor(w/7), now=performance.now();
+    if(level===undefined){ hist=[]; soft=0; } else { soft+=(level-soft)*.18; if(now-stamp>90){ stamp=now; hist.push(soft); if(hist.length>n) hist.shift(); } }
+    const grad=g.createLinearGradient(0,0,w,0); grad.addColorStop(0,'rgba(255,122,26,.12)'); grad.addColorStop(1,'rgba(255,150,70,.9)');
+    for(let i=0;i<n;i++){ const v=hist[hist.length-n+i], bh=v===undefined?2:Math.max(2,Math.min(h*.7,v*h*2.6));
+      g.fillStyle=v===undefined?'#2b2825':grad; g.beginPath(); g.roundRect(i*7,(h-bh)/2,2,bh,1); g.fill(); } }
   function listen(){ const data=new Float32Array(an.fftSize); an.getFloatTimeDomainData(data);
     const rms=Math.sqrt(data.reduce((a,x)=>a+x*x,0)/data.length), now=performance.now();
     if(rms>.03){ spoke=true; quiet=0; } else if(spoke){ if(!quiet) quiet=now; else if(now-quiet>800){ pauses++; spoke=false; quiet=0; } }
     const s=Math.floor((now-began)/1000); one('#time').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-    one('#level').textContent=Math.min(100,Math.round(rms*350))+'%'; one('#pauses').textContent=pauses; draw(data); raf=requestAnimationFrame(listen); }
+    one('#level').textContent=Math.min(100,Math.round(rms*350))+'%'; one('#pauses').textContent=pauses; draw(rms); raf=requestAnimationFrame(listen); }
   const stop=()=>{ cancelAnimationFrame(raf); if(media&&media.state!=='inactive') media.stop(); stream&&stream.getTracks().forEach(t=>t.stop()); ac&&ac.close();
-    media=null; ac=null; rec.classList.remove('on'); label.textContent='Record'; };
+    media=null; ac=null; rec.classList.remove('on'); label.textContent='Film'; const live=one('#live'); live.classList.remove('on'); live.srcObject=null; };
   rec.addEventListener('click',async()=>{
     if(media){ stop(); return; }
     if(busy) return; busy=true;
     try{
-      stream=await navigator.mediaDevices.getUserMedia({audio:true});
+      let filming=true;
+      try{ stream=await navigator.mediaDevices.getUserMedia({audio:true,video:{facingMode:'user',width:{ideal:1280}}}); }
+      catch(e){ filming=false; stream=await navigator.mediaDevices.getUserMedia({audio:true}); }
+      const live=one('#live'); if(filming){ live.srcObject=stream; live.classList.add('on'); live.play().catch(()=>{}); }
       ac=new AudioContext(); an=ac.createAnalyser(); an.fftSize=1024; ac.createMediaStreamSource(stream).connect(an);
+      const cue=one('#cue'); cue.classList.add('on'); label.textContent='Now';
+      player.hidden=true; one('#time').textContent='0:00'; one('#level').textContent='0%'; one('#pauses').textContent='0'; draw();
+      cue.innerHTML='<span>NOW</span>'; await new Promise(r=>setTimeout(r,900));
+      cue.classList.remove('on'); cue.textContent='';
       chunks=[]; media=new MediaRecorder(stream); media.ondataavailable=e=>chunks.push(e.data);
       media.onstop=()=>{ if(url) URL.revokeObjectURL(url); url=URL.createObjectURL(new Blob(chunks,{type:chunks[0]&&chunks[0].type})); player.src=url; player.hidden=false; };
       media.start(); began=performance.now(); pauses=0; spoke=false; quiet=0; player.hidden=true; rec.classList.add('on'); label.textContent='Stop';
-      note.textContent='Recording. It stays on this device. Nothing is uploaded.'; listen();
-    }catch(e){ stop(); note.textContent='The microphone is not available. Allow it in your browser to record.'; }
+      note.textContent=(filming?'Filming.':'No camera, so recording your voice only.')+' It stays on this device. Nothing is uploaded.'; listen();
+    }catch(e){ stop(); note.textContent='The camera and microphone are not available. Allow them in your browser to film.'; }
     busy=false;
   });
-  draw(null); addEventListener('resize',()=>{ if(!media) draw(null); });
+  draw(); addEventListener('resize',()=>{ if(!media) draw(); });
 })();
-</script>
-<script type="module">
-import * as THREE from 'three';
-import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-const canvas=document.getElementById('bot'), screenBox=canvas.parentElement, word=screenBox.querySelector('.word');
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const R=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true}); R.setPixelRatio(Math.min(devicePixelRatio,1.5));
-R.toneMapping=THREE.ACESFilmicToneMapping;
-const scene=new THREE.Scene(), cam=new THREE.OrthographicCamera(0,1,1,0,-2000,2000); cam.position.z=1000;
-scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.02).texture;
-const light=(c,i,x,y,z)=>{ const l=new THREE.DirectionalLight(c,i); l.position.set(x,y,z); scene.add(l); };
-light(0xffffff,1.8,-1,2,2); light(0xff7a1a,3,2,1,-1.5); light(0xff7a1a,2.4,-2,.4,-1); light(0xffd7b8,.8,1,-.5,2);
-
-const file=location.hostname==='localhost'?'/bot.fbx':'/presence-board/bot.fbx';
-new FBXLoader().load(file,model=>{
-  const bone=n=>model.getObjectByName('mixamorig'+n)||model.getObjectByName('mixamorig:'+n);
-  const bones=[]; model.traverse(o=>{ if(o.isBone) bones.push(o);
-    if(o.isSkinnedMesh){ const joint=/Joints/i.test(o.name); o.frustumCulled=false;
-      o.material=joint?new THREE.MeshStandardMaterial({color:0x2a1000,emissive:0xff6a00,emissiveIntensity:.5,metalness:.8,roughness:.3})
-        :new THREE.MeshPhysicalMaterial({color:0x08080b,metalness:.7,roughness:.18,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:.8}); } });
-  const rest=bones.map(b=>b.quaternion.clone());
-  model.updateMatrixWorld(true);
-  const box=new THREE.Box3(), v=new THREE.Vector3(); for(const b of bones) box.expandByPoint(b.getWorldPosition(v));
-  const height=(box.max.y-box.min.y)*1.04;
-  const root=new THREE.Group(); root.add(model); scene.add(root);
-
-  // turn one bone so the next joint points the given way, in the figure's own frame (x its left, y up, z ahead)
-  const a=new THREE.Vector3(), c=new THREE.Vector3(), d=new THREE.Vector3(), q=new THREE.Quaternion(), wq=new THREE.Quaternion(), pq=new THREE.Quaternion();
-  const aim=(name,child,x,y,z)=>{ const b=bone(name), e=bone(child); if(!b||!e) return; b.updateWorldMatrix(true,true);
-    b.getWorldPosition(a); e.getWorldPosition(c); c.sub(a).normalize(); d.set(x,y,z).normalize().applyQuaternion(root.quaternion);
-    q.setFromUnitVectors(c,d); b.getWorldQuaternion(wq); b.parent.getWorldQuaternion(pq); b.quaternion.copy(pq.invert().multiply(q.multiply(wq))); b.updateWorldMatrix(false,true); };
-  const leg=(side,s,thigh,knee)=>{ aim(side+'UpLeg',side+'Leg',s*.06,-Math.cos(thigh),Math.sin(thigh)); aim(side+'Leg',side+'Foot',s*.03,-Math.cos(thigh-knee),Math.sin(thigh-knee)); };
-  const arm=(side,s,u,f)=>{ aim(side+'Arm',side+'ForeArm',s*u[0],u[1],u[2]); aim(side+'ForeArm',side+'Hand',s*f[0],f[1],f[2]); };
-  const hang=(swing)=>[[.22,-Math.cos(swing),Math.sin(swing)],[.14,-Math.cos(swing+.45),Math.sin(swing+.45)]];
-
-  const lerp=(x,y,t)=>x+(y-x)*t, ease=t=>{ t=Math.max(0,Math.min(1,t)); return t*t*(3-2*t); };
-  let W=0,H=0,size=1,tall=0,top=0,low=0;
-  const fit=()=>{ W=screenBox.clientWidth; H=screenBox.clientHeight; R.setSize(W,H,false); cam.right=W; cam.top=H; cam.updateProjectionMatrix();
-    const cap=word.offsetTop+word.offsetHeight*.15;                 // the top of the letters, from the screen's top
-    tall=Math.min(H*.52,cap-10); size=tall/height; model.scale.setScalar(model.userData.base*size);
-    top=H-cap;                                                       // standing on the letters
-    low=H-(word.offsetTop+word.offsetHeight+tall*.12); };            // standing behind them
-  model.userData.base=model.scale.x; new ResizeObserver(fit).observe(screenBox); document.fonts&&document.fonts.ready.then(fit); fit();
-
-  // one loop: walk on over the letters, jump behind them, wave, jump back up, walk off
-  const LOOP=15;
-  function pose(t){
-    bones.forEach((b,i)=>b.quaternion.copy(rest[i]));
-    const left=W*.16, mid=W*.5, right=W*.84, off=tall*.5;
-    let x=mid, y=top, face=0, behind=false, walk=0, crouch=0, air=0, wave=0;
-    if(t<4){ x=lerp(-off,mid,t/4); face=1; walk=1; }
-    else if(t<4.5){ crouch=ease((t-4)/.45); face=1-crouch; }
-    else if(t<5.7){ const u=(t-4.5)/1.2; x=mid; y=lerp(top,low,u)+Math.sin(u*Math.PI)*tall*.32; behind=u>.5; air=Math.sin(u*Math.PI); }
-    else if(t<6.2){ y=low; behind=true; crouch=1-ease((t-5.7)/.5); }
-    else if(t<9){ y=low; behind=true; wave=ease((t-6.2)/.4)*(1-ease((t-8.5)/.5)); }
-    else if(t<9.45){ y=low; behind=true; crouch=ease((t-9)/.45); }
-    else if(t<10.65){ const u=(t-9.45)/1.2; y=lerp(low,top,u)+Math.sin(u*Math.PI)*tall*.4; behind=u<.5; air=Math.sin(u*Math.PI); }
-    else if(t<11.1){ crouch=1-ease((t-10.65)/.45); face=1-crouch; }
-    else { x=lerp(mid,W+off,(t-11.1)/(LOOP-11.1)); face=1; walk=1; }
-    root.position.set(x,y,0); root.rotation.set(0,face*1.15,0);
-    const p=x/(tall*.14), s=Math.sin(p);
-    const bend=Math.max(crouch,0);
-    for(const [side,sg,ph] of [['Left',1,0],['Right',-1,Math.PI]]){
-      const thigh=walk?.5*Math.sin(p+ph):lerp(0,.95,bend)+air*1.05;
-      const knee=walk?.12+.95*Math.max(0,Math.cos(p+ph)):lerp(.04,1.75,bend)+air*1.55;
-      leg(side,sg,thigh,knee);
-      let [u,f]=hang(walk?-.45*Math.sin(p+ph):-.6*bend);
-      if(air){ u=[lerp(u[0],.55,air),lerp(u[1],.8,air),lerp(u[2],.25,air)]; f=[lerp(f[0],.25,air),lerp(f[1],1,air),lerp(f[2],.3,air)]; }
-      if(side==='Right'&&wave){ u=[lerp(u[0],.9,wave),lerp(u[1],.25,wave),lerp(u[2],.1,wave)]; f=[lerp(f[0],.15+.55*Math.sin(t*9),wave),lerp(f[1],1,wave),lerp(f[2],.1,wave)]; }
-      arm(side,sg,u,f);
-    }
-    // keep the feet on the line he stands on
-    root.updateMatrixWorld(true);
-    const foot=Math.min(...['LeftToeBase','RightToeBase','LeftFoot','RightFoot'].map(bone).filter(Boolean).map(b=>b.getWorldPosition(v).y));
-    root.position.y+=y-foot;
-    canvas.classList.toggle('behind',behind);
-  }
-  let seen=true, start=performance.now(); new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(screenBox);
-  const q0=+(new URLSearchParams(location.search).get('bot')||NaN);
-  const loop=now=>{ if(seen){ pose(!isNaN(q0)?q0:calm?8.9:((now-start)/1000)%LOOP); R.render(scene,cam); } requestAnimationFrame(loop); };
-  requestAnimationFrame(loop);
-});
 </script>
 </body></html>
