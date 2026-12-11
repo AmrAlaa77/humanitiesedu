@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Data Storytelling &amp; Presentation Skills · Saudi Universities</title>
+<meta name="claude:search" content="Two-day data storytelling and presentation skills programme proposal for high-potential students at any Saudi university, with an AI-assisted practice day, timetable and next steps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* English edition of the Data Storytelling & Presentation Skills proposal, written for any Saudi university. */
+  :root {
+    --ink: #0a4368;
+    --ink-2: #083a5e;
+    --ink-3: #062f4d;
+    --text: #f1f5f9;
+    --body: #cbd5e1;
+    --dim: #9fb4cc;
+    --line: rgba(255,255,255,.11);
+    --glass: rgba(255,255,255,.035);
+    --emerald: #34d399;
+    --cyan: #67e8f9;
+    --aqua: #22f1cc;
+    --paper: #eef4f6;
+    --display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+    --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --num: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--ink); color: var(--body); font: 400 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  h1, h2, h3, h4 { margin: 0; color: var(--text); text-wrap: balance; font-family: var(--display); }
+  p { margin: 0; }
+  :focus-visible { outline: 2px solid var(--aqua); outline-offset: 3px; }
+  .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+  .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding-inline: 20px; }
+  .eyebrow { display: flex; align-items: center; gap: 10px; font: 700 14px var(--sans); color: var(--emerald); }
+  .eyebrow::before { content: ""; width: 24px; height: 1px; background: rgba(52,211,153,.55); }
+  .grad { background: linear-gradient(90deg, #6ee7b7, #67e8f9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  section { position: relative; padding-block: 84px; }
+  .sec-head { display: grid; gap: 14px; max-width: 46rem; margin-bottom: 40px; }
+  .sec-head h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); font-weight: 700; line-height: 1.15; }
+  .sec-head p { color: var(--body); max-width: 62ch; }
+
+  /* ---------- top strip ---------- */
+  .strip { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: var(--paper); color: var(--ink); border-bottom: 3px solid var(--aqua); }
+  .strip .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 18px; padding-block: 10px; }
+  .strip b { font: 700 15px var(--sans); }
+  .strip span { font: 700 13px var(--sans); color: #0d7f70; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; isolation: isolate; overflow: hidden; padding-block: 80px 72px; }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: linear-gradient(118deg, rgba(45,212,191,.92) 0%, rgba(20,184,166,.80) 30%, rgba(8,145,178,.72) 58%, var(--ink) 92%); }
+  .hero::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 200px; z-index: -1; background: linear-gradient(to bottom, rgba(10,67,104,0), var(--ink)); }
+  .hero-grid { display: grid; gap: 48px; align-items: center; }
+  @media (min-width: 940px) { .hero-grid { grid-template-columns: 1.05fr .95fr; gap: 64px; } }
+  .kicker.brow { display: inline-flex; align-items: center; gap: 12px; font: 600 13px var(--num); letter-spacing: .2em; text-transform: uppercase; color: #fff; }
+  .kicker.brow::before { content: ""; width: 28px; height: 2px; background: var(--aqua); }
+  .hero h1 { margin-top: 18px; font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; line-height: 1.04; letter-spacing: -.03em; color: #fff; }
+  .hero h1 em { display: block; font-style: normal; font-weight: 600; color: rgba(255,255,255,.82); }
+  .hero .lead { margin-top: 22px; max-width: 36rem; font-size: 1.12rem; color: rgba(255,255,255,.92); }
+  .hero .lead-strong { margin-top: 22px; margin-bottom: 4px; font-weight: 600; color: #fff; }
+  .hero .lead strong { font-weight: 700; color: #c4fff3; }
+  .ai-badge { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 6px 16px 6px 14px; border-radius: 999px; background: rgba(6,47,77,.6); border: 1px solid var(--aqua); color: #fff; font: 700 14px var(--sans); }
+  .ai-badge .ai-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--aqua); box-shadow: 0 0 0 4px rgba(34,241,204,.3); }
+  .ai-chip { display: flex; align-items: center; gap: 14px; width: 100%; max-width: 36rem; margin-top: 18px; padding: 14px 18px; border-radius: 16px; background: var(--paper); color: var(--ink); text-decoration: none; box-shadow: 0 14px 30px -14px rgba(2,20,33,.8); }
+  .ai-chip:hover { background: #ddecec; }
+  .ai-chip .ai-dot { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--aqua); box-shadow: 0 0 0 5px rgba(34,241,204,.3); }
+  .ai-chip span:last-child { display: grid; gap: 2px; }
+  .ai-chip small { font: 700 13px var(--sans); background: linear-gradient(90deg, #0d9488, #0891b2 50%, #6d28d9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ai-chip b { font: 700 18px var(--sans); color: var(--ink); }
+  .hero-photo { margin: 0; border-radius: 22px; overflow: hidden; border: 1px solid rgba(255,255,255,.25); box-shadow: 0 30px 60px -30px rgba(2,20,33,.8); }
+  .hero-photo img { display: block; width: 100%; height: auto; }
+
+  /* ---------- board showcase ---------- */
+  #board-showcase { padding-block: 48px 40px; background: linear-gradient(180deg, var(--ink-3), var(--ink)); }
+  .showcase { display: grid; gap: 16px; }
+  @media (min-width: 900px) { .showcase { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .showcase figure { margin: 0; border-radius: 18px; overflow: hidden; border: 1px solid rgba(34,241,204,.35); background: var(--ink-3); box-shadow: 0 24px 50px -28px rgba(2,20,33,.9); }
+  .showcase img { display: block; width: 100%; height: auto; border-radius: 14px; }
+  .showcase figcaption { padding: 10px 14px; font: 600 14px var(--sans); color: var(--dim); }
+  .showcase-note { margin-top: 12px; font-size: 14px; color: var(--dim); }
+
+  /* ---------- why ---------- */
+  .film-grid { display: grid; gap: 36px; align-items: center; }
+  @media (min-width: 900px) { .film-grid { grid-template-columns: 1.2fr .8fr; gap: 56px; } }
+  .film { position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: var(--ink-3); aspect-ratio: 16 / 9; max-width: 100%; }
+  .film img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .film-copy h2 { font-size: clamp(1.5rem, 2.8vw, 2.05rem); font-weight: 700; line-height: 1.5; margin-top: 14px; }
+  .film-copy p { margin-top: 16px; }
+
+  /* ---------- outcomes ---------- */
+  .arc { margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: step; }
+  @media (min-width: 760px) { .arc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1080px) { .arc { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .arc li { list-style: none; position: relative; display: grid; align-content: start; gap: 8px; padding: 22px 20px 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--glass); min-width: 0; }
+  .arc li::before { counter-increment: step; content: "0" counter(step); font: 600 12px var(--num); color: var(--emerald); }
+  .arc .stage { font: 700 14px var(--sans); color: var(--cyan); }
+  .arc h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.7; }
+  .arc-rail { display: none; }
+  @media (min-width: 1080px) { .arc-rail { display: block; height: 2px; margin: 0 0 18px; border-radius: 2px; background: linear-gradient(90deg, rgba(203,213,225,.25) 0%, var(--emerald) 55%, var(--cyan) 100%); } }
+
+  /* ---------- AI ---------- */
+  .ai-flow { margin: 0; padding: 0; display: grid; gap: 14px; }
+  @media (min-width: 700px) { .ai-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1040px) { .ai-flow { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .ai-flow li { list-style: none; display: grid; align-content: start; gap: 8px; padding: 22px; border-radius: 18px; border: 1px solid rgba(34,241,204,.35); background: linear-gradient(180deg, rgba(34,241,204,.09), rgba(255,255,255,.02)); min-width: 0; }
+  .ai-flow small { font: 700 14px var(--sans); color: var(--aqua); }
+  .ai-flow h3 { font-size: 1.12rem; font-weight: 700; line-height: 1.6; }
+  .ai-flow p { font-size: 15px; }
+
+  /* ---------- days ---------- */
+  .days { display: grid; gap: 16px; }
+  .bridge { display: grid; gap: 6px; padding: 20px; border-radius: 18px; border: 1px dashed rgba(34,241,204,.5); text-align: center; min-width: 0; }
+  .bridge small { font: 700 14px var(--sans); color: var(--aqua); }
+  .bridge h4 { font-size: 1.1rem; font-weight: 700; }
+  .bridge p { font-size: 15px; }
+  .bridge::before { content: "↓"; font: 700 1.6rem var(--sans); color: var(--aqua); }
+  .day { border: 1px solid var(--line); border-radius: 20px; padding: 26px 26px 28px; background: var(--glass); min-width: 0; }
+  .day-2 { border-color: rgba(34,241,204,.4); background: linear-gradient(180deg, rgba(34,241,204,.10), rgba(255,255,255,.02) 60%); }
+  .day-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .day-n { font: 800 2rem/1.3 var(--display); color: var(--text); }
+  .day-k { font: 700 14px var(--sans); padding: 4px 14px; border-radius: 999px; border: 1px solid var(--cyan); color: var(--cyan); }
+  .day-2 .day-k { background: var(--aqua); border-color: var(--aqua); color: var(--ink-3); }
+  .day h3 { margin-top: 14px; font-size: 1.25rem; font-weight: 700; }
+  .day ul { margin: 0; padding: 0; display: grid; gap: 10px; }
+  .day li { list-style: none; display: grid; grid-template-columns: 10px 1fr; gap: 12px; align-items: baseline; font-size: 16px; }
+  .day li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); transform: translateY(-2px); }
+  .block { margin-top: 18px; }
+  .block-t { display: block; font: 700 15px var(--sans); color: var(--cyan); margin-bottom: 8px; }
+  .block-p { margin: 0 0 8px; font-size: 15px; color: var(--dim); }
+  .li-note { display: block; margin-top: 2px; font-size: 14.5px; color: var(--dim); line-height: 1.7; }
+  @media (min-width: 900px) {
+    .day:not(.day-2) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; align-items: start; }
+    .day:not(.day-2) > .day-top, .day:not(.day-2) > h3 { grid-column: 1 / -1; }
+  }
+  .tt { margin: 16px 0 0; padding: 0; display: grid; gap: 0; }
+  .tt li { list-style: none; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); align-items: start; }
+  .tt li::before { content: none; }
+  .tt li:first-child { border-top: 0; padding-top: 4px; }
+  .tt time { font: 700 14px var(--num); color: var(--aqua); font-variant-numeric: tabular-nums; padding-top: 4px; direction: ltr; text-align: left; }
+  .tt b { display: block; color: var(--text); font-size: 16px; }
+  .tt span { display: block; margin-top: 4px; font-size: 15px; }
+  .tt .brk b { color: var(--dim); font-weight: 600; }
+
+  /* ---------- method ---------- */
+  .method { display: grid; gap: 28px; }
+  @media (min-width: 900px) { .method { grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: start; } }
+  .method-lead h2 { font-size: clamp(1.6rem, 3vw, 2.15rem); font-weight: 700; line-height: 1.15; margin-top: 14px; }
+  .method-lead p { margin-top: 16px; }
+  .schedule { margin-top: 26px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .schedule div { display: flex; justify-content: space-between; gap: 16px; padding: 13px 18px; border-top: 1px solid var(--line); }
+  .schedule div:first-child { border-top: 0; }
+  .schedule small { font: 600 14px var(--sans); color: var(--dim); }
+  .schedule span { color: var(--text); font-weight: 600; text-align: right; }
+  .tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  @media (max-width: 520px) { .tools { grid-template-columns: 1fr; } }
+  .tools div { background: var(--ink-2); padding: 22px 22px 24px; min-width: 0; }
+  .tools .ai-tile { background: linear-gradient(180deg, rgba(34,241,204,.12), var(--ink-2) 70%); }
+  .tools .tag { display: inline-block; margin-bottom: 10px; font: 700 11px var(--num); letter-spacing: .14em; padding: 4px 8px; border-radius: 6px; background: var(--aqua); color: var(--ink-3); }
+  .tools h4 { font-size: 1.05rem; font-weight: 700; }
+  .tools p { margin-top: 8px; font-size: 15px; }
+
+  /* ---------- platform ---------- */
+  .alt { background: var(--ink-2); }
+  .assess { position: relative; border: 1px solid rgba(103,232,249,.35); border-radius: 24px; padding: clamp(24px, 4vw, 44px); background: linear-gradient(180deg, rgba(103,232,249,.08), rgba(255,255,255,.015)); overflow: hidden; }
+  .assess::before { content: ""; position: absolute; inset-inline: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--emerald), var(--cyan)); }
+  .assess-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .assess-head h2 { margin-top: 10px; font-size: clamp(1.5rem, 3vw, 2.15rem); font-weight: 800; line-height: 1.4; }
+  .pill { font: 700 14px var(--sans); padding: 5px 16px; border-radius: 999px; background: var(--paper); color: var(--ink); }
+  .assess-intro { margin-top: 18px; max-width: 70ch; }
+  .assess h3 { margin: 32px 0 16px; font-size: 1.1rem; font-weight: 700; }
+  .feat { margin: 0; padding: 0; display: grid; gap: 10px; }
+  .feat li { list-style: none; display: grid; grid-template-columns: 12px 1fr; gap: 14px; align-items: baseline; color: var(--text); font-size: 16px; }
+  .feat li::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--aqua); box-shadow: 0 0 0 4px rgba(34,241,204,.2); transform: translateY(-1px); }
+
+  /* ---------- next steps ---------- */
+  .steps { display: grid; gap: 14px; }
+  @media (min-width: 820px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .steps div { border-top: 2px solid var(--emerald); padding: 18px 4px 0; }
+  .steps small { font: 600 14px var(--sans); color: var(--dim); }
+  .steps h4 { margin-top: 6px; font-size: 1.15rem; font-weight: 700; }
+  .steps p { margin-top: 8px; font-size: 15px; }
+  .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-top: 32px; max-width: 46rem; background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.22); border-radius: 16px; overflow: hidden; }
+  .facts div { background: rgba(6,47,77,.55); padding: 14px 16px; min-width: 0; }
+  .facts small { display: block; font: 700 13px var(--sans); color: var(--cyan); }
+  .facts span { display: block; margin-top: 4px; font-weight: 700; color: #fff; }
+  footer { border-top: 1px solid var(--line); padding-block: 26px; font: 500 14px var(--sans); color: var(--dim); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
+  /* one background for every section below the hero */
+  .alt, #board-showcase { background: var(--ink); }
+  section + section { border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+
+<div class="strip">
+  <div class="wrap">
+    <b>Data Storytelling &amp; Presentation Skills &middot; AI-Implemented</b>
+    <span>High-potential students at Saudi universities</span>
+  </div>
+</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker brow">Present with Intelligence</p>
+      <h1>Data Storytelling<em>&amp; Presentation Skills</em></h1>
+      <span class="ai-badge"><span class="ai-dot" aria-hidden="true"></span>AI-Implemented</span>
+      <p class="lead">For high-potential (HiPo) students at Saudi universities: the students who will present data, research and projects to professors, panels and future employers. HiPo students are the ones most often asked to stand up and present: at thesis defences, competitions, interviews and industry events. Their work is already strong. How clearly and confidently they present it decides whether it is understood, backed and remembered.</p>
+      <p class="lead lead-strong">The university invests in building this skill early, before its graduates enter employment, to help them stay <strong>as distinctive as their university</strong> and <strong>as ambitious as Saudi Vision 2030</strong>, which calls for preparing Saudi youth for the labour market. It prepares them for career interviews and means they arrive ready to lead from day one.</p>
+      <a class="ai-chip" href="#assessment"><span class="ai-dot" aria-hidden="true"></span><span><small>By Humantic Digital</small><b>Present with Intelligence platform</b></span></a>
+    </div>
+
+    <figure class="hero-photo"><img src="/saudi-university-en/media/hero-photo.jpg" alt="A presenter receiving applause from a panel after presenting data in a meeting room"></figure>
+  </div>
+</header>
+
+<!-- ================= BOARD SHOWCASE ================= -->
+<section id="board-showcase">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">A Gen Z initiative in the spirit of Saudi Vision 2030</div>
+      <h2>How every presentation is evaluated, live.</h2>
+      <p>Each student presents on the Present with Intelligence board: the presenter at the centre, every evaluation point linked to what the audience sees and hears, with the live score and AI evaluation alongside.</p>
+    </div>
+    <div class="showcase">
+      <figure><img src="/saudi-university-en/media/board-1.jpg" alt="The Present with Intelligence evaluation board with a female presenter at the centre, linked to the evaluation panels"><figcaption>Board view, female presenter</figcaption></figure>
+      <figure><img src="/saudi-university-en/media/board-2.jpg" alt="The Present with Intelligence evaluation board with a male presenter at the centre, with the live score and AI evaluation panel on the right"><figcaption>Board view, male presenter</figcaption></figure>
+    </div>
+    <p class="showcase-note">Illustrative views of the board. Panel content is shown blurred.</p>
+  </div>
+</section>
+
+<!-- ================= WHY ================= -->
+<section>
+  <div class="wrap film-grid">
+    <div class="film">
+      <img src="/saudi-university-en/media/why-photo.jpg" alt="A presenter confidently walking a panel through a data chart in a meeting room">
+    </div>
+    <div class="film-copy">
+      <div class="eyebrow">Why this programme</div>
+      <h2>Reports and dashboards only matter when someone acts on them.</h2>
+      <p>Most students already have the data. What decides whether a project, a thesis or a pitch lands is how clearly it is framed, how well it fits the audience, and how calmly it is delivered when questions start.</p>
+      <p>Over two days, students work on their own projects and presentations, so what they practise is what they present next in class, at a defence or in front of an industry panel.</p>
+      <p>Students learn to find the insight in the data, build the story around it, and present it with clarity and confidence. AI is built into the practice day: every student is evaluated live by AI on the Present with Intelligence platform and receives a personalised performance-gap report.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OUTCOMES ================= -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Learning outcomes</div>
+      <h2>From raw numbers to a message <span class="grad">people act on.</span></h2>
+      <p>The six outcomes follow the path a presentation takes, from the data to the room, and end with the presenter.</p>
+    </div>
+    <div class="arc-rail" aria-hidden="true"></div>
+    <ol class="arc">
+      <li><span class="stage">Data</span><h3>Transform data into compelling stories and actionable insights.</h3></li>
+      <li><span class="stage">Clarity</span><h3>Turn reports and dashboards into one clear point the audience can't miss. Clarity is key.</h3></li>
+      <li><span class="stage">Structure</span><h3>Structure presentations to influence examiners, panels and decision-makers.</h3></li>
+      <li><span class="stage">Delivery</span><h3>Hold attention from the first word to the last in a distracted age: know when attention naturally dips and how to bring the energy back, and plan the resets that keep a room with you.</h3></li>
+      <li><span class="stage">Audience dynamics</span><h3>Tailor messages effectively: the same insight for different audiences, whether a professor, an investor or a hiring panel.</h3></li>
+      <li><span class="stage">Self-belief</span><h3>Take charge of your self-talk: understand the inner critic that says it won't go well or that you don't belong on stage, and present your insights with authority.</h3></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= AI ================= -->
+<section id="ai">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">AI-Implemented</div>
+      <h2>Where AI is built into the programme.</h2>
+      <p>AI is part of how every student practises and is assessed. Students don't take it as a separate module.</p>
+    </div>
+    <ol class="ai-flow">
+      <li><small>Rehearse</small><h3>AI rehearsal</h3><p>Students rehearse their own presentation with AI before presenting their final project, followed by 2 minutes with their instructor.</p></li>
+      <li><small>Deepen</small><h3>Questions that go deeper</h3><p>Mid-presentation, the AI asks the questions a curious panel would, so students learn to think on their feet and take their answers further.</p></li>
+      <li><small>Assess</small><h3>Present with Intelligence platform</h3><p>Composure, vocal confidence and nervousness are read during the live presentation.</p></li>
+      <li><small>Report</small><h3>Performance-gap report</h3><p>Every student receives a personalised report showing where to improve next.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= TWO DAYS ================= -->
+<section id="days" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Programme structure</div>
+      <h2>Two days: <span class="grad">learn it, then practise it.</span></h2>
+      <p>Day 1 is taught. Between the days, each student crafts one 8-minute presentation at home. Day 2 is spent on your feet: its first 5 minutes in an AI rehearsal, then the full presentation in The Final Jury. A separate presenter's guide sets out each trigger and how to handle it.</p>
+    </div>
+    <div class="days">
+      <article class="day">
+        <div class="day-top"><span class="day-n">Day 1</span><span class="day-k">Lecture</span></div>
+        <h3>The frameworks and the psychology</h3>
+        <div class="block"><span class="block-t">Storytelling</span><ul>
+          <li><span>Make one number human: a story behind the statistic<small class="li-note">Data becomes memorable when it's made human.</small></span></li>
+          <li><span>Start with why: lead with purpose before the data<small class="li-note">Before showing any numbers, tell the audience why the topic matters to them. People only pay attention to data once they know what it's for.</small></span></li>
+          <li><span>Lead with the answer, then the evidence<small class="li-note">Give your conclusion first, then the proof. Examiners, panels and employers want the point straight away.</small></span></li>
+          <li><span>Command the room: the delivery skills the best speakers rely on<small class="li-note">How you deliver decides whether people listen.</small></span></li>
+          <li><span>The three ways to persuade: credibility, emotion and logic<small class="li-note">People are convinced by who you are, how you make them feel, and whether your reasoning holds.</small></span></li>
+          <li><span>Less is more: designing for attention span<small class="li-note">The less you put on a slide, the more the audience remembers.</small></span></li>
+        </ul></div>
+        <div class="block"><span class="block-t">The science of the presenter</span><p class="block-p">Grounded in three human sciences.</p><ul>
+          <li>Limitations of self-confidence: where they come from and how to loosen them</li>
+          <li>Barriers to influence: why a strong message can still fail to land</li>
+          <li>Calm when pressure hits: what happens in the body under stress, and how to get back to regulation when triggered</li>
+          <li>The power of internal self-talk</li>
+          <li>From overthinking to readiness: when high standards and self-doubt slow preparation, and how to turn them into confident delivery</li>
+          <li>Know what trips you up: the root causes of the habits that hold strong presenters back</li>
+        </ul></div>
+        <div class="block"><span class="block-t">The room</span><ul>
+          <li>What the room can do to your presentation: the most common situations and audience dynamics</li>
+          <li>Welcoming questions and handling interruptions: turning a challenge into a chance to go deeper</li>
+          <li>Role-play: audience vs presenter</li>
+        </ul></div>
+      </article>
+      <div class="bridge"><small>At home</small><h4>Craft an 8-minute presentation</h4><p>Each student prepares and rehearses one 8-minute presentation on their own data, project or research, ready for Day 2.</p></div>
+      <article class="day day-2">
+        <div class="day-top"><span class="day-n">Day 2</span><span class="day-k">Practice</span></div>
+        <h3>How the day runs</h3>
+        <p class="block-p" style="margin-top:6px">Five hours of presentations and debriefing, timed for a full cohort of 15 students, so every student completes both presentations and both evaluations on the day.</p>
+        <ol class="tt">
+          <li><time>10:00</time><div><b>Warm-up and running order</b><span>10 minutes</span></div></li>
+          <li><time>10:10</time><div><b>Round 1: AI rehearsal</b><span>15 students, 7 minutes each: the first 5 minutes of their presentation in an AI rehearsal, with questions that go deeper, feedback from the room, then a 2-minute expert debrief from the instructor.</span></div></li>
+          <li class="brk"><time>11:55</time><div><b>Prayer and lunch break</b></div></li>
+          <li><time>12:40</time><div><b>Round 2: The Final Jury</b><span>15 students, 12 minutes each: an 8-minute presentation that completes the programme, refined after the Round 1 feedback, about 2 minutes of impromptu questions from the AI mid-presentation, then a 2-minute expert debrief.</span></div></li>
+          <li><time>15:40</time><div><b>Group debrief and close</b><span>20 minutes: common patterns and next steps. A personalised performance-gap report, read against six root causes of low confidence, is issued to every student by the end of the day.</span></div></li>
+        </ol>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= METHOD ================= -->
+<section>
+  <div class="wrap method">
+    <div class="method-lead">
+      <div class="eyebrow">Delivery methodology</div>
+      <h2>One day to learn, one day to practise.</h2>
+      <p>Two days of classroom delivery: the first taught, the second given over to practice. The sessions are built around practice: students rehearse with AI, present live, get feedback, and present again. Live presentations are read by the Present with Intelligence platform, so development points come from the AI and the instructor's expert debrief, and the room gives positive feedback.</p>
+      <div class="schedule">
+        <div><small>Duration</small><span>2 days</span></div>
+        <div><small>Hours</small><span>10:00 &ndash; 16:00 daily</span></div>
+        <div><small>Setting</small><span>Classroom</span></div>
+      </div>
+    </div>
+    <div class="tools">
+      <div class="ai-tile"><span class="tag">AI</span><h4>Presentation practice with AI</h4><p>Students rehearse with AI before presenting in the room. Mid-presentation, the AI asks the questions a curious panel would, and evaluates how each student takes their answers deeper. Feedback is immediate, so each run-through is sharper than the last.</p></div>
+      <div><h4>Storytelling frameworks</h4><p>Practical structures for opening, building and closing a presentation so the key message lands.</p></div>
+      <div><h4>Real case studies</h4><p>Projects, research and data from real academic and industry settings, worked through as a group.</p></div>
+      <div><h4>Hands-on exercises</h4><p>Short, applied tasks that turn each framework into a habit before the programme ends.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLATFORM ================= -->
+<section class="alt" id="assessment">
+  <div class="wrap">
+    <div class="assess">
+      <div class="assess-head">
+        <div>
+          <div class="eyebrow">Built into the programme</div>
+          <h2>Present with Intelligence platform</h2>
+        </div>
+        <span class="pill">Included</span>
+      </div>
+      <p class="assess-intro">AI and experts: human and machine intelligence, working together to guide you through. The platform reads presence and confidence through how presenters connect with their audience and hold up under pressure. It looks past body language to how a presenter responds to the audience and to pressure while they present. The AI introduces questions mid-presentation, and the platform reads how composure holds and where nervousness is limiting performance. Every student receives a personalised performance-gap report.</p>
+      <h3>What it assesses</h3>
+      <ul class="feat">
+        <li>AI questions mid-presentation, evaluating how presenters think on their feet and deepen their answers in real time</li>
+        <li>Live assessment in real-time presentations, including impromptu questions from the AI</li>
+        <li>Composure under pressure, read live as the presenter is challenged</li>
+        <li>Vocal confidence: tone, pace and steadiness under pressure</li>
+        <li>Where nerves are holding performance back, and by how much</li>
+        <li>Personalised performance-gap report</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NEXT STEPS ================= -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Next steps</div>
+      <h2>Three decisions to schedule the first cohort.</h2>
+    </div>
+    <div class="steps">
+      <div><small>Cohorts</small><h4>Students &amp; group size</h4><p>Confirm the HiPo students selected for each cohort, which colleges they come from, and confirm cohorts of up to 15 students.</p></div>
+      <div><small>Calendar</small><h4>Dates</h4><p>Agree the two days for each cohort during the semester.</p></div>
+      <div><small>Language</small><h4>Arabic or English</h4><p>Choose the delivery language for each cohort. Content and the performance-gap report are identical in both.</p></div>
+    </div>
+    <div class="facts">
+      <div><small>Format</small><span>2 days: lecture + practice</span></div>
+      <div><small>Daily hours</small><span>10:00 &ndash; 16:00</span></div>
+      <div><small>Audience</small><span>Up to 15 HiPo students selected by the university</span></div>
+      <div><small>Evaluation</small><span>AI and expert, live</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Data Storytelling &amp; Presentation Skills &middot; AI-Implemented</span>
+    <span>Prepared for Saudi universities</span>
+  </div>
+</footer>
+
+</body>
+</html>

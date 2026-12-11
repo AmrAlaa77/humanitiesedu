@@ -65,6 +65,22 @@
                   ],
     "rewrites":  [
                      {
+                         "source":  "/Saudi-University-EN",
+                         "destination":  "/saudi-university-en/index.html"
+                     },
+                     {
+                         "source":  "/Saudi-University-EN/",
+                         "destination":  "/saudi-university-en/index.html"
+                     },
+                     {
+                         "source":  "/saudi-university-en",
+                         "destination":  "/saudi-university-en/index.html"
+                     },
+                     {
+                         "source":  "/saudi-university-en/",
+                         "destination":  "/saudi-university-en/index.html"
+                     },
+                     {
                          "source":  "/Saudi-University-AR",
                          "destination":  "/saudi-university-ar/index.html"
                      },
@@ -317,7 +333,7 @@
                          "destination":  "/future-presence/index.html"
                      },
                      {
-                         "source":  "/((?!saudi-university-ar|Saudi-University-AR|future|present-human-ai|human-ai-intelligence-ar|humantic-digital|experience|amex-role-cards|AmEx-Role-Cards|amex-storytelling|AmEx-Storytelling|amex-proposal|amex-partnership|game-on-kits|who-we-are|align|b2b-b2g|B2B-B2G).*)",
+                         "source":  "/((?!saudi-university-en|Saudi-University-EN|saudi-university-ar|Saudi-University-AR|future|present-human-ai|human-ai-intelligence-ar|humantic-digital|experience|amex-role-cards|AmEx-Role-Cards|amex-storytelling|AmEx-Storytelling|amex-proposal|amex-partnership|game-on-kits|who-we-are|align|b2b-b2g|B2B-B2G).*)",
                          "destination":  "/index.html"
                      }
                  ]
