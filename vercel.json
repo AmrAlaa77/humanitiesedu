@@ -449,6 +449,22 @@
       "destination": "/presence-board/index.html"
     },
     {
+      "source": "/Presence-Board-Short",
+      "destination": "/presence-board-short/index.html"
+    },
+    {
+      "source": "/Presence-Board-Short/",
+      "destination": "/presence-board-short/index.html"
+    },
+    {
+      "source": "/presence-board-short",
+      "destination": "/presence-board-short/index.html"
+    },
+    {
+      "source": "/presence-board-short/",
+      "destination": "/presence-board-short/index.html"
+    },
+    {
       "source": "/((?!healthcare|presence-board|Presence-Board|saudi-university-en|Saudi-University-EN|saudi-university-ar|Saudi-University-AR|future|present-human-ai|human-ai-intelligence-ar|humantic-digital|experience|amex-role-cards|AmEx-Role-Cards|amex-storytelling|AmEx-Storytelling|amex-proposal|amex-partnership|game-on-kits|who-we-are|align|b2b-b2g|B2B-B2G).*)",
       "destination": "/index.html"
     }
