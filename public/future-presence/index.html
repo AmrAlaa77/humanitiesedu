@@ -74,7 +74,8 @@
   .more::after{content:"";position:absolute;left:8%;right:8%;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--ember),transparent)}
   .more:hover{background:var(--orange)}
   /* tags and button share one centre line (symmetrical) */
-  @media (min-width:901px){ .proof>div:first-child{display:flex;flex-direction:column;align-items:center;width:fit-content} .proof>div:first-child .more{margin-top:26px} .proof>div:first-child .tags{justify-content:center} }
+  .proof>div:first-child .tags span{flex:1 1 auto;text-align:center} .proof>div:first-child .more{text-align:center}
+  @media (min-width:901px){ .proof>div:first-child{display:flex;flex-direction:column;align-items:stretch;width:min(100%,340px)} .proof>div:first-child .more{margin-top:26px} .proof>div:first-child .tags{justify-content:center} }
   .stats{display:grid;grid-template-columns:1fr;gap:clamp(12px,2vw,22px)}
   .stat{position:relative;overflow:hidden;border:1px solid #3d3d3d;aspect-ratio:1.06;padding:22px 20px 18px;display:flex;flex-direction:column;justify-content:space-between}
   .stat::before{content:"";position:absolute;top:0;right:10%;width:24%;height:2px;background:linear-gradient(90deg,transparent,var(--ember),transparent);animation:glint 6s ease-in-out infinite}
@@ -164,7 +165,7 @@
   @keyframes shimmer{60%,100%{transform:translateX(150%)}}
   footer .note{margin-top:24px;color:var(--dim);font-size:15px}
   /* mirror card: Humantic is made of particles, they scatter and become the line */
-  .mirror{position:relative;width:min(100%,820px);margin:0 auto 44px;aspect-ratio:16/7;min-height:250px;border-radius:22px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#141210,#0a0a0a 70%);border:1px solid rgba(240,122,50,.28);box-shadow:0 0 0 1px rgba(255,255,255,.03),0 24px 60px rgba(0,0,0,.6),0 0 70px rgba(240,122,50,.10)}
+  .mirror{position:relative;width:100vw;margin:10px 0 40px calc(50% - 50vw);height:clamp(380px,72vh,660px);background:radial-gradient(90% 70% at 50% 45%,rgba(240,122,50,.07),transparent 70%)}
   .mirror canvas{position:absolute;inset:0;width:100%;height:100%}
   .mirror p{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
@@ -472,7 +473,7 @@
 
   <section class="proof" aria-label="At a glance">
     <div>
-      <div class="tags" data-reveal><span>Science</span><span>AI</span></div>
+      <div class="tags" data-reveal><span>Medical science</span><span>Neuroscience</span><span>Behavioural science</span><span>AI</span></div>
       <a class="more" href="https://wa.me/966594339420" target="_blank" rel="noopener" data-reveal style="--d:.12s">Chat on WhatsApp</a>
     </div>
     <div class="stats">
@@ -584,7 +585,7 @@
  const fam=()=>getComputedStyle(document.body).fontFamily||'sans-serif';
  function build(){const r=box.getBoundingClientRect(); const d=Math.min(devicePixelRatio||1,1.5); W=Math.round(r.width); H=Math.round(r.height); cv.width=W*d; cv.height=H*d; g.setTransform(d,0,0,d,0,0);
   // A: the pulse mark + Humantic.
-  const A=sample(x=>{const fs=Math.min(W*.2,H*.36); x.font='500 '+fs+'px '+fam(); x.textBaseline='middle'; const tw=x.measureText('Humantic.').width, mw=fs*1.15, gap=fs*.25, tot=mw+gap+tw, x0=(W-tot)/2, cy=H*.5; x.fillStyle='#fff'; x.fillText('Humantic.',x0+mw+gap,cy+fs*.04);
+  const A=sample(x=>{const fs=Math.min(W*.135,H*.28); x.font='500 '+fs+'px '+fam(); x.textBaseline='middle'; const tw=x.measureText('Humantic.').width, mw=fs*1.15, gap=fs*.25, tot=mw+gap+tw, x0=(W-tot)/2, cy=H*.5; x.fillStyle='#fff'; x.fillText('Humantic.',x0+mw+gap,cy+fs*.04);
    x.strokeStyle='#fff'; x.lineCap='round'; x.lineJoin='round'; x.lineWidth=fs*.075; const mh=fs*.95, my0=cy-mh/2; x.beginPath(); x.moveTo(x0,my0+.58*mh); x.bezierCurveTo(x0+.15*mw,my0+.58*mh,x0+.2*mw,my0+.08*mh,x0+.3*mw,my0+.08*mh); x.bezierCurveTo(x0+.4*mw,my0+.08*mh,x0+.42*mw,my0+.96*mh,x0+.52*mw,my0+.96*mh); x.bezierCurveTo(x0+.62*mw,my0+.96*mh,x0+.66*mw,my0+.3*mh,x0+.76*mw,my0+.3*mh); x.bezierCurveTo(x0+.88*mw,my0+.3*mh,x0+.9*mw,my0+.58*mh,x0+mw,my0+.58*mh); x.stroke();});
   // B: the line
   const B=sample(x=>{const fs=Math.min(W*.064,H*.17); x.font='400 '+fs+'px '+fam(); x.textAlign='center'; x.textBaseline='middle'; x.fillStyle='#fff'; x.fillText('We get to the core of it.',W/2,H*.5-fs*.75); x.font='500 '+fs+'px '+fam(); x.fillText('And the core is you.',W/2,H*.5+fs*.75);},true);
