@@ -455,7 +455,7 @@ new FBXLoader().load(location.hostname==='localhost'?'/bot.fbx':'/presence-board
         {clip:'jup',dur:.9,a:[xa,ya],b:[xb,ap],face:[f0,BK],blend:.2,size0:sm,size1:sm},
         {clip:'jup',end:true,dur:.5,fall:true,a:[xb,ap],b:[xb,yb],face:[BK,BK],blend:.1,size0:sm,size1:sm},
         {clip:'stop',idle:true,dur:.3,a:[xb,yb],b:[xb,yb],face:[BK,BK],blend:.2,size0:sm,size1:sm}]; };
-      const lastSeg=wide?tail[tail.length-1]:null, xE=wide?lastSeg.a[0]:0, yE=wide?Math.min(lastSeg.a[1],innerHeight-24):0;   // the empty space where he ends the show is where he starts it
+      const lastSeg=wide?tail[tail.length-1]:null, xE=wide?lastSeg.a[0]:0, yE=wide?Math.min(lastSeg.a[1],innerHeight-6):0;   // the empty space where he ends the show is where he starts it
       // phone and narrow screens: the cards are stacked far below the first screen, so he starts on the Film button and makes one big jump up to the pill
       const xL=innerWidth*.5, yL=Math.min(rect('#rec').t,innerHeight-24), apexL=hy+106*px;
       const phoneIntro=[
@@ -463,7 +463,7 @@ new FBXLoader().load(location.hostname==='localhost'?'/bot.fbx':'/presence-board
         {clip:'jup',dur:1.3,a:[xL,yL],b:[h0,apexL],face:[FRONT,Math.PI],blend:.2,size0:on,size1:on},
         {clip:'jup',end:true,dur:.55,fall:true,ra:'foot',rb:'hand',a:[h0,apexL],b:[h0,hy],face:[FRONT,Math.PI],blend:.1,size0:on,size1:on}];
       const intro=!wide?phoneIntro:[
-        {clip:'stop',idle:true,hold:true,freeze:true,dur:2.4,a:[xE,yE],b:[xE,yE],face:[FRONT,FRONT],blend:.2,size0:grown,size1:grown},   // the first second: a static FULL-SIZE robot standing alone in the empty space
+        {clip:'stop',idle:true,hold:true,freeze:true,atEnd:true,dur:2.4,a:[xE,yE],b:[xE,yE],face:[FRONT,FRONT],blend:.2,size0:grown,size1:grown},   // the first second: exactly the ending robot (same pose, size and place): a static FULL-SIZE robot standing alone in the empty space
         {clip:'jup',dur:.9,a:[xE,yE],b:[h0,hy+376-25],face:[FRONT,BK],blend:.15,size0:grown,size1:on},                              // then suddenly one big jump up, turning his back to us
         {clip:'jup',end:true,dur:.5,fall:true,ra:'foot',rb:'hand',a:[h0,hy+376-25],b:[h0,hy],face:[BK,BK],blend:.1,size0:on,size1:on}];   // and he grabs the pill edge
       // the needle reaches 75: he celebrates with Silly Dancing, right there on the needle card, turning to face us
@@ -506,7 +506,7 @@ new FBXLoader().load(location.hostname==='localhost'?'/bot.fbx':'/presence-board
   // the figure at one moment of the route; origin in page pixels, y measured downwards
   function at(t){ let i=0; while(i<route.length-1&&t>=route[i].dur){ t-=route[i].dur; i++; }
     const s=route[i], u=Math.min(1,t/s.dur);
-    const time=s.big?1.5+.35*Math.sin(((s.t0||0)+t)*2.2) : s.shimmy?Math.min(t,s.dur-.001)*s.rate%s.len : s.idle?(s.freeze?0:t%s.len) : s.hop?(u<.34?.2:u<.5?lerp(.2,.77,(u-.34)/.16):u<.78?lerp(.77,1.3,(u-.5)/.28):lerp(1.3,1.85,(u-.78)/.22)) : s.stagger?1.85+Math.sin(u*9)*.04 : s.teeter?(s.crouch?.2+Math.sin(u*5)*.012:1.85+Math.sin(u*9)*.04) : s.ride?lerp(1.85,.55,ease(u/.2)) : s.off?.8+1.4*u : s.shove?s.refAt+t%4.4 : s.play?((s.t0||0)+t)%s.len : s.loop?((s.t0||0)+t*(s.rate||1))%s.len : s.pin?(t%(s.len+.8)<s.len?t%(s.len+.8):0) : s.end?s.len : s.hold?0 : s.len*((s.from||0)+u*(1-(s.from||0)));
+    const time=s.big?1.5+.35*Math.sin(((s.t0||0)+t)*2.2) : s.shimmy?Math.min(t,s.dur-.001)*s.rate%s.len : s.idle?(s.freeze?(s.atEnd?s.len*.999:0):t%s.len) : s.hop?(u<.34?.2:u<.5?lerp(.2,.77,(u-.34)/.16):u<.78?lerp(.77,1.3,(u-.5)/.28):lerp(1.3,1.85,(u-.78)/.22)) : s.stagger?1.85+Math.sin(u*9)*.04 : s.teeter?(s.crouch?.2+Math.sin(u*5)*.012:1.85+Math.sin(u*9)*.04) : s.ride?lerp(1.85,.55,ease(u/.2)) : s.off?.8+1.4*u : s.shove?s.refAt+t%4.4 : s.play?((s.t0||0)+t)%s.len : s.loop?((s.t0||0)+t*(s.rate||1))%s.len : s.pin?(t%(s.len+.8)<s.len?t%(s.len+.8):0) : s.end?s.len : s.hold?0 : s.len*((s.from||0)+u*(1-(s.from||0)));
     const turn=s.spin?ease(s.late?clamp((u-s.late)/(1-s.late)):u):s.turnAt?ease((u-s.turnAt)/(1-s.turnAt)):s.loop?0:ease(u/.5);
     const face=lerp(s.face[0],s.face[1],turn);
     const k=s.loop?u:s.win?ease((u-s.win[0])/(s.win[1]-s.win[0])):ease(u);
