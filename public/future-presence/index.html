@@ -569,7 +569,7 @@
       <div class="nx-r" style="--d:.36s"><article class="nx-gain"><svg viewBox="0 0 32 32" aria-hidden="true"><circle pathLength="1" cx="16" cy="11" r="8"/><path pathLength="1" d="M11 17l-2 12 7-4 7 4-2-12"/></svg><h3>Eligibility for British certifications</h3><p>For you, or a true talent in your family</p></article></div>
     </div>
     <div class="nx-gains nx-invest">
-      <div class="nx-r"><article class="nx-gain price"><h3>Investment</h3><p class="fig">Co-funded discount up to 75%</p><p>Ranging from 1,000 to 2,500, based on programme, for Saudi nationals and Saudi institutions.</p><a class="go" href="https://wa.me/966594339420?text=Hello%20Humantic%2C%20I%20would%20like%20to%20learn%20more%20about%20the%20co-funded%20discount." target="_blank" rel="noopener">Learn more</a></article></div>
+      <div class="nx-r"><article class="nx-gain price"><h3>Investment</h3><p class="fig">Co-funded discount up to 75%</p><p>Ranging from SAR 1,000 to 2,500 including VAT, based on programme, for Saudi nationals and Saudi institutions. Available late 2026 to early 2027.</p><a class="go" href="https://wa.me/966594339420?text=Hello%20Humantic%2C%20I%20would%20like%20to%20learn%20more%20about%20the%20co-funded%20discount." target="_blank" rel="noopener">Learn more</a></article></div>
       <div class="nx-r" style="--d:.15s"><article class="nx-gain"><svg viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 27h24"/><path pathLength="1" d="M6 27V15c0-6 5-9 10-11 5 2 10 5 10 11v12"/><path pathLength="1" d="M12 27v-8a4 4 0 0 1 8 0v8"/></svg><h3>Humantic Majlis</h3><p class="meet">Executives’ network · one year</p><p>One year inside our executives’ network and the Vision 2030 contributors’ circle. We partner with you on our initiatives toward Expo 2030.</p></article></div>
     </div>
   </section>
@@ -1414,9 +1414,14 @@ function reveal(t,buf){
   const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   // colours: orange and the ring greys, dark grey, only a little white
   const PAL=[[240,122,50],[240,122,50],[240,122,50],[255,138,46],[224,96,28],[200,75,14],[200,75,14],[255,192,138],[156,160,166],[156,160,166],[223,226,231],[180,177,173],[133,130,126],[90,88,86],[90,88,86],[61,61,61],[245,244,242],[255,255,255],[255,255,255]];
+  // Humantic word: HUM = mixed ring colours, AN = more orange, TIC = whitish
+  const PAL_HUM=[[200,75,14],[200,75,14],[240,122,50],[240,122,50],[232,236,245],[232,236,245],[156,160,166],[255,192,138],[133,130,126]];
+  const PAL_AN=[[240,122,50],[240,122,50],[240,122,50],[255,138,46],[255,138,46],[224,96,28],[224,96,28],[200,75,14],[255,192,138],[232,236,245]];
+  const PAL_TIC=[[255,255,255],[255,255,255],[255,255,255],[245,244,242],[245,244,242],[232,236,245],[223,226,231],[255,192,138],[240,122,50]];
+  const pick=pt=>{ const rel=pt[0]-X0, set=rel<B1?PAL_HUM:rel<B2?PAL_AN:PAL_TIC; return set[(Math.random()*set.length)|0]; };
   const ease=x=>x<0?0:x>1?1:(x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2);
   const smooth=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x);};
-  let W=0,H=0,P=[],sp=0,target=0,t0=performance.now(),mx=-999,my=-999,raf=0,visible=true;
+  let X0=0,TW=0,B1=0,B2=0,W=0,H=0,P=[],sp=0,target=0,t0=performance.now(),mx=-999,my=-999,raf=0,visible=true;
 
   function sample(draw){
     const c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); draw(x);
@@ -1430,15 +1435,15 @@ function reveal(t,buf){
     const r=cv.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,1.5);
     W=Math.round(r.width); H=Math.round(r.height); cv.width=W*d; cv.height=H*d; g.setTransform(d,0,0,d,0,0);
     const A=sample(x=>{
-      let fs=100; x.font='500 100px '+fam(); fs=Math.min(100*(W*.26)/x.measureText('Humantic.').width,H*.3); x.font='500 '+fs+'px '+fam(); x.textBaseline='middle';
-      const tw=x.measureText('Humantic.').width, mw=0, gap=0, tot=mw+gap+tw, x0=(W-tot)/2, cy=H*.5;
+      let fs=100; x.font='500 100px '+fam(); fs=Math.min(100*(W*.62)/x.measureText('Humantic.').width,H*.4); x.font='500 '+fs+'px '+fam(); x.textBaseline='middle';
+      const tw=x.measureText('Humantic.').width, mw=0, gap=0, tot=mw+gap+tw, x0=(W-tot)/2, cy=H*.5; X0=x0+mw+gap; TW=tw; B1=x.measureText('Hum').width; B2=x.measureText('Human').width;
       x.fillStyle='#fff'; x.fillText('Humantic.',x0+mw+gap,cy+fs*.04);
       
     });
     const N=Math.max(A.length,1400); P=[];
     const a2=A.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);
     for(let i=0;i<N;i++){
-      const a=a2[i%a2.length], c=PAL[(Math.random()*PAL.length)|0], ang=Math.random()*6.283, rad=(.25+Math.random()*.75);
+      const a=a2[i%a2.length], c=pick(a), ang=Math.random()*6.283, rad=(.25+Math.random()*.75);
       P.push({a, c, d:Math.random()*.25,
         bx:Math.random()*W, by:Math.random()*H,                          // where it floats
         ex:W/2+Math.cos(ang)*rad*W*.62, ey:H/2+Math.sin(ang)*rad*H*.62,   // where it drifts to when Humantic dissipates
