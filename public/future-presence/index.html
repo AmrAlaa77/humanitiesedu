@@ -581,12 +581,12 @@
  const PAL=[[240,122,50],[240,122,50],[200,75,14],[245,244,242],[245,244,242],[180,177,173],[255,255,255]];
  let W=0,H=0,P=[],t0=0,run=false,raf=0,seen=false,mx=-999,my=-999;
  const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
- function sample(draw,fine){const c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); draw(x); const d=x.getImageData(0,0,W,H).data, pts=[], st=fine?Math.max(2,Math.round(W/300)):Math.max(3,Math.round(W/170)); for(let y=0;y<H;y+=st)for(let xx=0;xx<W;xx+=st){ if(d[(y*W+xx)*4+3]>110) pts.push([xx+(Math.random()-.5)*st*.7,y+(Math.random()-.5)*st*.7]); } return pts;}
+ function sample(draw,fine){const c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); draw(x); const d=x.getImageData(0,0,W,H).data, pts=[]; let bx0=W,bx1=0; for(let i=3;i<d.length;i+=16){ if(d[i]>110){ const xx=(i>>2)%W; if(xx<bx0)bx0=xx; if(xx>bx1)bx1=xx; } } const st=Math.max(2,Math.round((bx1-bx0)/220)); for(let y=0;y<H;y+=st)for(let xx=0;xx<W;xx+=st){ if(d[(y*W+xx)*4+3]>110) pts.push([xx+(Math.random()-.5)*st*.7,y+(Math.random()-.5)*st*.7]); } return pts;}
  const fam=()=>getComputedStyle(document.body).fontFamily||'sans-serif';
  function build(){const r=box.getBoundingClientRect(); const d=Math.min(devicePixelRatio||1,1.5); W=Math.round(r.width); H=Math.round(r.height); cv.width=W*d; cv.height=H*d; g.setTransform(d,0,0,d,0,0);
   // A: the pulse mark + Humantic.
-  const A=sample(x=>{const fs=Math.min(W*.135,H*.28); x.font='500 '+fs+'px '+fam(); x.textBaseline='middle'; const tw=x.measureText('Humantic.').width, mw=fs*1.15, gap=fs*.25, tot=mw+gap+tw, x0=(W-tot)/2, cy=H*.5; x.fillStyle='#fff'; x.fillText('Humantic.',x0+mw+gap,cy+fs*.04);
-   x.strokeStyle='#fff'; x.lineCap='round'; x.lineJoin='round'; x.lineWidth=fs*.075; const mh=fs*.95, my0=cy-mh/2; x.beginPath(); x.moveTo(x0,my0+.58*mh); x.bezierCurveTo(x0+.15*mw,my0+.58*mh,x0+.2*mw,my0+.08*mh,x0+.3*mw,my0+.08*mh); x.bezierCurveTo(x0+.4*mw,my0+.08*mh,x0+.42*mw,my0+.96*mh,x0+.52*mw,my0+.96*mh); x.bezierCurveTo(x0+.62*mw,my0+.96*mh,x0+.66*mw,my0+.3*mh,x0+.76*mw,my0+.3*mh); x.bezierCurveTo(x0+.88*mw,my0+.3*mh,x0+.9*mw,my0+.58*mh,x0+mw,my0+.58*mh); x.stroke();});
+  const A=sample(x=>{let fs=100; x.font='500 100px '+fam(); fs=Math.min(100*(W*.26)/x.measureText('Humantic.').width,H*.3); x.font='500 '+fs+'px '+fam(); x.textBaseline='middle'; const tw=x.measureText('Humantic.').width, mw=0, gap=0, tot=mw+gap+tw, x0=(W-tot)/2, cy=H*.5; x.fillStyle='#fff'; x.fillText('Humantic.',x0+mw+gap,cy+fs*.04);
+   });
   // B: the line
   const B=sample(x=>{const fs=Math.min(W*.064,H*.17); x.font='400 '+fs+'px '+fam(); x.textAlign='center'; x.textBaseline='middle'; x.fillStyle='#fff'; x.fillText('We get to the core of it.',W/2,H*.5-fs*.75); x.font='500 '+fs+'px '+fam(); x.fillText('And the core is you.',W/2,H*.5+fs*.75);},true);
   const N=Math.max(A.length,B.length); P=[]; const sh=a=>a.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]); const a2=sh(A), b2=sh(B);
