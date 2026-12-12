@@ -55,7 +55,8 @@
   const PAL_HUM=[[200,75,14],[200,75,14],[240,122,50],[240,122,50],[232,236,245],[232,236,245],[156,160,166],[255,192,138],[133,130,126]];
   const PAL_AN=[[240,122,50],[240,122,50],[240,122,50],[255,138,46],[255,138,46],[224,96,28],[224,96,28],[200,75,14],[255,192,138],[232,236,245]];
   const PAL_TIC=[[255,255,255],[255,255,255],[255,255,255],[245,244,242],[245,244,242],[232,236,245],[223,226,231],[255,192,138],[240,122,50]];
-  const pick=pt=>{ const rel=pt[0]-X0, set=rel<B1?PAL_HUM:rel<B2?PAL_AN:PAL_TIC; return set[(Math.random()*set.length)|0]; };
+  const GRAD=[[0,[200,75,14]],[.16,[224,96,28]],[.32,[240,122,50]],[.5,[255,138,46]],[.64,[255,178,118]],[.78,[255,226,200]],[.9,[255,255,255]],[1,[255,255,255]]];
+  const pick=pt=>{ const f=Math.max(0,Math.min(1,(pt[0]-X0)/(TW||1))); let i=0; while(i<GRAD.length-2&&f>GRAD[i+1][0]) i++; const a=GRAD[i], b=GRAD[i+1], u=Math.max(0,Math.min(1,(f-a[0])/(b[0]-a[0]))); const j=(Math.random()-.5)*16; return [0,1,2].map(k=>Math.max(0,Math.min(255,Math.round(a[1][k]+(b[1][k]-a[1][k])*u+j)))); };
   const ease=x=>x<0?0:x>1?1:(x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2);
   const smooth=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x);};
   let X0=0,TW=0,B1=0,B2=0,W=0,H=0,P=[],sp=0,target=0,t0=performance.now(),mx=-999,my=-999,raf=0,visible=true;
