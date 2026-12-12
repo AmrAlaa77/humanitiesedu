@@ -11,7 +11,7 @@
   :root{--black:#0A0A0A;--charcoal:#141414;--line:#242424;--white:#F5F4F2;--soft:#B4B1AD;--dim:#85827E;--orange:#C84B0E;--ember:#F07A32;--pulse:#38BDF8}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:var(--black);color:var(--white);font-family:Outfit,"Helvetica Neue",Arial,sans-serif;font-weight:300;overflow-x:hidden}
+  body{background:var(--black);color:var(--white);font-family:Outfit,"Helvetica Neue",Arial,sans-serif;font-weight:300;overflow-x:clip}
   a{color:inherit;text-decoration:none}
   a:focus-visible,summary:focus-visible{outline:2px solid var(--ember);outline-offset:4px}
 
@@ -64,7 +64,7 @@
   h2 b{font-weight:400;display:block;color:var(--pulse)}
   .eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);margin-bottom:16px}
 
-  .gap,.lead,footer{overflow:hidden}
+  .gap,.lead{overflow:hidden}footer{overflow:clip}
 
   /* tags, button and figures */
   .proof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center;padding:clamp(48px,6vw,80px) clamp(20px,7vw,110px)}
@@ -151,7 +151,16 @@
   @keyframes timer{to{transform:scaleX(1)}}
 
   /* closing */
-  footer{padding-top:clamp(70px,8vw,110px);padding-bottom:56px;text-align:center;overflow:hidden}
+
+  .lastpage{padding:clamp(70px,10vw,140px) 20px clamp(40px,6vw,80px);text-align:center}
+  .ct{height:420vh;position:relative;width:100vw;margin:10px 0 30px calc(50% - 50vw)}
+  .ct .st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(80% 60% at 50% 48%,rgba(240,122,50,.07),transparent 70%),#0A0A0A}
+  .ct canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .ct .cr{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:0 24px;pointer-events:none;opacity:0}
+  .ct .cr h3{margin:0;font-weight:300;font-size:clamp(30px,5.6vw,78px);line-height:1.18;letter-spacing:-.01em;color:#fff;text-wrap:balance}
+  .ct .cr h3 b{display:block;font-weight:400;color:#fff}
+  .ct .cr h3 b em{font-style:normal;color:#F07A32}
+  footer{padding-top:clamp(70px,8vw,110px);padding-bottom:56px;text-align:center;overflow:clip}
   footer>*{position:relative}
   footer>.aurora{position:absolute}
   footer h2{margin:0 auto 34px}
@@ -219,6 +228,8 @@
   @media (min-width:901px){.hero{height:calc(100svh - 88px - 26px)}}
   @media (max-width:900px){.badges{gap:6px;padding-top:10px}.badges li{font-size:10.5px;padding:3px 10px}.badges li.slogan{flex-basis:100%;justify-content:center;font-size:13px;padding:0}}
   .trust{padding:clamp(30px,4vw,56px) 0 0;text-align:center;color:#f07a32}
+  .badges-lg{gap:38px;padding:30px 20px 10px;margin:0 auto}.badges-lg li{color:#f07a32;font-size:clamp(14px,1.25vw,17px);padding:9px 22px;gap:10px}.badges-lg li::before{width:7px;height:7px}
+  @media (max-width:900px){.badges-lg{gap:14px;padding-top:22px}.badges-lg li{font-size:13px;padding:7px 16px}}
   .trust .badges{padding:0 20px;margin:0 0 30px}.trust .badges li{color:#f07a32}
   .t-eye{margin:0 20px 14px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#8f8a85}
   .marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
@@ -229,9 +240,9 @@
   @media (prefers-reduced-motion:reduce){.m-track{animation:none;width:auto}.m-track ul{flex-wrap:wrap;justify-content:center;row-gap:4px}.m-track ul[aria-hidden]{display:none}}
   a.brand{flex-wrap:wrap;row-gap:8px}.brand .tagline{flex-basis:100%;font-style:normal;font-size:14px;line-height:1.2;color:#f07a32}
   /* same silver and moving shine as the logo mark */
-  .trust .badges li span{color:transparent;background:linear-gradient(100deg,#9ca0a6 0%,#9ca0a6 38%,#f1f3f6 50%,#9ca0a6 62%,#9ca0a6 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;animation:shine 5s ease-in-out infinite}
+  .trust .badges li span,.badges-lg li span{color:transparent;background:linear-gradient(100deg,#9ca0a6 0%,#9ca0a6 38%,#f1f3f6 50%,#9ca0a6 62%,#9ca0a6 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;animation:shine 5s ease-in-out infinite}
   .trust .badges li::before{background:#9ca0a6;box-shadow:0 0 6px rgba(241,243,246,.45)}
-  @media (prefers-reduced-motion:reduce){.trust .badges li span{animation:none}}
+  @media (prefers-reduced-motion:reduce){.trust .badges li span,.badges-lg li span{animation:none}}
   /* badges and logo glow more often; other headings keep their pace */
   .trust .badges li span,.brand b{animation:glow 2.4s ease-in-out infinite}
   @keyframes glow{0%{background-position:100% 0}88%,100%{background-position:0 0}}
@@ -480,6 +491,7 @@
       <div class="stat pw" data-reveal><h3>Pathway to British executive certificates</h3><p class="pw-lede">Executive Certificate in Strategic Leadership and Organizational Behavior.</p><ul class="pw-chips"><li>UK accredited</li><li>For Saudis</li><li>Partially funded</li></ul><p class="pw-quote">Completing this programme qualifies you. Expected to launch in Saudi Arabia after Q2 2027. Register now to reserve your seat.</p></div>
     </div>
   </section>
+    <ul class="badges badges-lg"><li><span>Entrepreneurial licence from the Saudi Ministry of Investment</span></li><li><span>Through the Vision 2030 portal</span></li><li><span>Accredited by the British body for Continuing Professional Development</span></li></ul>
 
   <section class="wordmark">
     <h2 aria-label="Intelligence, Made Human." data-reveal><span aria-hidden="true"><span class="w"><i style="--i:0">I</i><i style="--i:1">n</i><i style="--i:2">t</i><i style="--i:3">e</i><i style="--i:4">l</i><i style="--i:5">l</i><i style="--i:6">i</i><i style="--i:7">g</i><i style="--i:8">e</i><i style="--i:9">n</i><i style="--i:10">c</i><i style="--i:11">e</i><i style="--i:12">,</i></span> <span class="w"><i style="--i:13">M</i><i style="--i:14">a</i><i style="--i:15">d</i><i style="--i:16">e</i></span> <span class="w"><i style="--i:17">H</i><i style="--i:18">u</i><i style="--i:19">m</i><i style="--i:20">a</i><i style="--i:21">n</i><i style="--i:22">.</i></span></span></h2>
@@ -504,7 +516,6 @@
   </section>
 
   <section class="trust" aria-label="Registrations and where we have delivered">
-    <ul class="badges"><li><span>Entrepreneurial licence from the Saudi Ministry of Investment</span></li><li><span>Through the Vision 2030 portal</span></li><li><span>Accredited by the British body for Continuing Professional Development</span></li></ul>
     <p class="t-eye">Companies and organisations we have worked with</p>
     <div class="marquee"><div class="m-track"><ul><li>US Embassy</li><li>Embassy of the Kingdom of Saudi Arabia</li><li>GIZ – German International Cooperation</li><li>King Fahd University of Petroleum and Minerals</li><li>Prince Sattam bin Abdulaziz University</li><li>King Salman Specialized Hospital</li><li>King Abdullah Specialized Children’s Hospital</li><li>King Abdulaziz Medical City</li><li>Google</li><li>Mubadala</li><li>Umm Al Qura for Development &amp; Construction</li><li>Abdul Latif Jameel</li><li>Unilever</li><li>Mars</li></ul><ul aria-hidden="true"><li>US Embassy</li><li>Embassy of the Kingdom of Saudi Arabia</li><li>GIZ – German International Cooperation</li><li>King Fahd University of Petroleum and Minerals</li><li>Prince Sattam bin Abdulaziz University</li><li>King Salman Specialized Hospital</li><li>King Abdullah Specialized Children’s Hospital</li><li>King Abdulaziz Medical City</li><li>Google</li><li>Mubadala</li><li>Umm Al Qura for Development &amp; Construction</li><li>Abdul Latif Jameel</li><li>Unilever</li><li>Mars</li></ul></div></div>
   </section>
@@ -543,13 +554,13 @@
     <h2 id="nx-path" class="nx-r" style="--d:.08s">Five stages, <b>one you.</b></h2>
     <div class="nx-journey">
       <ol class="nx-steps">
-        <li class="on nx-r"><button type="button" aria-current="step"><span class="n">01</span><span class="t">Smart Screen.</span><span class="s">Measurement before anyone interprets it.</span><span class="m"><span><span>Ninety minutes. You are recorded in real leadership moments: a board briefing, a tough question, a quiet room. Voice, pace, words and facial expression are scored across twelve presence markers, then compared with leaders at your level in the Gulf and the UK.<br><br><strong>We read what's within, not only what shows.</strong><br>AI measures not only filler words, eye contact and tone, but presence and confidence derailers frame by frame, across multiple presentations.</span></span></span></button></li>
-        <li class="nx-r" style="--d:.1s"><button type="button"><span class="n">02</span><span class="t">Human + AI reading.</span><span class="s">Specialists read it back exactly as it is.</span><span class="m"><span><span>Two hours with a behavioural specialist, a person rather than a program. Together you see where your presence slips, what that means in a particular room, and the three changes likely to lift your score soonest. You leave with a written plan.<br><br><strong>It reads patterns, not moments.</strong><br>Trained on human behaviour, it links how you speak to how you think and react under pressure.</span></span></span></button></li>
+        <li class="on nx-r"><button type="button" aria-current="step"><span class="n">01</span><span class="t">Smart Screen.</span><span class="s">Measurement before anyone interprets it.</span><span class="m"><span><span>45 minutes. You are recorded in real time, across many different modes and moments: a board briefing, a tough question, a quiet room. Voice, pace, words and facial expression are scored across twelve presence markers.<br><br><strong>We read what's within, not only what shows.</strong><br>AI measures not only filler words, eye contact and tone, but presence and confidence derailers frame by frame, across multiple presentations.</span></span></span></button></li>
+        <li class="nx-r" style="--d:.1s"><button type="button"><span class="n">02</span><span class="t">Human + AI reading.</span><span class="s">Specialists read it back exactly as it is.</span><span class="m"><span><span>One hour with a behavioural specialist, a person rather than a program. Together you see where your presence slips, what that means in a particular room, and the three changes likely to lift your score soonest. You leave with a written plan.<br><br><strong>It reads patterns, not moments.</strong><br>Trained on human behaviour, it links how you speak to how you think and react under pressure.</span></span></span></button></li>
         <li class="nx-r" style="--d:.2s"><button type="button"><span class="n">03</span><span class="t">Root. Not Symptom.</span><span class="s">Where it really started.</span><span class="m"><span><span>Not here to fix how you sound or how you look.<br><br>We read why you shrink, or puff up — the connection lost or built — the pattern underneath it all. One-to-one. Root, not symptom.<br><br><strong>Specialists go deeper.</strong><br>Our doctors and behavioural experts read what's behind the numbers and reach the root of the challenge.</span></span></span></button></li>
         <li class="nx-r" style="--d:.3s"><button type="button"><span class="n">04</span><span class="t">Practice that holds.</span><span class="s">Three days in Riyadh, in a small senior group.</span><span class="m"><span><span>You speak, you are filmed, and you repeat the same moment until the new habit stays with you under pressure. Senior participants only, with no observers.<br><br><strong>Feedback that's yours alone.</strong><br>Private, precise drills tailored to you, plus a year-long Humantic Club membership.</span></span></span></button></li>
         <li class="nx-r" style="--d:.4s"><button type="button"><span class="n">05</span><span class="t">You. Kept Close.</span><span class="s">A year of Majlis that never lets go.</span><span class="m"><span><span>Twelve months of private, one-to-one work with your specialist, with a fresh reading every three months against your own starting point. The measure stays the same; you move.<br><br>When you complete the programme, you are certified against the Executive Presence standard and join the Humantic Club, a private network across Riyadh and London, keeping access to your profile and your specialist.<br><br><strong>Science that stays with you.</strong><br>Our approach is built on the foundations of human science across several disciplines, making you aware of every side of real presence… knowledge that stays with you.<br><br>Time to apply between sessions, so you practise in real life, then return for a detailed assessment.</span></span></span></button></li>
       </ol>
-      <div class="nx-panel nx-r" aria-live="polite"><span class="st">Stage 01</span><h3>Smart Screen.</h3><p class="l">Measurement before anyone interprets it.</p><div class="nx-extra">Ninety minutes. You are recorded in real leadership moments: a board briefing, a tough question, a quiet room. Voice, pace, words and facial expression are scored across twelve presence markers, then compared with leaders at your level in the Gulf and the UK.<br><br><strong>We read what's within, not only what shows.</strong><br>AI measures not only filler words, eye contact and tone, but presence and confidence derailers frame by frame, across multiple presentations.</div></div>
+      <div class="nx-panel nx-r" aria-live="polite"><span class="st">Stage 01</span><h3>Smart Screen.</h3><p class="l">Measurement before anyone interprets it.</p><div class="nx-extra">45 minutes. You are recorded in real time, across many different modes and moments: a board briefing, a tough question, a quiet room. Voice, pace, words and facial expression are scored across twelve presence markers.<br><br><strong>We read what's within, not only what shows.</strong><br>AI measures not only filler words, eye contact and tone, but presence and confidence derailers frame by frame, across multiple presentations.</div></div>
     </div>
   </section>
 
@@ -571,10 +582,12 @@
 </main>
 <footer id="contact" data-seen>
   <i class="aurora" aria-hidden="true"></i>
-  <h2><span data-reveal style="display:block">Beyond what others see.</span> <em data-reveal style="--d:.2s"><span class="flow">Into who you are.</span></em></h2>
-  <div class="mirror" data-reveal style="--d:.25s" id="mirror"><canvas aria-hidden="true"></canvas><p>We get to the core of it. And the core is you.</p></div>
+  <section class="ct" id="ctrack" aria-label="We get to the core of it"><div class="st"><canvas id="cc" aria-hidden="true"></canvas><div class="cr" id="ccore"><h3>We get to the core of it.<b>And the core is <em>you.</em></b></h3></div></div></section>
   <div data-reveal style="--d:.35s"><span class="cta"><a class="btn" id="pricing" href="#contact">Book your assessment</a></span></div>
   <p class="note" data-reveal style="--d:.45s">Ask us about pricing.</p>
+  <div class="lastpage">
+    <h2><span data-reveal style="display:block">Beyond what others see.</span> <em data-reveal style="--d:.2s"><span class="flow">Into who you are.</span></em></h2>
+  </div>
 </footer>
 <script>
 (function(){const box=document.getElementById('mirror'); if(!box) return; const cv=box.querySelector('canvas'), g=cv.getContext('2d'); const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -1397,6 +1410,80 @@ function reveal(t,buf){
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(function(){
+  const track=document.getElementById('ctrack'); if(!track) return; const cv=document.getElementById('cc'), g=cv.getContext('2d'), core=document.getElementById('ccore'), hint=null;
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // colours: orange and the ring greys, dark grey, only a little white
+  const PAL=[[240,122,50],[240,122,50],[240,122,50],[200,75,14],[200,75,14],[180,177,173],[180,177,173],[133,130,126],[90,88,86],[90,88,86],[245,244,242]];
+  const ease=x=>x<0?0:x>1?1:(x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2);
+  const smooth=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x);};
+  let W=0,H=0,P=[],sp=0,target=0,t0=performance.now(),mx=-999,my=-999,raf=0,visible=true;
+
+  function sample(draw){
+    const c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); draw(x);
+    const d=x.getImageData(0,0,W,H).data, pts=[]; let bx0=W,bx1=0; for(let i=3;i<d.length;i+=16){ if(d[i]>110){ const xx=(i>>2)%W; if(xx<bx0)bx0=xx; if(xx>bx1)bx1=xx; } } const st=Math.max(2,Math.round((bx1-bx0)/220));
+    for(let y=0;y<H;y+=st)for(let xx=0;xx<W;xx+=st){ if(d[(y*W+xx)*4+3]>110) pts.push([xx+(Math.random()-.5)*st*.7,y+(Math.random()-.5)*st*.7]); }
+    return pts;
+  }
+  const fam=()=>getComputedStyle(document.body).fontFamily||'sans-serif';
+
+  function build(){
+    const r=cv.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,1.5);
+    W=Math.round(r.width); H=Math.round(r.height); cv.width=W*d; cv.height=H*d; g.setTransform(d,0,0,d,0,0);
+    const A=sample(x=>{
+      let fs=100; x.font='500 100px '+fam(); fs=Math.min(100*(W*.26)/x.measureText('Humantic.').width,H*.3); x.font='500 '+fs+'px '+fam(); x.textBaseline='middle';
+      const tw=x.measureText('Humantic.').width, mw=0, gap=0, tot=mw+gap+tw, x0=(W-tot)/2, cy=H*.5;
+      x.fillStyle='#fff'; x.fillText('Humantic.',x0+mw+gap,cy+fs*.04);
+      
+    });
+    const N=Math.max(A.length,1400); P=[];
+    const a2=A.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);
+    for(let i=0;i<N;i++){
+      const a=a2[i%a2.length], c=PAL[(Math.random()*PAL.length)|0], ang=Math.random()*6.283, rad=(.25+Math.random()*.75);
+      P.push({a, c, d:Math.random()*.25,
+        bx:Math.random()*W, by:Math.random()*H,                          // where it floats
+        ex:W/2+Math.cos(ang)*rad*W*.62, ey:H/2+Math.sin(ang)*rad*H*.62,   // where it drifts to when Humantic dissipates
+        r:.6+Math.random()*1.3, ph:Math.random()*6.283, sp:.3+Math.random()*.9, ox:0, oy:0});
+    }
+  }
+  function progress(){
+    const r=track.getBoundingClientRect(), span=r.height-innerHeight;
+    return span>0?Math.min(1,Math.max(0,-r.top/span)):0;
+  }
+  function frame(now){
+    const t=(now-t0)/1000;
+    sp+=(target-sp)*(calm?1:.09);
+    g.clearRect(0,0,W,H); g.globalCompositeOperation='lighter';
+    // 0-.30 gather into Humantic, .30-.48 hold, .48-.70 dissipate, .70-1 float around the line
+    const gather=ease(sp/.30), dis=smooth(.46,.72,sp), line=smooth(.62,.82,sp);
+    for(const p of P){
+      const fx=p.bx+Math.sin(t*p.sp+p.ph)*24, fy=p.by+Math.cos(t*p.sp*.8+p.ph)*20;       // ambient float
+      const gp=Math.min(1,Math.max(0,(sp/.30-p.d)/(1-p.d))), ge=ease(gp);
+      let x=fx+(p.a[0]-fx)*ge, y=fy+(p.a[1]-fy)*ge;                                        // gather
+      if(dis>0){ const ex=p.ex+Math.sin(t*p.sp+p.ph)*26, ey=p.ey+Math.cos(t*p.sp*.8+p.ph)*22; x+= (ex-x)*dis; y+= (ey-y)*dis; }  // dissipate outwards
+      x+=Math.sin(t*1.3+p.ph)*.5*(1-dis); y+=Math.cos(t*1.1+p.ph)*.5*(1-dis);
+      const dx=x+p.ox-mx, dy=y+p.oy-my, d2=dx*dx+dy*dy; if(d2<9000){const d=Math.sqrt(d2)||1,f=(95-d)/95; p.ox+=dx/d*f*3.2; p.oy+=dy/d*f*3.2;} p.ox*=.93; p.oy*=.93;
+      // keep the middle clear so the line reads: push floaters out of the text band
+      let a=.85-.28*line; g.fillStyle='rgba('+p.c[0]+','+p.c[1]+','+p.c[2]+','+a+')';
+      g.beginPath(); g.arc(x+p.ox,y+p.oy,p.r*(1+.35*line),0,6.3); g.fill();
+    }
+    g.globalCompositeOperation='source-over';
+    // the line, in normal white letters
+    const o=smooth(.74,.9,sp); core.style.opacity=o; core.style.transform='translateY('+((1-o)*14).toFixed(1)+'px)';
+    
+  }
+  function loop(now){ if(!visible){return;}  target=progress(); frame(now); raf=requestAnimationFrame(loop); }
+  function start(){ build(); target=progress(); sp=calm?target:0; frame(performance.now()); if(!calm){ cancelAnimationFrame(raf); raf=requestAnimationFrame(loop); } }
+  let started=false; const io=new IntersectionObserver(es=>{ const on=es[0].isIntersecting; visible=on&&!document.hidden; if(on&&!started){started=true; (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(start);} else if(on&&!calm){cancelAnimationFrame(raf); raf=requestAnimationFrame(loop);} },{rootMargin:'200px 0px'}); io.observe(track);
+  addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(); mx=e.clientX-r.left; my=e.clientY-r.top;});
+  addEventListener('pointerleave',()=>{mx=my=-999;});
+  if(calm){ addEventListener('scroll',()=>{target=progress(); frame(performance.now());},{passive:true}); }
+  document.addEventListener('visibilitychange',()=>{ visible=!document.hidden&&started; if(visible&&!calm){cancelAnimationFrame(raf); raf=requestAnimationFrame(loop);} });
+  let rz; addEventListener('resize',()=>{clearTimeout(rz); rz=setTimeout(()=>{build(); frame(performance.now());},200);});
+  window.__ct={set(p){ window.scrollTo(0, p*(track.getBoundingClientRect().height-innerHeight)+track.offsetTop); }, get sp(){return sp;}};
 })();
 </script>
 </body>
