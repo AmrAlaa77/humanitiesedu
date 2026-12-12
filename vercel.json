@@ -1,344 +1,456 @@
 {
-    "redirects":  [
-                      {
-                          "source":  "/",
-                          "has":  [ { "type": "host", "value": "humanticdigital.sa" } ],
-                          "destination":  "/humantic-digital/",
-                          "permanent":  false
-                      },
-                      {
-                          "source":  "/",
-                          "has":  [ { "type": "host", "value": "www.humanticdigital.sa" } ],
-                          "destination":  "/humantic-digital/",
-                          "permanent":  false
-                      },
-                      {
-                          "source":  "/assessment",
-                          "destination":  "https://humantic-online-functional-v2.vercel.app",
-                          "permanent":  false
-                      },
-                      {
-                          "source":  "/assessment/:path*",
-                          "destination":  "https://humantic-online-functional-v2.vercel.app/:path*",
-                          "permanent":  false
-                      },
-                      {
-                          "source":  "/amex-proposal/IntelligenceAI/",
-                          "destination":  "/amex-proposal/IntelligenceAI",
-                          "permanent":  false
-                      },
-                      {
-                          "source":  "/amex-proposal",
-                          "destination":  "/amex-proposal/",
-                          "permanent":  false
-                      },
-                      {
-                          "source":  "/amex-partnership/preview",
-                          "destination":  "/amex-partnership/preview/",
-                          "permanent":  false
-                      },
-                      {
-                          "source":  "/amex-partnership",
-                          "destination":  "/amex-partnership/preview/",
-                          "permanent":  false
-                      },
-                      {
-                          "source":  "/amex-partnership/",
-                          "destination":  "/amex-partnership/preview/",
-                          "permanent":  false
-                      },
-                      {
-                          "source":  "/amex-partnership/ar",
-                          "destination":  "/amex-partnership/preview/",
-                          "permanent":  false
-                      },
-                      {
-                          "source":  "/amex-partnership/ar/",
-                          "destination":  "/amex-partnership/preview/",
-                          "permanent":  false
-                      },
-                      {
-                          "source":  "/amex-partnership/preview/ar",
-                          "destination":  "/amex-partnership/preview/ar/",
-                          "permanent":  false
-                      }
-                  ],
-    "rewrites":  [
-                     {
-                         "source":  "/Saudi-University-EN",
-                         "destination":  "/saudi-university-en/index.html"
-                     },
-                     {
-                         "source":  "/Saudi-University-EN/",
-                         "destination":  "/saudi-university-en/index.html"
-                     },
-                     {
-                         "source":  "/saudi-university-en",
-                         "destination":  "/saudi-university-en/index.html"
-                     },
-                     {
-                         "source":  "/saudi-university-en/",
-                         "destination":  "/saudi-university-en/index.html"
-                     },
-                     {
-                         "source":  "/Saudi-University-AR",
-                         "destination":  "/saudi-university-ar/index.html"
-                     },
-                     {
-                         "source":  "/Saudi-University-AR/",
-                         "destination":  "/saudi-university-ar/index.html"
-                     },
-                     {
-                         "source":  "/saudi-university-ar",
-                         "destination":  "/saudi-university-ar/index.html"
-                     },
-                     {
-                         "source":  "/saudi-university-ar/",
-                         "destination":  "/saudi-university-ar/index.html"
-                     },
-                     {
-                         "source":  "/hudoor-light",
-                         "destination":  "/hudoor-light/index.html"
-                     },
-                     {
-                         "source":  "/hudoor-light/",
-                         "destination":  "/hudoor-light/index.html"
-                     },
-                     {
-                         "source":  "/hudoor",
-                         "destination":  "/hudoor/index.html"
-                     },
-                     {
-                         "source":  "/hudoor/",
-                         "destination":  "/hudoor/index.html"
-                     },
-                     {
-                         "source":  "/present-human-ai",
-                         "destination":  "/present-human-ai/index.html"
-                     },
-                     {
-                         "source":  "/present-human-ai/",
-                         "destination":  "/present-human-ai/index.html"
-                     },
-                     {
-                         "source":  "/deliverables",
-                         "destination":  "/humantic-digital/index.html"
-                     },
-                     {
-                         "source":  "/deliverables/",
-                         "destination":  "/humantic-digital/index.html"
-                     },
-                     {
-                         "source":  "/humantic/contact",
-                         "destination":  "/humantic-digital.html"
-                     },
-                     {
-                         "source":  "/humantic/presence",
-                         "destination":  "/humantic-digital.html"
-                     },
-                     {
-                         "source":  "/humantic/presence/",
-                         "destination":  "/humantic-digital.html"
-                     },
-                     {
-                         "source":  "/AmEx-Role-Cards",
-                         "destination":  "/amex-role-cards/index.html"
-                     },
-                     {
-                         "source":  "/AmEx-Role-Cards/",
-                         "destination":  "/amex-role-cards/index.html"
-                     },
-                     {
-                         "source":  "/amex-role-cards",
-                         "destination":  "/amex-role-cards/index.html"
-                     },
-                     {
-                         "source":  "/amex-role-cards/",
-                         "destination":  "/amex-role-cards/index.html"
-                     },
-                     {
-                         "source":  "/AmEx-Storytelling",
-                         "destination":  "/amex-storytelling/index.html"
-                     },
-                     {
-                         "source":  "/AmEx-Storytelling/",
-                         "destination":  "/amex-storytelling/index.html"
-                     },
-                     {
-                         "source":  "/amex-storytelling",
-                         "destination":  "/amex-storytelling/index.html"
-                     },
-                     {
-                         "source":  "/amex-storytelling/",
-                         "destination":  "/amex-storytelling/index.html"
-                     },
-                     {
-                         "source":  "/future",
-                         "destination":  "/future/index.html"
-                     },
-                     {
-                         "source":  "/future/",
-                         "destination":  "/future/index.html"
-                     },
-                     {
-                         "source":  "/experience",
-                         "destination":  "/experience/index.html"
-                     },
-                     {
-                         "source":  "/amex-proposal/IntelligenceAI",
-                         "destination":  "/amex-proposal/index.html"
-                     },
-                     {
-                         "source":  "/amex-proposal/intelligenceai",
-                         "destination":  "/amex-proposal/index.html"
-                     },
-                     {
-                         "source":  "/amex-proposal/",
-                         "destination":  "/amex-proposal/index.html"
-                     },
-                     {
-                         "source":  "/amex-partnership/preview/",
-                         "destination":  "/amex-partnership/preview/index.html"
-                     },
-                     {
-                         "source":  "/game-on-kits",
-                         "destination":  "/game-on-kits/index.html"
-                     },
-                     {
-                         "source":  "/human-ai-intelligence-ar",
-                         "destination":  "/human-ai-intelligence-ar/index.html"
-                     },
-                     {
-                         "source":  "/human-ai-intelligence-ar/",
-                         "destination":  "/human-ai-intelligence-ar/index.html"
-                     },
-                     {
-                         "source":  "/هيومانتك-ديجيتال",
-                         "destination":  "/humantic-digital-ar/index.html"
-                     },
-                     {
-                         "source":  "/%D9%87%D9%8A%D9%88%D9%85%D8%A7%D9%86%D8%AA%D9%83-%D8%AF%D9%8A%D8%AC%D9%8A%D8%AA%D8%A7%D9%84",
-                         "destination":  "/humantic-digital-ar/index.html"
-                     },
-                     {
-                         "source":  "/هيومانتك-ديجيتال/",
-                         "destination":  "/humantic-digital-ar/index.html"
-                     },
-                     {
-                         "source":  "/%D9%87%D9%8A%D9%88%D9%85%D8%A7%D9%86%D8%AA%D9%83-%D8%AF%D9%8A%D8%AC%D9%8A%D8%AA%D8%A7%D9%84/",
-                         "destination":  "/humantic-digital-ar/index.html"
-                     },
-                     {
-                         "source":  "/ar",
-                         "destination":  "/humantic-digital-ar/index.html"
-                     },
-                     {
-                         "source":  "/ar/",
-                         "destination":  "/humantic-digital-ar/index.html"
-                     },
-                     {
-                         "source":  "/هيومانتك",
-                         "destination":  "/humantic-digital-ar/index.html"
-                     },
-                     {
-                         "source":  "/%D9%87%D9%8A%D9%88%D9%85%D8%A7%D9%86%D8%AA%D9%83",
-                         "destination":  "/humantic-digital-ar/index.html"
-                     },
-                     {
-                         "source":  "/هيومانتك/",
-                         "destination":  "/humantic-digital-ar/index.html"
-                     },
-                     {
-                         "source":  "/%D9%87%D9%8A%D9%88%D9%85%D8%A7%D9%86%D8%AA%D9%83/",
-                         "destination":  "/humantic-digital-ar/index.html"
-                     },
-                     {
-                         "source":  "/humantic-digital-ar",
-                         "destination":  "/humantic-digital-ar/index.html"
-                     },
-                     {
-                         "source":  "/humantic-digital-ar/",
-                         "destination":  "/humantic-digital-ar/index.html"
-                     },
-                     {
-                         "source":  "/humantic-digital-overview-ar",
-                         "destination":  "/humantic-digital-overview-ar/index.html"
-                     },
-                     {
-                         "source":  "/humantic-digital-overview-ar/",
-                         "destination":  "/humantic-digital-overview-ar/index.html"
-                     },
-                     {
-                         "source":  "/humantic-digital-overview",
-                         "destination":  "/humantic-digital-overview/index.html"
-                     },
-                     {
-                         "source":  "/humantic-digital-overview/",
-                         "destination":  "/humantic-digital-overview/index.html"
-                     },
-                     {
-                         "source":  "/humantic-digital",
-                         "destination":  "/humantic-digital/index.html"
-                     },
-                     {
-                         "source":  "/who-we-are",
-                         "destination":  "/who-we-are/index.html"
-                     },
-                     {
-                         "source":  "/align",
-                         "destination":  "/align/index.html"
-                     },
-                     {
-                         "source":  "/B2B-B2G-Focus",
-                         "destination":  "/b2b-b2g-focus/index.html"
-                     },
-                     {
-                         "source":  "/B2B-B2G-Focus/",
-                         "destination":  "/b2b-b2g-focus/index.html"
-                     },
-                     {
-                         "source":  "/b2b-b2g-focus",
-                         "destination":  "/b2b-b2g-focus/index.html"
-                     },
-                     {
-                         "source":  "/b2b-b2g-focus/",
-                         "destination":  "/b2b-b2g-focus/index.html"
-                     },
-                     {
-                         "source":  "/B2B-B2G",
-                         "destination":  "/b2b-b2g/index.html"
-                     },
-                     {
-                         "source":  "/B2B-B2G/",
-                         "destination":  "/b2b-b2g/index.html"
-                     },
-                     {
-                         "source":  "/b2b-b2g",
-                         "destination":  "/b2b-b2g/index.html"
-                     },
-                     {
-                         "source":  "/b2b-b2g/",
-                         "destination":  "/b2b-b2g/index.html"
-                     },
-                     {
-                         "source":  "/amex-partnership/preview/ar/",
-                         "destination":  "/amex-partnership/preview/ar/index.html"
-                     },
-                     {
-                         "source":  "/Presence",
-                         "destination":  "/future-presence/index.html"
-                     },
-                     {
-                         "source":  "/Presence/",
-                         "destination":  "/future-presence/index.html"
-                     },
-                     { "source": "/Presence-Board", "destination": "/presence-board/index.html" },
-{ "source": "/Presence-Board/", "destination": "/presence-board/index.html" },
-{ "source": "/presence-board", "destination": "/presence-board/index.html" },
-{ "source": "/presence-board/", "destination": "/presence-board/index.html" },
-{
-                         "source":  "/((?!presence-board|Presence-Board|saudi-university-en|Saudi-University-EN|saudi-university-ar|Saudi-University-AR|future|present-human-ai|human-ai-intelligence-ar|humantic-digital|experience|amex-role-cards|AmEx-Role-Cards|amex-storytelling|AmEx-Storytelling|amex-proposal|amex-partnership|game-on-kits|who-we-are|align|b2b-b2g|B2B-B2G).*)",
-                         "destination":  "/index.html"
-                     }
-                 ]
+  "redirects": [
+    {
+      "source": "/humantic-digital",
+      "has": [
+        {
+          "type": "host",
+          "value": "humanticdigital.sa"
+        }
+      ],
+      "destination": "/healthcare/",
+      "permanent": false
+    },
+    {
+      "source": "/humantic-digital/",
+      "has": [
+        {
+          "type": "host",
+          "value": "humanticdigital.sa"
+        }
+      ],
+      "destination": "/healthcare/",
+      "permanent": false
+    },
+    {
+      "source": "/humantic-digital",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.humanticdigital.sa"
+        }
+      ],
+      "destination": "/healthcare/",
+      "permanent": false
+    },
+    {
+      "source": "/humantic-digital/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.humanticdigital.sa"
+        }
+      ],
+      "destination": "/healthcare/",
+      "permanent": false
+    },
+    {
+      "source": "/assessment",
+      "destination": "https://humantic-online-functional-v2.vercel.app",
+      "permanent": false
+    },
+    {
+      "source": "/assessment/:path*",
+      "destination": "https://humantic-online-functional-v2.vercel.app/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/amex-proposal/IntelligenceAI/",
+      "destination": "/amex-proposal/IntelligenceAI",
+      "permanent": false
+    },
+    {
+      "source": "/amex-proposal",
+      "destination": "/amex-proposal/",
+      "permanent": false
+    },
+    {
+      "source": "/amex-partnership/preview",
+      "destination": "/amex-partnership/preview/",
+      "permanent": false
+    },
+    {
+      "source": "/amex-partnership",
+      "destination": "/amex-partnership/preview/",
+      "permanent": false
+    },
+    {
+      "source": "/amex-partnership/",
+      "destination": "/amex-partnership/preview/",
+      "permanent": false
+    },
+    {
+      "source": "/amex-partnership/ar",
+      "destination": "/amex-partnership/preview/",
+      "permanent": false
+    },
+    {
+      "source": "/amex-partnership/ar/",
+      "destination": "/amex-partnership/preview/",
+      "permanent": false
+    },
+    {
+      "source": "/amex-partnership/preview/ar",
+      "destination": "/amex-partnership/preview/ar/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "humanticdigital.sa"
+        }
+      ],
+      "destination": "/humantic-digital/index.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.humanticdigital.sa"
+        }
+      ],
+      "destination": "/humantic-digital/index.html"
+    },
+    {
+      "source": "/healthcare",
+      "has": [
+        {
+          "type": "host",
+          "value": "humanticdigital.sa"
+        }
+      ],
+      "destination": "/healthcare.html"
+    },
+    {
+      "source": "/healthcare/",
+      "has": [
+        {
+          "type": "host",
+          "value": "humanticdigital.sa"
+        }
+      ],
+      "destination": "/healthcare.html"
+    },
+    {
+      "source": "/healthcare",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.humanticdigital.sa"
+        }
+      ],
+      "destination": "/healthcare.html"
+    },
+    {
+      "source": "/healthcare/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.humanticdigital.sa"
+        }
+      ],
+      "destination": "/healthcare.html"
+    },
+    {
+      "source": "/qol-2030",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/qol-2030/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/Saudi-University-EN",
+      "destination": "/saudi-university-en/index.html"
+    },
+    {
+      "source": "/Saudi-University-EN/",
+      "destination": "/saudi-university-en/index.html"
+    },
+    {
+      "source": "/saudi-university-en",
+      "destination": "/saudi-university-en/index.html"
+    },
+    {
+      "source": "/saudi-university-en/",
+      "destination": "/saudi-university-en/index.html"
+    },
+    {
+      "source": "/Saudi-University-AR",
+      "destination": "/saudi-university-ar/index.html"
+    },
+    {
+      "source": "/Saudi-University-AR/",
+      "destination": "/saudi-university-ar/index.html"
+    },
+    {
+      "source": "/saudi-university-ar",
+      "destination": "/saudi-university-ar/index.html"
+    },
+    {
+      "source": "/saudi-university-ar/",
+      "destination": "/saudi-university-ar/index.html"
+    },
+    {
+      "source": "/hudoor-light",
+      "destination": "/hudoor-light/index.html"
+    },
+    {
+      "source": "/hudoor-light/",
+      "destination": "/hudoor-light/index.html"
+    },
+    {
+      "source": "/hudoor",
+      "destination": "/hudoor/index.html"
+    },
+    {
+      "source": "/hudoor/",
+      "destination": "/hudoor/index.html"
+    },
+    {
+      "source": "/present-human-ai",
+      "destination": "/present-human-ai/index.html"
+    },
+    {
+      "source": "/present-human-ai/",
+      "destination": "/present-human-ai/index.html"
+    },
+    {
+      "source": "/deliverables",
+      "destination": "/humantic-digital/index.html"
+    },
+    {
+      "source": "/deliverables/",
+      "destination": "/humantic-digital/index.html"
+    },
+    {
+      "source": "/humantic/contact",
+      "destination": "/humantic-digital.html"
+    },
+    {
+      "source": "/humantic/presence",
+      "destination": "/humantic-digital.html"
+    },
+    {
+      "source": "/humantic/presence/",
+      "destination": "/humantic-digital.html"
+    },
+    {
+      "source": "/AmEx-Role-Cards",
+      "destination": "/amex-role-cards/index.html"
+    },
+    {
+      "source": "/AmEx-Role-Cards/",
+      "destination": "/amex-role-cards/index.html"
+    },
+    {
+      "source": "/amex-role-cards",
+      "destination": "/amex-role-cards/index.html"
+    },
+    {
+      "source": "/amex-role-cards/",
+      "destination": "/amex-role-cards/index.html"
+    },
+    {
+      "source": "/AmEx-Storytelling",
+      "destination": "/amex-storytelling/index.html"
+    },
+    {
+      "source": "/AmEx-Storytelling/",
+      "destination": "/amex-storytelling/index.html"
+    },
+    {
+      "source": "/amex-storytelling",
+      "destination": "/amex-storytelling/index.html"
+    },
+    {
+      "source": "/amex-storytelling/",
+      "destination": "/amex-storytelling/index.html"
+    },
+    {
+      "source": "/future",
+      "destination": "/future/index.html"
+    },
+    {
+      "source": "/future/",
+      "destination": "/future/index.html"
+    },
+    {
+      "source": "/experience",
+      "destination": "/experience/index.html"
+    },
+    {
+      "source": "/amex-proposal/IntelligenceAI",
+      "destination": "/amex-proposal/index.html"
+    },
+    {
+      "source": "/amex-proposal/intelligenceai",
+      "destination": "/amex-proposal/index.html"
+    },
+    {
+      "source": "/amex-proposal/",
+      "destination": "/amex-proposal/index.html"
+    },
+    {
+      "source": "/amex-partnership/preview/",
+      "destination": "/amex-partnership/preview/index.html"
+    },
+    {
+      "source": "/game-on-kits",
+      "destination": "/game-on-kits/index.html"
+    },
+    {
+      "source": "/human-ai-intelligence-ar",
+      "destination": "/human-ai-intelligence-ar/index.html"
+    },
+    {
+      "source": "/human-ai-intelligence-ar/",
+      "destination": "/human-ai-intelligence-ar/index.html"
+    },
+    {
+      "source": "/هيومانتك-ديجيتال",
+      "destination": "/humantic-digital-ar/index.html"
+    },
+    {
+      "source": "/%D9%87%D9%8A%D9%88%D9%85%D8%A7%D9%86%D8%AA%D9%83-%D8%AF%D9%8A%D8%AC%D9%8A%D8%AA%D8%A7%D9%84",
+      "destination": "/humantic-digital-ar/index.html"
+    },
+    {
+      "source": "/هيومانتك-ديجيتال/",
+      "destination": "/humantic-digital-ar/index.html"
+    },
+    {
+      "source": "/%D9%87%D9%8A%D9%88%D9%85%D8%A7%D9%86%D8%AA%D9%83-%D8%AF%D9%8A%D8%AC%D9%8A%D8%AA%D8%A7%D9%84/",
+      "destination": "/humantic-digital-ar/index.html"
+    },
+    {
+      "source": "/ar",
+      "destination": "/humantic-digital-ar/index.html"
+    },
+    {
+      "source": "/ar/",
+      "destination": "/humantic-digital-ar/index.html"
+    },
+    {
+      "source": "/هيومانتك",
+      "destination": "/humantic-digital-ar/index.html"
+    },
+    {
+      "source": "/%D9%87%D9%8A%D9%88%D9%85%D8%A7%D9%86%D8%AA%D9%83",
+      "destination": "/humantic-digital-ar/index.html"
+    },
+    {
+      "source": "/هيومانتك/",
+      "destination": "/humantic-digital-ar/index.html"
+    },
+    {
+      "source": "/%D9%87%D9%8A%D9%88%D9%85%D8%A7%D9%86%D8%AA%D9%83/",
+      "destination": "/humantic-digital-ar/index.html"
+    },
+    {
+      "source": "/humantic-digital-ar",
+      "destination": "/humantic-digital-ar/index.html"
+    },
+    {
+      "source": "/humantic-digital-ar/",
+      "destination": "/humantic-digital-ar/index.html"
+    },
+    {
+      "source": "/humantic-digital-overview-ar",
+      "destination": "/humantic-digital-overview-ar/index.html"
+    },
+    {
+      "source": "/humantic-digital-overview-ar/",
+      "destination": "/humantic-digital-overview-ar/index.html"
+    },
+    {
+      "source": "/humantic-digital-overview",
+      "destination": "/humantic-digital-overview/index.html"
+    },
+    {
+      "source": "/humantic-digital-overview/",
+      "destination": "/humantic-digital-overview/index.html"
+    },
+    {
+      "source": "/humantic-digital",
+      "destination": "/humantic-digital/index.html"
+    },
+    {
+      "source": "/who-we-are",
+      "destination": "/who-we-are/index.html"
+    },
+    {
+      "source": "/align",
+      "destination": "/align/index.html"
+    },
+    {
+      "source": "/B2B-B2G-Focus",
+      "destination": "/b2b-b2g-focus/index.html"
+    },
+    {
+      "source": "/B2B-B2G-Focus/",
+      "destination": "/b2b-b2g-focus/index.html"
+    },
+    {
+      "source": "/b2b-b2g-focus",
+      "destination": "/b2b-b2g-focus/index.html"
+    },
+    {
+      "source": "/b2b-b2g-focus/",
+      "destination": "/b2b-b2g-focus/index.html"
+    },
+    {
+      "source": "/B2B-B2G",
+      "destination": "/b2b-b2g/index.html"
+    },
+    {
+      "source": "/B2B-B2G/",
+      "destination": "/b2b-b2g/index.html"
+    },
+    {
+      "source": "/b2b-b2g",
+      "destination": "/b2b-b2g/index.html"
+    },
+    {
+      "source": "/b2b-b2g/",
+      "destination": "/b2b-b2g/index.html"
+    },
+    {
+      "source": "/amex-partnership/preview/ar/",
+      "destination": "/amex-partnership/preview/ar/index.html"
+    },
+    {
+      "source": "/Presence",
+      "destination": "/future-presence/index.html"
+    },
+    {
+      "source": "/Presence/",
+      "destination": "/future-presence/index.html"
+    },
+    {
+      "source": "/Presence-Board",
+      "destination": "/presence-board/index.html"
+    },
+    {
+      "source": "/Presence-Board/",
+      "destination": "/presence-board/index.html"
+    },
+    {
+      "source": "/presence-board",
+      "destination": "/presence-board/index.html"
+    },
+    {
+      "source": "/presence-board/",
+      "destination": "/presence-board/index.html"
+    },
+    {
+      "source": "/((?!healthcare|presence-board|Presence-Board|saudi-university-en|Saudi-University-EN|saudi-university-ar|Saudi-University-AR|future|present-human-ai|human-ai-intelligence-ar|humantic-digital|experience|amex-role-cards|AmEx-Role-Cards|amex-storytelling|AmEx-Storytelling|amex-proposal|amex-partnership|game-on-kits|who-we-are|align|b2b-b2g|B2B-B2G).*)",
+      "destination": "/index.html"
+    }
+  ]
 }

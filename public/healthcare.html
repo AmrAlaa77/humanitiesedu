@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humantic Digital.Saudi.Vision2030</title>
+<style>
+html,body{margin:0;min-height:100%;background:#fff}
+#healthcare-loading{position:fixed;inset:0;background:#fff;z-index:9999}
+</style>
+</head>
+<body>
+<div id="healthcare-loading" aria-hidden="true"></div>
+<script>
+(async function(){
+  try {
+    const response = await fetch("/humantic-digital/index.html", { cache: "no-store" });
+    if (!response.ok) throw new Error("The Humantic Digital page could not be loaded.");
+    const html = await response.text();
+    const page = new DOMParser().parseFromString(html, "text/html");
+
+    Array.from(page.scripts).forEach(function(script) {
+      if ((script.src && script.src.includes("three@")) ||
+          script.textContent.includes("3D brain:")) script.remove();
+    });
+
+    // Keep the current main-branch homepage intact; older versions had a separate stage.
+    if (!page.getElementById("hd-stage")) {
+      const stage = page.createElement("div");
+      stage.id = "hd-stage";
+      stage.setAttribute("aria-hidden", "true");
+      const hero = page.getElementById("intro");
+      if (hero) hero.prepend(stage);
+    }
+
+    const style = page.createElement("style");
+    style.textContent = `
+      #intro { position: relative; isolation: isolate; }
+      #hd-stage { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+      #hd-stage canvas { display: none !important; }
+      #hd-stage::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          linear-gradient(90deg, #fff 0%, #fff 40%, rgba(255,255,255,.97) 50%, rgba(255,255,255,.84) 62%, rgba(255,255,255,.38) 78%, rgba(255,255,255,0) 94%),
+          url("/humantic-digital/healthcare-hero.webp") right center / min(64vw, 860px) auto no-repeat;
+        opacity: var(--hero-visual-opacity, 1);
+        transition: opacity .3s ease;
+      }
+      #intro .wrap { position: relative; z-index: 1; }
+      #intro .intro-copy { width: min(54vw, 720px) !important; max-width: min(54vw, 720px) !important; min-width: 0 !important; }
+      @media (max-width: 800px) {
+        #hd-stage::before {
+          background:
+            linear-gradient(90deg, #fff 0%, #fff 44%, rgba(255,255,255,.96) 62%, rgba(255,255,255,.75) 82%, rgba(255,255,255,.45) 100%),
+            url("/humantic-digital/healthcare-hero.webp") right bottom / auto 38vh no-repeat;
+        }
+        #intro .intro-copy { width: 100% !important; max-width: 100% !important; }
+      }
+    `;
+    page.head.appendChild(style);
+
+    const fade = page.createElement("script");
+    fade.textContent = `(function(){
+      var stage=document.getElementById("hd-stage"), hero=document.getElementById("intro");
+      if(!stage||!hero)return;
+      function update(){
+        var r=hero.getBoundingClientRect();
+        var opacity=Math.max(0,Math.min(1,r.bottom/(window.innerHeight*.78)));
+        stage.style.setProperty("--hero-visual-opacity",opacity.toFixed(3));
+      }
+      window.addEventListener("scroll",update,{passive:true});
+      window.addEventListener("resize",update);
+      update();
+    })();`;
+    page.body.appendChild(fade);
+
+    document.open();
+    document.write("<!doctype html>" + page.documentElement.outerHTML);
+    document.close();
+  } catch (error) {
+    document.getElementById("healthcare-loading").textContent = "The Humantic Digital page could not be loaded.";
+    console.error(error);
+  }
+})();
+</script>
+</body>
+</html>
