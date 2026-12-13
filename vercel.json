@@ -425,6 +425,18 @@
       "destination": "/amex-partnership/preview/ar/index.html"
     },
     {
+      "source": "/Presence-ar",
+      "destination": "/presence-ar/index.html"
+    },
+    {
+      "source": "/Presence-ar/",
+      "destination": "/presence-ar/index.html"
+    },
+    {
+      "source": "/presence-ar",
+      "destination": "/presence-ar/index.html"
+    },
+    {
       "source": "/Presence",
       "destination": "/future-presence/index.html"
     },
