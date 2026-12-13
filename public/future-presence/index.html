@@ -465,6 +465,28 @@
   .gap .nx-stage .nx-side>*:last-child{grid-column:1/-1;justify-self:center;max-width:none}
   .gap .nx-stage .nx-side>*:not(:last-child){text-align:justify;text-align-last:justify;hyphens:none}
   .gap .two p>.nx-side{margin:0}
+  /* "and how a room receives you." drops in letter by letter under the figure */
+  .gap .nx-fall{position:relative;z-index:1;margin:0;padding:0 20px;text-align:center;font-weight:400;font-size:clamp(28px,4.3vw,64px);line-height:1.12;letter-spacing:-.015em;color:#f5f4f2;text-shadow:0 4px 34px #000,0 0 14px rgba(0,0,0,.85);pointer-events:none}
+  .gap .nx-fall b{display:inline;font-weight:400;color:#f5f4f2;-webkit-text-fill-color:#f5f4f2;background:none}
+  .gap .nx-fall .w{display:inline-block;white-space:nowrap}
+  .gap .nx-fall .l{display:inline-block;transform-origin:50% 60%}
+  .gap .nx-fall.wait:not(.go) .l{opacity:0}
+  .gap .nx-fall.go .l{animation:nxDrop 1.25s var(--d,0s) both}
+  @keyframes nxDrop{0%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r));animation-timing-function:cubic-bezier(.5,0,.9,.55)}
+    12%{opacity:1}
+    68%{transform:translate(0,5px) rotate(calc(var(--r) * -.03));animation-timing-function:ease-out}
+    84%{transform:translate(0,-3px) rotate(0deg)}
+    100%{opacity:1;transform:none}}
+  .gap .nx-stage .nx-side>.nx-fall{grid-column:1/-1;padding:0;text-align:center;text-align-last:center;text-wrap:balance}
+  @media (min-width:901px){ .gap .nx-stage{padding-bottom:calc(clamp(28px,4.3vw,64px) * 1.12 + 18px)} }
+  /* phones and tablets: title above the figure, falling line under it, nothing over the scene */
+  @media (max-width:900px){
+    .gap .nx-stage::after{display:none}
+    .gap .nx-stage h2.nx-title{position:relative;top:auto;bottom:auto;margin:0 auto -40px}
+    .gap .nx-stage>.nx-fall{margin-top:-40px}
+  }
+  @media (max-width:700px){ .gap .nx-stage h2.nx-title{margin-bottom:-9vw} .gap .nx-stage>.nx-fall{margin-top:-9vw} }
+  @media (prefers-reduced-motion:reduce){ .gap .nx-fall .l{animation:none!important;opacity:1!important} }
   @media (min-width:901px){ .gap .two.has-side{display:block;max-width:min(1040px,92vw);margin-left:auto;margin-right:auto;text-align:center} .gap .two.has-side>p:empty{display:none} .gap .two.has-side>p{text-wrap:balance}
   .gap .two.has-side>p:not(:empty){width:100%;max-width:none;margin-left:0;margin-right:0;padding-left:0;padding-right:0;text-align:justify;text-align-last:center;text-wrap:wrap}
   .gap .two.has-side{padding-left:0;padding-right:0;width:min(1040px,92vw);max-width:none;margin-left:calc(50% - min(520px,46vw));margin-right:0} .gap .two.has-side>.bridge{display:block;width:90px;margin:12px auto 37px;transform:translateY(-5px)} }
@@ -1372,7 +1394,7 @@ function reveal(t,buf){
     // the section's headline moves onto the scene and comes into focus word by word, again on each visit
     const title=two.closest('.gap')?.querySelector('h2');
     if(title){
-      const stage=document.createElement('div'); stage.className='nx-stage'; f.parentNode.insertBefore(stage,f); stage.append(f,title);
+      const stage=document.createElement('div'); stage.className='nx-stage'; f.parentNode.insertBefore(stage,f); stage.append(title,f);
       const over=document.createElement('canvas'); over.className='nx-over'; over.setAttribute('aria-hidden','true'); stage.append(over);
       let i=0;
       [...title.children].forEach(line=>{ line.removeAttribute('data-reveal'); line.removeAttribute('style');
@@ -1382,6 +1404,18 @@ function reveal(t,buf){
         i+=1; });
       title.className='nx-title';
       title.setAttribute('aria-label',[...title.children].map(l=>l.textContent.trim()).join(' '));   // read as a sentence, not letter by letter
+      // the second half of the title leaves the top: it falls letter by letter into place under the figure, above the paragraphs
+      const tail=title.querySelector(':scope>b'); let fall=null;
+      if(tail){ fall=document.createElement('p'); fall.className='nx-fall'; fall.setAttribute('aria-hidden','true'); fall.append(tail);
+        const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+        if(!still){
+          fall.classList.add('wait');
+          const drop=()=>{ [...fall.querySelectorAll('.l')].forEach((l,k)=>{
+              l.style.setProperty('--dy',-(160+Math.random()*280)+'px'); l.style.setProperty('--dx',(Math.random()*2-1)*36+'px');
+              l.style.setProperty('--r',(Math.random()*2-1)*220+'deg'); l.style.setProperty('--d',(k*.045+Math.random()*.14).toFixed(3)+'s'); });
+            fall.classList.remove('go'); void fall.offsetWidth; fall.classList.add('go'); };
+          new IntersectionObserver(es=>{ const e=es[0]; if(e.intersectionRatio>=.6){ if(!fall.classList.contains('go')) drop(); } else if(!e.isIntersecting) fall.classList.remove('go'); },{threshold:[0,.6]}).observe(fall);
+        } }
       new IntersectionObserver(es=>{ const e=es[0]; if(e.intersectionRatio>=.55) title.classList.add('on'); else if(!e.isIntersecting) title.classList.remove('on'); },{threshold:[0,.55]}).observe(stage);
 
       // the three paragraphs stand under the figure, still: no animation at all
@@ -1390,9 +1424,10 @@ function reveal(t,buf){
         const rest=[...say.querySelectorAll(':scope>span')]; rest.forEach(x=>{ x.style.display='block'; x.style.marginTop='1em'; });
         const side=document.createElement('div'); side.className='nx-side'; side.append(wob,...rest);
         const wide=matchMedia('(min-width:901px)');
-        const place=()=>{ two.classList.toggle('has-side',wide.matches); if(wide.matches) stage.append(side); else say.append(side); };
+        // wide screens: the falling line heads the two columns over the scene; phones: it sits under the figure, in the flow
+        const place=()=>{ two.classList.toggle('has-side',wide.matches); if(wide.matches){ if(fall) side.prepend(fall); stage.append(side); } else { say.append(side); if(fall) f.after(fall); } };
         place(); wide.addEventListener('change',place);
-      }
+      } else if(fall) f.after(fall);
     }
     return; }
 })();
