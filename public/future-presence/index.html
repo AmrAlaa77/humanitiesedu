@@ -118,6 +118,9 @@
   .bridge{position:relative;height:1px;background:linear-gradient(90deg,var(--orange),transparent,var(--orange))}
   .bridge i{position:absolute;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--ember);box-shadow:0 0 12px var(--ember);animation:meet 4.5s ease-in-out infinite}
   .bridge i:first-child{left:0}.bridge i:last-child{right:0;animation-name:meet-r}
+  .gap .bridge i{display:none}
+  .gap .bridge::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;box-sizing:border-box;border-radius:50%;border:2px solid var(--ember);background:radial-gradient(circle,rgba(240,122,50,.28),rgba(240,122,50,0) 70%);box-shadow:0 0 10px 1px rgba(240,122,50,.75),0 0 26px 4px rgba(240,122,50,.35),inset 0 0 8px rgba(240,122,50,.55);animation:ringGlow 3.2s ease-in-out infinite}
+  @keyframes ringGlow{0%,100%{box-shadow:0 0 8px 1px rgba(240,122,50,.6),0 0 20px 3px rgba(240,122,50,.28),inset 0 0 6px rgba(240,122,50,.45)}50%{box-shadow:0 0 14px 2px rgba(240,122,50,.9),0 0 34px 6px rgba(240,122,50,.45),inset 0 0 10px rgba(240,122,50,.65)}}
   @keyframes meet{50%{left:calc(50% - 4px)}}
   @keyframes meet-r{50%{right:calc(50% - 4px)}}
 
@@ -204,7 +207,7 @@
     .proof{text-align:center}.tags{justify-content:center}.more{display:block}.stat{text-align:left}
     .bridge{width:90px;justify-self:center}
   }
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stat::before,.pulse .live,.aurora,.flow,.bridge i,.cta::before,footer .btn::after{animation:none}.cta::before{display:none}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gap .bridge::after{animation:none}.stat::before,.pulse .live,.aurora,.flow,.bridge i,.cta::before,footer .btn::after{animation:none}.cta::before{display:none}}
   .brand b,.s2 strong em,h2 b:not(:has(.flow)),.flow:not(.warm),.pulse-line i,.item button span{color:transparent;background:linear-gradient(100deg,#9ca0a6 0%,#9ca0a6 38%,#f1f3f6 50%,#9ca0a6 62%,#9ca0a6 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;animation:shine 5s ease-in-out infinite}
   .s2 strong em,h2 b:not(:has(.flow)),.flow:not(.warm),.pulse-line i,.item button span{background-image:linear-gradient(100deg,#e0601c 0%,#f07a32 38%,#ffc08a 50%,#f07a32 62%,#e0601c 100%)}
   .cert strong{color:#f07a32}
