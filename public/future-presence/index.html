@@ -487,14 +487,15 @@
   }
   @media (max-width:700px){ .gap .nx-stage h2.nx-title{margin-bottom:-9vw} .gap .nx-stage>.nx-fall{margin-top:-9vw} }
   @media (prefers-reduced-motion:reduce){ .gap .nx-fall .l{animation:none!important;opacity:1!important} }
-  /* desktop: the closing paragraph under the ring mirrors "Through the science..." above it: same measure, centred */
-  @media (min-width:901px){
-    .gap .nx-stage .nx-side>*:last-child{max-width:780px}
-    .gap .two.has-side>p:not(:empty){max-width:780px;margin-left:auto;margin-right:auto;text-align:center;text-align-last:center;text-wrap:balance}
-  }
   @media (min-width:901px){ .gap .two.has-side{display:block;max-width:min(1040px,92vw);margin-left:auto;margin-right:auto;text-align:center} .gap .two.has-side>p:empty{display:none} .gap .two.has-side>p{text-wrap:balance}
   .gap .two.has-side>p:not(:empty){width:100%;max-width:none;margin-left:0;margin-right:0;padding-left:0;padding-right:0;text-align:justify;text-align-last:center;text-wrap:wrap}
   .gap .two.has-side{padding-left:0;padding-right:0;width:min(1040px,92vw);max-width:none;margin-left:calc(50% - min(520px,46vw));margin-right:0} .gap .two.has-side>.bridge{display:block;width:90px;margin:12px auto 37px;transform:translateY(-5px)} }
+  /* desktop: the closing paragraph under the ring mirrors "Through the science..." above it: same measure, centred */
+  @media (min-width:901px){
+    .gap .nx-stage .nx-side>*:last-child{max-width:760px}
+    .gap .two.has-side>p:not(:empty),.gap .two.has-side>p:not(:empty)[data-reveal]{max-width:760px;margin-left:auto;margin-right:auto;text-align:center;text-align-last:center;text-wrap:balance}
+    .gap .nx-stage .nx-side>.nx-fall{margin-bottom:10px}
+  }
   /* desktop: the cards are held in a fan; the one you open stands upright in front */
   @media (min-width:901px){
     .nx-deck{padding:48px 44px 96px}
