@@ -530,7 +530,7 @@
   <section class="gap" id="about" data-seen>
     <h2><span data-reveal="wipe" style="display:block">The gap between what you intend</span> <b data-reveal="wipe" style="--d:.35s">and how a room receives you.</b></h2>
     <div class="two">
-      <p data-reveal="left">Presence is the distance between what you meant and what landed — and we made it measurable, against what actually limits or grows you.</p>
+      <p data-reveal="left">We all wobble. Things fall apart when we lose our footing and can no longer stand in a room as ourselves, instead of puffing up or shrinking.<span style="display:block;margin-top:1em">Presence brings the science behind the disconnect into view. Your repeated behaviours tell a story that is uniquely yours, but you may not yet know how to read it.</span><span style="display:block;margin-top:1em">Through the science of behaviour and presence, we show you the gap between what you meant and what landed, how you affect others, and what holds you back, so you can grow out of it.</span></p>
       <div class="bridge" aria-hidden="true"><i></i><i></i></div>
       <p data-reveal="right" style="--d:.15s">A behavioural diagnostic built with AI, read by specialists, and calibrated over twelve months — for leaders who are already competent, and are ready to be unmistakable.</p>
     </div>
@@ -1341,7 +1341,7 @@ function reveal(t,buf){
   if(HERO){
     // the paragraph under the headline, in the owner's rewording
     const say=two.querySelector('p');
-    if(say) say.textContent='When you don\u2019t know the science behind it, this is where things fall apart. You can keep your balance, without puffing up or shrinking, and that is what you will learn with us. Presence is the distance between what you meant and what landed, and we made it measurable, against what truly holds you back or helps you grow.';
+    if(say) say.innerHTML='We all wobble. Things fall apart when we lose our footing and can no longer stand in a room as ourselves, instead of puffing up or shrinking.<span style="display:block;margin-top:1em">Presence brings the science behind the disconnect into view. Your repeated behaviours tell a story that is uniquely yours, but you may not yet know how to read it.</span><span style="display:block;margin-top:1em">Through the science of behaviour and presence, we show you the gap between what you meant and what landed, how you affect others, and what holds you back, so you can grow out of it.</span>';
     const f=document.createElement('iframe'); f.className='nx-hero'; f.title='A black robot floating inside rings of orange light'; f.setAttribute('scrolling','no'); f.tabIndex=-1;
     two.parentNode.insertBefore(f,two);
     let near=false;
