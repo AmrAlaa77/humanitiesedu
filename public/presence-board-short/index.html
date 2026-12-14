@@ -241,6 +241,15 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 const one=q=>document.querySelector(q), calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const crowd=document.createElement('div'); crowd.className='crowd'; document.body.appendChild(crowd);
 const canvas=one('#bot'), still=new URLSearchParams(location.search).get('bt');   // ?bt=seconds holds one moment, for checking
+// before each run starts, a glass card holds the stage for a moment, then clears as he moves: "Not a scan of how you look. A read of what sits behind it."
+const glass=document.createElement('div'); glass.className='glass-card'; glass.setAttribute('role','note');
+glass.innerHTML='<p><span>Not a scan of how you look.</span><span>A read of what sits behind it.</span></p>'; document.body.append(glass);
+let gEnd=0, gT=0;
+const showGlass=()=>{ clearTimeout(gT); glass.classList.remove('gone');
+  if(still!==null||scrollY>innerHeight*.6){ glass.classList.remove('show'); gEnd=0; return; }     // only while the top of the board is on screen
+  glass.classList.add('show'); gEnd=performance.now()+3400;
+  gT=setTimeout(()=>{ glass.classList.add('gone'); gT=setTimeout(()=>glass.classList.remove('show','gone'),900); },3400); };
+showGlass();
 const R=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true}); R.setPixelRatio(Math.min(devicePixelRatio,1.5));
 R.toneMapping=THREE.ACESFilmicToneMapping;
 const scene=new THREE.Scene(), cam=new THREE.OrthographicCamera(0,1,1,0,-3000,3000); cam.position.z=1500;
@@ -528,22 +537,14 @@ new FBXLoader().load(location.hostname==='localhost'?'/bot.fbx':'/presence-board
 
   const was=list.map(()=>new THREE.Quaternion()), wasHips=new THREE.Vector3(), wasPos={x:0,y:0,face:0};
   let now=0, prev=0, seg=-1, since=9, first=true;
-  // before each run starts, a glass card holds the stage for a moment: "Not a scan of how you look. A read of what sits behind it."
-  const glass=document.createElement('div'); glass.className='glass-card'; glass.setAttribute('role','note');
-  glass.innerHTML='<p><span>Not a scan of how you look.</span><span>A read of what sits behind it.</span></p>'; document.body.append(glass);
-  let gWant=1, gRun=0, gEnd=0, gOut=0;
-  const holdGlass=ms=>{ if(gRun!==gWant){ gRun=gWant; clearTimeout(gOut); glass.classList.remove('gone');      // only while the top of the board is on screen
-      if(still===null&&scrollY<innerHeight*.6){ glass.classList.add('show'); gEnd=ms+3200; } else { glass.classList.remove('show'); gEnd=0; } }
-    if(gEnd&&ms>=gEnd){ gEnd=0; glass.classList.add('gone'); gOut=setTimeout(()=>glass.classList.remove('show','gone'),900); }   // the card clears as he starts
-    return gEnd>0; };
   const fit=()=>{ R.setSize(innerWidth,innerHeight,false); cam.right=innerWidth; cam.top=innerHeight; cam.updateProjectionMatrix(); key=''; };
   addEventListener('resize',fit); fit();
   document.fonts.ready.then(()=>{ key=''; }); document.fonts.addEventListener('loadingdone',()=>{ key=''; });
   function frame(ms){
     const dt=prev?Math.min(.05,(ms-prev)/1000):0; prev=ms; plan();
     const hidden=one('#live').classList.contains('on'); canvas.style.visibility=hidden?'hidden':'';
-    const held=holdGlass(ms);
-    if(!hidden&&!held) now+=dt*(SHORT?2.4:1); if(now>=total){ now=0; seg=-1; first=true; gWant++; }
+    const held=performance.now()<gEnd;                    // he waits behind the glass card until it clears
+    if(!hidden&&!held) now+=dt*(SHORT?2.4:1); if(now>=total){ now=0; seg=-1; first=true; showGlass(); }
     const t=calm?total-1:still!==null?Math.min(total-.01,+still):now, m=at(t);
     if(m.i!==seg){ list.forEach((b,k)=>b&&was[k].copy(b.quaternion)); wasHips.copy(hips.position); Object.assign(wasPos,{x:root.position.x,y:root.position.y,face:root.rotation.y}); seg=m.i; since=first?9:0; first=false; }
     since+=dt;
