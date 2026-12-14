@@ -351,7 +351,7 @@ new FBXLoader().load(location.hostname==='localhost'?'/bot.fbx':'/presence-board
     if(own) spin=720*ease((t-own[0])/(own[1]-own[0]));
     else if(t>1.4+(game.off||0)&&t<game.back){ const c=(t-1.4-(game.off||0)+i*.53)%2.3; if(c<.95) spin=360*ease(c/.95); }
     // once he has leapt off the high E it keeps climbing out of sight and fades, so only the bot is seen jumping
-    const gone=game.lift&&i===HARD&&game.leapAt!==undefined, ex=gone?f*9*ease(clamp((t-game.leapAt)/.7))*home:0, fade=gone?(t<game.leapAt?1:t<game.back?1-ease(clamp((t-game.leapAt)/.5)):ease(clamp((t-game.back)/.7))):1;
+    const gone=game.lift&&i===game.lift.i&&game.leapAt!==undefined, ex=gone?f*9*ease(clamp((t-game.leapAt)/.7))*home:0, fade=gone?(t<game.leapAt?1:t<game.back?1-ease(clamp((t-game.leapAt)/.5)):ease(clamp((t-game.back)/.7))):1;
     return {fade, x:r*f*.35*Math.sin(Math.PI*p), y:dip-up-high-ex, turn:r*(190*Math.sin(Math.PI*p)+80*Math.sin(Math.PI*q))+rock+spin%360, rock}; };
   const topOf=(i,t,dx=0)=>{ const m=tile(i,t); return game.top-(game.up?.[i]||0)+m.y+dx*Math.sin(m.rock*Math.PI/180); };   // a rocking letter lifts one corner
   let Z=1;                                                  // how far the board is zoomed (measured in plan)
@@ -511,11 +511,19 @@ new FBXLoader().load(location.hostname==='localhost'?'/bot.fbx':'/presence-board
         const lower=q=>({...q,a:[q.a[0],top2],b:[q.b[0],top2]});   // the hop, climb and walk now run along the second card's top
         tail2=[lower(tail[0]), lower(tail[1]), lower(tail[2]), {...tail[3],a:[tail[3].a[0],top2]}, ...tail.slice(4)];
       }
-      route=[...intro, ...hang, drop, leapC, ...mid, ...(wide?[...tail2.slice(0,5), dance, {...tail2[5],size0:dance.size1,dur:2.2}, ...tail2.slice(6)]:tail)];
+      // user: from the C he jumps onto the E beside it; the E starts to rise under him and he leaps off while it is still rising
+      const LASTE=tiles.length-1, eStop={i:LASTE,x:edge(LASTE,0)}, OFF0=intro.reduce((a,q)=>a+q.dur,0);
+      const hopE={clip:'jumpb',inPlace:true,refAt:0,dur:2.5,a:[stops[0].x,yw],b:[eStop.x,yw],face:[-SIDEON,-SIDEON],blend:.2,size0:on,size1:on,hop:{from:stops[0],to:eStop}};
+      game.spins[LASTE]=[lc+.15,lc+hopE.dur*.47]; game.land[LASTE]=lc+hopE.dur*.78;
+      const riseAt=lc+hopE.dur-.15, rideE={clip:'jumpb',inPlace:true,refAt:0,dur:.95,a:[eStop.x,yw],b:[eStop.x,yw],face:[-SIDEON,SIDEON],blend:.25,size0:on,size1:on,ride:eStop};
+      game.off=OFF0; game.lift={i:LASTE,at:riseAt+OFF0,dur:2,h:game.f*1.25};
+      const leapT=lc+hopE.dur+rideE.dur;   // he leaves about halfway up, while the E is still climbing
+      leapC.a=[eStop.x,topOf(LASTE,leapT+OFF0)]; leapC.off=eStop;
+      route=[...intro, ...hang, drop, hopE, rideE, leapC, ...mid, ...(wide?[...tail2.slice(0,5), dance, {...tail2[5],size0:dance.size1,dur:2.2}, ...tail2.slice(6)]:tail)];
       const OFF=intro.reduce((a,q)=>a+q.dur,0); game.off=OFF; game.go=OFF+hang[0].dur;
       for(const k in game.land) game.land[k]+=OFF;
       for(const k in game.spins) game.spins[k]=game.spins[k].map(v=>v+OFF);
-      game.leapAt=lc+OFF; game.back=lc+OFF+.7;
+      game.leapAt=leapT+OFF; game.back=leapT+OFF+.7;
       route.slice(route.indexOf(cardHang)).forEach(q=>{ if(q.meter===undefined&&!q.shove) q.meter=37; });
       if(wide){ tail[tail.length-2].dur=2.2; tail[tail.length-1].dur=6; }                  // the last jump, into the empty space, at full speed
     }
