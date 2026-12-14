@@ -442,6 +442,8 @@
   @media (max-width:700px){ .gap .nx-stage h2.nx-title{bottom:2px} }
   @media (min-width:901px){ .gap .nx-stage h2.nx-title{top:clamp(10px,calc(12vh - 76px),44px);bottom:auto} }
   @media (max-width:900px){ .gap .nx-stage h2.nx-title{top:0;bottom:auto} }  /* the headline sits above the figure on every screen */
+  /* on phones the figure moves down to make room for the headline above it; the space this adds under it is taken back */
+  @media (max-width:700px){ .gap .nx-stage iframe.nx-hero{height:calc(125vw + 128px)} .gap .nx-stage{margin-bottom:-64px} }
   .gap .nx-stage canvas.nx-over{position:absolute;z-index:2;left:0;top:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 0 1.5px rgba(255,255,255,.75))}  /* a thin edge so the black mic reads against the black suit */
   .nx-title>*{display:block}
   .nx-title .l{display:inline-block}
