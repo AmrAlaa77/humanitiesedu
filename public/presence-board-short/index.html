@@ -3,6 +3,17 @@
 <title>Presence Board (short)</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter+Tight:wght@600&display=swap"><meta name="robots" content="noindex">
 <script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }</script>
 <style>
+ /* a frosted glass card in the middle of the screen before the figure starts; it clears as he moves */
+ .glass-card{position:fixed;z-index:60;left:50%;top:50%;width:min(540px,86vw);transform:translate(-50%,calc(-50% + 10px));opacity:0;visibility:hidden;pointer-events:none;
+   padding:clamp(22px,3.4vw,38px) clamp(24px,3.8vw,44px);border-radius:14px;border:1px solid oklch(100% 0 0 / .16);
+   background:oklch(100% 0 0 / .06);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1);
+   transition:opacity .7s ease,transform .9s cubic-bezier(.16,.8,.24,1),filter .8s ease,visibility 0s linear .9s}
+ .glass-card.show{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition-delay:0s}
+ .glass-card.show.gone{opacity:0;filter:blur(6px);transform:translate(-50%,-50%) scale(.98)}
+ .glass-card p{font-weight:300;font-size:clamp(22px,2.7vw,36px);line-height:1.25;letter-spacing:-.01em;color:var(--text)}
+ .glass-card p span{display:block}
+ .glass-card p span+span{color:var(--dim);margin-top:.25em}
+ @media (prefers-reduced-motion:reduce){ .glass-card{transition:opacity .4s ease,visibility 0s linear .4s} .glass-card.show.gone{filter:none} }
  :root{--bg:#141517;--panel:#1c1e21;--inner:#222428;--line:#303338;--text:#f2ede8;--dim:#b3afa9;--orange:#ff7a1a}
  *{box-sizing:border-box;margin:0;padding:0}
  body{background:radial-gradient(1100px 620px at 50% 8%,rgba(140,146,158,.15),transparent 70%),radial-gradient(700px 400px at 85% 0,rgba(255,122,26,.06),transparent 70%),var(--bg);background-attachment:fixed;color:var(--text);font:300 14px/1.45 Outfit,system-ui,'Segoe UI',sans-serif;padding:28px}
@@ -517,13 +528,22 @@ new FBXLoader().load(location.hostname==='localhost'?'/bot.fbx':'/presence-board
 
   const was=list.map(()=>new THREE.Quaternion()), wasHips=new THREE.Vector3(), wasPos={x:0,y:0,face:0};
   let now=0, prev=0, seg=-1, since=9, first=true;
+  // before each run starts, a glass card holds the stage for a moment: "Not a scan of how you look. A read of what sits behind it."
+  const glass=document.createElement('div'); glass.className='glass-card'; glass.setAttribute('role','note');
+  glass.innerHTML='<p><span>Not a scan of how you look.</span><span>A read of what sits behind it.</span></p>'; document.body.append(glass);
+  let gWant=1, gRun=0, gEnd=0, gOut=0;
+  const holdGlass=ms=>{ if(gRun!==gWant){ gRun=gWant; clearTimeout(gOut); glass.classList.remove('gone');      // only while the top of the board is on screen
+      if(still===null&&scrollY<innerHeight*.6){ glass.classList.add('show'); gEnd=ms+3200; } else { glass.classList.remove('show'); gEnd=0; } }
+    if(gEnd&&ms>=gEnd){ gEnd=0; glass.classList.add('gone'); gOut=setTimeout(()=>glass.classList.remove('show','gone'),900); }   // the card clears as he starts
+    return gEnd>0; };
   const fit=()=>{ R.setSize(innerWidth,innerHeight,false); cam.right=innerWidth; cam.top=innerHeight; cam.updateProjectionMatrix(); key=''; };
   addEventListener('resize',fit); fit();
   document.fonts.ready.then(()=>{ key=''; }); document.fonts.addEventListener('loadingdone',()=>{ key=''; });
   function frame(ms){
     const dt=prev?Math.min(.05,(ms-prev)/1000):0; prev=ms; plan();
     const hidden=one('#live').classList.contains('on'); canvas.style.visibility=hidden?'hidden':'';
-    if(!hidden) now+=dt*(SHORT?2.4:1); if(now>=total){ now=0; seg=-1; first=true; }
+    const held=holdGlass(ms);
+    if(!hidden&&!held) now+=dt*(SHORT?2.4:1); if(now>=total){ now=0; seg=-1; first=true; gWant++; }
     const t=calm?total-1:still!==null?Math.min(total-.01,+still):now, m=at(t);
     if(m.i!==seg){ list.forEach((b,k)=>b&&was[k].copy(b.quaternion)); wasHips.copy(hips.position); Object.assign(wasPos,{x:root.position.x,y:root.position.y,face:root.rotation.y}); seg=m.i; since=first?9:0; first=false; }
     since+=dt;
