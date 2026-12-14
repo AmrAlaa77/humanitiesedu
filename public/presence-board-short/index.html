@@ -13,6 +13,12 @@
  .glass-card p{font-weight:300;font-size:clamp(22px,2.7vw,36px);line-height:1.25;letter-spacing:-.01em;color:var(--text)}
  .glass-card p span{display:block;text-wrap:balance}
  .glass-card p span+span{color:var(--dim);margin-top:.25em}
+ /* the motto under the card's lines, with the same glow wave as the logo */
+ .glass-card p span.wave{margin-top:.9em;font-size:.6em;font-weight:500;letter-spacing:.01em;width:fit-content;
+   background:linear-gradient(90deg,var(--orange) 0 44%,#ffe3c8 50%,var(--orange) 56% 100%) 100% 0/300% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+   animation:glowWave 1s ease-in-out infinite}
+ @keyframes glowWave{0%{background-position:100% 0;filter:drop-shadow(0 0 0 rgba(255,122,26,0))}45%{filter:drop-shadow(0 0 9px rgba(255,122,26,.55))}90%,100%{background-position:0 0;filter:drop-shadow(0 0 0 rgba(255,122,26,0))}}
+ @media (prefers-reduced-motion:reduce){ .glass-card p span.wave{animation:none} }
  @media (prefers-reduced-motion:reduce){ .glass-card{transition:opacity .4s ease,visibility 0s linear .4s} .glass-card.show.gone{filter:none} }
  :root{--bg:#141517;--panel:#1c1e21;--inner:#222428;--line:#303338;--text:#f2ede8;--dim:#b3afa9;--orange:#ff7a1a}
  *{box-sizing:border-box;margin:0;padding:0}
@@ -250,7 +256,7 @@ const crowd=document.createElement('div'); crowd.className='crowd'; document.bod
 const canvas=one('#bot'), still=new URLSearchParams(location.search).get('bt');   // ?bt=seconds holds one moment, for checking
 // before each run starts, a glass card holds the stage for a moment, then clears as he moves: "Not a scan of how you look. A read of what sits behind it."
 const glass=document.createElement('div'); glass.className='glass-card'; glass.setAttribute('role','note');
-glass.innerHTML='<p><span>Not a scan of how you look.</span><span>A read of what sits behind it.</span></p>'; document.body.append(glass);
+glass.innerHTML='<p><span>Not a scan of how you look.</span><span>A read of what sits behind it.</span><span class="wave">Intelligence, Made Human.</span></p>'; document.body.append(glass);
 let gEnd=0, gT=0;
 const showGlass=()=>{ clearTimeout(gT); glass.classList.remove('gone');
   if(still!==null||scrollY>innerHeight*.6){ glass.classList.remove('show'); gEnd=0; return; }     // only while the top of the board is on screen
