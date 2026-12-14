@@ -4,17 +4,16 @@
 <script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }</script>
 <style>
  /* a frosted glass card in the middle of the screen before the figure starts; it clears as he moves */
- .glass-card{position:fixed;z-index:60;left:50%;top:50%;width:min(620px,88vw);transform:translate(-50%,calc(-50% + 10px));opacity:0;visibility:hidden;pointer-events:none;
-   padding:clamp(22px,3.4vw,38px) clamp(24px,3.8vw,44px);border-radius:14px;border:1px solid oklch(100% 0 0 / .16);
-   background:oklch(100% 0 0 / .06);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1);
+ .glass-card{position:fixed;z-index:60;inset:0;display:grid;place-items:center;padding:clamp(24px,6vw,80px);opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.015);
+   border:1px solid oklch(100% 0 0 / .14);background:oklch(22% .006 260 / .32);-webkit-backdrop-filter:blur(20px) saturate(1.1);backdrop-filter:blur(20px) saturate(1.1);
    transition:opacity .7s ease,transform .9s cubic-bezier(.16,.8,.24,1),filter .8s ease,visibility 0s linear .9s}
- .glass-card.show{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition-delay:0s}
- .glass-card.show.gone{opacity:0;filter:blur(6px);transform:translate(-50%,-50%) scale(.98)}
- .glass-card p{font-weight:300;font-size:clamp(22px,2.7vw,36px);line-height:1.25;letter-spacing:-.01em;color:var(--text)}
+ .glass-card.show{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+ .glass-card.show.gone{opacity:0;filter:blur(6px);transform:scale(.99)}
+ .glass-card p{max-width:min(980px,100%);font-weight:500;font-size:clamp(28px,4.4vw,64px);line-height:1.18;letter-spacing:-.015em;color:var(--text)}
  .glass-card p span{display:block;text-wrap:balance}
- .glass-card p span+span{color:var(--dim);margin-top:.25em}
+ .glass-card p span+span{color:var(--dim);font-weight:400;margin-top:.25em}
  /* the motto under the card's lines, with the same glow wave as the logo */
- .glass-card p span.wave{margin-top:.9em;font-size:.6em;font-weight:500;letter-spacing:.01em;width:fit-content;
+ .glass-card p span.wave{margin-top:.9em;font-size:.55em;font-weight:700;letter-spacing:.01em;width:fit-content;
    background:linear-gradient(90deg,var(--orange) 0 44%,#ffe3c8 50%,var(--orange) 56% 100%) 100% 0/300% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
    animation:glowWave 1s ease-in-out infinite}
  @keyframes glowWave{0%{background-position:100% 0;filter:drop-shadow(0 0 0 rgba(255,122,26,0))}45%{filter:drop-shadow(0 0 9px rgba(255,122,26,.55))}90%,100%{background-position:0 0;filter:drop-shadow(0 0 0 rgba(255,122,26,0))}}
