@@ -15,9 +15,9 @@
  .glass-card p span+span{color:var(--dim);font-weight:400;margin-top:.25em}
  /* the motto under the card's lines, with the same glow wave as the logo */
  .glass-card p span.wave{margin-top:.9em;font-size:max(.55em,19px);font-weight:700;letter-spacing:.01em;width:fit-content;padding-bottom:.18em;margin-bottom:-.18em;line-height:1.25;
-   background:linear-gradient(90deg,var(--orange) 0 44%,#ffe3c8 50%,var(--orange) 56% 100%) 100% 0/300% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+   background:linear-gradient(90deg,var(--text) 0 44%,#fff 50%,var(--text) 56% 100%) 100% 0/300% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
    animation:glowWave 1s ease-in-out infinite}
- @keyframes glowWave{0%{background-position:100% 0;filter:drop-shadow(0 0 0 rgba(255,122,26,0))}45%{filter:drop-shadow(0 0 9px rgba(255,122,26,.55))}90%,100%{background-position:0 0;filter:drop-shadow(0 0 0 rgba(255,122,26,0))}}
+ @keyframes glowWave{0%{background-position:100% 0;filter:drop-shadow(0 0 0 rgba(255,255,255,0))}45%{filter:drop-shadow(0 0 9px rgba(255,255,255,.45))}90%,100%{background-position:0 0;filter:drop-shadow(0 0 0 rgba(255,255,255,0))}}
  /* phones: each line of the card fits on one line, as it does on a computer */
  @media(max-width:600px){ .glass-card{padding:20px 18px} .glass-card p{font-size:clamp(19px,6.2vw,30px);line-height:1.22} .glass-card p span.wave{font-size:max(.8em,17px)} }
  @media (prefers-reduced-motion:reduce){ .glass-card p span.wave{animation:none} }
