@@ -86,7 +86,7 @@
  .play{grid-column:1/-1;width:100%;max-height:320px;border-radius:10px;background:#000} .play[hidden]{display:none} .note{grid-column:1/-1;font-size:11px;color:var(--dim)}
 
  /* glass buttons with an orange wave passing through */
- #bot{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:30;pointer-events:none}
+ #bot{position:fixed;left:0;top:0;width:100%;height:100%;z-index:30;pointer-events:none}
  .glass{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:11px 22px;width:100%;cursor:pointer;
    font:500 14px/1 inherit;font-family:inherit;color:#fff;border-radius:999px;border:1px solid rgba(255,255,255,.16);
    background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.04) 49%,rgba(0,0,0,.25) 50%,rgba(255,122,26,.14));
@@ -430,7 +430,7 @@ new FBXLoader().load(location.hostname==='localhost'?'/bot.fbx':'/presence-board
     const big=Math.max(sz,.8), singing={clip:'sing',play:true,dur:2,a:[fx,ground],b:[fx,ground],face:[FRONT,FRONT],blend:.6,size0:big,size1:big};
     const logo=rect('.brand'), crest=logo.l+logo.w*.5, crown=(root.scale.x=1, root.rotation.y=FRONT, model.scale.setScalar(px), pose('sing',1.5,true), root.position.set(0,0,0), root.updateMatrixWorld(true), (bones.HeadTop_End||bones.Head).getWorldPosition(v), v.y), giant=Math.max(big,(ground-logo.t-2)/(crown-soles().y));
     const far=S.l+S.w*.6, half=big+(giant-big)*.45;
-    const edgeY=P.t+11*px*big;                 // the card's top edge (on a phone, the recording card's)
+    const edgeY=P.t+4*px*big;                 // the card's top edge (on a phone, the recording card's)
     const atP=game.x[0];
     const pressing=[leap([away,ground],FRONT,sz),
       {clip:'strut',inPlace:true,loop:true,dur:Math.max(1,(away-fx)/(pace*sz)),a:[away,ground],b:[fx,ground],face:[-RIGHT,-RIGHT],blend:.3,size0:sz,size1:sz},
@@ -566,11 +566,13 @@ new FBXLoader().load(location.hostname==='localhost'?'/bot.fbx':'/presence-board
 
   const was=list.map(()=>new THREE.Quaternion()), wasHips=new THREE.Vector3(), wasPos={x:0,y:0,face:0};
   let now=0, prev=0, seg=-1, since=9, first=true;
-  const fit=()=>{ R.setSize(innerWidth,innerHeight,false); cam.right=innerWidth; cam.top=innerHeight; cam.updateProjectionMatrix(); key=''; };
+  let fitW=0, fitH=0;
+    const fit=()=>{ fitW=innerWidth; fitH=innerHeight; R.setSize(innerWidth,innerHeight); cam.right=innerWidth; cam.top=innerHeight; cam.updateProjectionMatrix(); key=''; };   // the canvas is sized to the visible window in pixels, so on phones (where 100vh is taller than the window while the address bar shows) he is drawn exactly where the page is
   addEventListener('resize',fit); fit();
   document.fonts.ready.then(()=>{ key=''; }); document.fonts.addEventListener('loadingdone',()=>{ key=''; });
   function frame(ms){
-    const dt=prev?Math.min(.05,(ms-prev)/1000):0; prev=ms; plan();
+    if(innerWidth!==fitW||innerHeight!==fitH) fit();   // the phone's address bar came or went
+      const dt=prev?Math.min(.05,(ms-prev)/1000):0; prev=ms; plan();
     const hidden=one('#live').classList.contains('on'); canvas.style.visibility=hidden?'hidden':'';
     const held=performance.now()<gEnd;                    // he waits behind the glass card until it clears
     if(!hidden&&!held) now+=dt*(SHORT?2.4:1); if(now>=total){ now=0; seg=-1; first=true; showGlass(); }
