@@ -307,7 +307,7 @@ new FBXLoader().load(location.hostname==='localhost'?'/bot.fbx':'/presence-board
   const soles=()=>{ const pts=[]; let low=1e9;
     for(const {m,pick} of shoe) for(const i of pick){ m.getVertexPosition(i,v).applyMatrix4(m.matrixWorld); pts.push(v.x,v.y); if(v.y<low) low=v.y; }
     let a=1e9, b=-1e9; for(let i=0;i<pts.length;i+=2) if(pts[i+1]<low+5*model.scale.x){ a=Math.min(a,pts[i]); b=Math.max(b,pts[i]); }   // the part that touches
-    return {x:(a+b)/2, y:low}; };
+    return {x:(a+b)/2, y:low, a, b}; };
 
   const mic=new THREE.Group(), steel=new THREE.MeshPhysicalMaterial({color:0x2a2b30,metalness:.95,roughness:.25,clearcoat:1});
   const grip=new THREE.Mesh(new THREE.CylinderGeometry(2,1.4,15,20),steel), ball=new THREE.Mesh(new THREE.SphereGeometry(4.2,24,18),steel),
@@ -518,7 +518,7 @@ new FBXLoader().load(location.hostname==='localhost'?'/bot.fbx':'/presence-board
         tail2=[lower(tail[0]), lower(tail[1]), lower(tail[2]), {...tail[3],a:[tail[3].a[0],top2]}, ...tail.slice(4)];
       }
       // user: from the C he jumps onto the E beside it; the E starts to rise under him and he leaps off while it is still rising
-      const LASTE=tiles.length-1, eStop={i:LASTE,x:edge(LASTE,0)}, OFF0=intro.reduce((a,q)=>a+q.dur,0);
+      const LASTE=tiles.length-1, eStop=(()=>{ const e=tiles[LASTE], g=pen.measureText(e.textContent), at=box.left+scrollX+e.offsetLeft*Z, L=at-g.actualBoundingBoxLeft*Z+game.f*.03, R=at+g.actualBoundingBoxRight*Z-game.f*.03; return {i:LASTE,x:(L+R)/2,L,R}; })(), OFF0=intro.reduce((a,q)=>a+q.dur,0);
       const hopE={clip:'jumpb',inPlace:true,refAt:0,dur:2.5,a:[stops[0].x,yw],b:[eStop.x,yw],face:[-SIDEON,-SIDEON],blend:.2,size0:on,size1:on,hop:{from:stops[0],to:eStop}};
       game.spins[LASTE]=[lc+.15,lc+hopE.dur*.47]; game.land[LASTE]=lc+hopE.dur*.78;
       const riseAt=lc+hopE.dur-.15, rideE={clip:'jumpb',inPlace:true,refAt:0,dur:.95,a:[eStop.x,yw],b:[eStop.x,yw],face:[-SIDEON,SIDEON],blend:.25,size0:on,size1:on,ride:eStop};
@@ -592,14 +592,16 @@ new FBXLoader().load(location.hostname==='localhost'?'/bot.fbx':'/presence-board
       root.position.set(0,0,0); root.updateMatrixWorld(true); bones.Head.getWorldPosition(v);        // the bigger he is, the closer his head is held to the logo
       m.x=lerp(m.x,m.s.head-v.x,clamp((m.size-m.s.lo)/(m.s.hi-m.s.lo))); }
     if(m.s.line) m.y=m.s.a[1]+ref('mid').y;
-    const stand=(x,y)=>{ const foot=ref('mid'); m.x=x-foot.x; m.y=y+foot.y; };
+    const stand=(x,y,c)=>{ const foot=ref('mid');
+      if(c&&c.L!==undefined){ const lo=foot.a-foot.x, hi=foot.b-foot.x, L=c.L-lo, R=c.R-hi; x=L<=R?Math.min(Math.max(x,L),R):(c.L+c.R-lo-hi)/2; }   // both soles kept on the letter's top, not over its edges
+      m.x=x-foot.x; m.y=y+foot.y; };
     const corner=(c,at)=>topOf(c.i,at,c.x-game.x[c.i]);
     if(m.s.onto!==undefined){ const k=ease(m.u/.5), foot=ref('mid');                       // the drop ends with the soles on the letter
       m.x=lerp(m.x,m.s.to.x-foot.x,k); m.y=lerp(m.y,corner(m.s.to,t)+foot.y,k); }
     if(m.s.hop){ const {from,to}=m.s.hop, air=clamp((m.u-.5)/.28);                    // crouch, fly, land and hold the corner
-      stand(lerp(from.x,to.x,ease(air)), lerp(corner(from,t),corner(to,t),air)-Math.sin(Math.PI*air)*game.f*.34); }
+      stand(lerp(from.x,to.x,ease(air)), lerp(corner(from,t),corner(to,t),air)-Math.sin(Math.PI*air)*game.f*.34, air>=1?to:null); }
     if(m.s.teeter) stand(m.s.teeter.x, corner(m.s.teeter,t));
-    if(m.s.ride) stand(m.s.ride.x, corner(m.s.ride,t));
+    if(m.s.ride) stand(m.s.ride.x, corner(m.s.ride,t), m.s.ride);
     if(m.s.off){ const go=clamp((m.u-.04)/.4), from=m.s.a, to=m.s.b;                  // off the ledge into a deep landing
       stand(lerp(from[0],to[0],go), lerp(from[1],to[1],go*go)-4*game.f*.22*go*(1-go)); }
     let reading=m.s.meter===undefined?null:m.s.meter;
