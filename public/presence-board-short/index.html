@@ -388,6 +388,7 @@ new FBXLoader().load(location.hostname==='localhost'?'/bot.fbx':'/presence-board
     const tgt=pill.l+(pill.b-pill.t)/2+38*px, steps=SHORT?0:Math.max(1,Math.round((h0-tgt)/strideB)), h1=h0+way*(steps||1)*strideB, quick=(steps+1)*cycB/(SHORT?1.7:4);   // short version: exactly ONE move (one hand-over-hand cycle), then straight to the C   // point 1 = the end of the pill, then ONE slow move to point 2 = "The AI that", and he jumps from there
     const hang=[{clip:'hang',idle:true,hold:true,freeze:true,dur:1.4,a:[h0,hy],b:[h0,hy],ra:'hand',rb:'hand',face:[Math.PI,Math.PI]},   // at the AI pill he hangs with his back to us
                 {clip:'bshim',shimmy:way*strideB,rate:quick,mirror:true,dur:(steps+1)*cycB/quick,a:[h0,hy],b:[h1,hy],ra:'hand',rb:'hand',face:[Math.PI,Math.PI],blend:.4}];   // one move along the pill edge with the Braced Hang Shimmy, hands on the edge, toward the PRESENCE letters
+    const grip={L:pill.l+(pill.b-pill.t)/2+4, R:pill.r-(pill.b-pill.t)/2-4, y:hy}; hang.forEach(q=>q.grip=grip);   // user: his hands stay on the pill's bottom edge, as if holding it
     // he lets go onto the word, walks across the letters and jumps straight off the end
     const box=one('.word').getBoundingClientRect(), n=tiles.length, on=.85;
     game={f:parseFloat(getComputedStyle(one('.word')).fontSize)*Z, top:yw, x:tiles.map(e=>box.left+scrollX+(e.offsetLeft+e.offsetWidth/2)*Z), land:[], back:0, spins:{}};
@@ -423,7 +424,9 @@ new FBXLoader().load(location.hostname==='localhost'?'/bot.fbx':'/presence-board
       noteEl=[...document.querySelectorAll('.note')].find(e=>/recording stays/.test(e.textContent)), lineY=noteEl?(()=>{ const rg=document.createRange(); rg.selectNodeContents(noteEl); const tr=rg.getBoundingClientRect(); return tr.height>0 ? tr.top+scrollY+tr.height*.35 : noteEl.getBoundingClientRect().top+scrollY-1; })():card,   // his feet stand ON the letters of the note, not above or below them
         // his feet stay on the line above the "recording stays on this device" note, never below it
       ground=wide?Math.min(card,lineY):card;
-    const sz=Math.max(.3,Math.min(1,(card-btn[1])/(106*px))), fx=btn[0]+50*px*sz, away=fx+160*px*sz;     // his size beside the button
+    const sz=Math.max(.3,Math.min(1,(card-btn[1])/(106*px))), fx=(()=>{ const fe=one('#rec em').getBoundingClientRect(); root.scale.x=1; root.rotation.y=-RIGHT; model.scale.setScalar(px*sz); pose('press',1.37,false);   // user: his fingertip presses the middle of the word Film
+      const ft=ref('foot'); let tx=1e9; for(const n of ['LeftHandIndex4','RightHandIndex4','LeftHandIndex3','RightHandIndex3']) if(bones[n]){ bones[n].getWorldPosition(v); tx=Math.min(tx,v.x); }   // the fingertip reaching furthest toward the button
+      return fe.width&&tx<1e9?fe.left+scrollX+fe.width/2-(tx-ft.x):btn[0]+50*px*sz; })(), away=fx+160*px*sz;     // his size beside the button
     const big=Math.max(sz,.8), singing={clip:'sing',play:true,dur:2,a:[fx,ground],b:[fx,ground],face:[FRONT,FRONT],blend:.6,size0:big,size1:big};
     const logo=rect('.brand'), crest=logo.l+logo.w*.5, crown=(root.scale.x=1, root.rotation.y=FRONT, model.scale.setScalar(px), pose('sing',1.5,true), root.position.set(0,0,0), root.updateMatrixWorld(true), (bones.HeadTop_End||bones.Head).getWorldPosition(v), v.y), giant=Math.max(big,(ground-logo.t-2)/(crown-soles().y));
     const far=S.l+S.w*.6, half=big+(giant-big)*.45;
@@ -499,10 +502,11 @@ new FBXLoader().load(location.hostname==='localhost'?'/bot.fbx':'/presence-board
         {clip:'stop',idle:true,hold:true,freeze:true,dur:2.4,a:[xL,yL],b:[xL,yL],face:[FRONT,FRONT],blend:.2,size0:on,size1:on},
         {clip:'jup',dur:1.3,a:[xL,yL],b:[h0,apexL],face:[FRONT,Math.PI],blend:.2,size0:on,size1:on},
         {clip:'jup',end:true,dur:.55,fall:true,ra:'foot',rb:'hand',a:[h0,apexL],b:[h0,hy],face:[FRONT,Math.PI],blend:.1,size0:on,size1:on}];
+      phoneIntro[phoneIntro.length-1].grip={...grip,ramp:true};
       const intro=!wide?phoneIntro:[
         {clip:'stop',idle:true,hold:true,freeze:true,atEnd:true,dur:2.4,a:[xE,yE],b:[xE,yE],face:[FRONT,FRONT],blend:.2,size0:grown,size1:grown},   // the first second: exactly the ending robot (same pose, size and place): a static FULL-SIZE robot standing alone in the empty space
         {clip:'jup',dur:.9,a:[xE,yE],b:[h0,hy+376-25],face:[FRONT,BK],blend:.15,size0:grown,size1:on},                              // then suddenly one big jump up, turning his back to us
-        {clip:'jup',end:true,dur:.5,fall:true,ra:'foot',rb:'hand',a:[h0,hy+376-25],b:[h0,hy],face:[BK,BK],blend:.1,size0:on,size1:on}];   // and he grabs the pill edge
+        {clip:'jup',end:true,dur:.5,fall:true,ra:'foot',rb:'hand',a:[h0,hy+376-25],b:[h0,hy],face:[BK,BK],blend:.1,size0:on,size1:on,grip:{...grip,ramp:true}}];   // and he grabs the pill edge
       // the needle reaches 75: he celebrates with Silly Dancing, right there on the needle card, turning to face us
       const pushEnd=wide?tail[4]:null;
       const dance=wide?{clip:'dance',play:true,inPlace:true,dur:4.6,a:pushEnd.b,b:pushEnd.b,face:[pushEnd.face[1],FRONT],blend:.35,size0:pushEnd.size1,size1:pushEnd.size1*1.4,meter:pushEnd.meter}:null;
@@ -640,6 +644,13 @@ new FBXLoader().load(location.hostname==='localhost'?'/bot.fbx':'/presence-board
     if(mix<1){ // soften the change from one move to the next
       list.forEach((b,k)=>{ if(b) b.quaternion.slerp(was[k],1-mix); }); hips.position.lerp(wasHips,1-mix);
       root.position.x=lerp(wasPos.x,root.position.x,mix); root.position.y=lerp(wasPos.y,root.position.y,mix); root.rotation.y=lerp(wasPos.face,root.rotation.y,mix); }
+    if(m.s.grip){ const g=m.s.grip, w=g.ramp?ease((m.u-.55)/.45):1;     // both hands kept on the pill's bottom edge, inside its flat part
+      if(w>0){ root.updateMatrixWorld(true); const hx=[], hz=[];
+        for(const side of ['Left','Right']){ const a=bones[side+'HandMiddle1']||bones[side+'Hand'], b=bones[side+'HandMiddle3']||bones[side+'Hand']; if(!a||!b) continue;
+          a.getWorldPosition(v); const x0=v.x, y0=v.y; b.getWorldPosition(v); hx.push((x0+v.x)/2+scrollX); hz.push(innerHeight-(y0+v.y)/2+scrollY); }
+        if(hx.length===2){ const lo=Math.min(...hx), hi=Math.max(...hx); let dx=0;
+          if(hi-lo>g.R-g.L) dx=(g.L+g.R-lo-hi)/2; else if(lo<g.L) dx=g.L-lo; else if(hi>g.R) dx=g.R-hi;
+          root.position.x+=dx*w; root.position.y-=(g.y-Math.max(...hz))*w; } } }
     one('#rec').classList.toggle('pressed',m.s.press!==undefined&&m.time>m.s.press-.08&&m.time<m.s.press+.55);
     mic.visible=m.s.clip==='sing'||!!m.s.mic; if(mic.visible) holdMic(px*m.size);
     canvas.style.filter=m.s.shove&&reading>m.s.shove[0]+.5?'drop-shadow(0 0 3px #ff7a1a) drop-shadow(0 0 12px rgba(255,122,26,.75))':'';
