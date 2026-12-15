@@ -11,6 +11,7 @@
  .glass-card.show.gone{opacity:0;filter:blur(6px);transform:scale(.99)}
  .glass-card p{max-width:min(980px,100%);font-weight:500;font-size:clamp(28px,4.4vw,64px);line-height:1.18;letter-spacing:-.015em;color:var(--text)}
  .glass-card p span{display:block;text-wrap:balance}
+ .glass-card p .brow{display:block;margin-bottom:1em;font-size:max(.42em,16px);font-weight:600;letter-spacing:.01em;color:oklch(76% .15 55)}
  .glass-card p span+span{color:var(--dim);font-weight:400;margin-top:.25em}
  /* the motto under the card's lines, with the same glow wave as the logo */
  .glass-card p span.wave{margin-top:.9em;font-size:max(.55em,19px);font-weight:700;letter-spacing:.01em;width:fit-content;padding-bottom:.18em;margin-bottom:-.18em;line-height:1.25;
@@ -259,7 +260,7 @@ const crowd=document.createElement('div'); crowd.className='crowd'; document.bod
 const canvas=one('#bot'), still=new URLSearchParams(location.search).get('bt');   // ?bt=seconds holds one moment, for checking
 // before each run starts, a glass card holds the stage for a moment, then clears as he moves: "Not a scan of how you look. A read of what sits behind it."
 const glass=document.createElement('div'); glass.className='glass-card'; glass.setAttribute('role','note');
-glass.innerHTML='<p><span>Not a scan of how you look.</span><span>A read of what sits behind it.</span><span class="wave">Intelligence, Made Human.</span></p>'; document.body.append(glass);
+glass.innerHTML='<p><b class="brow">HumanticCoreRead-AI</b><span>Not a scan of how you look.</span><span>A read of what sits behind it.</span><span class="wave">Intelligence, Made Human.</span></p>'; document.body.append(glass);
 let gEnd=0, gT=0;
 const showGlass=()=>{ clearTimeout(gT); glass.classList.remove('gone');
   if(still!==null||scrollY>innerHeight*.6){ glass.classList.remove('show'); gEnd=0; return; }     // only while the top of the board is on screen
