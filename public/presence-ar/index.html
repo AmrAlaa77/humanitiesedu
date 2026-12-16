@@ -15,7 +15,7 @@
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "Noto Naskh Arabic","Outfit",serif;overflow-x:clip}
 a{color:inherit}
-.band{padding-block:clamp(36px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band{padding-block:clamp(56px,7vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1140px;margin-inline:auto}
 h1,h2,h3{font-weight:700;line-height:1.35;margin:0}
 h2{font-size:clamp(28px,4.2vw,44px);max-width:22ch}
@@ -60,13 +60,13 @@ nav a:hover,nav a:focus-visible{color:var(--ink)}
 .gap{background:var(--bg)}
 .gap .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}
 .gap p+p{margin-top:16px}
-.gap .close{color:var(--ink);font-weight:600;border-top:1px solid var(--line);padding-top:16px}
+.gap .close{color:var(--ink);font-weight:600;border-top:1px solid var(--line);padding-top:20px;margin-top:24px}
 .stages{align-items:start;list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
 .stages .k{color:var(--acc);font-size:14px;font-weight:600}
 .stages .sub{color:var(--ink);font-weight:500;margin-top:2px}
 .stages p{color:var(--mute);margin-top:10px}
 .stages strong{color:var(--ink);font-weight:600}
-.price{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.price{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin-top:28px}
 .price .card:first-child{border-color:var(--acc)}
 .amt{font-size:clamp(26px,3.4vw,36px);font-weight:700;color:var(--acc);margin-top:6px}
 details>summary{list-style:none;cursor:pointer;position:relative;padding-inline-end:36px;min-height:44px}
@@ -83,7 +83,7 @@ footer .big em{font-style:normal;color:var(--acc)}
 .ft{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
 .end{font-size:clamp(24px,3vw,32px);font-weight:600;margin-top:40px}
 .note{font-size:13px;color:var(--mute);margin-top:30px}
-@media(max-width:820px){.cert .wrap,.gap .wrap,.price,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.cert .wrap,.gap .wrap,.price,.two{grid-template-columns:minmax(0,1fr)}header .wrap{gap:10px 16px}nav{order:3;flex-basis:100%;gap:2px 16px}}
 </style>
 </head>
 <body>
@@ -130,14 +130,14 @@ footer .big em{font-style:normal;color:var(--acc)}
 <section class="band" id="about"><div class="wrap">
   <p class="big">ذكاء علّمناه وش يعني إنسان.</p>
   <p class="en">Intelligence, Made Human.</p>
-  <div style="margin-top:56px">
+  <div style="margin-top:clamp(40px,5vw,64px)">
     <p class="eb">قناعتنا</p>
     <h2>كل ما تقدّمت الآلة.. زادت حاجتها للإنسان.</h2>
     <p class="lead">الآلة توسّع نظرنا، والإنسان يعرف وين يوجّهه. نجمع دقّة الآلة مع علوم السلوك، عشان اللي يقرأه الذكاء الاصطناعي فيك ما يظل أرقام محبوسة في خوارزمية، بل يصير وضوح تشوفه وتفهمه وتكبر منه.</p>
     <p class="lead">إيقاع الإنسان ودقّة الآلة في نبض واحد ما ينقطع، خط واحد يمشي لقدّام دايم. <strong style="color:var(--ink)">ذكاءان.. ونبض واحد.</strong></p>
     <p class="en">Our belief. The future of AI is fundamentally human. Technology helps us see more. Human insight gives it direction. We pair machine intelligence with behavioural science, so what AI reads in you doesn't stay locked in an algorithm. It becomes clarity you see, understand and grow from. One continuous pulse: human rhythm meets machine precision. A single line, always moving forward. The Pulse of Human + Machine Intelligence.</p>
   </div>
-  <div style="margin-top:56px">
+  <div style="margin-top:clamp(40px,5vw,64px)">
     <p class="eb">الإنسان والآلة</p>
     <h2>الآلة تحسب.. والإنسان يحس.</h2>
     <div class="two">
@@ -146,7 +146,7 @@ footer .big em{font-style:normal;color:var(--acc)}
     </div>
     <p class="en">Human and machine. Human at heart. Machine in mind. — Human at heart: We begin with people, not data points. Their emotions, behaviours and lived experiences give intelligence its meaning. — Machine in mind: AI brings patterns into focus. Human expertise adds context, care and the questions a score cannot answer.</p>
   </div>
-  <div style="margin-top:56px">
+  <div style="margin-top:clamp(40px,5vw,64px)">
     <details class="more"><summary class="eb" style="color:var(--acc)">جهات وشركات اشتغلنا معها</summary>
     <ul class="logos" id="logos"></ul></details>
     <p class="en">Companies and organisations we have worked with</p>
@@ -172,8 +172,8 @@ footer .big em{font-style:normal;color:var(--acc)}
     <p>«الحضور القيادي» يكشف لك العلم اللي ورا هذا الانفصال. سلوكياتك اللي تتكرر تحكي قصة تخصّك أنت بس، لكن يمكن للحين ما تعرف كيف تقراها.</p>
     <p>من خلال علم السلوك والحضور، نوريك الفجوة بين اللي قصدته واللي وصل فعلًا، وكيف تأثّر على اللي حولك، ووش اللي يعيقك، عشان تتجاوزه وتكبر.</p>
         </details>
-    <p class="close">تشخيص سلوكي يبنيه الذكاء الاصطناعي بدقّته، ويقراه مختصون بخبرتهم، ويتصقّل حتى بعد ما يخلص البرنامج بوقت طويل، من خلال عضوية نادي هيومانتك المفتوحة لكل من ينضم. للقادة اللي عندهم الكفاءة أصلًا، وجاهزين يكون حضورهم واضح ما يخفى على أحد.</p>
-    <p class="en">We all wobble... Things fall apart when we lose our footing and can no longer stand in a room as ourselves, resorting instead to overcompensating or pulling back. Presence brings the science behind the disconnect into view. Your repeated behaviours tell a story that is uniquely yours, but you may not yet know how to read it. Through the science of behaviour and presence, we show you the gap between what you meant and what landed, how you affect others, and what holds you back, so you can grow out of it. A behavioural diagnostic built with AI, read by specialists, and honed long after the programme concludes, through membership of the Humantic Club, which is open to everyone who joins — for leaders who are already competent, and are ready to be unmistakable.</p>
+    <p class="close">تحليل سلوكي لتعاملك مع الناس، يبنيه الذكاء الاصطناعي بدقّته، ويقراه مختصون بخبرتهم، ويتصقّل حتى بعد ما يخلص البرنامج بوقت طويل، من خلال عضوية نادي هيومانتك المفتوحة لكل من ينضم. للقادة اللي عندهم الكفاءة أصلًا، وجاهزين يكون حضورهم واضح ما يخفى على أحد.</p>
+    <p class="en">We all wobble... Things fall apart when we lose our footing and can no longer stand in a room as ourselves, resorting instead to overcompensating or pulling back. Presence brings the science behind the disconnect into view. Your repeated behaviours tell a story that is uniquely yours, but you may not yet know how to read it. Through the science of behaviour and presence, we show you the gap between what you meant and what landed, how you affect others, and what holds you back, so you can grow out of it. An interpersonal behavioural analysis built with AI, read by specialists, and honed long after the programme concludes, through membership of the Humantic Club, which is open to everyone who joins — for leaders who are already competent, and are ready to be unmistakable.</p>
   </div>
 </div></section>
 
@@ -182,7 +182,7 @@ footer .big em{font-style:normal;color:var(--acc)}
   <h2>كل ما تقود أو تتواصل أو تقدّم.. خلّ حضورك معك.</h2>
   <p class="lead">برنامج للحضور التنفيذي يجمع دقّة الذكاء الاصطناعي وخبرة الإنسان، للقادة وأصحاب الطموح والإمكانات العالية اللي يبون كلامهم ينسمع، ويكسبون الثقة، ويظلون في البال.</p>
   <p class="en">How AI makes the difference. Whenever you lead, connect or present, bring presence. An AI-powered executive presence programme for leaders and ambitious high-potentials who want to be heard, trusted and remembered.</p>
-  <div style="margin-top:56px">
+  <div style="margin-top:clamp(40px,5vw,64px)">
     <p class="eb">الرحلة</p>
     <h2>ست مراحل.. وأنت أنت.</h2>
     <p class="en">The journey. Six stages, one you.</p>
