@@ -84,8 +84,8 @@
   .stat p{font-size:18px;line-height:1.2;color:var(--soft);max-width:9ch}
 
   /* giant two-grey statement, one line */
-  .wordmark{overflow:hidden;padding:clamp(34px,5vw,84px) 8px}
-  .wordmark h2{margin:0;font-family:"Inter Tight",Helvetica,Arial,sans-serif;font-weight:600;font-size:min(8.6vw,170px);line-height:1.15;letter-spacing:-.055em;color:#3d3d3d;text-align:center;white-space:nowrap}
+  .wordmark{overflow:hidden;padding:clamp(34px,5vw,84px) 20px}
+  .wordmark h2{margin:0;font-family:"Inter Tight",Helvetica,Arial,sans-serif;font-weight:600;font-size:min(7.8vw,160px);line-height:1.15;letter-spacing:-.055em;color:#3d3d3d;text-align:center;white-space:nowrap}
   .wordmark .w{display:inline-block}
   .wordmark i{display:inline-block;font-style:normal}
   .anim .wordmark h2{opacity:1;transform:none;filter:none}
@@ -205,7 +205,11 @@
     .s1{order:4}.s2{order:5;width:auto;font-size:18px}.s2 strong{font-size:34px}
     .two,.lead,.proof{grid-template-columns:1fr}
     .proof{text-align:center}.tags{justify-content:center}.more{display:block}.stat{text-align:left}
-    .bridge{width:90px;justify-self:center}
+    .bridge{width:90px;justify-self:center;margin-block:14px}
+    header{grid-template-columns:1fr auto}
+    header nav{grid-column:1/-1;grid-row:2}
+    header .hd-end{grid-column:2;grid-row:1;align-self:center}
+    .proof{row-gap:48px}
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gap .bridge::after{animation:none}.stat::before,.pulse .live,.aurora,.flow,.bridge i,.cta::before,footer .btn::after{animation:none}.cta::before{display:none}}
   .brand b,.s2 strong em,h2 b:not(:has(.flow)),.flow:not(.warm),.pulse-line i,.item button span{color:transparent;background:linear-gradient(100deg,#9ca0a6 0%,#9ca0a6 38%,#f1f3f6 50%,#9ca0a6 62%,#9ca0a6 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;animation:shine 5s ease-in-out infinite}
@@ -594,7 +598,7 @@
     <div class="two">
       <p data-reveal="left">We all wobble... Things fall apart when we lose our footing and can no longer stand in a room as ourselves, resorting instead to overcompensating or pulling back.<span style="display:block;margin-top:1em">Presence brings the science behind the disconnect into view. Your repeated behaviours tell a story that is uniquely yours, but you may not yet know how to read it.</span><span style="display:block;margin-top:1em">Through the science of behaviour and presence, we show you the gap between what you meant and what landed, how you affect others, and what holds you back, so you can grow out of it.</span></p>
       <div class="bridge" aria-hidden="true"><i></i><i></i></div>
-      <p data-reveal="right" style="--d:.15s">A behavioural diagnostic built with AI, read by specialists, and honed long after the programme concludes, through membership of the Humantic Club, which is open to everyone who joins — for leaders who are already competent, <span class="keep">and are ready to be unmistakable.</span></p>
+      <p data-reveal="right" style="--d:.15s">An interpersonal behavioural analysis built with AI, read by specialists, and honed long after the programme concludes, through membership of the Humantic Club, which is open to everyone who joins — for leaders who are already competent, <span class="keep">and are ready to be unmistakable.</span></p>
     </div>
   </section>
 
@@ -1606,7 +1610,7 @@ function reveal(t,buf){
     ['.nx-vc .t','t',['قطاع التعليم','برنامج التطوير الوظيفي السعودي','برنامج تطوير التدريب التعاوني','الهيئة الملكية لمحافظة العلا','مبادرة التحول الصحي']],
     ['.nx-vc .b','h',['نعمل مع الجامعات السعودية، ومنها جامعة الملك سعود بن عبدالعزيز للعلوم الصحية، من خلال برنامج التدريب التعاوني لاحتضان المواهب.','توسّع استراتيجي يضم أكثر من 70 شهادة بريطانية في التطوير المهني المستمر (CPD) بمجال التطوير الوظيفي، ممولة بالكامل، ومرتبطة بمبادرة قوية للسعودة.','أطلقته وزارة الحرس الوطني – الشؤون الصحية، بالتعاون مع جامعة الأمير سطام بن عبدالعزيز.','برامج تعليمية لتأهيل الرواة، المواهب المحلية الشابة اللي يرافقون الزوار في مواقع العلا.','على مدى 2024–2025، في مختلف مناطق المملكة: الرياض وجدة والطائف والأحساء.<em>مستشفى الملك سلمان التخصصي</em><em>مستشفى الملك عبدالله التخصصي للأطفال</em><em>مدينة الملك عبدالعزيز الطبية</em><em>مراكز الرعاية الصحية الأولية – مدينة الملك عبدالعزيز الطبية</em>']],
     ['.gap .nx-side > *','t',['كلنا نتزعزع أحيانًا... وتتلخبط الأمور لما نفقد ثباتنا، وما عاد نقدر نكون على طبيعتنا قدّام الناس، فإمّا نبالغ عشان نعوّض، أو ننسحب.','«الحضور القيادي» يكشف لك العلم اللي ورا هذا الانفصال. سلوكياتك اللي تتكرر تحكي قصة تخصّك أنت بس، لكن يمكن للحين ما تعرف كيف تقراها.','من خلال علم السلوك والحضور، نوريك الفجوة بين اللي قصدته واللي وصل فعلًا، وكيف تأثّر على اللي حولك، ووش اللي يعيقك، عشان تتجاوزه وتكبر.']],
-    ['.gap .two > p[data-reveal=right]','h',['تشخيص سلوكي يبنيه الذكاء الاصطناعي بدقّته، ويقراه مختصون بخبرتهم، ويتصقّل حتى بعد ما يخلص البرنامج بوقت طويل، من خلال عضوية نادي هيومانتك المفتوحة لكل من ينضم. للقادة اللي عندهم الكفاءة أصلًا، وجاهزين يكون حضورهم واضح ما يخفى على أحد.']],
+    ['.gap .two > p[data-reveal=right]','h',['تحليل سلوكي لتعاملك مع الناس، يبنيه الذكاء الاصطناعي بدقّته، ويقراه مختصون بخبرتهم، ويتصقّل حتى بعد ما يخلص البرنامج بوقت طويل، من خلال عضوية نادي هيومانتك المفتوحة لكل من ينضم. للقادة اللي عندهم الكفاءة أصلًا، وجاهزين يكون حضورهم واضح ما يخفى على أحد.']],
     ['#features .eyebrow','t',['وش الفرق اللي يصنعه الذكاء الاصطناعي']],
     ['#features h2','h',['كل ما تقود أو تتواصل أو تقدّم.. <b>خلّ حضورك معك.</b>']],
     ['#features .sub','t',['برنامج للحضور التنفيذي يجمع دقّة الذكاء الاصطناعي وخبرة الإنسان، للقادة وأصحاب الطموح والإمكانات العالية اللي يبون كلامهم ينسمع، ويكسبون الثقة، ويظلون في البال.']],
