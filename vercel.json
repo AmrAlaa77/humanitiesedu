@@ -97,6 +97,22 @@
   ],
   "rewrites": [
     {
+      "source": "/Presence-Brochure",
+      "destination": "/presence-brochure/index.html"
+    },
+    {
+      "source": "/Presence-Brochure/",
+      "destination": "/presence-brochure/index.html"
+    },
+    {
+      "source": "/presence-brochure",
+      "destination": "/presence-brochure/index.html"
+    },
+    {
+      "source": "/presence-brochure/",
+      "destination": "/presence-brochure/index.html"
+    },
+    {
       "source": "/",
       "has": [
         {
