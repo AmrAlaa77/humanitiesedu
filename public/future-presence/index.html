@@ -524,6 +524,18 @@
   .gap .two>p[data-reveal=right]:not(:empty){text-align:center!important;text-align-last:center!important;text-wrap:balance!important}
   .gap .two .keep{white-space:nowrap}
 </style>
+<style>
+  /* vision cards: short when closed, full length when opened */
+  .nx-vc:not(.open) .b{display:none}
+  .nx-vc .t{min-height:0}
+  @media (min-width:1101px){ .nx-deck{align-items:flex-start} }
+  @media (max-width:1100px){
+    .nx-deck{grid-auto-rows:auto}
+    .nx .nx-vc,.nx .nx-vc:first-child{margin-top:-24px;padding-bottom:34px}
+    .nx .nx-vc.open{padding-bottom:26px}
+    .nx .nx-vc.open ~ .nx-vc{transform:none}
+  }
+</style>
 </head>
 <body><style>#hd-intro{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#0a0a0a;cursor:pointer;transition:opacity .45s}#hd-intro.gone{opacity:0;pointer-events:none}#hd-intro strong{font:200 clamp(38px,5vw,56px)/1 Outfit,system-ui,sans-serif;letter-spacing:.06em;color:#b4b6bb;font-variant-numeric:tabular-nums}#hd-intro svg{width:min(210px,52vw);height:auto;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}#hd-intro path{stroke:rgba(190,194,202,.16);stroke-width:1.2}#hd-intro .run{stroke:#a9adb5;stroke-width:1.6;stroke-dasharray:30 100;animation:hdrun 1.25s linear infinite;filter:drop-shadow(0 0 3px rgba(225,228,234,.4))}#hd-intro .tip{stroke:#eef0f3;stroke-width:2.4;stroke-dasharray:1.5 128.5}@keyframes hdrun{from{stroke-dashoffset:30}to{stroke-dashoffset:-100}}#hd-intro .tip{animation-name:hdtip}@keyframes hdtip{from{stroke-dashoffset:1.5}to{stroke-dashoffset:-128.5}}</style><script>(()=>{ if(matchMedia("(prefers-reduced-motion: reduce)").matches||/[?&]demo=/.test(location.search)) return;window.HD_WAIT=1; const d=document.createElement("div"); d.id="hd-intro"; d.setAttribute("aria-hidden","true");d.innerHTML='<strong>0</strong><svg viewBox="0 0 320 60"><path d="M0 30H108l10-9 9 14 15-31 16 47 13-27 10 6H320"/><path class="run" pathLength="100" d="M0 30H108l10-9 9 14 15-31 16 47 13-27 10 6H320"/><path class="run tip" pathLength="100" d="M0 30H108l10-9 9 14 15-31 16 47 13-27 10 6H320"/></svg>';document.body.appendChild(d); const n=d.querySelector("strong"), t0=performance.now(); let done=false;const finish=()=>{ if(done) return; done=true; window.HD_WAIT=0; window.HD_T0=performance.now(); d.classList.add("gone"); setTimeout(()=>d.remove(),450); }; d.addEventListener("click",finish);const step=now=>{ if(done) return; const t=Math.min(1,(now-t0)/800); n.textContent=Math.round(100*(1-Math.pow(1-t,2))); if(t<1) requestAnimationFrame(step); else setTimeout(finish,100); };if(/[?&]hold/.test(location.search)){ n.textContent="64"; return; } requestAnimationFrame(step); setTimeout(finish,1800); })();</script>
 <header id="home">
