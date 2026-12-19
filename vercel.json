@@ -493,6 +493,22 @@
       "destination": "/presence-core/index.html"
     },
     {
+      "source": "/Commission",
+      "destination": "/commission/index.html"
+    },
+    {
+      "source": "/Commission/",
+      "destination": "/commission/index.html"
+    },
+    {
+      "source": "/commission",
+      "destination": "/commission/index.html"
+    },
+    {
+      "source": "/commission/",
+      "destination": "/commission/index.html"
+    },
+    {
       "source": "/((?!healthcare|presence-board|Presence-Board|saudi-university-en|Saudi-University-EN|saudi-university-ar|Saudi-University-AR|future|present-human-ai|human-ai-intelligence-ar|humantic-digital|experience|amex-role-cards|AmEx-Role-Cards|amex-storytelling|AmEx-Storytelling|amex-proposal|amex-partnership|game-on-kits|who-we-are|align|b2b-b2g|B2B-B2G).*)",
       "destination": "/index.html"
     }
