@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CPOM · Certified Professional in Office Management · Humantic Digital</title>
+<meta name="claude:search" content="Interactive bilingual page for CPOM, a British-accredited office management programme. A 3D figure stays one step ahead of the scroll while an Align-AI team board builds itself beat by beat: a request arrives, people are invited, roles are set, tasks are acknowledged and early risks are flagged. Ends with a WhatsApp seat enquiry.">
+<script defer src="bot/three.min.js"></script>
+<script defer src="bot/fflate.min.js"></script>
+<script defer src="bot/FBXLoader.js"></script>
+<script defer src="bot/xbot-model.js"></script>
+<script defer src="bot/ybot-moves.js"></script>
+<script defer src="bot/ybot-moves2.js"></script>
+<script defer src="bot/ybot-moves3.js"></script>
+<script defer src="bot/ybot.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Naskh+Arabic:wght@400;500;700&family=Poppins:wght@300;400;500;600&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<style>
+:root{--ink:#3a3f42;--mute:#5d6366;--line:#b9e6e1;--wash:#eef9f8;--wash2:#e6f7f5;--teal:#0b6f73;--teal-d:#0b6f73;--paper:#fff;
+ --disp:"Cormorant Garamond",Georgia,serif;--body:Poppins,system-ui,sans-serif;--gut:max(18px,env(safe-area-inset-left,0px))}
+[dir=rtl]{--disp:"Noto Naskh Arabic",serif;--body:"Noto Naskh Arabic",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 1rem/1.75 var(--body)}
+[dir=rtl] body{font-weight:400;line-height:2}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--disp);font-weight:600;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(2rem,4.2vw,3.1rem)}h3{font-size:1.5rem}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{line-height:1.5;font-weight:700}
+.wrap{max-width:1100px;margin-inline:auto;padding-inline:var(--gut)}
+.band{padding-block:clamp(48px,7vw,92px);border-top:1px solid var(--line)}
+.num{font:600 1.1rem var(--disp);color:var(--teal);display:block;margin-bottom:6px}
+.lede{max-width:60ch;color:var(--mute);margin-top:14px}
+h2.fh{cursor:pointer}h2.fh::after{content:"";display:inline-block;width:.36em;height:.36em;border-right:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:rotate(45deg);margin-inline-start:.5em;vertical-align:.22em;transition:transform .25s}h2.fh[aria-expanded=true]::after{transform:rotate(-135deg);vertical-align:.02em}h2.fh:focus-visible{outline:2px solid var(--teal);outline-offset:4px}.fold[hidden]{display:none}.lw{display:inline-block;white-space:nowrap}.lt{display:inline-block;transform-origin:50% 100%}.lt.go{animation:lfall 1.3s cubic-bezier(.3,.7,.3,1) both}@keyframes lfall{0%{transform:none}30%{transform:translateY(.12em) rotate(var(--r))}65%{transform:translateY(.04em) rotate(calc(var(--r)*-.4))}100%{transform:none}}.lt.go1{animation:lfall1 1.3s cubic-bezier(.3,.7,.3,1) both}@keyframes lfall1{0%{transform:none}22%{transform:translateY(.42em) rotate(var(--r))}55%{transform:translateY(.3em) rotate(calc(var(--r)*.6))}100%{transform:none}}.lt.fall{animation:lcol 1.1s cubic-bezier(.55,0,.85,.45) forwards}@keyframes lcol{to{transform:translateY(5em) rotate(var(--r));opacity:0}}.lt.back{animation:lback .8s ease-out both}@keyframes lback{from{transform:translateY(.7em);opacity:0}}.leave li.qc{border:1px solid rgba(30,140,152,.45);border-radius:10px;padding:14px 16px}@media (prefers-reduced-motion:reduce){.lt.go,.lt.go1,.lt.fall,.lt.back{animation:none}}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* logo: no frame, in the bot's colours, glowing slowly once a second */
+.brand{display:block;line-height:0}
+.logo-glow{position:relative;display:block;width:150px;height:34px;-webkit-mask:url(img/logo-white.png) left center/contain no-repeat;mask:url(img/logo-white.png) left center/contain no-repeat;background:linear-gradient(90deg,#8fdcd6,#8fdcd6) 0 0/28% 100% no-repeat,linear-gradient(#0b6f73,#0b6f73) 100% 100%/72% 40% no-repeat,#0b6f73}   /* the colours of the logo on the landing page: deep teal word, lighter teal wave mark and "Digital" */
+/* the glow lives only in the wave mark; the word "Humantic." and "Digital" stay still */
+.logo-glow::after{content:"";position:absolute;left:0;top:0;bottom:0;width:28%;-webkit-mask:url(img/logo-white.png) left center/150px auto no-repeat;mask:url(img/logo-white.png) left center/150px auto no-repeat;background:linear-gradient(100deg,transparent 34%,#8fdcd6 44%,#f0ffff 50%,#8fdcd6 56%,transparent 66%) -150% 0/250% 100% no-repeat;animation:lpass 5s ease-in-out infinite}
+@keyframes lpass{0%{background-position:-150% 0}50%,100%{background-position:150% 0}}
+@media (prefers-reduced-motion:reduce){.logo-glow::after{animation:none}}
+/* nav */
+.nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:22px;min-height:58px}
+.brand{font:700 1.45rem var(--disp);color:var(--teal-d);text-decoration:none}
+.nav nav{display:flex;gap:18px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
+.nav nav a{font-size:.86rem;text-decoration:none;color:var(--mute);white-space:nowrap;padding:6px 0;border-bottom:2px solid transparent}
+.nav nav a:hover,.nav nav a.on{color:var(--ink);border-color:var(--teal)}
+.lang{border:1px solid var(--teal);background:#fff;color:var(--teal-d);padding:6px 14px;border-radius:4px;font-size:.86rem;font-weight:500}
+.lang:hover{background:var(--teal);color:#fff}
+
+/* hero */
+.hero{padding-block:clamp(44px,7vw,96px) clamp(36px,5vw,64px);display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,5vw,72px);align-items:end}
+.hero h1{font-size:clamp(3.6rem,10vw,7.4rem);letter-spacing:-.01em;color:#0b6f73}
+[dir=rtl] .hero h1{font-family:"Cormorant Garamond",serif;letter-spacing:0}
+.hero .full{font:500 clamp(1.2rem,2.4vw,1.7rem) var(--disp);color:var(--teal-d);margin-top:6px}
+.hero .tag{margin-top:18px;font-size:1.1rem}
+.facts{border-inline-start:3px solid var(--teal);padding-inline-start:20px;display:grid;gap:14px}
+.facts p{font-size:.98rem}.facts b{font:600 1.7rem var(--disp);color:var(--teal-d);margin-inline-end:8px}
+.cta{display:inline-block;margin-top:26px;background:var(--teal);color:#fff;text-decoration:none;padding:14px 28px;border-radius:4px;font-weight:500}
+.cta:hover{background:var(--teal-d)}
+.cta.ghost{background:#fff;color:var(--teal-d);border:1px solid var(--teal)}
+.cta.ghost:hover{background:var(--wash)}
+.hero{grid-template-columns:1fr!important}
+.factsl{margin-top:22px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 0;font-size:.98rem;color:var(--mute)}
+.factsl span{white-space:nowrap}.factsl span+span::before{content:"·";margin-inline:14px;color:var(--teal)}
+.factsl b{font:600 1.5rem var(--disp);color:var(--teal-d);margin-inline-end:6px}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,72px);margin-top:36px}
+.split>*{min-width:0}
+.pull{border-inline-start:3px solid var(--teal);padding-inline-start:18px;font:600 clamp(1.4rem,2.6vw,2rem) var(--disp);line-height:1.3}
+[dir=rtl] .pull{font-weight:700;line-height:1.7}
+.copy p+p{margin-top:14px}
+
+/* agenda accordion */
+.acc{margin-top:32px;border-top:1px solid var(--line)}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;display:flex;gap:18px;align-items:baseline;padding:20px 0}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary .mn{font:600 1rem var(--disp);color:var(--teal);min-width:5.2em}
+.acc summary h3{font-size:1.7rem;flex:1}
+.acc summary .promise{display:block;font:300 .95rem var(--body);color:var(--mute);margin-top:4px}
+[dir=rtl] .acc summary .promise{font-weight:400}
+.acc summary::after{content:"+";font:300 1.8rem/1 var(--body);color:var(--teal);transition:transform .3s}
+.acc details[open] summary::after{transform:rotate(45deg)}
+.acc .body{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px);padding:0 0 28px}
+.acc h4{font:500 .98rem var(--body);margin:0 0 8px;color:var(--teal-d)}
+.acc li{padding:6px 0;border-bottom:1px solid var(--wash2);font-size:.96rem}
+.acc li b{font-weight:500}
+.exp{background:var(--wash);padding:16px 18px;border-inline-start:3px solid var(--teal)}
+.exp li{border:0;padding:4px 0}
+
+/* method */
+.method{background:var(--wash)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:34px;border:1px solid var(--line);background:#fff}
+.steps button{all:unset;box-sizing:border-box;cursor:pointer;padding:20px 18px;border-inline-end:1px solid var(--line);display:block}
+.steps button:last-child{border-inline-end:0}
+.steps button:focus-visible{outline:2px solid var(--teal);outline-offset:-4px}
+.steps .n{font:600 1rem var(--disp);color:var(--teal)}
+.steps strong{display:block;font:600 1.5rem var(--disp);margin-top:2px}
+[dir=rtl] .steps strong{font-weight:700}
+.steps small{display:block;color:var(--mute);font-size:.84rem;line-height:1.5;margin-top:4px}
+.steps button[aria-selected=true]{background:var(--teal);color:#fff}
+.steps button[aria-selected=true] .n,.steps button[aria-selected=true] small{color:#e6fbfa}
+.detail{background:#fff;border:1px solid var(--line);border-top:0;padding:26px clamp(18px,3vw,36px);display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(20px,4vw,56px)}
+.detail h3{margin-bottom:8px}
+.ev{border-inline-start:3px solid var(--line);padding-inline-start:16px;font-size:.92rem;color:var(--mute)}
+.ev b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
+.note{font-size:.84rem;color:var(--mute);margin-top:18px;max-width:70ch}
+
+/* lenses */
+.lens{margin-top:56px;border-top:1px solid var(--line);padding-top:34px}
+.lens h3{font-size:1.9rem}.lens .k{font:600 1rem var(--disp);color:var(--teal);display:block;margin-bottom:4px}
+.lens p.in{max-width:62ch;margin-top:10px;color:var(--mute)}
+.tbl{width:100%;border-collapse:collapse;margin-top:20px;background:#fff;font-size:.93rem}
+.tbl th,.tbl td{text-align:start;vertical-align:top;padding:12px 14px;border-top:1px solid var(--line)}
+.tbl th{font-weight:500;color:var(--teal-d);width:20%}
+.tbl thead th{border-top:0;border-bottom:2px solid var(--teal);font-size:.84rem;color:var(--mute)}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px);margin-top:20px}
+.pgrid ol{margin:10px 0 0;padding-inline-start:1.3em}.pgrid li{padding:3px 0}
+.lens .ex1{margin-top:22px;padding:16px 18px;background:#fff;border-inline-start:3px solid var(--teal)}
+.lens .ex1 b{font-weight:500;color:var(--teal-d)}
+.pi{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}.pi h3{font-size:1.25rem;margin:0 0 10px}.pi p{margin:0 0 10px;max-width:68ch}.pi .out b{color:var(--teal-d)}
+.rules{font-size:.86rem;color:var(--mute);margin-top:12px}
+@media (max-width:860px){.pgrid{grid-template-columns:1fr}.tbl{display:block;overflow-x:auto}}
+/* barriers */
+.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:30px;border-top:1px solid var(--line);border-inline-start:1px solid var(--line)}
+.bars button{all:unset;box-sizing:border-box;cursor:pointer;padding:18px 16px;border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);font:500 1.02rem var(--body)}
+.bars button:hover{background:var(--wash)}
+.bars button[aria-pressed=true]{background:var(--teal);color:#fff}
+.bars button:focus-visible{outline:2px solid var(--teal);outline-offset:-4px}
+.result{margin-top:22px;min-height:110px;padding:22px clamp(18px,3vw,32px);background:var(--wash);border-inline-start:3px solid var(--teal)}
+.result dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px}
+.result dt{font-weight:500;color:var(--teal-d)}.result dd{margin:0}
+
+/* experientials */
+.tabs{display:flex;flex-wrap:wrap;gap:0;margin-top:30px;border-bottom:1px solid var(--line)}
+.tabs button{all:unset;cursor:pointer;padding:12px 20px;font-weight:500;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{border-color:var(--teal);color:var(--teal-d)}
+.tabs button:focus-visible{outline:2px solid var(--teal)}
+.ex{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 40px;padding-top:26px}
+.ex li{border-top:1px solid var(--line);padding-top:12px}
+.ex li b{display:block;font:600 1.25rem var(--disp)}
+[dir=rtl] .ex li b{font-weight:700}
+.debrief{margin-top:24px;color:var(--mute);font-size:.94rem}
+
+/* leave with + eligibility */
+.leave{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:30px;border-top:1px solid var(--line)}
+.leave li{padding:18px 20px 18px 0;border-bottom:1px solid var(--line)}
+[dir=rtl] .leave li{padding:18px 0 18px 20px}
+.leave li b{display:block;font:600 1.2rem var(--disp);color:var(--teal-d)}
+.elig{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px)}
+.elig dl{margin:0}.elig dt{font-weight:500;margin-top:16px;color:var(--teal-d)}.elig dd{margin:2px 0 0}
+.ybot-follow{position:fixed;inset-inline-end:10px;bottom:10px;width:min(220px,calc((100vw - 1100px) / 2 + 30px));height:min(400px,58vh);z-index:3;pointer-events:none;opacity:0;transition:opacity .4s}.ybot-follow.on{opacity:1}.ybot-follow canvas{width:100%;height:100%;display:block}
+@media (max-width:1279px){.ybot-follow{display:none}}
+.ybot-bg{position:absolute;top:0;bottom:0;inset-inline-end:0;width:min(52%,620px);z-index:0;pointer-events:none}.ybot-bg canvas{width:100%;height:100%;display:block}
+@media (max-width:760px){.ybot-bg{width:100%;opacity:.4}}
+html,body{overflow-x:clip}.ybot-travel{position:fixed;inset:0;z-index:3;pointer-events:none;mix-blend-mode:multiply}.ybot-travel canvas{width:100%;height:100%;display:block}
+.ybot-reel{position:relative;width:100vw;margin:18px calc(50% - 50vw) 6px;height:calc(100svh - 60px);min-height:420px}.ybot-reel canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media (max-width:700px){.ybot-reel{height:calc(100svh - 60px)}}
+.shot{margin:28px 0 0}.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}.shot figcaption{font-size:.84rem;color:var(--mute);margin-top:8px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;margin-top:20px}
+.shots3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px;align-items:start}.shots3 .shot{margin:0;display:flex;flex-direction:column}.shots3 .shot figcaption{min-height:3em}
+@media (max-width:760px){.shots3{grid-template-columns:1fr;gap:20px}.shots3 .shot figcaption{min-height:0}}
+.al-ol{margin:12px 0 0;padding-inline-start:1.3em}.al-ol li{padding:4px 0}
+#align .split h3{font-size:1.6rem}
+@media (max-width:860px){.shots{grid-template-columns:1fr}}
+.risk{margin-top:28px;border:1px solid var(--line);padding:clamp(16px,3vw,26px);background:#fff}
+.risk-h{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.risk-h h3{font-size:1.45rem}
+.risk ol{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.risk li{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:14px 18px;background:var(--wash);border:1px solid var(--line);opacity:0;transform:translateY(8px)}
+.risk li b{display:block;font-weight:500}
+.rn{font:600 1.3rem var(--disp);color:var(--teal);min-width:1.2em}
+.risk .sig{display:block;color:#b23a32;font-size:.92rem;margin-top:2px}
+.risk .sig::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#d9534f;margin-inline-end:8px;vertical-align:middle}
+.risk .fx{text-align:end;opacity:0}
+.chip{display:inline-block;border:1px solid var(--teal);color:var(--teal-d);padding:4px 12px;border-radius:4px;font-weight:500;font-size:.92rem}
+.risk small{display:block;color:var(--mute);font-size:.8rem;margin-top:4px}
+.risk.run li{animation:rkIn .5s ease forwards;animation-delay:calc(var(--d) * .9s)}
+.risk.run .fx{animation:rkIn .4s ease forwards;animation-delay:calc(var(--d) * .9s + .5s)}
+.risk.run .sig::before{animation:rkDot 1.6s ease-in-out infinite}
+.risk.done li,.risk.done .fx{opacity:1;transform:none;animation:none}
+.mv{position:relative}
+#risk{font-family:Poppins,system-ui,sans-serif;border-radius:12px;border-color:#d6efec}
+#risk .risk-h h3{font:600 1.15rem/1.3 Poppins,system-ui,sans-serif;color:var(--ink)}
+[dir=rtl] #risk,[dir=rtl] #risk .risk-h h3{font-family:"Noto Naskh Arabic",system-ui,sans-serif}
+#risk .risk-h .cta{border-radius:8px;font-size:.88rem}
+#risk li{border-radius:10px;padding:12px 16px;border-color:#cdeee9;background:#f3fbfa}
+#risk li b{font-weight:600;font-size:.98rem}
+#risk .rn{display:grid;place-items:center;width:30px;height:30px;min-width:0;border-radius:50%;background:#12a79f;color:#0b3b3f;font:600 .9rem Poppins,system-ui,sans-serif}
+#risk .sig{font-size:.88rem}
+#risk .chip{border-radius:8px;border-color:#9ddbd3;color:#0b6f73;font-weight:600;font-size:.86rem;padding:4px 12px}
+#risk small{font-size:.76rem}
+#risk .note{font-family:Poppins,system-ui,sans-serif;font-weight:500}
+#overview .split{grid-template-columns:1fr 1.1fr!important;gap:clamp(20px,3.5vw,48px);margin-top:24px}
+#overview .pull{font-size:clamp(1.15rem,1.9vw,1.5rem);line-height:1.32}
+#overview .split .lede,#overview .copy p{font-size:.95rem;line-height:1.6}
+#overview .copy p+p{margin-top:10px}
+#overview.band{padding-block:clamp(36px,5vw,64px)}
+@media (max-width:620px){#overview .split{grid-template-columns:1fr!important}}
+.shot .mv-img{border-radius:6px 6px 0 0;border-bottom:0}
+#risk{margin-top:0;border:1px solid var(--line);border-top:1px solid #e7f0f0;border-radius:0 0 12px 12px;padding:18px 22px 20px;font-family:"Nunito Sans",system-ui,sans-serif;color:#1b2b33}
+#risk .risk-h h3{font:800 1.05rem/1.3 "Nunito Sans",system-ui,sans-serif;color:#13232b}
+#risk .risk-h .cta{font-family:"Nunito Sans",system-ui,sans-serif;font-weight:700;font-size:.84rem;padding:6px 14px!important}
+#risk li{padding:11px 16px}
+#risk li b{font:700 .95rem "Nunito Sans",system-ui,sans-serif;color:#13232b}
+#risk .sig{font-family:"Nunito Sans",system-ui,sans-serif;font-size:.84rem}
+#risk .rn{font-family:"Nunito Sans",system-ui,sans-serif;font-weight:800;width:28px;height:28px;font-size:.85rem}
+#risk .chip{font-family:"Nunito Sans",system-ui,sans-serif;font-weight:700;font-size:.82rem}
+#risk small{font-family:"Nunito Sans",system-ui,sans-serif;font-size:.74rem}
+#risk .note{font-family:"Nunito Sans",system-ui,sans-serif;font-weight:700;font-size:.85rem}
+[dir=rtl] #risk,[dir=rtl] #risk *{font-family:"Noto Naskh Arabic",system-ui,sans-serif}
+#risk{padding:14px 18px 14px}
+#risk .risk-h h3{font-size:.95rem}
+#risk .risk-h .cta{font-size:.74rem;padding:4px 12px!important}
+#risk ol{gap:6px;margin-top:10px}
+#risk li{padding:8px 14px;gap:12px;border-radius:8px}
+#risk li b{font-size:.84rem}
+#risk .sig{font-size:.76rem;margin-top:1px}
+#risk .sig::before{width:6px;height:6px;margin-inline-end:6px}
+#risk .rn{width:22px;height:22px;font-size:.72rem}
+#risk .fx{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+#risk .chip{font-size:.72rem;padding:2px 10px;border-radius:6px}
+#risk small{font-size:.66rem;margin-top:0}
+#risk .note{font-size:.74rem;margin-top:8px}
+@media (max-width:860px){#risk .fx{align-items:flex-start}}
+#risk ol{gap:0;margin-top:8px}
+#risk li{background:#fff;border:0;border-bottom:1px solid #edf2f3;border-radius:0;padding:12px 4px;gap:14px}
+#risk li:last-child{border-bottom:0}
+#risk li b{font:800 1rem/1.25 "Nunito Sans",system-ui,sans-serif;color:#13232b}
+#risk .sig{color:#6b7d85;font-size:.82rem;line-height:1.35;margin-top:3px}
+#risk .rn{width:30px;height:30px;font-size:.8rem}
+#risk .fx{flex-direction:row;align-items:flex-start;gap:24px}
+#risk .fx>span{display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+#risk .fx em{font-style:normal;font-size:.68rem;font-weight:600;color:#6b7d85}
+#risk .fx b{font:800 .95rem/1.2 "Nunito Sans",system-ui,sans-serif;color:#13232b}
+#risk .fx{filter:blur(4px);user-select:none}
+[dir=rtl] #risk li b,[dir=rtl] #risk .fx b{font-family:"Noto Naskh Arabic",system-ui,sans-serif;font-weight:700}
+.sc{display:grid;grid-template-columns:.85fr 1.25fr;gap:clamp(18px,3vw,36px);align-items:center;padding:clamp(20px,3.2vw,40px);border-radius:16px;background:linear-gradient(135deg,oklch(97.5% .015 190),oklch(93% .045 182));border:1px solid #dcefed}
+.sc,.sc *{font-family:"Nunito Sans",system-ui,sans-serif}
+[dir=rtl] .sc-l,[dir=rtl] .sc-l *,[dir=rtl] #risk,[dir=rtl] #risk *{font-family:"Noto Naskh Arabic",system-ui,sans-serif}
+.sc-brand{display:flex;align-items:center;gap:8px}.sc-brand b{display:block;font-size:.78rem;font-weight:800;color:#13232b;line-height:1.1}.sc-brand small{display:block;font-size:.56rem;font-weight:700;color:#2a9d96;letter-spacing:.12em;text-transform:uppercase}
+.sc-logo{display:inline-block;flex:none;width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#12a79f,#0f8f8a)}
+.sc-k{display:block;margin-top:18px;font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#12a79f}
+.sc-l h3{font-size:clamp(1.35rem,2.3vw,1.85rem);font-weight:800;line-height:1.15;color:#13232b;margin-top:6px}
+.sc-l p{font-size:.84rem;line-height:1.6;color:#4a5d66;margin-top:10px}
+.sc-l ul{list-style:none;margin:12px 0 0;padding:0}.sc-l li{position:relative;font-size:.8rem;font-weight:600;color:#1b2b33;padding:4px 0;padding-inline-start:24px}
+.sc-l li::before{content:"✓";position:absolute;inset-inline-start:0;top:5px;width:16px;height:16px;border-radius:4px;background:#2fbfb0;color:#fff;font-size:.62rem;display:grid;place-items:center}
+.sc-win{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 20px 44px -20px rgba(15,60,70,.4);border:1px solid #e3eeee}
+.sc-bar{display:flex;align-items:center;gap:8px;background:#16232b;color:#fff;padding:9px 14px;font-size:.72rem}
+.sc-bar .sc-logo{width:18px;height:18px;border-radius:5px}
+.sc-search{margin-inline-start:14px;flex:1;max-width:220px;background:#2a3942;color:#9fb0b8;border-radius:6px;padding:4px 10px;font-size:.64rem}
+.sc-body{display:grid;grid-template-columns:140px 1fr}
+.sc-body nav{padding:12px 8px;border-inline-end:1px solid #eef3f4;display:flex;flex-direction:column;gap:2px;background:#fbfdfd}
+.sc-body nav span{font-size:.66rem;font-weight:600;color:#3c4d55;padding:6px 8px;border-radius:6px}.sc-body nav span.on{background:#e6f7f5;color:#0b6f73}
+.sc-win #risk{margin:0;border:0;border-radius:0;padding:14px 16px;background:#fff}
+.sc-win #risk .risk-h h3{font-size:1rem}.sc-ws{display:block;font-size:.66rem;color:#6b7d85;margin-top:2px}
+@media (max-width:860px){.sc{grid-template-columns:1fr}.sc-body{grid-template-columns:1fr}.sc-body nav{display:none}.sc-search{display:none}}
+@media (min-width:1100px){
+ .mv .risk{position:absolute;left:61%;top:30.2%;width:32.3%;max-height:64%;overflow:auto;margin:0;padding:10px 12px;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:6px}
+ .mv .risk-h{gap:8px}.mv .risk-h h3{font-size:1rem;line-height:1.25}
+ .mv .risk-h .cta{padding:4px 10px!important;font-size:.78rem}
+ .mv .risk ol{gap:6px;margin-top:8px}
+ .mv .risk li{grid-template-columns:auto 1fr;gap:4px 10px;padding:7px 10px}
+ .mv .risk li b{font-size:.86rem;line-height:1.3}.mv .rn{font-size:1rem}
+ .mv .risk .sig{font-size:.76rem;line-height:1.35}.mv .risk .sig::before{width:6px;height:6px;margin-inline-end:6px}
+ .mv .risk .fx{grid-column:2;text-align:start;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+ .mv .chip{font-size:.72rem;padding:1px 8px}.mv .risk small{display:inline;margin:0;font-size:.68rem}
+ .mv .risk .note{margin-top:6px;font-size:.74rem}
+}
+.sc{grid-template-columns:1fr!important;padding:0;background:none;border:0;border-radius:0;gap:16px}
+.sc-l ul{display:flex;flex-wrap:wrap;gap:4px 26px}
+.sc-win{border-radius:6px;box-shadow:none;border:1px solid var(--line)}
+.sc-body{grid-template-columns:200px 1fr}
+.sc-win #risk{padding:18px 24px}
+.sc-bar,.sc-body nav{display:none!important}
+.sc-body{grid-template-columns:1fr!important}
+.sc-win{background:#f6f8f9;border:1px solid #e6ecee;border-radius:8px;padding:14px}
+.sc-win #risk{background:#fff;border:1px solid #e4eaec!important;border-radius:10px!important;padding:0!important}
+.sc-win #risk .risk-h{padding:12px 16px;border-bottom:1px solid #edf1f2}
+.sc-win #risk .risk-h h3{font:800 .9rem/1.2 "Nunito Sans",system-ui,sans-serif;color:#13232b;display:flex;align-items:center;gap:6px}
+.sc-win #risk .risk-h h3::before{content:"";width:12px;height:12px;border-radius:3px;background:#3d4fa3;opacity:.85}
+.sc-win #risk .sc-ws{font-size:.62rem;margin-top:1px}
+.sc-win #risk .risk-h .cta{font-size:.66rem;padding:3px 10px!important;border-radius:6px}
+.sc-win #risk ol{margin:0;padding:0 16px}
+.sc-win #risk li{padding:9px 2px;gap:10px}
+.sc-win #risk li b{font-size:.82rem;line-height:1.25}
+.sc-win #risk .sig{font-size:.68rem;margin-top:1px}
+.sc-win #risk .sig::before{width:5px;height:5px;margin-inline-end:5px}
+.sc-win #risk .rn{width:26px;height:26px;font-size:.66rem;background:#e6f7f5;color:#0b6f73;box-shadow:0 0 0 2px #fff,0 0 0 3px #d6ece9}
+.sc-win #risk .fx{gap:18px}
+.sc-win #risk .fx em{font-size:.58rem}
+.sc-win #risk .fx b{font-size:.76rem}
+.sc-win #risk .note{font-size:.66rem;padding:6px 16px 12px;margin:0}
+.sc-l h3{font-size:clamp(1.05rem,1.6vw,1.25rem)!important}
+.sc-l p{font-size:.76rem;margin-top:6px}
+.sc-k{margin-top:10px}
+.sc-l li{font-size:.72rem}
+.ahx{position:relative;z-index:4;margin-top:20px;border-radius:14px;padding:clamp(24px,4.5vw,52px);color:#fff;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E"),linear-gradient(135deg,oklch(57% .09 208),oklch(49% .08 212))}
+.ahx .eb{display:block;font-size:.92rem;color:oklch(92% .04 190)}
+.ahx h2{color:#fff;margin-top:10px}.ahx h2 span{display:block;font-weight:500;color:oklch(94% .03 190)}
+.ahx .ln{margin-top:16px;font-size:.92rem;color:oklch(94% .03 190)}
+.ahx .k{display:block;margin-top:30px;font-weight:600;font-size:.92rem;color:oklch(90% .06 185)}
+.ahx h3{color:#fff;margin-top:4px;font-size:1.6rem}
+.ahx p.d{margin-top:10px;max-width:62ch;color:oklch(96% .02 190)}
+.ahx ul{margin-top:22px;display:grid;gap:10px;max-width:780px}
+.ahx li{background:#fff;color:var(--ink);border-radius:8px;padding:14px 18px;font-size:.97rem;line-height:1.55}
+.ahx li b{font-weight:600}
+.awb{margin-top:20px;border:1px solid var(--line);border-radius:14px;padding:clamp(22px,3.5vw,40px);background:#fff}
+.awb .tg{display:block;font-weight:500;color:var(--teal-d);font-size:.92rem}
+.awb .in{margin-top:8px;font-size:1.05rem}
+.awb h3{margin-top:24px}
+@keyframes rkIn{to{opacity:1;transform:none}}@keyframes rkDot{50%{opacity:.3}}
+@media (max-width:860px){.risk li{grid-template-columns:auto 1fr}.risk .fx{grid-column:2;text-align:start}}
+@media (prefers-reduced-motion:reduce){.risk li,.risk .fx{opacity:1!important;transform:none!important;animation:none!important}}
+footer{background:var(--ink);color:#fff;padding-block:clamp(48px,7vw,84px);position:relative;overflow:hidden}
+footer .wrap{position:relative;z-index:1}
+footer h2{color:#fff;max-width:18ch}
+footer p{color:#cfe6e8;margin-top:12px;max-width:60ch}
+footer .cta{background:#fff;color:var(--ink)}footer .cta:hover{background:var(--wash2)}
+footer small{display:block;margin-top:34px;color:#9fc0c4;font-size:.8rem;line-height:1.7}
+@media (max-width:860px){
+ .hero,.split,.acc .body,.detail,.elig{grid-template-columns:1fr}
+ .steps,.bars{grid-template-columns:1fr 1fr}.steps button:nth-child(2){border-inline-end:0}
+ .steps button{border-bottom:1px solid var(--line)}
+ .ex,.leave{grid-template-columns:1fr}
+ .nav nav{display:none}.acc summary{flex-wrap:wrap}.acc summary .mn{min-width:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.sc-mark{display:block;height:28px;width:auto}.sc-bar .sc-mark{height:18px}
+.acx-fig{grid-column:1/-1;container-type:inline-size;container-name:acx}
+#acct{border-radius:18px;padding:28px;background:radial-gradient(900px 600px at 100% -10%,rgba(153,246,228,.45),transparent 60%),linear-gradient(135deg,rgb(30,140,152),#55c4c4);color:#fff;display:grid;grid-template-columns:1fr;gap:28px;align-items:center;font:400 16px/1.6 "Segoe UI",system-ui,sans-serif;text-align:start}
+#acct *{box-sizing:border-box}
+#acct p,#acct h3,#acct h4{margin:0}
+#acct .a-logo{grid-column:1/-1;display:flex;align-items:center;margin:-8px 0 -10px}
+#acct .a-logo img{height:24px;max-width:none;width:auto;display:block;border:0;border-radius:0}
+#acct .a-head{grid-column:1/-1}
+#acct .a-eyebrow{font:800 12px/1 ui-monospace,Consolas,monospace;letter-spacing:.2em;text-transform:uppercase;color:#8fdcd6}
+#acct h3{font:800 26px/1.2 "Segoe UI",system-ui,sans-serif;margin:8px 0 6px;letter-spacing:-.01em;color:#fff;text-wrap:balance}
+#acct .a-sub{font-size:13.9px;color:#d5f7f2;margin:0}
+#acct .a-challenge{grid-column:1/-1;background:rgba(6,40,50,.34);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:16px 18px}
+#acct .a-ch-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+#acct .a-ch-h b{font:800 19px/1.2 "Segoe UI",system-ui,sans-serif}
+#acct .a-ch-h span{font:800 10px/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,125,125,.26);border:1px solid rgba(255,170,170,.5);padding:6px 10px;border-radius:99px}
+#acct .a-ch-g{display:grid;grid-template-columns:1fr;align-items:stretch}
+#acct .a-ch-g>em{display:none;place-items:center;font-style:normal;font-size:16.4px;color:#ffb3b3}
+#acct .a-ch-g>div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+#acct .a-ch-g .a-rk{background:rgba(255,100,100,.16);border:2px solid rgba(255,170,170,.6)}
+#acct .a-ch-g i{display:block;font:800 10px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:#ffd0d0;margin-bottom:5px}
+#acct .a-ch-g b{display:block;font-size:12.7px;line-height:1.25;margin-bottom:4px}
+#acct .a-ch-g p{margin:0 0 8px;font-size:11.1px;line-height:1.4;color:#e6f7f5}
+#acct .a-ch-g u{text-decoration:none;display:inline-block;font-size:9.4px;font-weight:700;padding:4px 9px;border-radius:99px;background:rgba(255,120,120,.24);border:1px solid rgba(255,170,170,.5);margin:0 5px 4px 0}
+#acct .a-main{align-self:start;min-width:0}
+#acct .a-dlg{background:#f9fdfc;border-radius:16px;box-shadow:0 22px 44px rgba(4,50,60,.35);padding:20px 22px;color:#10302f}
+#acct .a-dlg .a-t{font-size:15.6px;font-weight:800;margin:0 0 10px}
+#acct .a-tabs{display:flex;gap:24px;margin:0 0 14px;border-bottom:1px solid #dcebe9;font-size:12.3px;font-weight:700;color:#6a8a87}
+#acct .a-tabs .on{color:#0b6f73;border-bottom:3px solid #12a79f;padding-bottom:8px;margin-bottom:-1px}
+#acct .a-inv{display:flex;gap:10px}
+#acct .a-inp{flex:1;min-width:0;border:1px solid #cfe3e0;border-radius:10px;padding:11px 14px;font-size:12.3px;color:#10302f;background:#fff;min-height:44px;display:flex;align-items:center;overflow:hidden;white-space:nowrap}
+#acct .a-inp .ph{color:#7a9895}
+#acct .a-inp .t{direction:ltr;unicode-bidi:isolate}
+#acct .a-inp .cur{display:inline-block;width:2px;height:18px;background:#12a79f;margin-inline-start:1px;animation:ablink 1s steps(1) infinite}
+#acct .a-btn{background:linear-gradient(135deg,#12a79f,#0e7490);color:#fff;border-radius:10px;padding:11px 22px;font-size:12.3px;font-weight:800;transition:transform .15s,filter .15s;display:flex;align-items:center}
+#acct .a-btn.press{transform:scale(.94);filter:brightness(1.15)}
+#acct .a-list{margin-top:8px;min-height:300px}
+#acct .a-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid #e6f0ee;animation:arow .5s ease both}
+#acct .a-av{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #12a79f;background:#e6f7f5;transition:border-color .4s;display:block}
+#acct .a-row.p .a-av{border-color:#3aa0d8}
+#acct .a-who{min-width:0}
+#acct .a-nm{font-size:12.3px;font-weight:800;line-height:1.35}
+#acct .a-pn{font-size:11.5px;font-weight:700;color:#12a79f;line-height:1.3}
+#acct .a-em{font-size:10.7px;color:#6a8a87;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;line-height:1.4}
+#acct .a-tk{display:none;margin:5px 0 4px;padding:5px 10px;border-radius:8px;background:#eef8f6;border:1px solid #cfe9e5;font-size:10.7px;line-height:1.35;color:#18524e;font-weight:600;animation:arow .4s ease both}
+#acct .a-tk b{color:#0b6f73;font-weight:800}
+#acct .a-tags{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+#acct .a-role{font-size:9.8px;font-weight:800;padding:5px 11px;border-radius:99px;white-space:nowrap;border:1px dashed #9ec7c2;color:#5b7f7b;background:#fff;transition:all .4s;line-height:1.3}
+#acct .a-role.open{border-style:solid;border-color:#12a79f;color:#0b6f73;box-shadow:0 0 0 4px rgba(20,163,154,.18)}
+#acct .a-role.set{border:1px solid #bfe6e1;background:#e6f7f5;color:#0b6f73}
+#acct .a-chip{font-size:9.8px;font-weight:800;padding:5px 12px;border-radius:99px;transition:all .4s;white-space:nowrap;line-height:1.3}
+#acct .a-chip.pe{background:#e6f7f5;color:#0b6f73}#acct .a-chip.jo{background:#e6f7f5;color:#0b6f73}#acct .a-chip.ac{background:#d8ecfa;color:#0b5f8a}
+#acct .a-row.pulse .a-chip.pe{animation:apulse 1.4s ease-in-out infinite}
+#acct .a-sum{margin-top:10px;padding-top:10px;border-top:1px solid #e6f0ee;font-size:11.5px;font-weight:700;color:#35625f;display:flex;gap:6px 16px;flex-wrap:wrap}
+#acct .a-sum b{color:#0b6f73}#acct .a-sum .w{color:#0b6f73}
+#acct .a-rt{max-height:0;opacity:0;overflow:hidden;margin-top:0;transition:max-height .7s ease,opacity .6s ease,margin .5s ease}
+#acct .a-rt.show{max-height:640px;opacity:1;margin-top:12px}
+#acct .a-rt-h{font:800 13px/1.3 "Segoe UI",system-ui,sans-serif;color:#10302f;margin-bottom:6px}
+#acct .a-tn{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#8fdcd6;color:#0b5b63;font-weight:800;font-size:9px}
+#acct .a-fr{display:grid;grid-template-columns:24px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 10px;margin-top:6px;background:#e6f7f5;border:1px solid #dcebe9;border-radius:12px;opacity:0}
+#acct .a-fm b{display:block;font-size:10.2px;color:#10302f;line-height:1.25}
+#acct .a-sg{display:inline-flex;align-items:center;gap:6px;margin-top:3px;font-size:9px;font-weight:700;color:#9b2a2a;line-height:1.3}
+#acct .a-sg i{width:8px;height:8px;border-radius:50%;background:#e2554f;display:block;flex:none}
+#acct .a-ar{color:#12a79f;font-weight:800;opacity:0}
+#acct .a-fr u{text-decoration:none;font-size:9px;font-weight:800;color:#0b6f73;background:#e6f7f5;border:1px solid #9fdcd2;border-radius:99px;padding:4px 10px;opacity:0;transform:scale(.6);white-space:nowrap}
+#acct .a-rt.show .a-fr{animation:frIn .5s ease both;animation-delay:calc(var(--i)*.6s)}
+#acct .a-rt.show .a-sg i{animation:frPulse 1.2s ease-in-out infinite;animation-delay:calc(var(--i)*.6s)}
+#acct .a-rt.show .a-ar{animation:frFade .35s ease both;animation-delay:calc(var(--i)*.6s + .4s)}
+#acct .a-rt.show .a-fr u{animation:frPop .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i)*.6s + .6s)}
+#acct .a-rt.show .a-sg{animation:frSolved .4s ease both;animation-delay:calc(var(--i)*.6s + 1.2s)}
+#acct .a-steps{display:flex;flex-direction:column;gap:12px;align-self:stretch;justify-content:center}
+#acct .a-h4{font:800 24px/1.25 "Segoe UI",system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.01em;color:#fff}
+#acct .a-step{display:grid;grid-template-columns:42px 1fr;gap:14px;align-items:start;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:14px 18px;opacity:.55;transition:all .5s}
+#acct .a-step.on{opacity:1;background:rgba(255,255,255,.22);border-color:rgba(127,245,227,.8);transform:translateX(6px)}
+#acct .a-n{width:38px;height:38px;border-radius:50%;background:#8fdcd6;color:#0b5b63;font-weight:800;font-size:13.9px;display:grid;place-items:center}
+#acct .a-step b{font-size:13.9px;display:block;margin-bottom:3px;line-height:1.35}#acct .a-step span{font-size:12.3px;line-height:1.4;color:#e6f7f5;display:block}
+#acct .a-card{grid-column:1/-1;background:#fff;color:#10302f;border-radius:16px;padding:0 18px;box-shadow:0 18px 36px rgba(4,50,60,.3);max-height:0;opacity:0;overflow:hidden;margin-top:-28px;transform:translateY(10px);transition:max-height .7s ease,opacity .6s ease,padding .5s ease,margin .5s ease,transform .6s ease}
+#acct .a-card.show{max-height:1200px;opacity:1;padding-top:16px;padding-bottom:16px;margin-top:0;transform:none}
+#acct .a-card-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+#acct .a-card-h b{font:800 17px/1.2 "Segoe UI",system-ui,sans-serif}
+#acct .a-card-h span{font:800 10px/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#0b6f73;background:#e6f7f5;border:1px solid #bfe6e1;padding:6px 10px;border-radius:99px}
+#acct .a-card-g{display:grid;grid-template-columns:1fr;gap:10px}
+#acct .a-card-g>div{background:#e6f7f5;border:1px solid #dcebe9;border-radius:12px;padding:10px 12px}
+#acct .a-card-g .res{background:#e6f7f5;border-color:#9fdcd2}
+#acct .a-card-g i{display:block;font:800 10px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:#12a79f;font-style:normal;margin-bottom:5px}
+#acct .a-card-g b{display:block;font-size:11.9px;line-height:1.25;margin-bottom:3px}
+#acct .a-card-g p{margin:0;font-size:10.2px;line-height:1.4;color:#35625f}
+#acct .a-card-f{margin-top:10px;font-size:9.4px;color:#6a8a87}
+#acct .a-note{grid-column:1/-1;font-size:10.7px;color:#c4efe9;text-align:end}
+@keyframes ablink{50%{opacity:0}}
+@keyframes arow{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes apulse{50%{box-shadow:0 0 0 6px rgba(58,160,216,.25)}}
+@keyframes frIn{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+@keyframes frInR{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes frFade{from{opacity:0}to{opacity:1}}
+@keyframes frPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes frPulse{50%{box-shadow:0 0 0 6px rgba(226,85,79,.25)}}
+@keyframes frSolved{to{color:#0b6f73}}
+@container acx (min-width:520px){#acct .a-card-g{grid-template-columns:1fr 1fr}#acct .a-list{min-height:430px}}
+@container acx (min-width:860px){
+#acct{grid-template-columns:1.2fr 1fr}
+#acct .a-ch-g{grid-template-columns:1fr 22px 1fr 22px 1fr 22px 1fr}
+#acct .a-ch-g>em{display:grid}
+#acct .a-ch-g>div{margin-bottom:0}
+#acct .a-card-g{grid-template-columns:repeat(4,1fr)}
+#acct .a-list{min-height:500px}}
+@container acx (max-width:859px){#acct{padding:20px}#acct .a-card{margin-top:-28px}}
+@container acx (max-width:440px){#acct{padding:16px;gap:22px;border-radius:14px}#acct h3{font-size:18px}#acct .a-h4{font-size:16.4px}#acct .a-dlg{padding:16px 14px}#acct .a-row{grid-template-columns:36px minmax(0,1fr) auto;gap:10px}#acct .a-av{width:36px;height:36px}#acct .a-role,#acct .a-chip{font-size:9px;padding:4px 9px}#acct .a-btn{padding:11px 16px}#acct .a-step{grid-template-columns:34px 1fr;gap:12px;padding:12px 14px}#acct .a-n{width:32px;height:32px;font-size:12.3px}#acct .a-step b{font-size:13.1px}#acct .a-step span{font-size:11.5px}#acct .a-fr{grid-template-columns:22px minmax(0,1fr) auto}#acct .a-ar{display:none}#acct .a-card{margin-top:-22px}}
+[dir=rtl] #acct,[dir=rtl] #acct *{font-family:"Noto Naskh Arabic",system-ui,sans-serif!important;letter-spacing:0!important}
+[dir=rtl] #acct .a-em,[dir=rtl] #acct .a-inp .t{font-family:"Segoe UI",system-ui,sans-serif!important}
+[dir=rtl] #acct h3,[dir=rtl] #acct .a-h4{line-height:1.5;font-weight:700}
+[dir=rtl] #acct .a-step.on{transform:translateX(-6px)}
+[dir=rtl] #acct .a-ch-g>em,[dir=rtl] #acct .a-ar{transform:scaleX(-1)}
+[dir=rtl] #acct .a-ch-g u{margin:0 0 4px 5px}
+[dir=rtl] #acct .a-rt.show .a-fr{animation-name:frInR}
+@media(prefers-reduced-motion:reduce){#acct .a-row,#acct .a-tk,#acct .a-inp .cur,#acct .a-row.pulse .a-chip.pe{animation:none}#acct .a-card,#acct .a-rt{transition:none}#acct .a-rt.show .a-fr,#acct .a-rt.show .a-ar,#acct .a-rt.show .a-fr u,#acct .a-rt.show .a-sg i,#acct .a-rt.show .a-sg{animation:none}#acct .a-rt.show .a-fr,#acct .a-rt.show .a-ar,#acct .a-rt.show .a-fr u{opacity:1;transform:none}}
+
+/* story: the Align-AI board builds itself as the page scrolls */
+#story{background:var(--wash)}
+.sx-h{max-width:20ch}
+.sx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);margin-top:36px;align-items:start}
+.sx-steps{display:block}
+.sx-step{border-top:2px solid var(--line);min-height:0;padding:22px 118px 24px 0;transition:border-color .4s}
+[dir=rtl] .sx-step{padding:22px 0 24px 118px}
+.sx-step.on{border-color:var(--teal)}
+.sx-step .sn{display:block;font:600 1.1rem var(--disp);color:var(--teal)}
+.sx-step h3{margin-top:6px;font-size:clamp(1.5rem,2.6vw,2.1rem)}
+.sx-step p{margin-top:10px;color:var(--mute);max-width:44ch;opacity:.55;transition:opacity .4s}
+.sx-step.on p{opacity:1}
+.sx-board{position:sticky;top:84px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 22px;min-height:440px;overflow:hidden;font-family:var(--body)}
+.sx-bh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.sx-bh b{font:600 1.25rem var(--disp);color:var(--teal-d)}.sx-bh span{font-size:.8rem;color:var(--mute)}
+.sx-req{position:absolute;inset-inline:22px;top:76px;border:1px dashed oklch(70% .09 25);border-radius:8px;padding:16px 18px;background:oklch(97% .02 25);transition:opacity .5s,transform .5s}
+.sx-req b{display:block;font-weight:500}
+.sx-req i{display:block;margin-top:8px;font-style:normal;font-size:.84rem;color:oklch(45% .13 25)}
+.sx-board:not([data-s="0"]) .sx-req{opacity:0;transform:translateY(-12px);pointer-events:none}
+.sx-rows{margin:6px 0 0;padding:0}
+.sx-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--wash2);opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.sx-row:nth-child(2){transition-delay:.1s}.sx-row:nth-child(3){transition-delay:.2s}.sx-row:nth-child(4){transition-delay:.3s}
+.sx-board:not([data-s="0"]) .sx-row{opacity:1;transform:none}
+.sx-row img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--teal);background:var(--wash2);grid-row:span 2}
+.sx-row b{font-weight:500;line-height:1.3}.sx-row small{display:block;color:var(--mute);font-size:.78rem}
+.sx-rc{display:flex;flex-direction:column;align-items:flex-end;gap:2px}.sx-role,.sx-st{font-size:.8rem;color:var(--teal-d);text-align:end}
+.sx-role{opacity:0;transition:opacity .4s}
+.sx-board[data-s="2"] .sx-role,.sx-board[data-s="3"] .sx-role,.sx-board[data-s="4"] .sx-role{opacity:1}
+.sx-task{grid-column:2/-1;font-size:.82rem;color:var(--ink);max-height:0;opacity:0;overflow:hidden;transition:max-height .5s,opacity .5s}
+.sx-board[data-s="2"] .sx-task,.sx-board[data-s="3"] .sx-task{max-height:3em;opacity:1}
+.sx-st i{font-style:normal}.sx-st .f{display:none}
+.sx-board[data-s="3"] .sx-st .a,.sx-board[data-s="4"] .sx-st .a{display:none}
+.sx-board[data-s="3"] .sx-st .f,.sx-board[data-s="4"] .sx-st .f{display:inline}
+.sx-row.pe .sx-st .f{color:#0b6f73}
+.sx-board[data-s="3"] .sx-row.pe,.sx-board[data-s="4"] .sx-row.pe{animation:sxp 1.6s ease-in-out infinite}
+@keyframes sxp{50%{background:#e6f7f5}}
+.sx-risk{margin:0;padding:0;max-height:0;opacity:0;overflow:hidden;transition:max-height .7s,opacity .5s}
+.sx-board[data-s="4"] .sx-risk{max-height:420px;opacity:1;margin-top:10px}
+.sx-risk h4{margin:0 0 4px;font:600 1rem var(--disp);color:var(--teal-d)}
+.sx-risk li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:7px 0;border-bottom:1px solid var(--wash2);font-size:.84rem;opacity:0;transform:translateX(-10px)}
+[dir=rtl] .sx-risk li{transform:translateX(10px)}
+.sx-board[data-s="4"] .sx-risk li{animation:sxi .5s ease forwards;animation-delay:calc(var(--i)*.35s + .2s)}
+@keyframes sxi{to{opacity:1;transform:none}}
+.sx-risk li span{color:oklch(45% .13 25)}.sx-risk li em{font-style:normal;color:var(--teal-d);text-align:end;grid-row:span 2;align-self:center}
+.sx-board[data-s="4"] .sx-task{max-height:0;opacity:0}
+.sx-board[data-s="4"] .sx-row{padding:7px 0}
+@media (max-width:860px){.sx{grid-template-columns:1fr}.sx-board{order:-1;top:60px;z-index:2;min-height:0;max-height:52vh;overflow:auto;padding:14px 16px}.sx-step{min-height:0;padding-inline-end:0}[dir=rtl] .sx-step{padding:22px 0 24px 0}.sx-req{top:58px}}
+@media (prefers-reduced-motion:reduce){.sx-row,.sx-req,.sx-task,.sx-risk,.sx-risk li{transition:none;animation:none!important}.sx-risk li{opacity:1;transform:none}}
+/* cards and boards: a livelier teal and turquoise */
+.ahx,.awb,.sx-board,.sx-step,.sc,.sc-win,.risk,.leave li{--teal:#12a79f;--teal-d:#0b6f73;--line:#b9e6e1;--wash2:#e6f7f5}
+.ahx{background:linear-gradient(135deg,#12a79f,#0b6f73)}
+.ahx .eb,.ahx h2 span,.ahx .ln,.ahx p.d{color:#fff}.ahx .k{color:oklch(96% .09 180)}
+.awb{border-color:#b9e6e1;background:linear-gradient(180deg,#e6f7f5,#fff)}
+.awb .tg,.sx-bh b,.leave li b{color:#0b6f73}
+.sx-step.on{border-color:#12a79f}.sx-step .sn{color:#12a79f}
+.sx-board{border-color:#b9e6e1;box-shadow:0 10px 34px -16px rgba(0,190,175,.5)}
+.sc-k{color:#00b3a6}.sc-logo{background:linear-gradient(135deg,#40f0dd,#12a79f)}
+.sc-l li::before{background:#12a79f}
+.sc-body nav span.on{background:#d4fbf6;color:#0b6f73}
+.sc{border-color:#a9eee6}
+/* the story board uses the same font and sizes as the Early risks board */
+.sx-board,.sx-board *{font-family:"Nunito Sans",system-ui,sans-serif}
+.sx-bh b{font:800 1.05rem/1.3 "Nunito Sans",system-ui,sans-serif;color:#13232b}.sx-bh span{font-size:.7rem;color:#6b7d85}
+.sx-req b{font-size:.9rem;font-weight:700;color:#13232b}.sx-req i{font-size:.74rem}
+.sx-row b{font-size:.86rem;font-weight:700;color:#13232b}.sx-row small{font-size:.7rem;color:#6b7d85}
+.sx-role,.sx-st{font-size:.74rem}.sx-task{font-size:.76rem}
+.sx-risk h4{font:800 .95rem "Nunito Sans",system-ui,sans-serif;color:#13232b}
+.sx-risk li{font-size:.8rem}.sx-risk li b{font-weight:700;color:#13232b}
+/* the pulse sign in the logo: thicker and darker */
+.logo-glow::before{content:"";position:absolute;left:0;top:0;bottom:0;width:28%;-webkit-mask:url(img/logo-white.png) left center/150px auto no-repeat;mask:url(img/logo-white.png) left center/150px auto no-repeat;background:linear-gradient(90deg,#0b6f73,#12a79f);filter:drop-shadow(.8px 0 0 #0b6f73) drop-shadow(-.8px 0 0 #0b6f73) drop-shadow(0 .8px 0 #0b6f73) drop-shadow(0 -.8px 0 #0b6f73)}
+.logo-glow::after{background-image:linear-gradient(100deg,transparent 34%,#12a79f 44%,#8fdcd6 50%,#12a79f 56%,transparent 66%)}
+/* the y in "stays." is larger so the bot can reach and hold its tail */
+html[lang=en] #overview h2 .lw:last-of-type .lt:nth-child(4){display:inline-block;font-size:1.7em;line-height:.6;vertical-align:baseline}
+.cc{padding:clamp(56px,9vw,110px) 0;text-align:center;background:linear-gradient(135deg,#12a79f,#0b6f73);color:#fff}
+.cc .cc1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(2rem,6vw,4.4rem);line-height:1.05;letter-spacing:.01em;text-transform:uppercase}
+.cc .cc2{margin-top:14px;font-size:clamp(1rem,2.4vw,1.5rem);letter-spacing:.14em;text-transform:uppercase;color:oklch(95% .03 190)}
+html[lang=ar] .cc .cc1,html[lang=ar] .cc .cc2{text-transform:none;letter-spacing:0}
+footer{background:linear-gradient(135deg,#12a79f,#0b6f73);border-top:0}
+footer h2{color:#fff;letter-spacing:.01em}
+footer p{color:oklch(96% .03 190)}
+footer small{color:oklch(94% .04 190)}
+footer small a{color:#fff}
+footer .cta,#contact .cta{background:#fff;color:var(--teal-d);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.86rem;padding:15px 34px;border-radius:4px;border:1px solid oklch(92% .05 190);box-shadow:0 8px 24px -10px rgba(0,80,80,.45);transition:transform .25s,box-shadow .25s,background .25s}
+footer .cta:hover,#contact .cta:hover{background:oklch(96% .04 190);transform:translateY(-2px);box-shadow:0 12px 28px -10px rgba(0,80,80,.55)}
+html[lang=ar] footer .cta{letter-spacing:0;text-transform:none}
+.sx-rows{transition:margin .5s}
+.sx-board[data-s="0"] .sx-rows{margin-top:118px}
+.sx-board[data-s="0"] .sx-row{opacity:.5;transform:none}
+.sx-board[data-s="0"] .sx-row .sx-st{opacity:.7}
+/* one family of cards: the same soft-teal outline, corners, shadow and wash */
+.leave li.qc,.awb,.sx-board,#align figure.shot>img,.shots3 .shot>img{border:1px solid #b9e6e1;border-radius:14px;box-shadow:0 14px 34px -22px rgba(0,150,140,.5)}
+.leave li.qc,.awb{background:linear-gradient(180deg,#e6f7f5 0%,#fff 100%)}
+.sx-board{background:linear-gradient(180deg,#f7fffe 0%,#fff 38%)}
+.sx-req{border-color:#e7b8b0;background:#fff6f4;border-radius:12px}
+.sx-step.on{border-color:#2fb8ad}
+/* three shades only: deep #0b6f73, teal #12a79f, mist #e6f7f5 (with white and the ink grey) */
+:root{--teal:#0b6f73;--teal-d:#0b6f73;--wash:#eef9f8;--wash2:#e6f7f5;--line:#d3efec}
+.ahx,.awb,.sx-board,.sx-step,.sc,.sc-win,.risk,.leave li{--teal:#12a79f;--teal-d:#0b6f73;--line:#cfeeea;--wash2:#e6f7f5}
+.sx-row.pe .sx-st .f{color:#0b6f73}
+/* the five numbered steps are gone: the board stands alone */
+.sx-steps{display:none}
+.sx{grid-template-columns:minmax(0,1fr)}
+.sx-board{width:100%;max-width:780px;margin-inline:auto;position:relative;top:auto;min-height:0}
+@media (max-width:860px){.sx-board{max-height:none;overflow:visible}}
+footer small{max-width:min(560px,58%)}
+@media (max-width:760px){footer small{max-width:none}}
+/* he is always in front of everything: every card, board and the header */
+.ybot-travel{z-index:60;mix-blend-mode:normal}
+</style></head>
+<body>
+<header class="nav"><div class="wrap"><a class="brand" href="#top" aria-label="Humantic Digital"><span class="logo-glow" role="img"></span></a>
+<nav id="nav" aria-label="Sections"></nav>
+<button class="lang" id="lang" aria-label="Switch language"></button></div></header>
+<main id="top"></main>
+<footer id="contact"></footer>
+
+<script>
+const WA="966594339420";
+const D={
+en:{
+ nav:[["overview","Overview"],["leave","You leave with"],["align","Align-AI"],["story","The board"],["method","The method"],["barriers","Barriers"],["practice","Experientials"],["agenda","Agenda"],["contact","Reserve"]],
+ lang:"العربية",
+ heroFull:"Qualifies you for the CPOM certificate: Certified Professional in Office Management",
+ tag:"Connect. Organise. Lead. Intelligence.",
+ facts:[["100","fully funded seats"],["4","cohorts"],["","Exclusive for Saudi nationals · British-accredited certificate"]],
+ cta:"Reserve your seat on WhatsApp",
+ ov:{n:"01",h:"Motivation fades. Method stays.",
+  pull:"Performance breaks down in the gap between knowing what to do and being able to do it. Under pressure, the brain’s planning centre loses ground to faster, habit-driven responses, so old patterns take over.",
+  not:"This is not another “clear your mind” programme that never says how. It is built on our proprietary framework, bringing neuroscience, organisational behaviour and applied productivity science together in one practical methodology.",
+  p:["Professionals leave workshops motivated yet without the tools. Soon the noise and the overwhelm return, bringing back the very patterns that held performance back. Align-AI is built to close that gap.",
+     "We bring you the best practices of Fortune Global 500 companies, drawn from our work with Saudi Aramco, Google and Nestlé, and you practise them through live operations simulations.",
+     "Taught by certified behavioural analysts and C-suite board members, you understand how attention is won and lost, how behaviour changes under pressure, and how invisible internal barriers quietly hold capable people back. You also build the business acumen to lead."]},
+ ag:{n:"07",h:"The agenda, by module",lede:"Each module ends with something you can use on Monday. Open one.",
+  mods:[
+   {m:"Module 1",t:"Connect",pr:"Leave able to make a clear request, check it landed, and stay calm in a hard conversation.",
+    li:[["Communication that lands","organisational behaviour models grounded in how people work"],["People, performance and conduct","how they shape each other at work"],["Barriers to influence","why a strong message can still fail to land"],["Calm under pressure","benefit-led replies to delay, conflict, repeated reminders and unclear ownership"]],
+    ex:["Message relay: pass a message through four people and compare the first and last versions","Pressure role-play in trios, then swap roles"]},
+   {m:"Module 2",t:"Present",pr:"Leave with one data story you can deliver in 60 seconds, and feedback from the smart board.",
+    li:[["Making numbers human","find the story behind each statistic"],["The science of the presenter","where self-confidence limits come from, what stress does in the body, self-talk and the inner critic"],["The room","audience dynamics, attention dips and how to bring the room back"],["Career and interview readiness","arrive ready to lead from day one"]],
+    ex:["60-second story: one number, one story, what the group remembers","Smart-board round: present for a minute while the AI and observers read your delivery"]},
+   {m:"Module 2",t:"Organise",pr:"Leave with your own Closed-Loop system running and a team board where every request has an owner.",
+    li:[["Mental clutter to clear control","an external capture habit, next steps, waiting-for items"],["Priority control","urgent noise versus real importance; commitments, approvals, dependencies"],["Weekly review rhythm","keeps you ahead of the work, not trailing behind it"],["The “nobody owns it” problem","requests from email or chat become visible tasks on Align-AI"]],
+    ex:["Clutter dump: write every open item, then sort into next action, waiting-for, calendar or drop","Nobody-owns-it drill: give ten ambiguous requests an owner and a due date on Align-AI"]},
+   {m:"Module 3",t:"Lead",pr:"Leave with a delegation routine, a decision log and a meeting standard for your team.",
+    li:[["Delegation without silence","delegated work stays visible, so nothing waits quietly"],["Proactive productivity board","risks are flagged before they land"],["Writing with AI, with a human in charge","AI drafts, you review; status updates leaders read at a glance"],["Decisions and learning","a decision log, a pre-mortem, an after-action review"]],
+    ex:["Delegation relay: delegate with authority limits and see what comes back","Silent-task simulation: how long does the board take to flag a stalled task?","Pre-mortem: imagine the project failed and list why"]},
+   {m:"Barriers",t:"Why good systems fail",pr:"Leave with your barrier map and one replacement behaviour you have tested.",
+    li:[["Psychology of avoidance","why people delay, overthink and keep tasks in their head"],["Emotional barriers","procrastination, perfectionism, overwhelm, reactivity"],["Personal work patterns","your triggers, habits and pressure responses"],["Sustainable habits","weekly review, closing loops, honouring commitments"]],
+    ex:["Barrier-to-Behaviour Lab: redesign one hard work habit","Barrier naming round and if-then cards, swapped with a partner"]},
+   {m:"Capstone",t:"Team office day",pr:"Leave with a working team board and a 30-day plan.",
+    li:[["End-to-end scenario","email, meetings, a deadline and a surprise, run on one Align-AI board"],["Smart-board assessment","AI captures how you sound and come across; doctors and behavioural analysts read what lies behind it"],["30-minute one-to-one","your Wellbeing and Productivity Index mapped to your own work environment"]],
+    ex:["Meeting audit, limit-work-in-progress game, bad-news drill, handoff clinic","After-action review to close every day"]}
+  ]},
+ me:{n:"04",h:"The Closed-Loop Method",lede:"Four steps for your own work, each tied to how the brain handles open work, then two lenses for work between people. Select a step.",
+  steps:[
+   {t:"Offload",s:"Get it out of your head",d:"Working memory holds only a few items at once. Write every task, promise and request into one visible place, so your head can go back to thinking.",ev:["Evidence: strong","The limited capacity of working memory is well established."]},
+   {t:"Name",s:"Say what is stopping you",d:"Put the barrier into words: dread, perfectionism, uncertainty, overwhelm. Naming a feeling lowers its intensity, and delay is often a way to avoid an unpleasant feeling.",ev:["Evidence: moderate, consistent","Research on naming emotions and on procrastination as emotion regulation."]},
+   {t:"Decide",s:"One next action, one if-then plan",d:"Write one visible next step and an if-then plan: “If it is 9:00, I open the report and write the first paragraph.” A concrete plan reduces how much an unfinished task keeps intruding on your attention.",ev:["Evidence: strong for if-then plans","Listing a task alone does less than making a plan for it."]},
+   {t:"Close",s:"Review weekly, close or reschedule",d:"Once a week, go through every open item and close it or give it a date. A loop that is closed explicitly stops pulling at you.",ev:["A practical design","Consistent with the research above. We do not claim it as a proven mechanism."]}
+  ],
+  note:"CPOM teaches skills based on published research. It is a learning programme, not a medical or psychological treatment.",
+  lens:{h0:"What still gets in the way, even when the loop is closed",
+   flow:{k:"Lens 1 · Flow",h:"Communication that hurts the flow of work",
+    p1:"Work is rarely held back by lack of effort. It slows down when messages don’t do their job: an unclear ask with no owner or date, several asks in one message, the wrong channel for the job, copy-all overload and updates with no decision.",
+    p2:"It also gets stuck in how people speak to each other: a lecturing or talking-down tone, sarcasm and blame, defensive replies, rescuing others by doing their work, a yes that really means no, and a factual question that gets an emotional answer. We map where your and your team’s communication breaks the flow, and replace each break with a habit.",
+    in:"Work stalls less from lack of effort than from messages that do not do their job. Using organisational behaviour models, we map where communication breaks the flow and replace each break with a habit.",
+    th:["What breaks the flow","What replaces it"],
+    rows:[["An unclear ask: no owner, no date","Every request states ask, context, owner and date"],["Several asks in one message","One message, one ask"],["The wrong channel for the job","A team channel rule: quick question, formal decision, urgent"],["Copy-all and reply-all overload","Copy only people who must act or decide"],["Updates with no decision","Lead with the decision needed"],["Unspoken disagreement","Raise it early, in a safe format"],["Silent acknowledgement","A short reply: “Received, will do by Thursday”"]],
+    ex:["Flow audit.","The team brings ten real messages from last week, scores each one, and rewrites the three weakest."]},
+   stall:{k:"Lens 2 · Patterns",h:"A sample of patterns that stall progress",
+    in:"Most stalled work is not carelessness. People get stuck in behavioural patterns, and the pattern usually protects them from a feeling they would rather avoid. We teach teams to spot the pattern, not to blame the person.",
+    th:["Pattern","How the team sees it","What is often underneath","Replacement move"],
+    rows:[["No-show","Missed meetings, silence on handoffs, no reply","Unclear ownership, overload, dread of the task or the room","Send two lines before the deadline: “Can’t make it, here is my status”"],["Avoidance","The task keeps moving down the list","Relief from not facing it reinforces the habit","Shrink it to a two-minute first step with a date"],["Slow response","Messages wait for days","Not knowing the answer, or fear of a wrong one","Reply: “Received, I will answer by Thursday”"],["Perfectionism","Nothing is shared until it is flawless","Worry about mistakes and how they will be seen","Agree a good-enough standard and a send-by time"],["Fear of being judged","Questions and bad news stay unspoken","Concern about how others will view you","A team routine for early flags, with no blame"]],
+    ex:["Pattern mirror.","In pairs, each person describes one pattern they notice in themselves, never in a colleague, and agrees one replacement move."],
+    rules:"Patterns, not people. This is an awareness tool, not a diagnosis.",
+    pi:{h:"Productivity Intelligence. Behavioural Mapping. Performance Optimisation.",p:["Humantic Align AI transforms in-house productivity metrics and organisational behavioural mapping into structured, actionable reports that reveal individual and team performance barriers.","Through a psychological lens, it identifies patterns associated with distraction, procrastination, misaligned priorities, and factors that impede effective collaboration\u2014helping leaders expose underlying risks, tailor interventions to individual needs, and strengthen collective effectiveness."],o:"The outcome:",ot:"reduced productivity risks, stronger team performance, and measurable business impact."}},
+   pres:{k:"Lens 2 · Present",h:"Present your data and work, with grounded delivery",
+    in:"Grounded delivery is how you stand in front of your data and work. You steady your pace and breath, plant your posture, and speak from a plan rather than from nerves. The numbers are yours to explain, not to hide behind.",
+    steps:["Settle: one slow breath and one fixed point before your first sentence.","Slow the pace: a pause at the end of each key point.","Anchor the story: open with the decision or finding, then the number, then what it means.","Recover: if you lose the thread, stop, breathe, and restate your last point."],
+    ss:"The Presence smart screen assessment",
+    ssd:"You present, and the AI captures how you sound and come across: voice, pace, words and expression. Our doctors and certified behavioural analysts read what lies behind it. You leave with a personal reading and one habit to practise.",
+    ex:["Grounded round.","Present one chart for 60 seconds. Take the smart-screen reading, name one habit, and run it again."]}}},
+ ba:{n:"05",h:"Find your barrier",lede:"Select the one that sounds most like you this month. It is an awareness tool, not a diagnosis.",
+  items:[
+   {t:"Avoidance",f:"You open the task, feel a flinch, and do something easier.",r:"Shrink it. Write only the first two-minute step and put it in your calendar."},
+   {t:"Perfectionism",f:"Nothing leaves your desk until it feels flawless.",r:"Set a good-enough standard and a send-by time before you start."},
+   {t:"Overwhelm",f:"Too many open items, and you cannot see which matters.",r:"Offload everything, then choose three outcomes for the week."},
+   {t:"Reactivity",f:"Under pressure you answer fast and regret the tone.",r:"Pause for one breath and one question before replying."},
+   {t:"Ambiguity",f:"You are never sure who owns what.",r:"Name one owner and one date on every request."},
+   {t:"Approval-seeking",f:"You say yes when you mean no.",r:"Reply: “I can do it by Thursday if X moves. Which one first?”"},
+   {t:"Self-doubt",f:"You hold back ideas others would value.",r:"Write the idea in one sentence and send it before you edit it again."},
+   {t:"Rumination",f:"Finished work keeps replaying in your head.",r:"Close the loop in writing: what happened, what next, then stop."}],
+  l:["What it feels like","Try this"],empty:"Select a barrier to see a replacement behaviour.",
+  why:"Habitual behaviours repeat for a reason, and each has a root cause. Barriers to productivity are rooted in how the brain handles attention, stress and reward, and they’re different for everyone. That’s why AI guidance alone isn’t enough. We find yours in a private 1:1, so when you need to push through and get things done, you do it with less overwhelm, less mental clutter and less avoidance."},
+ pr:{n:"06",h:"Team experientials",lede:"Hands-on practice, 20 to 30 minutes each, followed by a five-minute debrief.",
+  tabs:["Connect","Organise","Lead","Barriers"],
+  items:[
+   [["Message relay","A message passes through four people. Compare the first and last versions."],["Pressure role-play","Trios swap manager, colleague and observer."],["Handoff clinic","Swap tasks mid-flow using only a handoff note."],["Flow audit","Score ten real messages and rewrite the three weakest."]],
+   
+   [["Clutter dump","Capture every open item on cards and sort them."],["Nobody-owns-it drill","Ten ambiguous requests, each given an owner and a date."],["Limit-work-in-progress game","Run the same workload with and without a cap."]],
+   [["Delegation relay","Delegate with authority limits and watch what comes back."],["Silent-task simulation","How long before the board flags a stalled task?"],["Decision log sprint","Log five real decisions with a reason and a review date."]],
+   [["Barrier naming round","Each person names a top barrier and a replacement behaviour."],["If-then cards","Write three plans and swap them for a challenge."],["Bad-news drill","Raise a risk early, and receive it without blame."],["Pattern mirror","In pairs, describe one pattern you notice in yourself and agree one replacement move."]]],
+  db:"Debrief, every time: what happened, why did it happen, what will you do differently?"},
+ lv:{n:"02",h:"You leave with",
+  li:[["Build your system","A Closed-Loop routine running for your own work, and a personal alignment system customized for your individualistic challenges, behavioral patterns and less noise affecting your very being."],["A team board","Every request gets an owner and a due date on Align-AI. Leaders see which work is starting to slip and who hasn’t responded, so they can step in early, rebalance the load and protect delivery before it costs the business."],["Your barrier map","One replacement behaviour you have tested."],["A flow audit","Your and your team’s real messages scored, with the weakest rewritten."],["Your readings","A wellbeing and productivity assessment, and a 60-minute one-to-one."],["A 30-day plan","Written, with your weekly review built in."],["A qualification certificate","18 of the 53 credit hours toward the British certification, accredited by The CPD Certification Service, London."]]},
+ al:{n:"03",h:"Teams that move together. Aligned by agentic AI.",lede:"One live view for leaders, built to:",
+  pts:[["Protect the bottom line","Flag operational risk before it reaches the P&L."],["Maximise ROI","Expose the delays and rework that quietly drain returns."],["Drive growth","Surface the revenue opportunities that would otherwise slip through."]],
+  mv:"Manager view, with illustrative sample data",
+  hx:{eb:"Agentic AI · Humantic Digital",h:"Teams that move together.",h2:"Aligned by agentic AI.",ln:"Real-time visibility · Intelligent streamlining · Operational control",k:"Humantic AI - Align",s:"One live view. Full operational control.",p:"Built to give leaders real-time cross-enterprise visibility and intelligent streamlining through dynamic digital dashboards designed to:"},
+  wb:{tg:"Productivity · Alignment · Accountability",in:"We bring organisational psychology, human behaviour and machine intelligence together in one system.",h:"Protecting performance and the people behind it",p:"Our AI productivity and wellbeing metrics sit side by side in Humantic AI - Align, giving leaders the full picture of organisational health. Backed by confidential pulse checks, weekly resets and Humantic 1:1 advisory, leaders get the early insight to:",li:["Spot burnout before performance drops.","Keep top talent at their best, before disengagement sets in.","See what is slowing each person down, through individualised performance derailers."]},
+  ac:{h:"Accountability, everyone included",p:"A request arrives by email, everyone assumes someone else has it, it is noticed the day before delivery, and the client relationship is at risk. On Align-AI:",li:["Everyone who owns work joins the shared board.","Each person gets a role and acknowledges their task, with a due date and status.","Leaders see who has not responded, so nothing waits in silence."]},
+  acb:{k:"Accountability, everyone included",h:"Everyone who owns work is on the board",p:"Invite teammates, assign roles, and see who has joined and who has acknowledged their tasks.",
+  ch:"The challenge",chk:"Nobody owns it",
+  steps:[["Day 1","The request arrives","It comes by email and gets forwarded in a chat. Everyone sees it.",["No owner","No due date"]],["Days 2 to 5","Everyone assumes","Each person thinks someone else has it. Nothing shows it is waiting.",["No status","Nobody chasing"]],["24 hours before delivery","Noticed at the last minute","Someone finally spots it. The team scrambles to catch up.",["Rushed work","Late discovery"]],["The risk","The client relationship is at risk","A late or rushed delivery can cost trust, and in the worst case the client.",[]]],
+  share:"Share the board",tabs:["Teammates","Invite from team"],ph:"Email or role",inv:"Invite",assign:"Assign role",pend:"Pending",
+  joined:["Joined","Joined"],ackd:["Acknowledged tasks","Acknowledged tasks"],task:"Task:",
+  sp:{a:"GM",r:"CEO",n:"Abdulrahman Al-Zahrani",e:"Owner of the board",role:"Board owner",t:"Review progress on the board objectives, weekly",f:0},
+  ppl:[{a:"HO",r:"Head of Operations",n:"Noura Al-Qahtani",e:"ops.sample@humanticdigital.sa",role:"Task owner",t:"Close the reporting gap, due Thursday",end:"ac",f:1},{a:"HS",r:"Head of Sales",n:"Faisal Al-Harbi",e:"sales.sample@humanticdigital.sa",role:"Approver",t:"Approve the client proposal, due Friday",end:"pe",f:0},{a:"HP",r:"Head of People & Culture",n:"Charlotte Hayes",e:"people.sample@humanticdigital.sa",role:"Contributor",t:"Draft the hiring plan, due Monday",end:"ac",f:1}],
+  sum:n=>`<span>${n[0]} on the board</span><span><b>${n[1]}</b> acknowledged</span><span><b>${n[2]}</b> joined</span>${n[3]?`<span class="w">${n[3]} not yet responded</span>`:""}`,
+  rth:"The board shows everything, so risks are flagged before they land",
+  rt:[["Quiet blocker","Work stalls","Call for backup"],["Work not linked to a goal","Task with no objective","Alignment gaps"],["Unacknowledged request","No reply in 24h","Nudge"],["Overload","Load over capacity","Productivity Index"],["Drifting follow-ups","Replies owed for days","Waiting For"]],
+  rh:"Accountability that includes everyone",
+  rs:[["Invite everyone who owns work","Each teammate joins the shared board, so no task depends on someone who is not in it."],["Assign roles, and each person acknowledges","Give each person a role. An owner confirms the work is theirs, with a clear due date and status."],["Leaders see who has not responded","Pending invites and unacknowledged tasks are visible, so nothing waits in silence."]],
+  card:{h:"How Humantic closes the gap",k:"One owner, one view",g:[["Day 1","The request is captured","It lands on the shared board with an owner, a due date and a status."],["Days 2 to 5","Progress stays visible","Leaders see where it stands, without asking for updates."],["Days before delivery","Flagged early","If it starts to slip, the board shows it while there is time to fix it."],["The result","Delivered with confidence","The client sees a team that is in control."]],f:"Illustrative scenario. Timings are examples."},
+  foot:"Illustrative example. All roles and addresses are sample data."},
+  shots:[["accountability","Everyone who owns work is on the board."],["board-inbox","One board, every card has an owner. Paste the meeting, get the actions."],["priorities-coach","The most important request wins. Hard conversations, started well."],["reset-wellbeing","Spot overload early. Support people can ask for, privately."]],
+  rk:{h:"Risks are flagged early, before they land.",k:"Early risk flags",d:"Align AI watches every card, thread and deadline, flags the early signal, and suggests the move that handles it.",pts:["Signals spotted before work slips","One suggested move per risk","Leaders see it at a glance"],wt:"Early risks",ws:"Flagged by Align AI · this week",cap:"Early risk flags",replay:"Replay",more:"…and more.",items:[["Quiet blocker","Work stalls and nobody says so","Call for backup","Follow-Through"],["Work not linked to a goal","Tasks with no objective","Alignment gaps","Objectives"],["Unacknowledged request","No reply within 24 hours","Nudge","Follow-Through"],["Overload","Load above weekly capacity","Rebalance suggestion","Productivity Index"],["Drifting follow-ups","Replies owed for several days","Reminders","Waiting For"]]},
+  note:"Screens from Humantic AI - Align, with illustrative sample data.",cta:"See Align-AI"},
+ el:{n:"08",h:"Eligibility and funding",
+  dl:[["Who it is for","Exclusive for Saudi nationals seeking to align their professional and personal goals, and to work with more focus and less overwhelm."],["Funding","100 fully funded seats across 4 cohorts, through co-investment. Extra funding for interns and postgraduates, in line with Vision 2030’s goal of preparing youth for the labour market."],["The occasion","The MISA entrepreneurial investment licence through the Vision 2030 portal, and the launch of co-investment pricing aligned with the Human Capability Development Program and Quality of Life pillars."]]},
+ ft:{h:"100 seats. 4 cohorts. Is one of them yours?",p:"Message us on WhatsApp and we will confirm your cohort.",cta:"Reserve your seat on WhatsApp",msg:"Hello Humantic, I would like to reserve a seat in CPOM.",addr:"Riyadh Office: Al Sahafah, Riyadh, Saudi Arabia<br><a href=\"mailto:hello@humanticdigital.sa\">hello@humanticdigital.sa</a> · @humantic.sa<br>WhatsApp Business <a href=\"https://wa.me/966594339420\" target=\"_blank\" rel=\"noopener\" dir=\"ltr\">+966 59 433 9420</a> · Humantic Digital (MISA IR: 24926249749)"}
+},
+ar:{
+ nav:[["overview","نظرة عامة"],["leave","وش تطلع فيه"],["align","Align-AI"],["story","اللوحة"],["method","المنهج"],["barriers","الحواجز"],["practice","التطبيق"],["agenda","المحاور"],["contact","احجز"]],
+ lang:"English",
+ heroFull:"يؤهلك لشهادة CPOM: محترف إدارة المكاتب المعتمد",
+ tag:"تواصل. نظّم. قُد. بذكاء.",
+ facts:[["١٠٠","مقعد مدعوم بالكامل"],["٤","دفعات"],["","حصريًا للسعوديين · شهادة بريطانية معتمدة"]],
+ cta:"احجز مقعدك عبر واتساب",
+ ov:{n:"٠١",h:"الحماس يروح، والمنهج يبقى.",
+  pull:"الأداء ينهار في الفجوة بين إنك تعرف وش تسوي وإنك تقدر تنفّذه. وقت الضغط، مركز التخطيط في الدماغ يتراجع قدّام ردود فعل أسرع مبنية على العادة، فترجع الأنماط القديمة تتحكم.",
+  not:"مو برنامج ثاني يقول لك «صفّي ذهنك» وما يعلّمك كيف. مبني على إطارنا الخاص اللي يجمع علم الدماغ والسلوك المؤسسي وعلم الإنتاجية التطبيقي في منهجية عملية واحدة.",
+  p:["أغلب المحترفين يطلعون من الورش متحمسين بس بدون أدوات، وبعد فترة يرجع الضغط والتشتت ومعهم نفس العادات اللي كانت معطّلتهم. Align-AI مبني عشان يسد هالفجوة.",
+     "نجيب لك خلاصة أفضل ممارسات شركات فورتشن جلوبال 500، من شغلنا مع أرامكو السعودية وجوجل ونستله، وتتدرّب عليها بمحاكاة حيّة للعمليات.",
+     "يدرّبك محللون سلوكيون معتمدون وأعضاء مجالس إدارة تنفيذيون، وتفهم كيف ينكسب الانتباه وكيف يضيع، وكيف يتغيّر السلوك تحت الضغط، وكيف تعطّل الحواجز الداخلية اللي ما تنشاف حتى أكفأ الناس. وتطلع كمان بحسّ تجاري يخليك تقود."]},
+ ag:{n:"٠٧",h:"المحاور",lede:"كل محور يخلّيك تطلع بشي تستخدمه من أول أسبوع. افتح أي محور.",
+  mods:[
+   {m:"المحور ١",t:"تواصل",pr:"تطلع قادر تطلب بوضوح، وتتأكد إن طلبك وصل، وتحافظ على هدوئك في المحادثات الصعبة.",
+    li:[["تواصل يوصل","نماذج السلوك المؤسسي مبنية على كيف يشتغل الناس"],["الناس والأداء والانضباط المهني","كيف يأثّرون في بعض داخل العمل"],["حواجز التأثير","ليش الرسالة القوية ممكن ما توصل"],["الهدوء وقت الضغط","ردود هادئة على التأخير والخلاف والتذكيرات المتكررة وغموض المسؤولية"]],
+    ex:["تمرين نقل الرسالة: رسالة تمر على أربعة أشخاص، ونقارن أول نسخة بآخر نسخة","تمثيل أدوار تحت الضغط في مجموعات من ثلاثة، ثم نبدّل الأدوار"]},
+   {m:"المحور ٢",t:"اعرض",pr:"تطلع بقصة بيانات تقدر تقولها في ٦٠ ثانية، مع ملاحظات من السبورة الذكية.",
+    li:[["أنسنة الأرقام","تلقى القصة اللي ورا كل إحصائية"],["جانب المتحدّث","من وين تجي حدود الثقة بالنفس، وش يسوي الضغط في الجسم، والحديث الداخلي والناقد اللي جواك"],["القاعة","طبائع الجمهور، ومتى ينزل الانتباه وكيف ترجّعه"],["الجاهزية للمقابلات الوظيفية","تدخل جاهز تقود من أول يوم"]],
+    ex:["قصة في ٦٠ ثانية: رقم واحد وقصة واحدة، ونشوف وش يتذكر الفريق","جولة السبورة الذكية: تعرض دقيقة، والذكاء الاصطناعي والمراقبون يقرؤون أسلوبك"]},
+   {m:"المحور ٢",t:"نظّم",pr:"تطلع بنظام «الحلقة المغلقة» الخاص فيك شغّال، ولوحة فريق كل طلب فيها له مسؤول.",
+    li:[["من التشتت إلى السيطرة","عادة تدوين برّا الراس، وخطوات تالية، وبنود تنتظر ردًا"],["ضبط الأولويات","تفرّق بين الضجيج المستعجل والأهمية الفعلية، وتتابع التزاماتك وموافقاتك"],["المراجعة الأسبوعية","تخليك سابق شغلك، مو لاحقه"],["مشكلة «ما فيه أحد مسؤول»","الطلبات اللي توصل بالإيميل أو الواتساب تصير مهام ظاهرة على Align-AI"]],
+    ex:["تفريغ الراس: تكتب كل شي مفتوح وتفرزه: خطوة تالية، انتظار، تقويم، أو تشيله","تمرين «ما أحد مسؤول»: عشر طلبات غامضة، ولكل واحد مسؤول وموعد على Align-AI"]},
+   {m:"المحور ٣",t:"قُد",pr:"تطلع بروتين تفويض وسجل قرارات ومعيار اجتماعات لفريقك.",
+    li:[["تفويض بدون صمت","الشغل المفوَّض يبقى ظاهر فما يتأخر بصمت"],["لوحة إنتاجية استباقية","المخاطر تنكشف قبل ما تصير"],["الكتابة بالذكاء الاصطناعي وأنت المسؤول","هو يصيغ وأنت تراجع، وتحديثات حالة يقرأها القائد بنظرة"],["القرارات والتعلّم","سجل قرارات، وتمرين الفشل المسبق، ومراجعة ما بعد العمل"]],
+    ex:["تمرين تتابع التفويض: تفوّض بحدود صلاحيات وتشوف وش يرجع لك","محاكاة المهمة الصامتة: كم يأخذ اللوح عشان ينبّه على مهمة واقفة؟","الفشل المسبق: تتخيل إن المشروع فشل وتعدّد الأسباب"]},
+   {m:"الحواجز",t:"ليش الأنظمة الجيدة تفشل",pr:"تطلع بخريطة حواجزك وسلوك بديل جرّبته.",
+    li:[["نفسية التجنّب","ليش الناس تأجّل وتفرط في التفكير وتحمل المهام في راسها"],["الحواجز العاطفية","التسويف والكمالية والإرهاق وردّات الفعل"],["أنماط عملك الشخصية","محفّزاتك وعاداتك وكيف تتصرف تحت الضغط"],["عادات مستدامة","مراجعة أسبوعية، وإقفال الحلقات، والوفاء بالالتزامات"]],
+    ex:["مختبر «من الحاجز إلى السلوك»: تعيد تصميم عادة عمل صعبة","جولة تسمية الحاجز وبطاقات «إذا… فإن…» تتبادلها مع زميل"]},
+   {m:"المشروع الختامي",t:"يوم مكتب للفريق",pr:"تطلع بلوحة فريق شغّالة وخطة لمدة ٣٠ يوم.",
+    li:[["سيناريو متكامل","إيميلات واجتماعات وموعد نهائي ومفاجأة، على لوحة Align-AI واحدة"],["تقييم السبورة الذكية","الذكاء الاصطناعي يلتقط صوتك وحضورك، وأطباؤنا ومحللونا السلوكيون يقرؤون اللي وراه"],["جلسة فردية ٣٠ دقيقة","نربط مؤشر العافية والإنتاجية ببيئة عملك"]],
+    ex:["مراجعة اجتماع، ولعبة تحديد الشغل المفتوح، وتمرين الأخبار السيئة، وعيادة التسليم","مراجعة ما بعد العمل تقفل كل يوم"]}
+  ]},
+ me:{n:"٠٤",h:"منهج الحلقة المغلقة",lede:"أربع خطوات لشغلك أنت، وكل وحدة مربوطة بكيف يتعامل الدماغ مع الشغل المفتوح، ثم عدسان للشغل بين الناس. اختر خطوة.",
+  steps:[
+   {t:"فرّغ",s:"طلّعه من راسك",d:"الذاكرة العاملة تمسك أشياء قليلة بس في وقت واحد. دوّن كل مهمة ووعد وطلب في مكان واحد ظاهر، عشان يرجع راسك للتفكير.",ev:["الدليل: قوي","سعة الذاكرة العاملة المحدودة مثبتة علميًا."]},
+   {t:"سمِّ",s:"قل وش اللي يوقفك",d:"حط الحاجز في كلمات: خوف، كمالية، غموض، إرهاق. تسمية الشعور تخفف حدّته، والتأجيل غالبًا طريقة لتجنّب شعور مزعج.",ev:["الدليل: متوسط ومتّسق","أبحاث عن تسمية المشاعر وعن التسويف كطريقة لتنظيم المشاعر."]},
+   {t:"قرّر",s:"خطوة تالية واحدة وخطة «إذا… فإن…»",d:"اكتب خطوة تالية واضحة وخطة: «إذا صارت ٩:٠٠ أفتح التقرير وأكتب أول فقرة». الخطة المحددة تقلّل كم تزعجك المهمة الناقصة وتشغل انتباهك.",ev:["الدليل: قوي لخطط «إذا… فإن…»","مجرد تدوين المهمة يفيد أقل من وضع خطة لها."]},
+   {t:"أقفل",s:"راجع أسبوعيًا، أقفل أو أجّل بموعد",d:"مرة في الأسبوع راجع كل بند مفتوح، وأقفله أو حدّد له موعد. الحلقة اللي تنقفل بوضوح تبطّل تشدّك.",ev:["تصميم عملي","يتوافق مع الأبحاث أعلاه، وما ندّعي إنه آلية مثبتة."]}
+  ],
+  note:"CPOM يعلّمك مهارات مبنية على أبحاث منشورة. هو برنامج تعلّم، وليس علاجًا طبيًا أو نفسيًا.",
+  lens:{h0:"وش اللي يعطّل الشغل حتى لو قفلت الحلقة؟",
+   flow:{k:"العدسة ١ · التدفق",h:"التواصل اللي يعطّل تدفق العمل",
+    p1:"الشغل نادرًا يتأخر من قلة الجهد. يبطئ لما الرسائل ما تأدي وظيفتها: طلب غير واضح بدون مسؤول ولا موعد، عدة طلبات في رسالة وحدة، قناة ما تناسب الشغل، كثرة النسخ للكل، وتحديثات بدون قرار.",
+    p2:"ويعلق كمان في طريقة كلامنا مع بعض: نبرة توجيه أو تعالي، سخرية ولوم، ردود دفاعية، إنقاذ الآخرين بإنك تسوي شغلهم، «نعم» وهي تقصد «لا»، وسؤال عن معلومة يجيه رد عاطفي. نرسم وين يكسر تواصلك وتواصل فريقك تدفق الشغل، ونستبدل كل كسر بعادة.",
+    in:"الشغل يتعطل أحيانًا مو لأن أحد ما اجتهد، بل لأن الرسائل ما تأدي وظيفتها. نستخدم نماذج السلوك المؤسسي عشان نحدد وين ينكسر تدفق العمل في التواصل، ونستبدل كل كسر بعادة.",
+    th:["وش اللي يكسر التدفق","وش يحل محله"],
+    rows:[["طلب غير واضح: بدون مسؤول وبدون موعد","كل طلب فيه: المطلوب، والسياق، والمسؤول، والموعد"],["عدة طلبات في رسالة وحدة","رسالة وحدة لطلب واحد"],["قناة ما تناسب نوع الشغل","قاعدة للفريق: سؤال سريع، قرار رسمي، أو عاجل"],["كثرة النسخ والرد على الجميع","انسخ بس اللي لازم يتصرف أو يقرر"],["تحديثات بدون قرار","ابدأ بالقرار المطلوب"],["اختلاف ما انقال","قله بدري وبطريقة آمنة"],["استلام صامت","ردّ قصير: «استلمت وأخلصه الخميس»"]],
+    ex:["مراجعة التدفق.","الفريق يجيب عشر رسائل حقيقية من الأسبوع اللي فات، ويقيّم كل وحدة، ويعيد كتابة أضعف ثلاث."]},
+   stall:{k:"العدسة ٢ · الأنماط",h:"عيّنة من الأنماط اللي تعطّل التقدّم",
+    in:"أغلب الشغل المتعطّل ما سببه إهمال. الناس تعلق في أنماط سلوكية، والنمط غالبًا يحميهم من شعور يبون يتجنبونه. نعلّم الفرق تشوف النمط، مو تلوم الشخص.",
+    th:["النمط","كيف يشوفه الفريق","وش اللي تحته غالبًا","الحركة البديلة"],
+    rows:[["الغياب","اجتماعات فايتة وصمت في التسليم وبدون ردّ","غموض في المسؤولية، أو إرهاق، أو رهبة من المهمة أو القاعة","أرسل سطرين قبل الموعد: «ما أقدر أحضر وهذا موقفي»"],["التجنّب","المهمة تنزل في القائمة كل يوم","الراحة اللي تجي من تجنّبها تثبّت العادة","صغّرها لأول خطوة من دقيقتين بتاريخ"],["البطء في الرد","الرسائل تنتظر أيام","ما تعرف الجواب، أو تخاف تغلط","ردّ: «استلمت وأرد عليك الخميس»"],["الكمالية","ما يطلع شي إلا إذا كان مثالي","قلق من الأخطاء ومن نظرة الناس","اتفقوا على مستوى «يكفي» ووقت إرسال"],["الخوف من الحكم عليك","الأسئلة والأخبار السيئة تبقى مكتومة","اهتمام بنظرة الناس لك","روتين للفريق لإنذار مبكر بدون لوم"]],
+    ex:["مرآة الأنماط.","في ثنائيات، كل واحد يوصف نمطًا واحدًا يلاحظه في نفسه، مو في زميل، ويتفق على حركة بديلة."],
+    rules:"أنماط، مو أشخاص. هذي أداة وعي وليست تشخيصًا.",
+    pi:{h:"ذكاء الإنتاجية. رسم السلوك. تحسين الأداء.",p:["Humantic Align AI يحوّل مقاييس الإنتاجية الداخلية ورسم السلوك المؤسسي إلى تقارير منظّمة قابلة للتنفيذ، تكشف حواجز الأداء عند الأفراد والفرق.","من عدسة نفسية، يرصد الأنماط المرتبطة بالتشتت والتسويف وتعارض الأولويات والعوامل اللي تعيق التعاون الفعّال، ويساعد القادة على كشف المخاطر الكامنة، وتفصيل التدخلات حسب احتياج كل فرد، وتقوية الفاعلية الجماعية."],o:"النتيجة:",ot:"تراجع مخاطر الإنتاجية، وأداء أقوى للفريق، وأثر تجاري قابل للقياس."}},
+   pres:{k:"العدسة ٢ · اعرض",h:"اعرض بياناتك وشغلك بإلقاء متّزن",
+    in:"الإلقاء المتّزن هو كيف تقف قدّام بياناتك وشغلك. تثبّت إيقاعك ونفَسك ووقفتك، وتتكلم من خطة مو من توتر. الأرقام لك تشرحها، مو تختبي وراها.",
+    steps:["هدّي نفسك: نفَس بطيء واحد ونقطة ثابتة تنظر لها قبل أول جملة.","خفّف السرعة: وقفة قصيرة بعد كل نقطة مهمة.","ثبّت القصة: ابدأ بالقرار أو النتيجة، ثم الرقم، ثم معناه.","ارجع لمسارك: إذا ضاع الخيط، وقّف، وخذ نفس، وأعد آخر نقطة قلتها."],
+    ss:"تقييم الحضور على السبورة الذكية",
+    ssd:"تعرض، والذكاء الاصطناعي يلتقط صوتك وحضورك وكلماتك وتعابيرك، وأطباؤنا ومحللونا السلوكيون يقرؤون اللي وراه. تطلع بقراءة تخصّك وعادة وحدة تتمرن عليها.",
+    ex:["جولة الاتزان.","تعرض رسمًا واحدًا لمدة ٦٠ ثانية، وتاخذ قراءة السبورة الذكية، وتسمّي عادة وحدة، وتعيد العرض."]}}},
+ ba:{n:"٠٥",h:"اعرف حاجزك",lede:"اختر اللي أقرب لك هالشهر. هذي أداة وعي، وليست تشخيصًا.",
+  items:[
+   {t:"التجنّب",f:"تفتح المهمة، وتحس بانقباض، وتروح لشي أسهل.",r:"صغّرها. اكتب أول خطوة من دقيقتين بس وحطها في تقويمك."},
+   {t:"الكمالية",f:"ما يطلع شي من مكتبك إلا إذا حسّيته مثالي.",r:"حدد مستوى «يكفي» ووقت إرسال قبل ما تبدأ."},
+   {t:"الإرهاق",f:"بنود مفتوحة كثيرة وما تشوف أيها الأهم.",r:"فرّغ كل شي، ثم اختر ثلاث نتائج للأسبوع."},
+   {t:"ردّة الفعل",f:"تحت الضغط ترد بسرعة وتندم على النبرة.",r:"خذ نفس واحد وسؤال واحد قبل ما ترد."},
+   {t:"الغموض",f:"ما أنت متأكد من مسؤول عن وش.",r:"سمِّ مسؤولًا واحدًا وموعدًا واحدًا لكل طلب."},
+   {t:"طلب الرضا",f:"تقول نعم وأنت تقصد لا.",r:"قل: «أقدر أخلصه الخميس إذا تأجل كذا. أي واحد أبدأ فيه؟»"},
+   {t:"الشك في النفس",f:"تحتفظ بأفكار غيرك بيقدّرها.",r:"اكتب الفكرة في جملة وأرسلها قبل ما تعدّلها مرة ثانية."},
+   {t:"الاجترار",f:"الشغل اللي خلص يرجع يتكرر في راسك.",r:"أقفل الحلقة كتابةً: وش صار، وش التالي، ثم وقّف."}],
+  l:["وش تحس فيه","جرّب هذا"],empty:"اختر حاجزًا لتشوف السلوك البديل.",
+  why:"السلوكيات المعتادة تتكرر لسبب، ولكل وحدة منها سبب جذري. حواجز الإنتاجية لها جذور في طريقة تعامل الدماغ مع الانتباه والضغط والمكافأة، وتختلف من شخص لشخص. عشان كذا توجيه الذكاء الاصطناعي لحاله ما يكفي. نكتشف حواجزك في جلسة فردية خاصة، عشان لما تحتاج تكمّل وتنجز، تسويها بإرهاق أقل، وزحمة أقل في راسك، وتجنّب أقل."},
+ pr:{n:"٠٦",h:"تمارين الفريق",lede:"تطبيق عملي، من ٢٠ إلى ٣٠ دقيقة لكل تمرين، وبعده نقاش من خمس دقائق.",
+  tabs:["تواصل","نظّم","قُد","الحواجز"],
+  items:[
+   [["نقل الرسالة","رسالة تمر على أربعة أشخاص، ونقارن أول نسخة بآخر نسخة."],["تمثيل أدوار تحت الضغط","ثلاثة يبدّلون أدوار المدير والزميل والمراقب."],["عيادة التسليم","تبادل مهام في منتصف العمل بملاحظة تسليم فقط."],["مراجعة التدفق","تقيّم عشر رسائل حقيقية وتعيد كتابة أضعف ثلاث."]],
+   
+   [["تفريغ الراس","تكتب كل بند مفتوح على بطاقات وتفرزها."],["تمرين «ما أحد مسؤول»","عشر طلبات غامضة، ولكل واحد مسؤول وموعد."],["لعبة تحديد الشغل المفتوح","نفس حجم الشغل مرة بسقف ومرة بدونه."]],
+   [["تتابع التفويض","تفوّض بحدود صلاحيات وتشوف وش يرجع لك."],["محاكاة المهمة الصامتة","كم يأخذ اللوح عشان ينبّه على مهمة واقفة؟"],["سباق سجل القرارات","تسجّل خمسة قرارات حقيقية مع السبب وموعد المراجعة."]],
+   [["جولة تسمية الحاجز","كل واحد يسمّي أكبر حاجز عنده وسلوكًا بديلًا."],["بطاقات «إذا… فإن…»","تكتب ثلاث خطط وتتبادلونها للتحدّي."],["تمرين الأخبار السيئة","ترفع خطرًا بدري، وتستقبله بدون لوم."],["مرآة الأنماط","في ثنائيات، توصف نمطًا تلاحظه في نفسك وتتفق على حركة بديلة."]]],
+  db:"النقاش بعد كل تمرين: وش صار، وليش صار، وش بتسوي بشكل مختلف؟"},
+ lv:{n:"٠٢",h:"وش تطلع فيه",
+  li:[["ابنِ نظامك","روتين «الحلقة المغلقة» شغّال لشغلك أنت، ونظام توافق شخصي مخصّص لتحدياتك الفردية وأنماطك السلوكية وضجيج أقل يمسّ كيانك."],["لوحة فريق","كل طلب له مسؤول وموعد على Align-AI. القائد يشوف أي شغل بدأ يتأخر ومين ما رد، فيتدخّل بدري ويعيد توزيع الحمل ويحمي التسليم قبل ما يكلّف المنشأة."],["خريطة حواجزك","سلوك بديل واحد جرّبته."],["مراجعة التدفق","رسائلك ورسائل فريقك الحقيقية مقيّمة، وأضعفها معاد كتابته."],["قراءاتك","تقييم للعافية والإنتاجية، وجلسة فردية ٦٠ دقيقة."],["خطة ٣٠ يوم","مكتوبة، ومعها مراجعتك الأسبوعية."],["شهادة تأهيل","١٨ ساعة معتمدة من أصل ٥٣ ساعة نحو الشهادة البريطانية، معتمدة من The CPD Certification Service في لندن."]]},
+ al:{n:"٠٣",h:"فرق تتحرك مع بعض.. بتنسيق الذكاء الاصطناعي.",lede:"شاشة وحدة حيّة للقادة، تساعدك:",
+  pts:[["تحمي أرباحك","تكشف المخاطر التشغيلية قبل ما توصل للأرقام."],["ترفع العائد","تبيّن التأخير وإعادة الشغل اللي تستنزف بصمت."],["تكبّر نموّك","تلقط فرص الإيراد اللي كانت بتفوت."]],
+  mv:"لوحة المدير، ببيانات توضيحية",
+  hx:{eb:"ذكاء اصطناعي وكيل · هيومانتك ديجيتال",h:"فرق تتحرك مع بعض.",h2:"بتنسيق الذكاء الاصطناعي الوكيل.",ln:"رؤية لحظية · تبسيط ذكي للشغل · تحكّم تشغيلي",k:"Humantic AI - Align",s:"شاشة وحدة حيّة. وتحكّم كامل في التشغيل.",p:"مصمّم يعطي القادة رؤية لحظية على كل أقسام المنشأة، وتبسيط ذكي للشغل عبر لوحات رقمية تفاعلية، عشان:"},
+  wb:{tg:"الإنتاجية · التوافق · المساءلة",in:"نجمع علم النفس المؤسسي والسلوك البشري وذكاء الآلة في نظام واحد.",h:"نحمي الأداء والناس اللي وراه",p:"مؤشرات الإنتاجية والعافية بالذكاء الاصطناعي جنب بعض في Humantic AI - Align، فيشوف القائد الصورة الكاملة لصحة المنشأة. ومع استبيانات نبض سرّية ومراجعة أسبوعية واستشارة فردية من هيومانتك، يوصل للإشارات بدري عشان:",li:["يلاحظ الإرهاق قبل ما ينزل الأداء.","يحافظ على أفضل المواهب قبل ما يفقدون حماسهم.","يعرف وش اللي يبطّئ كل شخص، من خلال معوّقات الأداء الخاصة بكل فرد."]},
+  ac:{h:"المسؤولية على الكل",p:"طلب يوصل بالإيميل، والكل يحسب غيره ماسكه، وينتبه له أحد قبل التسليم بيوم، والعميل على المحك. مع Align-AI:",li:["كل من عنده شغل ينضم للوحة.","كل شخص له دور ويأكّد مهمته بموعد وحالة.","القائد يشوف مين ما ردّ، فما يتأخر شي بصمت."]},
+  acb:{k:"المساءلة تشمل الجميع",h:"كل من عنده شغل موجود على اللوحة",p:"ادعُ زملاءك، وزّع الأدوار، وشوف مين انضم ومين أكّد استلام مهامه.",
+  ch:"التحدي",chk:"ما أحد ماسكها",
+  steps:[["اليوم ١","يوصل الطلب","يجي بالإيميل وينحوّل في قروب. الكل يشوفه.",["بدون مسؤول","بدون موعد"]],["من اليوم ٢ إلى ٥","الكل يفترض","كل واحد يحسب غيره ماسكه. ولا شي يبيّن إنه معلّق.",["بدون حالة","ما أحد يتابع"]],["قبل التسليم بـ٢٤ ساعة","ينتبهون له آخر لحظة","أخيرًا أحد ينتبه، والفريق يركض يلحق.",["شغل مستعجل","اكتشاف متأخر"]],["الخطر","العلاقة مع العميل في خطر","التأخير أو التسليم المستعجل ممكن يكلّف الثقة، وفي أسوأ الأحوال العميل نفسه.",[]]],
+  share:"شارك اللوحة",tabs:["الزملاء","ادعُ من الفريق"],ph:"الإيميل أو الدور",inv:"دعوة",assign:"حدّد الدور",pend:"بالانتظار",
+  joined:["انضم","انضمت"],ackd:["أكّد مهامه","أكّدت مهامها"],task:"المهمة:",
+  sp:{a:"GM",r:"الرئيس التنفيذي",n:"عبدالرحمن الزهراني",e:"مالك اللوحة",role:"مالك اللوحة",t:"مراجعة التقدّم على أهداف اللوحة، أسبوعيًا",f:0},
+  ppl:[{a:"HO",r:"رئيسة العمليات",n:"نورة القحطاني",e:"ops.sample@humanticdigital.sa",role:"مسؤولة المهمة",t:"سد فجوة التقارير، موعدها الخميس",end:"ac",f:1},{a:"HS",r:"رئيس المبيعات",n:"فيصل الحربي",e:"sales.sample@humanticdigital.sa",role:"المعتمِد",t:"اعتماد عرض العميل، موعده الجمعة",end:"pe",f:0},{a:"HP",r:"رئيسة الموارد البشرية والثقافة",n:"شارلوت هايز",e:"people.sample@humanticdigital.sa",role:"مساهِمة",t:"مسودة خطة التوظيف، موعدها الاثنين",end:"ac",f:1}],
+  sum:n=>{const d=x=>String(x).replace(/\d/g,c=>"٠١٢٣٤٥٦٧٨٩"[c]);return `<span>${d(n[0])} على اللوحة</span><span><b>${d(n[1])}</b> أكّدوا</span><span><b>${d(n[2])}</b> ${n[2]===1?"انضم":"انضموا"}</span>${n[3]?`<span class="w">${d(n[3])} ${n[3]===1?"ما ردّ":"ما ردّوا"} للحين</span>`:""}`},
+  rth:"اللوحة تبيّن كل شي، فالمخاطر تنكشف قبل ما تصير",
+  rt:[["عائق صامت","الشغل واقف","اطلب دعم"],["شغل مو مربوط بهدف","مهمة بدون هدف","فجوات التوافق"],["طلب ما أحد أكّده","ما فيه رد خلال ٢٤ ساعة","تذكير"],["ضغط زايد","الحمل فوق الطاقة","Productivity Index"],["متابعات متأخرة","ردود متأخرة من أيام","Waiting For"]],
+  rh:"مساءلة تشمل الكل",
+  rs:[["ادعُ كل من عنده شغل","كل زميل ينضم للوحة المشتركة، فما فيه مهمة معلّقة على أحد برّاها."],["وزّع الأدوار، وكل شخص يأكّد","كل شخص له دور، والمسؤول يأكّد إن الشغل عليه، بموعد وحالة واضحة."],["القائد يشوف مين ما ردّ","الدعوات المعلّقة والمهام اللي ما تأكّدت واضحة، فما فيه شي ينتظر بصمت."]],
+  card:{h:"كيف تسد هيومانتك الفجوة",k:"مسؤول واحد، شاشة وحدة",g:[["اليوم ١","الطلب ينسجّل","ينزل على اللوحة المشتركة بمسؤول وموعد وحالة."],["من اليوم ٢ إلى ٥","التقدّم واضح","القائد يشوف وين وصل الشغل، بدون ما يسأل عن تحديثات."],["قبل التسليم بأيام","ينكشف بدري","إذا بدأ يتأخر، اللوحة تبيّنه والوقت لسا يسمح بالتصحيح."],["النتيجة","يتسلّم بثقة","العميل يشوف فريق ماسك زمام الأمور."]],f:"سيناريو توضيحي. التوقيتات أمثلة."},
+  foot:"مثال توضيحي. كل الأدوار والعناوين بيانات تجريبية."},
+  shots:[["accountability","كل من عنده شغل موجود على اللوحة."],["board-inbox","لوحة وحدة، وكل بطاقة لها مسؤول. الصق الاجتماع.. وخذ المهام."],["priorities-coach","الطلب الأهم يتقدّم، مو الأعلى صوت. والمحادثات الصعبة تبدأ صح."],["reset-wellbeing","تلاحظ الضغط بدري. ودعم يطلبه الشخص بخصوصية."]],
+  rk:{h:"المخاطر تنكشف بدري، قبل ما تصير.",k:"إنذار مبكر للمخاطر",d:"Align AI يراقب كل بطاقة ومحادثة وموعد، يلتقط الإشارة بدري، ويقترح الخطوة اللي تعالجها.",pts:["إشارات تنكشف قبل ما يتأخر الشغل","خطوة مقترحة لكل خطر","القائد يشوفها بنظرة"],wt:"مخاطر مبكرة",ws:"رصدها Align AI · هالأسبوع",cap:"الإنذار المبكر للمخاطر",replay:"أعد العرض",more:"…وغيرها.",items:[["عائق صامت","الشغل واقف وما أحد يتكلم","اطلب دعم","Follow-Through"],["شغل مو مربوط بهدف","مهام بدون هدف","فجوات التوافق","Objectives"],["طلب ما أحد أكّده","ما فيه رد خلال ٢٤ ساعة","تذكير","Follow-Through"],["ضغط زايد","الحمل فوق الطاقة الأسبوعية","اقتراح إعادة توزيع","Productivity Index"],["متابعات متأخرة","ردود متأخرة من أيام","تذكيرات","Waiting For"]]},
+  note:"شاشات من Humantic AI - Align ببيانات توضيحية.",cta:"شوف Align-AI"},
+ el:{n:"٠٨",h:"الأهلية والتمويل",
+  dl:[["لمن البرنامج","حصريًا للسعوديين اللي يبون يوازنون بين أهدافهم المهنية والشخصية، ويشتغلون بتركيز أكثر وضغط أقل."],["التمويل","١٠٠ مقعد مدعوم بالكامل على ٤ دفعات، بالاستثمار المشترك. دعم إضافي للمتدربين وطلاب الدراسات العليا، تماشيًا مع هدف رؤية 2030 في تجهيز الشباب لسوق العمل."],["المناسبة","رخصة الاستثمار الريادي من وزارة الاستثمار (MISA) عبر بوابة رؤية 2030، وإطلاق تسعير الاستثمار المشترك المتوافق مع برنامج تنمية القدرات البشرية ومحور جودة الحياة."]]},
+ ft:{h:"١٠٠ مقعد. ٤ دفعات. واحد منها لك؟",p:"راسلنا على واتساب ونأكد لك دفعتك.",cta:"احجز مقعدك عبر واتساب",msg:"السلام عليكم هيومانتك، أبي أحجز مقعد في برنامج CPOM.",addr:"مكتب الرياض: حي الصحافة، الرياض، السعودية<br><a href=\"mailto:hello@humanticdigital.sa\">hello@humanticdigital.sa</a> · @humantic.sa<br>واتساب الأعمال <a href=\"https://wa.me/966594339420\" target=\"_blank\" rel=\"noopener\" dir=\"ltr\">+966 59 433 9420</a> · هيومانتك ديجيتال (MISA IR: 24926249749)"}
+}};
+const ybotBox=document.createElement("div");ybotBox.className="ybot-bg";ybotBox.setAttribute("aria-hidden","true");
+const reelBox=document.createElement("div");reelBox.className="ybot-reel";reelBox.setAttribute("aria-hidden","true");
+let lang="en";try{lang=localStorage.getItem("cpomLang")||((navigator.language||"").startsWith("ar")?"ar":"en")}catch(e){}
+const $=(s,r=document)=>r.querySelector(s),h=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t.msg)}`;
+let step=0,bar=-1,tab=0;
+function lensHTML(t){const L=t.me.lens,f=L.flow,s=L.stall,p=L.pres,tb=(th,rows)=>`<table class="tbl"><thead><tr>${th.map(x=>`<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+ return `<h3 style="margin-top:56px;font-size:2.2rem">${L.h0}</h3>
+ <div class="lens"><span class="k">${f.k}</span><h3>${f.h}</h3><div class="split" style="margin-top:14px"><p class="in" style="margin:0;max-width:none">${f.p1}</p><p class="in" style="margin:0;max-width:none">${f.p2}</p></div></div>
+ <div class="lens"><span class="k">${s.k}</span><h3>${s.h}</h3><p class="in">${s.in}</p>${tb(s.th,s.rows)}<div class="pi"><h3>${s.pi.h}</h3>${s.pi.p.map(x=>`<p>${x}</p>`).join("")}<p class="out"><b>${s.pi.o}</b> ${s.pi.ot}</p></div><p class="ex1"><b>${s.ex[0]}</b> ${s.ex[1]}</p><p class="rules">${s.rules}</p></div>
+ `}
+let rkDone=false;
+function startRisk(){const r=document.getElementById("risk");if(!r)return;if(rkDone){r.classList.add("done");return}const go=()=>{rkDone=true;r.classList.remove("done");void r.offsetWidth;r.classList.add("run")};if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();go()}},{threshold:.3});io.observe(r)}else go()}
+function render(){setTimeout(startRisk,0);
+ const t=D[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ $("#nav").innerHTML=t.nav.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join("");
+ $("#lang").textContent=t.lang;
+ const open=[...document.querySelectorAll(".acc details")].map(d=>d.open);
+ $("#top").innerHTML=`
+ <section class="wrap hero"><div><span class="num">${lang==="ar"?"إنتاجية بالذكاء الاصطناعي وعلم الدماغ":"Productivity Powered By AI & Neuroscience"}</span><h1>Align-AI</h1><p class="tag">${t.tag}</p><p class="full" style="margin-top:14px">${t.heroFull}</p><a class="cta" href="${wa(t.ft)}" target="_blank" rel="noopener">${t.cta}</a>
+ <p class="factsl">${t.facts.flatMap(f=>f[0]?[`<span><b>${f[0]}</b>${f[1]}</span>`]:f[1].split(" · ").map(x=>`<span>${x}</span>`)).join("")}</p></div></section>
+ <section class="band" id="overview"><div class="wrap"><span class="num">${t.ov.n}</span><h2>${t.ov.h}</h2>
+ <div class="split"><div><p class="pull">${t.ov.pull}</p><p class="lede" style="margin-top:18px">${t.ov.not}</p></div><div class="copy">${[t.ov.p[1],t.ov.p[0],...t.ov.p.slice(2)].map(p=>`<p>${p}</p>`).join("")}</div></div></div></section>
+ <section class="band" id="leave"><div class="wrap"><span class="num">${t.lv.n}</span><h2>${t.lv.h}</h2>
+ <ul class="leave">${t.lv.li.map((l,i)=>`<li${i===D.en.lv.li.findIndex(x=>/qualification certificate/i.test(x[0]))?' class="qc"':""}><b>${l[0]}</b>${l[1]}</li>`).join("")}</ul></div></section>
+ <section class="band" id="align-hero"><div class="wrap">
+ <div class="ahx" style="margin-top:0"><span class="eb">${t.al.hx.eb}</span><h2>${t.al.hx.h}<span>${t.al.hx.h2}</span></h2><p class="ln">${t.al.hx.ln}</p><span class="k">${t.al.hx.k}</span><h3>${t.al.hx.s}</h3><p class="d">${t.al.hx.p}</p><ul>${t.al.pts.map(p=>`<li><b>${p[0]}:</b> ${p[1]}</li>`).join("")}</ul></div>
+ <div class="awb"><span class="tg">${t.al.wb.tg}</span><p class="in">${t.al.wb.in}</p><h3>${t.al.wb.h}</h3><p class="lede">${t.al.wb.p}</p><ol class="al-ol">${t.al.wb.li.map(x=>`<li>${x}</li>`).join("")}</ol></div></div></section>
+ <section class="band" id="align"><div class="wrap"><span class="num">${t.al.n} · Align-AI</span>
+ <figure class="shot"><img src="img/manager-view.jpg" alt="${t.al.mv}" loading="lazy"><figcaption>${t.al.mv}</figcaption></figure>
+ <figure class="shot"><div class="sc"><div class="sc-l"><span class="sc-k">${t.al.rk.k}</span><h3>${t.al.rk.h}</h3><p>${t.al.rk.d}</p><ul>${t.al.rk.pts.map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="sc-win"><div class="sc-bar"><img class="sc-mark" src="img/logo-white.png" alt="Humantic Digital"><span class="sc-search">Search tasks, people, threads</span></div><div class="sc-body"><nav>${["Overview & Align AI","Team Board","Follow-Through","Waiting For","Objectives","Productivity Index"].map((n,i)=>`<span${i===2?' class="on"':''}>${n}</span>`).join("")}</nav><div class="risk" id="risk"><div class="risk-h"><div><h3>${t.al.rk.wt}</h3><small class="sc-ws">${t.al.rk.ws}</small></div><button class="cta ghost" data-replay style="margin-top:0;padding:8px 16px">↻ ${t.al.rk.replay}</button></div><ol>${t.al.rk.items.map((r,i)=>`<li style="--d:${i}"><span class="rn">${i+1}</span><div><b>${r[0]}</b><span class="sig">${r[1]}</span></div><span class="fx"><span><em>${lang==="ar"?"الخطوة":"Suggested move"}</em><b>${r[2]}</b></span><span><em>${lang==="ar"?"الميزة":"Feature"}</em><b>${r[3]}</b></span></span></li>`).join("")}</ol><p class="note">${t.al.rk.more}</p></div></div></div></div><figcaption>${t.al.rk.cap}</figcaption></figure>
+ <div class="shots3">${t.al.shots.filter(s=>s[0]!=="accountability").map(s=>`<figure class="shot"><img src="img/${s[0]}.jpg" alt="${s[1]}" loading="lazy"><figcaption>${s[1]}</figcaption></figure>`).join("")}</div>
+ <div style="margin-top:40px;max-width:72ch"><h3>${t.al.ac.h}</h3><p class="lede">${t.al.ac.p}</p><ol class="al-ol">${t.al.ac.li.map(x=>`<li>${x}</li>`).join("")}</ol></div>
+ <p class="note">${t.al.note}</p></div></section>
+ <section class="band cc" id="chaos"><div class="wrap"><p class="cc1">${lang==="ar"?"من الفوضى إلى التماسك للفرق":"Chaos to cohesion for teams"}</p><p class="cc2">${lang==="ar"?"وضجيج أقل يمسّ كيانك":"and less noise affecting your very being"}</p></div></section>
+ ${storyHTML(t)}
+ <section class="band method" id="method"><div class="wrap"><span class="num">${t.me.n}</span><h2>${t.me.h}</h2><p class="lede">${t.me.lede}</p>
+ <div class="steps" role="tablist">${t.me.steps.map((s,i)=>`<button role="tab" aria-selected="${i===step}" data-step="${i}"><span class="n">${i+1}</span><strong>${s.t}</strong><small>${s.s}</small></button>`).join("")}</div>
+ <div class="detail" role="tabpanel"><div><h3>${t.me.steps[step].t}</h3><p>${t.me.steps[step].d}</p></div><div class="ev"><b>${t.me.steps[step].ev[0]}</b>${t.me.steps[step].ev[1]}</div></div>
+ ${lensHTML(t)}</div></section>
+ <section class="band" id="barriers"><div class="wrap"><span class="num">${t.ba.n}</span><h2>${t.ba.h}</h2><p class="lede" style="max-width:70ch">${t.ba.why}</p></div></section>
+ <section class="band" id="practice"><div class="wrap"><span class="num">${t.pr.n}</span><h2>${t.pr.h}</h2><p class="lede">${t.pr.lede}</p>
+ <div class="tabs" role="tablist">${t.pr.tabs.map((x,i)=>`<button role="tab" aria-selected="${i===tab}" data-tab="${i}">${x}</button>`).join("")}</div>
+ <ul class="ex">${t.pr.items[tab].map(e=>`<li><b>${e[0]}</b>${e[1]}</li>`).join("")}</ul><p class="debrief">${t.pr.db}</p></div></section>
+ <section class="band" id="agenda"><div class="wrap"><span class="num">${t.ag.n}</span><h2>${t.ag.h}</h2><p class="lede">${t.ag.lede}</p>
+ <div class="acc">${t.ag.mods.filter(m=>m.t!=="Present"&&m.t!=="اعرض").map((m,i)=>`<details${open[i]?" open":""}><summary><span class="mn">${m.m}</span><span style="flex:1"><h3>${m.t}</h3><span class="promise">${m.pr}</span></span></summary>
+ <div class="body"><ul>${m.li.map(l=>`<li><b>${l[0]}:</b> ${l[1]}</li>`).join("")}</ul><div class="exp"><h4>${lang==="ar"?"تمارين":"Experientials"}</h4><ul>${m.ex.map(e=>`<li>${e}</li>`).join("")}</ul></div></div></details>`).join("")}</div></div></section>
+ <section class="band"><div class="wrap elig"><div><span class="num">${t.el.n}</span><h2>${t.el.h}</h2></div><dl>${t.el.dl.map(d=>`<dt>${d[0]}</dt><dd>${d[1]}</dd>`).join("")}</dl></div></section>`;
+ $("#contact").innerHTML=`<div class="wrap"><h2>${t.ft.h}</h2><p>${t.ft.p}</p><a class="cta" href="${wa(t.ft)}" target="_blank" rel="noopener">${t.ft.cta}</a><small>${t.ft.addr}</small></div>`;
+ $("#contact").prepend(ybotBox);
+ document.querySelector(".hero h1")?.after(reelBox);
+ storyInit();foldify();prepOv();
+}
+
+function storyHTML(t){const b=t.al.acb,S=b.steps[0],ppl=[b.sp,...b.ppl];
+ const beats=[[S[0],S[1],S[2]],["2",b.rs[0][0],b.rs[0][1]],["3",b.rs[1][0],b.rs[1][1]],["4",b.rs[2][0],b.rs[2][1]],["5",b.rth,b.card.g[2][2]]];
+ return `<section class="band" id="story"><div class="wrap"><h2 class="sx-h">${b.h}</h2><p class="lede">${b.p}</p>
+ <div class="sx"><div class="sx-steps">${beats.map((x,i)=>`<article class="sx-step${i?'':' on'}"><span class="sn">${String(i+1).padStart(2,"0")}${i?"":" · "+x[0]}</span><h3>${x[1]}</h3><p>${x[2]}</p></article>`).join("")}</div>
+ <div class="sx-board" data-s="0" aria-live="polite"><div class="sx-bh"><b>${b.share}</b><span>${b.foot.split(".")[0]}</span></div>
+ <div class="sx-req"><b>${b.ppl[1].t}</b><i>${S[3].join(" · ")}</i></div>
+ <ul class="sx-rows">${ppl.map((p,k)=>`<li class="sx-row${p.end==="pe"?" pe":""}"><img alt="" src="img/av-${p.a}.png"><div><b>${p.n}</b><small>${p.r}</small></div><div class="sx-rc"><span class="sx-role">${p.role}</span><span class="sx-st"><i class="a">${k?b.pend:b.joined[0]}</i><i class="f">${k?(p.end==="ac"?b.ackd[p.f?1:0]:b.pend):b.joined[0]}</i></span></div><div class="sx-task"><b>${b.task}</b> ${p.t}</div></li>`).join("")}</ul>
+ <div class="sx-risk"><ol style="list-style:none;margin:0;padding:0">${b.rt.map((r,i)=>`<li style="--i:${i}"><b>${r[0]}</b><em>${r[2]}</em><span>${r[1]}</span></li>`).join("")}</ol></div></div></div></div></section>`}
+let sxQ=null;
+function storyInit(){const sx=document.getElementById("story");if(!sx)return;if(sxQ)removeEventListener("scroll",sxQ);
+ const board=sx.querySelector(".sx-board"),steps=[...sx.querySelectorAll(".sx-step")];let raf=0;
+ const upd=()=>{raf=0;const a=+board.dataset.s||0;steps.forEach((s,i)=>s.classList.toggle("on",i===a))};
+ let played=0;const play=()=>{if(played)return;played=1;let k=+board.dataset.s||0;const tick=()=>{k++;if(k>4)return;board.dataset.s=k;upd();setTimeout(tick,1900)};setTimeout(tick,1100)};
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){play();io.disconnect()}},{threshold:.3});io.observe(board)}else play();
+ sxQ=()=>{if(!raf)raf=requestAnimationFrame(upd)};addEventListener("scroll",sxQ,{passive:true});addEventListener("resize",sxQ);upd()}
+// drop-downs: every text section opens and closes from its heading; the hero, the Align-AI band and the boards stay open
+const fo=new Set();
+function foldify(){document.querySelectorAll("section.band").forEach((sec,i,all)=>{const key=sec.id||(i===all.length-1?"el":"");
+ if(!["overview","method","practice","el"].includes(key))return;
+ const w=sec.querySelector(".wrap"),h=w&&w.querySelector("h2");if(!h)return;
+ let kids;if(key==="el")kids=[w.querySelector("dl")];else{kids=[];let n=h.nextElementSibling;if(n&&n.classList.contains("lede"))n=n.nextElementSibling;for(;n;n=n.nextElementSibling)if(!n.classList.contains("cert"))kids.push(n)}
+ kids=kids.filter(Boolean);if(!kids.length)return;
+ const f=document.createElement("div");f.className="fold";f.id="fold-"+key;kids[0].before(f);kids.forEach(k=>f.append(k));
+ const open=fo.has(key);f.hidden=!open;h.classList.add("fh");h.dataset.fold=key;h.setAttribute("role","button");h.tabIndex=0;h.setAttribute("aria-expanded",open);h.setAttribute("aria-controls",f.id)})}
+const flip=(key,force)=>{const h=document.querySelector(`h2[data-fold="${key}"]`);if(!h)return;const on=force===undefined?!fo.has(key):force;on?fo.add(key):fo.delete(key);h.setAttribute("aria-expanded",on);document.getElementById("fold-"+key).hidden=!on};
+document.addEventListener("keydown",e=>{const h=e.target.closest&&e.target.closest("h2.fh");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();flip(h.dataset.fold)}});
+document.addEventListener("click",e=>{
+ const fh=e.target.closest("h2.fh");if(fh){flip(fh.dataset.fold);return}
+ const na=e.target.closest('#nav a[href^="#"]');if(na){const id=na.getAttribute("href").slice(1);if(document.querySelector(`h2[data-fold="${id}"]`))flip(id,true)}
+ if(e.target.closest("[data-replay]")){const r=$("#risk");r.classList.remove("run","done");void r.offsetWidth;r.classList.add("run");return}
+ const b=e.target.closest("[data-step],[data-bar],[data-tab]");
+ if(b){if(b.dataset.step!==undefined)step=+b.dataset.step;if(b.dataset.bar!==undefined)bar=+b.dataset.bar;if(b.dataset.tab!==undefined)tab=+b.dataset.tab;
+  const y=scrollY;render();scrollTo(0,y);const f=document.querySelector(`[data-step="${step}"][aria-selected=true],[data-bar="${bar}"][aria-pressed=true],[data-tab="${tab}"][aria-selected=true]`);return}
+ if(e.target.closest("#lang")){lang=lang==="en"?"ar":"en";try{localStorage.setItem("cpomLang",lang)}catch(e){}render()}
+});
+// when he lands on one of these headings its letters tumble under his feet and settle back
+function wrapH(el){if(!el||el.querySelector(".lw"))return;[...el.childNodes].forEach(n=>{if(n.nodeType!==3)return;const f=document.createDocumentFragment();for(const w of n.textContent.split(/(\s+)/)){if(!w)continue;if(/^\s+$/.test(w)){f.append(w);continue}const wd=document.createElement("span");wd.className="lw";for(const ch of w){const sp=document.createElement("span");sp.className="lt";sp.textContent=ch;wd.append(sp)}f.append(wd)}n.replaceWith(f)})}
+// the Overview heading: its first sentence ("Motivation fades.") and its second ("Method stays.") are marked so the robot can tell them apart
+function prepOv(){const h=document.querySelector("#overview h2");if(!h)return;wrapH(h);const ws=[...h.querySelectorAll(".lw")];let part="m",cut=ws.findIndex(w=>/[.،؛!?]$/.test(w.textContent));if(cut<0||cut===ws.length-1)cut=Math.floor(ws.length/2)-1;ws.forEach((w,i)=>w.dataset.p=i<=cut?"m":"s")}
+function landOn(el,x,first=true){if(!el||el.tagName!=="H2")return;const sec=el.closest("section.band");if(!sec||!["overview"].includes(sec.id))return;wrapH(el);
+ el.querySelectorAll(".lt").forEach((sp,i)=>{const r=sp.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-x);if(d>(first?260:180))return;sp.classList.remove("go","go1","back");void sp.offsetWidth;
+  sp.style.setProperty("--r",((i%2?1:-1)*(first?10+(i*7)%14:4+(i*5)%5))+"deg");sp.style.animationDelay=Math.round(d*.9)+"ms";sp.classList.add(first?"go1":"go")})}
+// "Motivation fades." collapses: its letters fall away; they come back once he has moved on
+function collapseOv(h){if(!h)return;h.querySelectorAll('.lw[data-p="m"] .lt').forEach((sp,i)=>{sp.classList.remove("go","go1","back");void sp.offsetWidth;sp.style.setProperty("--r",((i%2?1:-1)*(25+(i*17)%40))+"deg");sp.style.animationDelay=(i*30)+"ms";sp.classList.add("fall")})}
+function restoreOv(h){if(!h)return;h.querySelectorAll(".lt.fall").forEach((sp,i)=>{sp.classList.remove("fall");void sp.offsetWidth;sp.style.animationDelay=(i*25)+"ms";sp.classList.add("back")})}
+// the robot from the Humantic Digital page, inside the dark footer card; his scripts are plain deferred tags in the head
+(()=>{
+ 
+ const go=()=>{try{if(!window.YBot)return;const trav=document.createElement("div");trav.className="ybot-travel";trav.setAttribute("aria-hidden","true");document.body.append(trav);window.YBot.mount(trav,{travel:true,reel:reelBox,seat:ybotBox,itemScale:.55,speed:6,wave:22,onLand:landOn,onCollapse:on=>{const t=document.querySelector('#overview h2');on?collapseOv(t):restoreOv(t)}}).catch(()=>trav.remove());$("#contact").prepend(ybotBox);}catch(e){}};
+ if(document.readyState==="complete")go();else addEventListener("load",go)})();
+render();
+
+function acbHTML(b){const esc=h;
+return `<figure class="shot acx-fig"><section id="acct" aria-label="${esc(b.h)}">
+<div class="a-logo"><img src="img/logo-white.png" alt="Humantic Digital"></div>
+<div class="a-head"><div class="a-eyebrow">${b.k}</div><h3>${b.h}</h3><p class="a-sub">${b.p}</p></div>
+<div class="a-challenge"><div class="a-ch-h"><b>${b.ch}</b><span>${b.chk}</span></div><div class="a-ch-g">${b.steps.map((x,i)=>`${i?'<em aria-hidden="true">&rarr;</em>':''}<div${i===3?' class="a-rk"':''}><i>${x[0]}</i><b>${x[1]}</b><p>${x[2]}</p>${x[3].map(g=>`<u>${g}</u>`).join("")}</div>`).join("")}</div></div>
+<div class="a-main"><div class="a-dlg"><div class="a-t">${b.share}</div><div class="a-tabs"><span class="on">${b.tabs[0]}</span><span>${b.tabs[1]}</span></div>
+<div class="a-inv"><div class="a-inp" id="a-inp"><span class="ph">${b.ph}</span></div><div class="a-btn" id="a-btn">${b.inv}</div></div>
+<div class="a-list" id="a-list"></div><div class="a-sum" id="a-sum"></div>
+<div class="a-rt" id="a-rt"><div class="a-rt-h">${b.rth}</div>${b.rt.map((r,i)=>`<div class="a-fr" style="--i:${i}"><span class="a-tn">${i+1}</span><div class="a-fm"><b>${r[0]}</b><span class="a-sg"><i></i>${r[1]}</span></div><span class="a-ar">&rarr;</span><u>${r[2]}</u></div>`).join("")}</div></div></div>
+<div class="a-steps"><h4 class="a-h4">${b.rh}</h4>${b.rs.map((x,i)=>`<div class="a-step" id="a-s${i+1}"><div class="a-n">${i+1}</div><div><b>${x[0]}</b><span>${x[1]}</span></div></div>`).join("")}</div>
+<div class="a-card"><div class="a-card-h"><b>${b.card.h}</b><span>${b.card.k}</span></div><div class="a-card-g">${b.card.g.map((x,i)=>`<div${i===3?' class="res"':''}><i>${x[0]}</i><b>${x[1]}</b><p>${x[2]}</p></div>`).join("")}</div><div class="a-card-f">${b.card.f}</div></div>
+<div class="a-note">${b.foot}</div></section></figure>`}
+var acbGen,acbIO;
+function acbInit(b){
+ const gen=acbGen=(acbGen||0)+1;if(acbIO){acbIO.disconnect();acbIO=null}
+ const root=document.getElementById("acct");if(!root)return;
+ const list=root.querySelector("#a-list"),inp=root.querySelector("#a-inp"),btn=root.querySelector("#a-btn"),sum=root.querySelector("#a-sum"),card=root.querySelector(".a-card"),rt=root.querySelector("#a-rt");
+ const steps=[1,2,3].map(n=>root.querySelector("#a-s"+n));
+ const people=b.ppl,ph=`<span class="ph">${b.ph}</span>`;
+ let run=0,playing=false,gm=null,cardT=null;const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const live=()=>gen===acbGen;
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ function setStep(n){steps.forEach((s,k)=>s.classList.toggle("on",k===n));clearTimeout(cardT);if(n===2){if(reduce){card.classList.add("show");rt.classList.add("show")}else cardT=setTimeout(()=>{if(live()){card.classList.add("show");rt.classList.add("show")}},700)}else{card.classList.remove("show");rt.classList.remove("show")}}
+ function row(p,cls,roleTxt,roleCls,txt,chipCls){const d=document.createElement("div");d.className="a-row "+cls;
+  d.innerHTML=`<img class="a-av" alt="" src="img/av-${p.a}.png"><div class="a-who"><div class="a-nm"></div><div class="a-pn"></div><div class="a-tk"></div><div class="a-em"></div></div><div class="a-tags"><span class="a-role ${roleCls}"></span><span class="a-chip ${chipCls}"></span></div>`;
+  d.querySelector(".a-nm").textContent=p.r;d.querySelector(".a-pn").textContent=p.n;d.querySelector(".a-em").textContent=p.e;d.querySelector(".a-role").textContent=roleTxt;d.querySelector(".a-chip").textContent=txt;d._p=p;return d}
+ function showTask(d){const t=d.querySelector(".a-tk");t.innerHTML=`<b>${b.task}</b> `;t.appendChild(document.createTextNode(d._p.t));t.style.display="block"}
+ function role(d){const c=d.querySelector(".a-role");c.className="a-role set";c.textContent=d._p.role;showTask(d)}
+ function status(d,k){const c=d.querySelector(".a-chip"),f=d._p.f?1:0;d.classList.remove("p","pulse");
+  if(k==="pe"){d.classList.add("p");c.className="a-chip pe";c.textContent=b.pend}
+  if(k==="jo"){c.className="a-chip jo";c.textContent=b.joined[f]}
+  if(k==="ac"){c.className="a-chip ac";c.textContent=b.ackd[f]}}
+ function summary(){const rows=list.querySelectorAll(".a-row");let p=0,a=0,j=0;rows.forEach(d=>{const c=d.querySelector(".a-chip");if(c.classList.contains("pe"))p++;else if(c.classList.contains("ac"))a++;else j++});sum.innerHTML=b.sum([rows.length,a,j,p])}
+ function base(){list.innerHTML="";gm=row(b.sp,"",b.sp.role,"set",b.joined[0],"jo");gm.style.animation="none";list.appendChild(gm);showTask(gm);summary();inp.innerHTML=ph}
+ async function type(text,token){inp.innerHTML='<span class="t"></span><span class="cur"></span>';const t=inp.querySelector(".t");for(let k=1;k<=text.length;k++){if(token!==run||!live())return false;t.textContent=text.slice(0,k);await sleep(34)}return true}
+ function finalState(){base();people.forEach(p=>{const d=row(p,"","","set","","jo");d.style.animation="none";role(d);list.insertBefore(d,gm);status(d,p.end);if(p.end==="pe")d.classList.add("pulse")});setStep(2);summary()}
+ async function play(){const token=++run;playing=true;const ok=()=>token===run&&live();
+  while(ok()){
+   base();setStep(0);await sleep(900);if(!ok())return;
+   const added=[];
+   for(const p of people){
+    if(!(await type(p.e,token)))return;
+    await sleep(220);btn.classList.add("press");await sleep(160);btn.classList.remove("press");if(!ok())return;
+    const d=row(p,"p",b.assign,"",b.pend,"pe");list.insertBefore(d,gm);added.push(d);summary();
+    inp.innerHTML=ph;await sleep(560);if(!ok())return}
+   setStep(1);await sleep(800);
+   for(const d2 of added){d2.querySelector(".a-role").classList.add("open");await sleep(650);if(!ok())return;role(d2);await sleep(500);if(!ok())return}
+   await sleep(400);
+   for(const q of [0,2]){const d3=added[q];status(d3,"jo");summary();await sleep(650);if(!ok())return;status(d3,"ac");summary();await sleep(750);if(!ok())return}
+   added[1].classList.add("pulse");setStep(2);await sleep(5200)}}
+ function go(){if(!live())return;if(reduce){finalState();return}if(!playing)play()}
+ function halt(){run++;playing=false}
+ base();setStep(0);
+ if("IntersectionObserver" in window){acbIO=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?go():halt()),{threshold:.2});acbIO.observe(root)}else finalState();
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)acbGen=(acbGen||0)+1;else if(document.getElementById("acct"))acbInit(D[lang].al.acb)});
+</script></body></html>
