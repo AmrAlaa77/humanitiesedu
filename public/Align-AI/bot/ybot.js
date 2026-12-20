@@ -384,21 +384,6 @@ async function mount(stage, opt = {}) {
     for (let j = 0; j < pp.count; j++) { const u = (pp.getX(j) + 12) / 24, w = (pp.getY(j) + 12) / 24;
       pp.setZ(j, sg * (5 * (u - .5) ** 2 * (1 + b) + 11 * Math.max(0, u + w - 1.15) ** 2 * (.6 + .5 * b) + (u - .5) * (w - .5) * 5 * tw)); }
     pp.needsUpdate = true; geo.computeVertexNormals(); };
-  { // PlayStation 5-style controller (DualSense): white body with two grips, dark top plate, touchpad, light bars, d-pad, four face buttons, two sticks, the PS button
-    const g = new THREE.Group(), white = M(0xf3fbfa, { roughness: .35 }), plate = M(0x0b6f73, { roughness: .4 }), dk = M(0x16323a, { roughness: .35 }), teal = M(0x12a79f, { roughness: .3 }), mist = M(0xe6f7f5, { roughness: .4 });
-    const sh = new THREE.Shape(); sh.moveTo(-8, 6); sh.lineTo(8, 6); sh.bezierCurveTo(14, 6, 17, 1, 16, -5); sh.bezierCurveTo(15.5, -10.5, 10.5, -12, 8.5, -8); sh.bezierCurveTo(7.5, -5, 6, -3, 3, -3); sh.lineTo(-3, -3); sh.bezierCurveTo(-6, -3, -7.5, -5, -8.5, -8); sh.bezierCurveTo(-10.5, -12, -15.5, -10.5, -16, -5); sh.bezierCurveTo(-17, 1, -14, 6, -8, 6);
-    const body = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 3, bevelEnabled: true, bevelSize: .9, bevelThickness: .9, bevelSegments: 3, curveSegments: 18 }), white); body.rotation.x = -Math.PI / 2; g.add(body);
-    const top = 4.1;
-    const pl = new THREE.Mesh(new THREE.BoxGeometry(13, .5, 9.5), plate); pl.position.set(0, top, -0.2); g.add(pl);
-    const tp = new THREE.Mesh(new THREE.BoxGeometry(7.6, .45, 3.8), mist); tp.position.set(0, top + .3, -2.6); g.add(tp);
-    for (const s of [-1, 1]) { const lb = new THREE.Mesh(new THREE.BoxGeometry(.7, .4, 3.6), teal); lb.position.set(s * 4.7, top + .3, -2.6); g.add(lb); }
-    const psb = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, .5, 20), mist); psb.position.set(0, top + .3, .6); g.add(psb);
-    for (const s of [-1, 1]) { const stk = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, .5, 22), dk); stk.position.set(s * 4.4, top + .3, 3); g.add(stk); const cap = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.9, 1.1, 22), teal); cap.position.set(s * 4.4, top + .8, 3); g.add(cap); }
-    const dp = (w, d) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, .6, d), mist); b.position.set(-11.2, top + .3, -0.2); g.add(b); }; dp(4.6, 1.5); dp(1.5, 4.6);
-    [[0, -2.2], [2.2, 0], [0, 2.2], [-2.2, 0]].forEach(([x, z], i) => { const b = new THREE.Mesh(new THREE.CylinderGeometry(.95, .95, .6, 16), i % 2 ? mist : teal); b.position.set(11.2 + x, top + .3, -0.2 + z); g.add(b); });
-    for (const s of [-1, 1]) { const tr = new THREE.Mesh(new THREE.BoxGeometry(7, 2.2, 2), white); tr.position.set(s * 10.5, 1.8, -6.6); tr.rotation.y = -s * .25; g.add(tr); }
-    g.position.y = -1; g.rotation.x = .95; const rootJ = new THREE.Group(); rootJ.add(g); rootJ.userData.joy = true; rootJ.userData.sway = true; add(rootJ, 126, 18, .8, [.12, .3, .1]);   /* top face toward you, swaying left and right, never edge-on */
-  }
   const place = T => {
     items.forEach((it, k) => { const a = it.a0 + T * .09 * fast, hk = 0, r = it.r * (opt.radius || 1) * radK * (1 - .72 * hk);   // down the page the orbit narrows and runs through his head
       const by = opt.oneItem ? 10 + Math.sin(a * 2) * 12 : it.y * 1.1 - 32 + Math.sin(a * 2 + k) * 4 + (opt.wave ? Math.sin(T * 1.3 + k * 1.9) * opt.wave : 0);
@@ -407,7 +392,6 @@ async function mount(stage, opt = {}) {
       const zs = Math.sin(a); if (it.zs != null && (it.zs < 0) !== (zs < 0) && headK > .5 && it.o.visible) whoosh(k); it.zs = zs;
       if (it.g.userData.note) { flutter(it.g.userData.note, T, k); it.g.rotation.set(Math.sin(T * .6 + k) * .45, T * (k % 2 ? .42 : -.36) + k, Math.sin(T * .45 + k) * .3); }   // they flutter and turn as they float, never upside down
       else if (it.g.userData.dream) it.g.rotation.set(0, Math.sin(T * .6 + k) * .3, Math.sin(T * .5) * .04);   /* the cloud always faces you and only sways */
-      else if (it.g.userData.sway) it.g.rotation.set(0, Math.sin(T * .7 + k) * .7, 0);
       else if (it.g.userData.upright) it.g.rotation.set(.28, T * .55 + k, 0);   /* the MacBook stays upright and turns slowly: screen, then the apple on the lid */
       else it.g.rotation.set(it.spin[0] * T * .6 * fast + k, it.spin[1] * T * .6 * fast + k * 1.7, it.spin[2] * T * .6 * fast);
       it.g.userData.tick && it.g.userData.tick(T); });
@@ -616,13 +600,13 @@ async function mount(stage, opt = {}) {
     radK = (phone ? 1 : 1.25) - (phone ? .35 : .55) * p;   // a close orbit around his body, as in the hero
      const agS = R.find(r => r.el.id === 'agenda'), allOn = (!!agS && sy >= agS.s - Hh * .1) || fw > .01;   // the whole set floats around him from the Agenda on, then leaves as he sits   // at the Agenda, and while he sits in the last card, everything floats around him again
     J.big = (J.big == null ? 1.8 : J.big) + ((allOn ? 0 : 1.8) - (J.big == null ? 1.8 : J.big)) * .06;
-    const stopI = i, ORDER = [10, 9, 17, 6, 11, 18, 1, 12, 27, 15, 16, 19, 2, 13, 20, 3, 14, 21, 4, 7, 22, 5, 8, 23, 24, 25, 26].filter(n => n < items.length && !(items[n] && (items[n].g.userData.dream || items[n].g.userData.joy)));   // 27 different things for 27 cards: none repeats
+    const stopI = i, ORDER = [10, 9, 17, 6, 11, 18, 1, 12, 27, 15, 16, 19, 2, 13, 20, 3, 14, 21, 4, 7, 22, 5, 8, 23, 24, 25, 26].filter(n => n < items.length && !(items[n] && items[n].g.userData.dream));   // 27 different things for 27 cards: none repeats
     // the floating thing changes at every card and board he passes; the alarm clock belongs to the moment he holds the y
     if (!J.cards || T - (J.cardsT || 0) > 2) { J.cards = [...document.querySelectorAll('.leave li, .ahx, .awb, #align figure.shot, .shots3 .shot, .sx-step, #method .detail, #method .lens, .acc details')]; J.cardsT = T; }
     let cardIdx = 0; for (const c of J.cards) { const r = c.getBoundingClientRect(); if (r.height > 4 && r.top < Hh * .5) cardIdx++; }
     const onBoard = !!(R[i] && R[i].el.matches && R[i].el.matches('.sx-board')) || !!(Bn && Bn.el.matches && Bn.el.matches('.sx-board') && ju > .5);   // the "Share the board" card has its own thing: the MacBook
     const dreamK = items.findIndex(it => it.g.userData.dream), lastStop = R.length > 2 && (i >= R.length - 1 || (Bn && Bn === R[R.length - 1] && ju > .5));   // the last stop of the page: his daughter at the funfair
-    const joyK = items.findIndex(it => it.g.userData.joy), onBarriers = joyK >= 0 && (!!(R[i] && R[i].el.id === 'barriers') || !!(Bn && Bn.el.id === 'barriers' && ju > .5));   // "Find your barrier" gets the joystick
+    const joyK = 9, onBarriers = joyK >= 0 && (!!(R[i] && R[i].el.id === 'barriers') || !!(Bn && Bn.el.id === 'barriers' && ju > .5));   // "Find your barrier" gets the joystick
     const sel = onBarriers ? joyK : lastStop && dreamK >= 0 ? dreamK : onBoard ? 6 : (stopI === 2 || stopI === 3) ? 0 : ORDER[cardIdx % ORDER.length];   // past the hero only one thing floats down with him at each stop: clock, controller, laptop, calendar, folder...
     items.forEach((it, i) => { const w0 = it.w == null ? 1 : it.w; it.w = w0 + ((p > .5 && !allOn ? (i === sel ? 1 : 0) : 1) - w0) * .08; it.o.visible = (fw < .97 || it.g.userData.dream) && it.w > .02;
       const o = it.o.position; o.x /= Z; o.z /= Z; o.y = o.y / Z + 40 * (1 - 1 / Z); it.g.scale.setScalar(1.45 * 1.35 * (opt.itemScale || 1) / Z * (it.g.userData.dream ? 1.7 : 1 - fw) * Math.max(.001, it.w) * (1 + J.big * ss(Math.min(1, Math.max(0, (p - .5) * 2)))));   // travelling alone, it is shown bigger
