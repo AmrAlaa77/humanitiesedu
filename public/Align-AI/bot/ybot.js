@@ -304,7 +304,7 @@ async function mount(stage, opt = {}) {
       const sh = new THREE.Mesh(new THREE.CylinderGeometry(.75, .75, 11, 10), mt); sh.position.y = -9; k.add(sh);
       for (const y of [-12, -9.6]) { const t = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.3, 1.2), mt); t.position.set(1.6, y, 0); k.add(t); }
       k.position.set(Math.sin(a) * 5 * .9, 2.2, 0); k.rotation.z = a; g.add(k); });
-    g.rotation.x = .25; add(g, 116, 2, 3.15, [.5, .35, .3]);
+    g.rotation.x = .25; g.userData.keys = true; add(g, 116, 2, 3.15, [.5, .35, .3]);
   }
   { // padlock
     const g = new THREE.Group(), body = new THREE.Mesh(new THREE.BoxGeometry(11, 9, 4), M(0x12a79f, { roughness: .35 })); body.position.y = -2; g.add(body);
@@ -498,7 +498,7 @@ async function mount(stage, opt = {}) {
   const PATH = [
     [['wstop', 0, CL('wstop'), 1]],   // he struts over the letters of "Motivation fades." in side view, then walks to a stop
     [['jdown', 1, CL('jdown'), 1]],                                                                       // the letters collapse and he falls with them onto "stays."
-    [['hangidle', 0, 1.6, 1.6 / 3], ['hland', 0, CL('hland'), 1]],                                               // "Method stays.": he hangs from the word by his hands, lets go and lands on the certificate card
+    [['hangidle', 0, 1.6, 1.6 / 3], ['jump2', 0, CL('jump2'), 1]],                                               // "Method stays.": he hangs from the word by his hands, lets go and lands on the certificate card
     [HOLD, ['jdown', 1, CL('jdown'), 1]],                                                           // stands on the certificate card, then jumps onto the teal Align-AI card
     [['teeter', 0, CL('teeter'), 1], ['jumping2', 0, CL('jumping2'), 1]],                                 // wobbles on the card edge, then leaps to the Manager View
     [HOLD, ['jump2', 0, CL('jump2'), 1]],                                                     // stands on the Manager View, then walks along to the risk flags and stops
@@ -506,7 +506,7 @@ async function mount(stage, opt = {}) {
     [['files', 0, CL('files'), 1], ['jump2', 0, CL('jump2'), 1]],                                         // sorts the inbox files, hops to the priorities
     [['combat', 0, CL('combat'), 1], ['hangidle', 0, 1.2, 1], ['shimmy', 0, CL('shimmy'), 1], ['hland', 0, CL('hland'), 1]],   // fights for the most important request, then grips the top margin of the weekly-reset board, shimmies along it and drops
     [HOLD, ['dodge2', 0, CL('dodge2'), 1], ['jdown', 1, CL('jdown'), 1]],                                       // dodges a task, jumps to the Invite button
-    [['teeter', 0, CL('teeter'), 1], ['jump2', 0, CL('jump2'), 1]],                                       // stands on the top edge of the Chaos to Cohesion banner, wobbles on its margin, then hops into the board below
+    [['edge', 0, CL('edge'), 1], ['jump2', 0, CL('jump2'), 1]],                                       // stands on the top edge of the Chaos to Cohesion banner, wobbles on its margin, then hops into the board below
     [['press', 0, CL('press'), 1], ['roll', 0, CL('roll'), 1]],                                           // presses Invite, rolls out into the Method
     [HOLD, ['jumping2', 0, CL('jumping2'), 1]],                                          // backs away from the tasks, leaps
     [['hangidle', 0, 1, 1], ['lshimmy', 0, CL('lshimmy'), 1], ['hophl', 0, CL('hophl'), 1], ['hland', 0, CL('hland'), 1]],   // hangs, shimmies, hops, drops
@@ -602,7 +602,7 @@ async function mount(stage, opt = {}) {
     const Z = Math.max(1, sc / (Hh * k / 188));   // the floating items: same size and flight as in the version you recorded (kept as is)
     headK = p;
     radK = (phone ? 1 : 1.25) - (phone ? .35 : .55) * p;   // a close orbit around his body, as in the hero
-     const agS = R.find(r => r.el.id === 'agenda'), allOn = (!!agS && sy >= agS.s - Hh * .1) || fw > .01;   // the whole set floats around him from the Agenda on, then leaves as he sits   // at the Agenda, and while he sits in the last card, everything floats around him again
+     const agS = R.length > 2 ? R[R.length - 1] : null, allOn = (!!agS && sy >= agS.s - Hh * .1) || fw > .01;   // the whole set floats around him from the Agenda on, then leaves as he sits   // at the Agenda, and while he sits in the last card, everything floats around him again
     J.big = (J.big == null ? 1.8 : J.big) + ((allOn ? 0 : 1.8) - (J.big == null ? 1.8 : J.big)) * .06;
     const stopI = i, ORDER = [10, 9, 17, 6, 11, 18, 1, 12, 27, 15, 16, 19, 2, 13, 20, 3, 14, 21, 4, 7, 22, 5, 8, 23, 24, 25, 26].filter(n => n < items.length && !(items[n] && items[n].g.userData.dream));   // 27 different things for 27 cards: none repeats
     // the floating thing changes at every card and board he passes; the alarm clock belongs to the moment he holds the y
@@ -613,7 +613,8 @@ async function mount(stage, opt = {}) {
     const joyK = 9, onBarriers = joyK >= 0 && (!!(R[i] && R[i].el.id === 'barriers') || !!(Bn && Bn.el.id === 'barriers' && ju > .5));   // "Find your barrier" gets the joystick
     const onPractice = !!(R[i] && R[i].el.id === 'practice') || !!(Bn && Bn.el.id === 'practice' && ju > .5);   // "Team experientials": just the one light bulb floats with him
     onBarriersNow = onBarriers && mode === 'feet';
-    const sel = onPractice ? 5 : onBarriers ? joyK : lastStop && dreamK >= 0 ? dreamK : onBoard ? 6 : (stopI === 2 || stopI === 3) ? 0 : ORDER[cardIdx % ORDER.length];   // past the hero only one thing floats down with him at each stop: clock, controller, laptop, calendar, folder...
+    const onMethod = !!(R[i] && R[i].el.id === 'method') || !!(Bn && Bn.el.id === 'method' && ju > .5), keysK = items.findIndex(it => it.g.userData.keys);   // "The Closed-Loop Method": the keys
+    const sel = onMethod && keysK >= 0 ? keysK : (onPractice || onBarriers) ? 5 : lastStop && dreamK >= 0 ? dreamK : onBoard ? 6 : (stopI === 2 || stopI === 3) ? 0 : ORDER[cardIdx % ORDER.length];   // past the hero only one thing floats down with him at each stop: clock, controller, laptop, calendar, folder...
     items.forEach((it, i) => { const w0 = it.w == null ? 1 : it.w; it.w = w0 + ((p > .5 && !allOn ? (i === sel ? 1 : 0) : 1) - w0) * .08; it.o.visible = (fw < .97 || it.g.userData.dream) && it.w > .02;
       const o = it.o.position; o.x /= Z; o.z /= Z; o.y = o.y / Z + 40 * (1 - 1 / Z); it.g.scale.setScalar(1.45 * 1.35 * (opt.itemScale || 1) / Z * (it.g.userData.dream ? 1.7 : 1 - fw) * (it.g.userData.held && onBarriers ? .55 : 1) * Math.max(.001, it.w) * (1 + J.big * ss(Math.min(1, Math.max(0, (p - .5) * 2)))));   // travelling alone, it is shown bigger
       // past the hero they chase him: each trails a little behind and catches up when he lands
