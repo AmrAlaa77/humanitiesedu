@@ -223,7 +223,7 @@ async function mount(stage, opt = {}) {
     [[0, -2.2], [2.2, 0], [0, 2.2], [-2.2, 0]].forEach(([x, z], i) => { const b = new THREE.Mesh(new THREE.CylinderGeometry(.95, .95, 1.2, 16), i % 2 ? dk : M(0x12a79f)); b.position.set(8.5 + x, 2.2, -1.5 + z); g.add(b); });
     for (const x of [-4.2, 4.2]) { const st = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 1.9, 1.6, 20), dk); st.position.set(x, 2.4, 3.2); g.add(st); }
     const pad = new THREE.Mesh(new THREE.BoxGeometry(7, 1, 3.6), dk); pad.position.set(0, 2.1, -3.4); g.add(pad);
-    g.rotation.x = .5; add(g, 122, 14, 3.95, [.18, .4, .12]);
+    g.rotation.x = .5; g.userData.held = true; add(g, 122, 14, 3.95, [.18, .4, .12]);
   }
 
   // sticky notes, his life beside his work, in the page's language
@@ -384,14 +384,17 @@ async function mount(stage, opt = {}) {
     for (let j = 0; j < pp.count; j++) { const u = (pp.getX(j) + 12) / 24, w = (pp.getY(j) + 12) / 24;
       pp.setZ(j, sg * (5 * (u - .5) ** 2 * (1 + b) + 11 * Math.max(0, u + w - 1.15) ** 2 * (.6 + .5 * b) + (u - .5) * (w - .5) * 5 * tw)); }
     pp.needsUpdate = true; geo.computeVertexNormals(); };
+  let onBarriersNow = false;
   const place = T => {
     items.forEach((it, k) => { const a = it.a0 + T * .09 * fast, hk = 0, r = it.r * (opt.radius || 1) * radK * (1 - .72 * hk);   // down the page the orbit narrows and runs through his head
       const by = opt.oneItem ? 10 + Math.sin(a * 2) * 12 : it.y * 1.1 - 32 + Math.sin(a * 2 + k) * 4 + (opt.wave ? Math.sin(T * 1.3 + k * 1.9) * opt.wave : 0);
       it.o.position.set(Math.cos(a) * r, by + (HEADY + Math.sin(a * 2 + k) * 5 - by) * hk, Math.sin(a) * r * .62);
       if (it.g.userData.dream) it.o.position.set(46, HEADY + 30 + Math.sin(T * 1.1) * 2.5, 16);   /* a real thought bubble: above and beside his head, never orbiting */
       const zs = Math.sin(a); if (it.zs != null && (it.zs < 0) !== (zs < 0) && headK > .5 && it.o.visible) whoosh(k); it.zs = zs;
+      if (it.g.userData.held && onBarriersNow) it.o.position.set(0, HEADY - 74 + Math.sin(T * 1.6) * 1.2, 13);   /* at "Find your barrier" the bot holds the PlayStation controller in front of him */
       if (it.g.userData.note) { flutter(it.g.userData.note, T, k); it.g.rotation.set(Math.sin(T * .6 + k) * .45, T * (k % 2 ? .42 : -.36) + k, Math.sin(T * .45 + k) * .3); }   // they flutter and turn as they float, never upside down
       else if (it.g.userData.dream) it.g.rotation.set(0, Math.sin(T * .6 + k) * .3, Math.sin(T * .5) * .04);   /* the cloud always faces you and only sways */
+      else if (it.g.userData.held && onBarriersNow) it.g.rotation.set(.95, Math.sin(T * 1.1) * .12, 0);
       else if (it.g.userData.upright) it.g.rotation.set(.28, T * .55 + k, 0);   /* the MacBook stays upright and turns slowly: screen, then the apple on the lid */
       else it.g.rotation.set(it.spin[0] * T * .6 * fast + k, it.spin[1] * T * .6 * fast + k * 1.7, it.spin[2] * T * .6 * fast);
       it.g.userData.tick && it.g.userData.tick(T); });
@@ -495,7 +498,7 @@ async function mount(stage, opt = {}) {
   const PATH = [
     [['wstop', 0, CL('wstop'), 1]],   // he struts over the letters of "Motivation fades." in side view, then walks to a stop
     [['jdown', 1, CL('jdown'), 1]],                                                                       // the letters collapse and he falls with them onto "stays."
-    [['hangidle', 0, 1.6, 1], ['hland', 0, CL('hland'), 1]],                                               // "Method stays.": he hangs from the word by his hands, lets go and lands on the certificate card
+    [['hangidle', 0, 1.6, 1.6 / 3], ['hland', 0, CL('hland'), 1]],                                               // "Method stays.": he hangs from the word by his hands, lets go and lands on the certificate card
     [HOLD, ['jdown', 1, CL('jdown'), 1]],                                                           // stands on the certificate card, then jumps onto the teal Align-AI card
     [['teeter', 0, CL('teeter'), 1], ['jumping2', 0, CL('jumping2'), 1]],                                 // wobbles on the card edge, then leaps to the Manager View
     [HOLD, ['jump2', 0, CL('jump2'), 1]],                                                     // stands on the Manager View, then walks along to the risk flags and stops
@@ -577,6 +580,7 @@ async function mount(stage, opt = {}) {
     // the last card: he jumps in and lands sitting
     const fb = opt.seat && opt.seat.getBoundingClientRect(), inFoot = fb && fb.top < Hh * .72;
     if (inFoot !== !!J.foot) { J.foot = inFoot ? 1 : 0; J.ft0 = T; }
+    if (R[i] && R[i].el.id === 'agenda' && mode === 'feet' && edge > Hh * .25) edge = Math.min(Hh * .97, edge + Hh * .11 * (ju >= 0 ? 1 - ss(Math.min(1, ju / .3)) : 1));   /* at "Team office day" he stands lower on the screen */
     const fu = Math.min(1, (T - J.ft0) / 1.6), fw = J.foot ? ss(fu) : 1 - ss(fu);
     let sc = sc0 + (sc1 - sc0) * p, x = ox0 + (ex - ox0) * p, oy = oy0 + (oy1 - oy0) * p;
     // at the teal Align-AI card he grows back to full length and stands behind it: the card is in front of him, his legs are hidden by it
@@ -607,9 +611,11 @@ async function mount(stage, opt = {}) {
     const onBoard = !!(R[i] && R[i].el.matches && R[i].el.matches('.sx-board')) || !!(Bn && Bn.el.matches && Bn.el.matches('.sx-board') && ju > .5);   // the "Share the board" card has its own thing: the MacBook
     const dreamK = items.findIndex(it => it.g.userData.dream), lastStop = R.length > 2 && (i >= R.length - 1 || (Bn && Bn === R[R.length - 1] && ju > .5));   // the last stop of the page: his daughter at the funfair
     const joyK = 9, onBarriers = joyK >= 0 && (!!(R[i] && R[i].el.id === 'barriers') || !!(Bn && Bn.el.id === 'barriers' && ju > .5));   // "Find your barrier" gets the joystick
-    const sel = onBarriers ? joyK : lastStop && dreamK >= 0 ? dreamK : onBoard ? 6 : (stopI === 2 || stopI === 3) ? 0 : ORDER[cardIdx % ORDER.length];   // past the hero only one thing floats down with him at each stop: clock, controller, laptop, calendar, folder...
+    const onPractice = !!(R[i] && R[i].el.id === 'practice') || !!(Bn && Bn.el.id === 'practice' && ju > .5);   // "Team experientials": just the one light bulb floats with him
+    onBarriersNow = onBarriers && mode === 'feet';
+    const sel = onPractice ? 5 : onBarriers ? joyK : lastStop && dreamK >= 0 ? dreamK : onBoard ? 6 : (stopI === 2 || stopI === 3) ? 0 : ORDER[cardIdx % ORDER.length];   // past the hero only one thing floats down with him at each stop: clock, controller, laptop, calendar, folder...
     items.forEach((it, i) => { const w0 = it.w == null ? 1 : it.w; it.w = w0 + ((p > .5 && !allOn ? (i === sel ? 1 : 0) : 1) - w0) * .08; it.o.visible = (fw < .97 || it.g.userData.dream) && it.w > .02;
-      const o = it.o.position; o.x /= Z; o.z /= Z; o.y = o.y / Z + 40 * (1 - 1 / Z); it.g.scale.setScalar(1.45 * 1.35 * (opt.itemScale || 1) / Z * (it.g.userData.dream ? 1.7 : 1 - fw) * Math.max(.001, it.w) * (1 + J.big * ss(Math.min(1, Math.max(0, (p - .5) * 2)))));   // travelling alone, it is shown bigger
+      const o = it.o.position; o.x /= Z; o.z /= Z; o.y = o.y / Z + 40 * (1 - 1 / Z); it.g.scale.setScalar(1.45 * 1.35 * (opt.itemScale || 1) / Z * (it.g.userData.dream ? 1.7 : 1 - fw) * (it.g.userData.held && onBarriers ? .55 : 1) * Math.max(.001, it.w) * (1 + J.big * ss(Math.min(1, Math.max(0, (p - .5) * 2)))));   // travelling alone, it is shown bigger
       // past the hero they chase him: each trails a little behind and catches up when he lands
       const wx = rig.position.x + o.x * sc, wy = rig.position.y + o.y * sc, wz = rig.position.z + o.z * sc;
       it.lag = new THREE.Vector3(wx, wy, wz);   // no trailing: they circle him exactly as in the hero
