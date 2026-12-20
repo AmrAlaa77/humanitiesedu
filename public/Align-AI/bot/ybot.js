@@ -498,7 +498,7 @@ async function mount(stage, opt = {}) {
   const PATH = [
     [['wstop', 0, CL('wstop'), 1]],   // he struts over the letters of "Motivation fades." in side view, then walks to a stop
     [['jdown', 1, CL('jdown'), 1]],                                                                       // the letters collapse and he falls with them onto "stays."
-    [['hangidle', 0, 1.6, 1.6 / 3], ['jump2', 0, CL('jump2'), 1]],                                               // "Method stays.": he hangs from the word by his hands, lets go and lands on the certificate card
+    [['hangidle', 0, 1.6, 1.6 / 3], ['hland', 0, CL('hland'), 1]],                                               // "Method stays.": he hangs from the word by his hands, lets go and lands on the certificate card
     [HOLD, ['jdown', 1, CL('jdown'), 1]],                                                           // stands on the certificate card, then jumps onto the teal Align-AI card
     [['teeter', 0, CL('teeter'), 1], ['jumping2', 0, CL('jumping2'), 1]],                                 // wobbles on the card edge, then leaps to the Manager View
     [HOLD, ['jump2', 0, CL('jump2'), 1]],                                                     // stands on the Manager View, then walks along to the risk flags and stops
@@ -580,7 +580,7 @@ async function mount(stage, opt = {}) {
     // the last card: he jumps in and lands sitting
     const fb = opt.seat && opt.seat.getBoundingClientRect(), inFoot = fb && fb.top < Hh * .72;
     if (inFoot !== !!J.foot) { J.foot = inFoot ? 1 : 0; J.ft0 = T; }
-    if (R[i] && R[i].el.id === 'agenda' && mode === 'feet' && edge > Hh * .25) edge = Math.min(Hh * .97, edge + Hh * .11 * (ju >= 0 ? 1 - ss(Math.min(1, ju / .3)) : 1));   /* at "Team office day" he stands lower on the screen */
+    if (R[i] && R[i].el.id === 'agenda' && Bn && mode === 'feet') { const tg = Math.min(Hh * .97, Bn.top - 4), wq = ju >= 0 ? 1 - ss(Math.min(1, ju / .3)) : 1; edge += (tg - edge) * wq; }   /* at the end of the Agenda he stands on the edge just above "08 Eligibility and funding" */
     const fu = Math.min(1, (T - J.ft0) / 1.6), fw = J.foot ? ss(fu) : 1 - ss(fu);
     let sc = sc0 + (sc1 - sc0) * p, x = ox0 + (ex - ox0) * p, oy = oy0 + (oy1 - oy0) * p;
     // at the teal Align-AI card he grows back to full length and stands behind it: the card is in front of him, his legs are hidden by it
