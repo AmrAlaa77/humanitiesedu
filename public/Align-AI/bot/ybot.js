@@ -478,7 +478,7 @@ async function mount(stage, opt = {}) {
       const gTop = w => { try { const cs = getComputedStyle(w), c = gTop.c || (gTop.c = document.createElement('canvas').getContext('2d')); c.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; const m = c.measureText(w.textContent.trim()); const tw = document.createTreeWalker(w, NodeFilter.SHOW_TEXT); let n; while ((n = tw.nextNode()) && !n.textContent.trim()); if (!n) return null; const rg = document.createRange(); rg.setStart(n, 0); rg.setEnd(n, 1); const q = rg.getBoundingClientRect(); return q.top + (m.fontBoundingBoxAscent - m.actualBoundingBoxAscent) + 2; } catch (e) { return null; } };   // where the letters really start, not the top of the text box
       let top = word ? (gTop(el) ?? r.top + r.height * .2) : r.top, rgt = r.right;
       let xx = x, hg = word ? r.bottom - r.height * .1 : r.top + 3;
-      if (el.id === 'method' || el === all[all.length - 1]) { const nm = el.querySelector('.num'); if (nm) { const nr = nm.getBoundingClientRect(); if (nr.height) { top = nr.top - (el.id === 'method' ? 10 : 19); hg = top + 3; } } }   /* he stands on the line just above "04 The Closed-Loop Method" */
+      if (el.id === 'method' || el.id === 'practice' || el === all[all.length - 1]) { const nm = el.querySelector('.num'); if (nm) { const nr = nm.getBoundingClientRect(); if (nr.height) { top = nr.top - (el.id === 'method' || el.id === 'practice' ? 10 : 19); hg = top + 3; } } }   /* he stands on the line just above "04 The Closed-Loop Method" */
       if (word && el.closest('#overview') && el.textContent.replace(/[^a-z]/gi, '').toLowerCase() === 'stays') { const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n, k = 3, q = null;   // the 4th character of "stays" is the y, found by measuring the text itself
         while ((n = tw.nextNode())) { const t = n.textContent; if (k < t.length) { const rg = document.createRange(); rg.setStart(n, k); rg.setEnd(n, k + 1); q = rg.getBoundingClientRect(); break; } k -= t.length; }
         if (q && q.width) { xx = q.left - q.width * .4; hg = q.bottom + q.height * .1; } }   // the hand sits on the lower tip of its tail
@@ -499,7 +499,7 @@ async function mount(stage, opt = {}) {
   const PATH = [
     [['wstop', 0, CL('wstop'), 1]],   // he struts over the letters of "Motivation fades." in side view, then walks to a stop
     [['jdown', 1, CL('jdown'), 1]],                                                                       // the letters collapse and he falls with them onto "stays."
-    [HOLD, ['hangidle', 0, 1.6, 1.6 / 3], ['jump2', 0, CL('jump2'), 1]],                                               // "Method stays.": he hangs from the word by his hands, lets go and lands on the certificate card
+    [['teeter', 0, .06, .03], ['hangidle', 0, 1.6, 1.6 / 2], ['jump2', 0, CL('jump2'), 1]],                                               // "Method stays.": he hangs from the word by his hands, lets go and lands on the certificate card
     [HOLD, ['jdown', 1, CL('jdown'), 1]],                                                           // stands on the certificate card, then jumps onto the teal Align-AI card
     [['teeter', 0, CL('teeter'), 1], ['jumping2', 0, CL('jumping2'), 1]],                                 // wobbles on the card edge, then leaps to the Manager View
     [HOLD, ['jump2', 0, CL('jump2'), 1]],                                                     // stands on the Manager View, then walks along to the risk flags and stops
@@ -538,7 +538,13 @@ async function mount(stage, opt = {}) {
     const vy = (scrollY - (J.ly == null ? scrollY : J.ly)) / Math.max(.008, dt); J.ly = scrollY; J.v = (J.v || 0) + (vy - (J.v || 0)) * .15;   // how fast the page is moving
     const lead = Hh * .34 + Math.max(-Hh * .08, Math.min(Hh * .3, J.v * .3));   // he is always that far ahead of the reader, and further ahead the faster the page moves
     const R = route(W, Hh, rtl), sy = scrollY + lead;
-    let i = 0; while (i < R.length - 2 && sy >= R[i + 1].s && J.hold !== i) i++;
+    /* the opening is a short clip: once he reaches "Motivation" the page scrolls itself (input is held) while he walks the letters, they collapse, he lands on the word, stands, hangs from the y and leaps onto the certificate card. Each stop plays on the clock first; only then does the page carry him on to the next one */
+    if (!J.autoDone && R.length > 3) { const pi = J.pi == null ? 0 : J.pi;
+      if (!J.auto) { if (sy >= R[3].s) J.autoDone = true; else if (sy >= R[0].s + 8 && scrollY > 0) { J.auto = true; J.at0 = T; J.stage = pi; J.kd = e => { if ([' ', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'].includes(e.key)) e.preventDefault(); }; J.sf = e => e.preventDefault(); addEventListener('wheel', J.sf, { passive: false }); addEventListener('touchmove', J.sf, { passive: false }); addEventListener('keydown', J.kd); } }
+      if (J.auto) { if (J.fin && pi === J.stage) J.stage++;
+        if ((J.stage >= 3 && pi >= 3 && J.hold === -1) || T - J.at0 > 45) { J.auto = false; J.autoDone = true; removeEventListener('wheel', J.sf); removeEventListener('touchmove', J.sf); removeEventListener('keydown', J.kd); }
+        else { const st = Math.min(J.stage, 2), a0 = R[st], nx = R[st + 1], g0 = Math.max(1, nx.s - a0.s), d00 = a0.s + g0 * .2, tgtSy = J.stage > st ? nx.s + 14 : (J.wait && pi === st) ? nx.s + 4 : d00 + 6, tgt = tgtSy - Hh * .34; scrollTo({ top: scrollY + (tgt - scrollY) * Math.min(1, dt * (J.wait ? 7 : 3)), behavior: 'instant' }); } } }
+    let i = 0; while (i < R.length - 2 && sy >= R[i + 1].s && J.hold !== i && !(J.auto && i === J.stage)) i++;
     if (J.pi != null && i < J.pi && R[J.pi] && sy >= R[J.pi].s - Hh * .1) i = J.pi; J.pi = i;   /* a stop he has reached is not given up again for a small wobble of the scroll lead: a timed move is never restarted */
     const A = R[i] || { top: Hh * .5, hang: Hh * .5, x: W - 120, s: 0 }, Bn = R[i + 1];
     let mode = 'feet', edge = A.top, x1 = A.x, q = null, u = 0, tq = 0, ju = -1;
@@ -548,7 +554,8 @@ async function mount(stage, opt = {}) {
       if (isJ) { if (J.jt0 == null) { u = Math.min(.8, Math.max(u, .8 * tT / Math.max(.01, pre0))); if (u >= .8 && Bn.top <= Hh * 1.02) { J.jt0 = T; J.hold = i; } else if (u >= .8) J.wait = true; }
         if (J.jt0 != null) { const jf = Math.min(1, (T - J.jt0) / dj0); u = .8 + .2 * jf; if (jf >= 1 && J.hold === i) J.hold = -1; } }
       else { u = Math.max(u, Math.min(1, tT / L0)); if (Bn.top > Hh * 1.02) u = Math.min(u, .85); }
-    } else J.tI = -1;
+      J.fin = isJ ? (J.jt0 != null && T - J.jt0 >= dj0) : (tT >= L0);
+    } else { J.tI = -1; J.fin = false; }
     if (q) { const len = seqLen(q); tq = u * len; { const lj = q[q.length - 1]; if (JUMPS.has(lj[0]) && q.length > 0) { const dj = (lj[2] - lj[1]) / lj[3], pre = len - dj, cut = .8; if (J.wait) { const pd = q.length > 1 ? (q[q.length - 2][2] - q[q.length - 2][1]) / q[q.length - 2][3] : 0; tq = pd > .5 ? pre - pd + ((T - J.t0) % pd) : pre - .001; }   /* waiting for the next stop to come up: he stays on his edge, upright, playing the last move on a loop, never held in the crouch of the leap */
         else if (u < cut) tq = pre * (u / cut); else { ju = (u - cut) / (1 - cut); let fr = ju; if (lj[0] === 'jump2') { const D = lj[2] - lj[1]; fr = (ju < .3 ? .2 : ju < .46 ? .2 + .42 * (ju - .3) / .16 : ju < .8 ? .62 + .78 * (ju - .46) / .34 : 1.4 + (D - 1.4) * (ju - .8) / .2) / D; } tq = pre + dj * fr; } } } /* the first four fifths of the scroll he stands and plays his move; the last fifth is the jump, straight onto the next stop */ let hEnd = 0, acc = 0, hang = false, sEnd = 0, still = false;
       for (let n = 0; n < q.length; n++) { const d = (q[n][2] - q[n][1]) / q[n][3]; if (HANG.has(q[n][0])) hEnd = acc + d; if (STILL.has(q[n][0])) sEnd = acc + d; if (tq >= acc && tq < acc + d) { hang = HANG.has(q[n][0]); still = STILL.has(q[n][0]); } acc += d; }
@@ -615,9 +622,9 @@ async function mount(stage, opt = {}) {
     const joyK = 9, onBarriers = joyK >= 0 && (!!(R[i] && R[i].el.id === 'barriers') || !!(Bn && Bn.el.id === 'barriers' && ju > .5));   // "Find your barrier" gets the joystick
     const onPractice = !!(R[i] && R[i].el.id === 'practice') || !!(Bn && Bn.el.id === 'practice' && ju > .5);   // "Team experientials": just the one light bulb floats with him
     onBarriersNow = onPractice && mode === 'feet';
-    const onMethod = !!(R[i] && R[i].el.id === 'method' && ju < 0), keysK = items.findIndex(it => it.g.userData.keys), trophyK = items.findIndex(it => it.g.userData.trophy);   // "The Closed-Loop Method": the keys
+    const onMethod = !!(R[i] && R[i].el.id === 'method'), keysK = items.findIndex(it => it.g.userData.keys), trophyK = items.findIndex(it => it.g.userData.trophy);   // "The Closed-Loop Method": the keys
     const sel = onMethod && keysK >= 0 ? keysK : onPractice ? 9 : onBarriers ? 5 : lastStop && dreamK >= 0 ? dreamK : onBoard ? 6 : stopI === 2 ? 0 : stopI === 3 && trophyK >= 0 ? trophyK : ORDER[cardIdx % ORDER.length];   // past the hero only one thing floats down with him at each stop: clock, controller, laptop, calendar, folder...
-    items.forEach((it, i) => { const w0 = it.w == null ? 1 : it.w; it.w = w0 + ((p > .5 && !allOn ? (i === sel ? 1 : 0) : 1) - w0) * .08; it.o.visible = !it.g.userData.gone && (fw < .97 || it.g.userData.dream) && it.w > .02;
+    items.forEach((it, i) => { const w0 = it.w == null ? 1 : it.w; it.w = w0 + ((p > .5 && !allOn ? (i === sel && stopI > 1 ? 1 : 0) : 1) - w0) * .08; it.o.visible = !it.g.userData.gone && (fw < .97 || it.g.userData.dream) && it.w > .02;
       const o = it.o.position; o.x /= Z; o.z /= Z; o.y = o.y / Z + 40 * (1 - 1 / Z); it.g.scale.setScalar(1.45 * 1.35 * (opt.itemScale || 1) / Z * (it.g.userData.dream ? 1.7 : 1 - fw) * (it.g.userData.held && onPractice ? .55 : 1) * Math.max(.001, it.w) * (1 + J.big * ss(Math.min(1, Math.max(0, (p - .5) * 2)))));   // travelling alone, it is shown bigger
       // past the hero they chase him: each trails a little behind and catches up when he lands
       const wx = rig.position.x + o.x * sc, wy = rig.position.y + o.y * sc, wz = rig.position.z + o.z * sc;
