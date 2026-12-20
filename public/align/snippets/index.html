@@ -301,6 +301,7 @@ figcaption{font-size:14px;color:var(--muted);margin-top:8px}
 @media(max-width:900px){.pie-grid{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){.pc{transition:none;stroke-dasharray:var(--len) 100}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap">
 </head>
 <body>
 <div class="wrap">
@@ -334,6 +335,78 @@ figcaption{font-size:14px;color:var(--muted);margin-top:8px}
   <div class="grid">
     <figure><img src="img/000-core-overview-v7.png" alt="Core features overview of Humantic AI - Align" loading="lazy"><figcaption>Core features overview</figcaption></figure>
     <figure><img src="img/00-manager-view.png" alt="Manager view screen" loading="lazy"><figcaption>Manager view: the executive overview</figcaption></figure>
+    <style>
+    .cpom{display:grid;gap:22px}
+    .cpom{font-weight:400}
+    .cpom h3{margin:0 0 8px}
+    .cpom .cp-lede{font-weight:400;margin:0;color:var(--muted);max-width:62ch}
+    .cpom .cp-note{font-weight:700;color:var(--teal);margin:0 0 6px}
+    .cpom .cp-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+    .cpom .cp-steps li{counter-increment:s;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
+    .cpom .cp-steps li::before{content:counter(s);display:block;font:800 22px/1 "Segoe UI",system-ui,sans-serif;color:var(--teal);margin-bottom:8px}
+    .cpom .cp-steps b{display:block;margin-bottom:4px}
+    .cpom .cp-steps span{font-weight:400;color:var(--muted);font-size:14.5px}
+    .cpom figure{margin:0;padding:0;border:0;background:none;box-shadow:none}
+    .cpom video{width:100%;display:block;border-radius:12px;border:1px solid var(--line);background:#fff}
+    .cpom figcaption{font-weight:400;color:var(--muted);font-size:14px;margin-top:8px}
+    .cpom .cp-cta{display:flex;flex-wrap:wrap;gap:12px}
+    .cpom .cp-cta a{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid var(--teal);color:var(--teal)}
+    .cpom .cp-cta a.main{background:var(--teal);color:#fff}
+    .cpom .cp-cta a:hover{filter:brightness(.92)}
+    @media(max-width:760px){.cpom .cp-steps{grid-template-columns:1fr}}
+    </style>
+    <section class="sustain cpom" id="cpom" aria-labelledby="cpom-h"><button class="cp-tog" type="button" aria-pressed="false" lang="ar">العربية</button>
+      <div class="cp-en">
+      <div>
+        <p class="cp-note">CPOM · Certified Professional in Office Management</p>
+        <h3 id="cpom-h">Productivity Powered by AI &amp; Neuroscience</h3>
+        <p class="cp-lede">Not another &ldquo;clear your mind&rdquo; programme. CPOM reads how people actually work: where attention is won and lost, how behaviour shifts under pressure, and which internal barriers hold capable people back. Then it replaces each one with a habit that sticks.</p>
+      </div>
+      <ol class="cp-steps">
+        <li><b>Read</b><span>Present on the smart board. AI captures voice, pace and presence; our doctors and certified behavioural analysts read what lies behind it.</span></li>
+        <li><b>Assess</b><span>You receive a Wellbeing &amp; Productivity Index and a 30-minute one-to-one session.</span></li>
+        <li><b>Replace</b><span>No-show, avoidance, slow response, perfectionism, fear of being judged: each becomes one small replacement habit.</span></li>
+        <li><b>Close the loop</b><span>Offload, name, decide, close. Teams run it on one Align board, so every request has an owner and a date.</span></li>
+      </ol>
+      <figure>
+        <video controls playsinline preload="metadata" poster="media/poster.jpg" aria-describedby="cpom-cap"><source src="media/chaos-to-control.mp4" type="video/mp4"></video>
+        <figcaption id="cpom-cap">Work, family, everything at once. Then clarity and control.</figcaption>
+      </figure>
+      <div class="cp-cta">
+        <a class="main" href="/cpom/">Browse the CPOM brochure</a>
+        <a href="https://humanticdigital.sa/mindflow" target="_blank" rel="noopener">Explore MindFlow</a>
+        <a href="https://wa.me/966594339420" target="_blank" rel="noopener">Reserve your seat</a>
+      </div>
+    </div>
+      <div class="cp-ar" dir="rtl" lang="ar">
+        <div>
+          <p class="cp-note">CPOM · شهادة محترف إدارة المكاتب المعتمد</p>
+          <h3>الإنتاجية بقوة الذكاء الاصطناعي وعلم الأعصاب</h3>
+          <p class="cp-lede">مو برنامج ثاني يقول لك «صفّي ذهنك». CPOM يقرأ كيف يشتغل الناس فعلًا: وين ينكسب انتباههم وكيف يضيع، وكيف يتغير سلوكهم تحت الضغط، وأي حواجز داخلية تعطّل أكفأ الناس. وبعدها يبدّل كل حاجز بعادة تثبت.</p>
+        </div>
+        <ol class="cp-steps">
+          <li><b>اقرأ</b><span>تعرض على السبورة الذكية، والذكاء الاصطناعي يلتقط صوتك وسرعتك وحضورك، وأطباؤنا ومحللونا السلوكيون المعتمدون يقرؤون اللي وراه.</span></li>
+          <li><b>قيّم</b><span>تستلم مؤشر العافية والإنتاجية وجلسة فردية مدتها ٣٠ دقيقة.</span></li>
+          <li><b>بدّل</b><span>عدم الحضور، والتجنّب، والبطء في الرد، والكمالية، والخوف من حكم الناس: كل نمط يصير عادة بديلة صغيرة.</span></li>
+          <li><b>أغلق الحلقة</b><span>فرّغ، سمِّ، قرّر، أغلق. الفريق يشتغل على لوحة Align وحدة، وكل طلب له مسؤول وموعد.</span></li>
+        </ol>
+        <figure class="cp-fig"><video controls playsinline preload="metadata" poster="media/poster.jpg"><source src="media/chaos-to-control.mp4" type="video/mp4"></video></figure>
+        <p class="cp-cap">شغل وعيلة وكل شي مرة وحدة. بعدها وضوح وتحكّم.</p>
+        <div class="cp-cta">
+          <a class="main" href="/cpom/">تصفّح كتيّب CPOM</a>
+          <a href="https://humanticdigital.sa/mindflow" target="_blank" rel="noopener">اكتشف MindFlow</a>
+          <a href="https://wa.me/966594339420" target="_blank" rel="noopener">احجز مقعدك</a>
+        </div>
+      </div>
+    </section>
+  <section class="sustain">
+      <div class="sustain-wide" style="margin-top:0;padding-top:0;border-top:0">
+        <h4>Productivity Intelligence. Behavioural Mapping. Performance Optimisation.</h4>
+        <p>Humantic Align AI transforms in-house productivity metrics and organisational behavioural mapping into structured, actionable reports that reveal individual and team performance barriers.</p>
+        <p>Through a psychological lens, it identifies patterns associated with distraction, procrastination, misaligned priorities, and factors that impede effective collaboration&mdash;helping leaders expose underlying risks, tailor interventions to individual needs, and strengthen collective effectiveness.</p>
+        <p><strong>The outcome:</strong> reduced productivity risks, stronger team performance, and measurable business impact.</p>
+      </div>
+    </section>
   <section class="acct" id="acct" aria-label="Animated example: inviting teammates, assigning roles and tracking who has responded">
     <div class="a-logo"><svg viewBox="0 0 64 70" aria-hidden="true"><defs><linearGradient id="alg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset=".6" stop-color="#0fa39a"/><stop offset="1" stop-color="#0891b2"/></linearGradient></defs><rect x="2" y="2" width="60" height="62" rx="16" fill="url(#alg)"/><path d="M10 36h10l5-12 8 24 6-16 4 4h11" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Humantic</b><span>DIGITAL</span></div></div>
     <div class="a-head"><div class="a-eyebrow">Accountability, everyone included</div><h3>Everyone who owns work is on the board</h3><p class="a-sub">Invite teammates, assign roles, and see who has joined and who has acknowledged their tasks.</p></div>
@@ -377,6 +450,117 @@ figcaption{font-size:14px;color:var(--muted);margin-top:8px}
       </div>
     <div class="a-note">Illustrative example. All roles and addresses are sample data.</div>
   </section>
+  <style>
+  .cpx{grid-column:1/-1;display:grid;gap:18px}
+  .cpx .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 32px}
+  .cpx h3{font:800 22px/1.25 "Segoe UI",system-ui,sans-serif;margin:0 0 6px;letter-spacing:-.01em}
+  .cpx .sub{color:var(--muted);margin:0 0 16px;font-weight:400}
+  .cpx ul,.cpx ol{margin:0;padding:0;list-style:none}
+  .cpx .leave{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .cpx .leave li{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg);font-weight:400}
+  .cpx .leave b{display:block;margin-bottom:2px;font-weight:700}
+  .cpx .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .cpx .ag li{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-weight:400}
+  .cpx .ag li:first-child{border-top:0;padding-top:0}
+  .cpx .ag li b{color:var(--teal);font-weight:800}
+  .cpx .ag li span{color:var(--ink)}
+  .cpx .ag li em{display:block;font-style:normal;color:var(--muted);font-size:14.5px}
+  @media(max-width:900px){.cpx .leave{grid-template-columns:1fr}.cpx .two{grid-template-columns:1fr}.cpx .ag li{grid-template-columns:1fr;gap:2px}}
+
+  .cpom{position:relative}
+  .cp-ar{display:none;font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;font-size:17px;line-height:1.9}
+  .cp-ar h3,.cp-ar b{font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif}
+  body[data-cpl="ar"] .cp-en{display:none}
+  body[data-cpl="ar"] .cp-ar{display:block}
+  .cpom .cp-ar{display:none}
+  body[data-cpl="ar"] .cpom .cp-ar{display:grid;gap:22px}
+  .cp-tog{position:absolute;top:22px;right:28px;z-index:2;border:2px solid var(--teal);background:#fff;color:var(--teal);font:700 15px/1 "Noto Naskh Arabic","Segoe UI",sans-serif;padding:9px 16px;border-radius:10px;cursor:pointer}
+  .cp-tog:hover{background:var(--teal);color:#fff}
+  body[data-cpl="ar"] .cp-tog{right:auto;left:28px}
+  .cp-ar .cp-note{letter-spacing:0}
+  .cpom .cp-fig{margin:0;padding:0;border:0;background:none}
+  .cp-ar .cp-cap{color:var(--muted);font-size:15px;margin:0}
+  .cp-ar .ag li{grid-template-columns:150px 1fr}
+  @media(max-width:900px){.cp-ar .ag li{grid-template-columns:1fr}.cp-tog{top:14px;right:14px}body[data-cpl="ar"] .cp-tog{right:auto;left:14px}}
+  </style>
+  <div class="cpx" id="cpom-agenda">
+    <section class="card" aria-labelledby="cpx-leave">
+      <div class="cp-en">
+      <h3 id="cpx-leave">You leave with</h3>
+      <p class="sub">What each participant takes back to the office.</p>
+      <ul class="leave">
+        <li><b>Your Index</b>A Wellbeing &amp; Productivity Index and a 30-minute one-to-one session.</li>
+        <li><b>Your system</b>Your own office management system and a 30-day implementation plan.</li>
+        <li><b>Your habit</b>A map of your barriers and one replacement habit you have tested.</li>
+        <li><b>Your team board</b>A working board where every request has an owner and a date.</li>
+        <li><b>Your delivery</b>One data story you can give in 60 seconds, with a smart-board reading of how it landed.</li>
+        <li><b>Your certificate</b>A British-accredited certificate: Certified Professional in Office Management.</li>
+      </ul>
+    </div>
+      <div class="cp-ar" dir="rtl" lang="ar">
+        <h3>تطلع بـ</h3>
+        <p class="sub">اللي ياخذه كل مشارك معه للمكتب.</p>
+        <ul class="leave">
+          <li><b>مؤشرك</b>مؤشر العافية والإنتاجية وجلسة فردية مدتها ٣٠ دقيقة.</li>
+          <li><b>نظامك</b>نظام إدارة مكتبك الخاص وخطة تطبيق لمدة ٣٠ يوم.</li>
+          <li><b>عادتك</b>خريطة لحواجزك وعادة بديلة وحدة جرّبتها بنفسك.</li>
+          <li><b>لوحة فريقك</b>لوحة شغّالة كل طلب فيها له مسؤول وموعد.</li>
+          <li><b>إلقاؤك</b>قصة بيانات وحدة تقدر تقدمها في ٦٠ ثانية، مع قراءة السبورة الذكية لكيف وصلت.</li>
+          <li><b>شهادتك</b>شهادة بريطانية معتمدة: محترف إدارة المكاتب المعتمد (CPOM).</li>
+        </ul>
+      </div>
+    </section>
+    <div class="two">
+      <section class="card" aria-labelledby="cpx-a1">
+      <div class="cp-en">
+        <h3 id="cpx-a1">Agenda 1: the four pillars</h3>
+        <p class="sub">Every module sits under one of four operational pillars.</p>
+        <ol class="ag">
+          <li><b>Connect</b><span>Make a request that lands.<em>Clear asks, one message per request, a short reply that confirms receipt, and calm in hard conversations.</em></span></li>
+          <li><b>Present</b><span>Deliver data and work with grounded delivery.<em>Settle, slow the pace, anchor the story, recover. Then the Presence smart screen reading.</em></span></li>
+          <li><b>Organise</b><span>Close every loop.<em>Offload, name, decide, close. Meetings, minutes, decisions, deadlines and a weekly review.</em></span></li>
+          <li><b>Lead</b><span>Delegate and own the follow-through.<em>Clear limits of authority, visible ownership, and the sustaining habits of an ownership culture.</em></span></li>
+        </ol>
+      </div>
+      <div class="cp-ar" dir="rtl" lang="ar">
+        <h3>الأجندة ١: المحاور الأربعة</h3>
+        <p class="sub">كل وحدة تدريبية تقع تحت محور من أربعة محاور تشغيلية.</p>
+        <ol class="ag">
+          <li><b>تواصل</b><span>اطلب بوضوح يوصل.<em>طلب واضح، ورسالة وحدة لكل طلب، وردّ قصير يأكد الاستلام، وهدوء في المحادثات الصعبة.</em></span></li>
+          <li><b>اعرض</b><span>قدّم بياناتك وشغلك بإلقاء متّزن.<em>هدّي نفسك، خفّف السرعة، ثبّت القصة، وارجع لمسارك. بعدها قراءة الحضور على السبورة الذكية.</em></span></li>
+          <li><b>نظّم</b><span>أغلق كل حلقة.<em>فرّغ، سمِّ، قرّر، أغلق. الاجتماعات والمحاضر والقرارات والمواعيد ومراجعة أسبوعية.</em></span></li>
+          <li><b>قُد</b><span>فوّض وتابع لين النهاية.<em>حدود صلاحيات واضحة، وملكية ظاهرة، وعادات تبني ثقافة المسؤولية.</em></span></li>
+        </ol>
+      </div>
+    </section>
+      <section class="card" aria-labelledby="cpx-a2">
+      <div class="cp-en">
+        <h3 id="cpx-a2">Agenda 2: practice and the one-to-one</h3>
+        <p class="sub">Hands-on sessions, then a personal session built on your Index.</p>
+        <ol class="ag">
+          <li><b>Documents and data</b><span>Memos, reports and minutes.<em>Word, PowerPoint and Excel for administrators, with AI used for drafts and a human review before anything goes out.</em></span></li>
+          <li><b>People and performance</b><span>Delegation, focus and workplace standards.<em>Confidentiality, work ethics and rewriting negative language in a positive tone.</em></span></li>
+          <li><b>Capstone</b><span>An end-to-end office day, run in teams.<em>Presentations, feedback, an assessment and certificates.</em></span></li>
+          <li><b>Minutes 0 to 10</b><span>Diagnostic.<em>Your Index baseline and the patterns that surface under pressure.</em></span></li>
+          <li><b>Minutes 10 to 20</b><span>Friction points.<em>Your live backlog, tracking gaps and communication bottlenecks.</em></span></li>
+          <li><b>Minutes 20 to 30</b><span>Your action plan.<em>An individual roadmap you start the same day.</em></span></li>
+        </ol>
+      </div>
+      <div class="cp-ar" dir="rtl" lang="ar">
+        <h3>الأجندة ٢: التطبيق والجلسة الفردية</h3>
+        <p class="sub">جلسات عملية، وبعدها جلسة شخصية مبنية على مؤشرك.</p>
+        <ol class="ag">
+          <li><b>المستندات والبيانات</b><span>مذكرات وتقارير ومحاضر.<em>Word وPowerPoint وExcel للإداريين، مع استخدام الذكاء الاصطناعي في المسودات ومراجعة بشرية قبل ما يطلع أي شي.</em></span></li>
+          <li><b>الناس والأداء</b><span>التفويض والتركيز ومعايير بيئة العمل.<em>السرية وأخلاقيات المهنة وإعادة صياغة العبارات السلبية بنبرة إيجابية.</em></span></li>
+          <li><b>المشروع الختامي</b><span>يوم مكتب كامل من البداية للنهاية، تشتغلون فيه كفِرَق.<em>عروض وملاحظات وتقييم وشهادات.</em></span></li>
+          <li><b>الدقائق ٠–١٠</b><span>التشخيص.<em>خط الأساس من مؤشرك والأنماط اللي تظهر تحت الضغط.</em></span></li>
+          <li><b>الدقائق ١٠–٢٠</b><span>نقاط الاحتكاك.<em>قائمة أعمالك المتراكمة وثغرات المتابعة وعوائق التواصل الفعلية.</em></span></li>
+          <li><b>الدقائق ٢٠–٣٠</b><span>خطتك العملية.<em>خارطة طريق شخصية تبدأ فيها نفس اليوم.</em></span></li>
+        </ol>
+      </div>
+    </section>
+    </div>
+  </div>
   <script>
   (function(){
     var root=document.getElementById('acct');if(!root)return;
@@ -492,14 +676,7 @@ figcaption{font-size:14px;color:var(--muted);margin-top:8px}
       </div>
       <div class="rx-foot">Concept sketch. Illustrative example.</div>
     </section>
-    <section class="sustain">
-      <div class="sustain-wide" style="margin-top:0;padding-top:0;border-top:0">
-        <h4>Productivity Intelligence. Behavioural Mapping. Performance Optimisation.</h4>
-        <p>Humantic Align AI transforms in-house productivity metrics and organisational behavioural mapping into structured, actionable reports that reveal individual and team performance barriers.</p>
-        <p>Through a psychological lens, it identifies patterns associated with distraction, procrastination, misaligned priorities, and factors that impede effective collaboration&mdash;helping leaders expose underlying risks, tailor interventions to individual needs, and strengthen collective effectiveness.</p>
-        <p><strong>The outcome:</strong> reduced productivity risks, stronger team performance, and measurable business impact.</p>
-      </div>
-    </section>
+
     <figure><img src="img/01-team-board.png" alt="Team board screen" loading="lazy"><figcaption>Team board</figcaption></figure>
     <figure><img src="img/02-capture-inbox.png" alt="Capture inbox screen" loading="lazy"><figcaption>Capture inbox</figcaption></figure>
     <figure><img src="img/03-priorities-waiting.png" alt="Priorities and pending screen" loading="lazy"><figcaption>Priorities and pending</figcaption></figure>
@@ -560,6 +737,12 @@ figcaption{font-size:14px;color:var(--muted);margin-top:8px}
     new IntersectionObserver(function(es){es.forEach(function(e){visible=e.isIntersecting;if(visible&&!running)play();if(!visible){clear();running=false;reset();}});},{threshold:.25}).observe(box);
   }else{box.classList.add('play');num.textContent='58';}
 })();
+</script>
+<script>
+(function(){var b=document.querySelector('.cp-tog');if(!b)return;
+function set(l){document.body.setAttribute('data-cpl',l);b.textContent=l==='ar'?'English':'العربية';b.setAttribute('lang',l==='ar'?'en':'ar');b.setAttribute('aria-pressed',l==='ar'?'true':'false');try{localStorage.setItem('cpl',l)}catch(e){}}
+var s='en';try{s=localStorage.getItem('cpl')||((navigator.language||'').indexOf('ar')===0?'ar':'en')}catch(e){}
+set(s);b.addEventListener('click',function(){set(document.body.getAttribute('data-cpl')==='ar'?'en':'ar')});})();
 </script>
 </body>
 </html>

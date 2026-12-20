@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CPOM · Certified Professional in Office Management · Humantic Digital</title>
+<meta name="claude:search" content="Interactive bilingual brochure for CPOM, a British-accredited office management programme: agenda by module, the Closed-Loop method with two lenses (communication flow and grounded presenting), team experientials, a barrier self-check and a WhatsApp seat enquiry.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Naskh+Arabic:wght@400;500;700&family=Poppins:wght@300;400;500;600&display=swap">
+<style>
+:root{--ink:#12353d;--mute:#3d5a63;--line:#cfeeea;--wash:#f2fbfb;--wash2:#dff5f3;--teal:#147f8a;--teal-d:#0b5f6b;--paper:#fff;
+ --disp:"Cormorant Garamond",Georgia,serif;--body:Poppins,system-ui,sans-serif;--gut:max(18px,env(safe-area-inset-left,0px))}
+[dir=rtl]{--disp:"Noto Naskh Arabic",serif;--body:"Noto Naskh Arabic",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 1rem/1.75 var(--body)}
+[dir=rtl] body{font-weight:400;line-height:2}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--disp);font-weight:600;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(2rem,4.2vw,3.1rem)}h3{font-size:1.5rem}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{line-height:1.5;font-weight:700}
+.wrap{max-width:1100px;margin-inline:auto;padding-inline:var(--gut)}
+.band{padding-block:clamp(48px,7vw,92px);border-top:1px solid var(--line)}
+.num{font:600 1.1rem var(--disp);color:var(--teal);display:block;margin-bottom:6px}
+.lede{max-width:60ch;color:var(--mute);margin-top:14px}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:22px;min-height:58px}
+.brand{font:700 1.45rem var(--disp);color:var(--teal-d);text-decoration:none}
+.nav nav{display:flex;gap:18px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
+.nav nav a{font-size:.86rem;text-decoration:none;color:var(--mute);white-space:nowrap;padding:6px 0;border-bottom:2px solid transparent}
+.nav nav a:hover,.nav nav a.on{color:var(--ink);border-color:var(--teal)}
+.lang{border:1px solid var(--teal);background:#fff;color:var(--teal-d);padding:6px 14px;border-radius:4px;font-size:.86rem;font-weight:500}
+.lang:hover{background:var(--teal);color:#fff}
+
+/* hero */
+.hero{padding-block:clamp(44px,7vw,96px) clamp(36px,5vw,64px);display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,5vw,72px);align-items:end}
+.hero h1{font-size:clamp(3.6rem,10vw,7.4rem);letter-spacing:-.01em;color:var(--ink)}
+[dir=rtl] .hero h1{font-family:"Cormorant Garamond",serif;letter-spacing:0}
+.hero .full{font:500 clamp(1.2rem,2.4vw,1.7rem) var(--disp);color:var(--teal-d);margin-top:6px}
+.hero .tag{margin-top:18px;font-size:1.1rem}
+.facts{border-inline-start:3px solid var(--teal);padding-inline-start:20px;display:grid;gap:14px}
+.facts p{font-size:.98rem}.facts b{font:600 1.7rem var(--disp);color:var(--teal-d);margin-inline-end:8px}
+.cta{display:inline-block;margin-top:26px;background:var(--teal);color:#fff;text-decoration:none;padding:14px 28px;border-radius:4px;font-weight:500}
+.cta:hover{background:var(--teal-d)}
+.cta.ghost{background:#fff;color:var(--teal-d);border:1px solid var(--teal)}
+.cta.ghost:hover{background:var(--wash)}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,72px);margin-top:36px}
+.split>*{min-width:0}
+.pull{border-inline-start:3px solid var(--teal);padding-inline-start:18px;font:600 clamp(1.4rem,2.6vw,2rem) var(--disp);line-height:1.3}
+[dir=rtl] .pull{font-weight:700;line-height:1.7}
+.copy p+p{margin-top:14px}
+
+/* agenda accordion */
+.acc{margin-top:32px;border-top:1px solid var(--line)}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;display:flex;gap:18px;align-items:baseline;padding:20px 0}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary .mn{font:600 1rem var(--disp);color:var(--teal);min-width:5.2em}
+.acc summary h3{font-size:1.7rem;flex:1}
+.acc summary .promise{display:block;font:300 .95rem var(--body);color:var(--mute);margin-top:4px}
+[dir=rtl] .acc summary .promise{font-weight:400}
+.acc summary::after{content:"+";font:300 1.8rem/1 var(--body);color:var(--teal);transition:transform .3s}
+.acc details[open] summary::after{transform:rotate(45deg)}
+.acc .body{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px);padding:0 0 28px}
+.acc h4{font:500 .98rem var(--body);margin:0 0 8px;color:var(--teal-d)}
+.acc li{padding:6px 0;border-bottom:1px solid var(--wash2);font-size:.96rem}
+.acc li b{font-weight:500}
+.exp{background:var(--wash);padding:16px 18px;border-inline-start:3px solid var(--teal)}
+.exp li{border:0;padding:4px 0}
+
+/* method */
+.method{background:var(--wash)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:34px;border:1px solid var(--line);background:#fff}
+.steps button{all:unset;box-sizing:border-box;cursor:pointer;padding:20px 18px;border-inline-end:1px solid var(--line);display:block}
+.steps button:last-child{border-inline-end:0}
+.steps button:focus-visible{outline:2px solid var(--teal);outline-offset:-4px}
+.steps .n{font:600 1rem var(--disp);color:var(--teal)}
+.steps strong{display:block;font:600 1.5rem var(--disp);margin-top:2px}
+[dir=rtl] .steps strong{font-weight:700}
+.steps small{display:block;color:var(--mute);font-size:.84rem;line-height:1.5;margin-top:4px}
+.steps button[aria-selected=true]{background:var(--teal);color:#fff}
+.steps button[aria-selected=true] .n,.steps button[aria-selected=true] small{color:#e6fbfa}
+.detail{background:#fff;border:1px solid var(--line);border-top:0;padding:26px clamp(18px,3vw,36px);display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(20px,4vw,56px)}
+.detail h3{margin-bottom:8px}
+.ev{border-inline-start:3px solid var(--line);padding-inline-start:16px;font-size:.92rem;color:var(--mute)}
+.ev b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
+.note{font-size:.84rem;color:var(--mute);margin-top:18px;max-width:70ch}
+
+/* lenses */
+.lens{margin-top:56px;border-top:1px solid var(--line);padding-top:34px}
+.lens h3{font-size:1.9rem}.lens .k{font:600 1rem var(--disp);color:var(--teal);display:block;margin-bottom:4px}
+.lens p.in{max-width:62ch;margin-top:10px;color:var(--mute)}
+.tbl{width:100%;border-collapse:collapse;margin-top:20px;background:#fff;font-size:.93rem}
+.tbl th,.tbl td{text-align:start;vertical-align:top;padding:12px 14px;border-top:1px solid var(--line)}
+.tbl th{font-weight:500;color:var(--teal-d);width:20%}
+.tbl thead th{border-top:0;border-bottom:2px solid var(--teal);font-size:.84rem;color:var(--mute)}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px);margin-top:20px}
+.pgrid ol{margin:10px 0 0;padding-inline-start:1.3em}.pgrid li{padding:3px 0}
+.lens .ex1{margin-top:22px;padding:16px 18px;background:#fff;border-inline-start:3px solid var(--teal)}
+.lens .ex1 b{font-weight:500;color:var(--teal-d)}
+.rules{font-size:.86rem;color:var(--mute);margin-top:12px}
+@media (max-width:860px){.pgrid{grid-template-columns:1fr}.tbl{display:block;overflow-x:auto}}
+/* barriers */
+.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:30px;border-top:1px solid var(--line);border-inline-start:1px solid var(--line)}
+.bars button{all:unset;box-sizing:border-box;cursor:pointer;padding:18px 16px;border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);font:500 1.02rem var(--body)}
+.bars button:hover{background:var(--wash)}
+.bars button[aria-pressed=true]{background:var(--teal);color:#fff}
+.bars button:focus-visible{outline:2px solid var(--teal);outline-offset:-4px}
+.result{margin-top:22px;min-height:110px;padding:22px clamp(18px,3vw,32px);background:var(--wash);border-inline-start:3px solid var(--teal)}
+.result dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px}
+.result dt{font-weight:500;color:var(--teal-d)}.result dd{margin:0}
+
+/* experientials */
+.tabs{display:flex;flex-wrap:wrap;gap:0;margin-top:30px;border-bottom:1px solid var(--line)}
+.tabs button{all:unset;cursor:pointer;padding:12px 20px;font-weight:500;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{border-color:var(--teal);color:var(--teal-d)}
+.tabs button:focus-visible{outline:2px solid var(--teal)}
+.ex{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 40px;padding-top:26px}
+.ex li{border-top:1px solid var(--line);padding-top:12px}
+.ex li b{display:block;font:600 1.25rem var(--disp)}
+[dir=rtl] .ex li b{font-weight:700}
+.debrief{margin-top:24px;color:var(--mute);font-size:.94rem}
+
+/* leave with + eligibility */
+.leave{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:30px;border-top:1px solid var(--line)}
+.leave li{padding:18px 20px 18px 0;border-bottom:1px solid var(--line)}
+[dir=rtl] .leave li{padding:18px 0 18px 20px}
+.leave li b{display:block;font:600 1.2rem var(--disp);color:var(--teal-d)}
+.elig{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px)}
+.elig dl{margin:0}.elig dt{font-weight:500;margin-top:16px;color:var(--teal-d)}.elig dd{margin:2px 0 0}
+footer{background:var(--ink);color:#fff;padding-block:clamp(48px,7vw,84px)}
+footer h2{color:#fff;max-width:18ch}
+footer p{color:#cfe6e8;margin-top:12px;max-width:60ch}
+footer .cta{background:#fff;color:var(--ink)}footer .cta:hover{background:var(--wash2)}
+footer small{display:block;margin-top:34px;color:#9fc0c4;font-size:.8rem;line-height:1.7}
+@media (max-width:860px){
+ .hero,.split,.acc .body,.detail,.elig{grid-template-columns:1fr}
+ .steps,.bars{grid-template-columns:1fr 1fr}.steps button:nth-child(2){border-inline-end:0}
+ .steps button{border-bottom:1px solid var(--line)}
+ .ex,.leave{grid-template-columns:1fr}
+ .nav nav{display:none}.acc summary{flex-wrap:wrap}.acc summary .mn{min-width:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head>
+<body>
+<header class="nav"><div class="wrap"><a class="brand" href="#top">Humantic</a>
+<nav id="nav" aria-label="Sections"></nav>
+<button class="lang" id="lang" aria-label="Switch language"></button></div></header>
+<main id="top"></main>
+<footer id="contact"></footer>
+
+<script>
+const WA="966594339420";
+const D={
+en:{
+ nav:[["overview","Overview"],["agenda","Agenda"],["method","The method"],["barriers","Barriers"],["practice","Experientials"],["leave","You leave with"],["contact","Reserve"]],
+ lang:"العربية",
+ heroFull:"Certified Professional in Office Management",
+ tag:"Connect. Present. Organise. Lead. With science.",
+ facts:[["100","nearly fully funded seats"],["4","cohorts"],["","Saudi nationals only · British-accredited certificate"]],
+ cta:"Reserve your seat on WhatsApp",
+ ov:{n:"01",h:"Motivation fades. Method stays.",
+  pull:"Performance breaks down in the gap between being told what to do and being able to do it.",
+  p:["Professionals leave workshops motivated yet without the tools. Soon the noise and the overwhelm return, bringing back the very patterns that held performance back. CPOM is built to close that gap.",
+     "This is not another “clear your mind” programme that never says how. The owner of this intellectual property, the instructors and the C-suite all come from a medical background, so CPOM brings neuroscience, organisational behavioural science and real-world productivity into one practical framework.",
+     "Taught by doctors and certified behavioural analysts, you understand how attention is won and lost, how behaviour changes under pressure, and how invisible internal barriers quietly hold capable people back."]},
+ ag:{n:"02",h:"The agenda, by module",lede:"Each module ends with something you can use on Monday. Open one.",
+  mods:[
+   {m:"Module 1",t:"Connect",pr:"Leave able to make a clear request, check it landed, and stay calm in a hard conversation.",
+    li:[["Communication that lands","organisational behaviour models grounded in how people work"],["People, performance and conduct","how they shape each other at work"],["Barriers to influence","why a strong message can still fail to land"],["Calm under pressure","benefit-led replies to delay, conflict, repeated reminders and unclear ownership"]],
+    ex:["Message relay: pass a message through four people and compare the first and last versions","Pressure role-play in trios, then swap roles"]},
+   {m:"Module 2",t:"Present",pr:"Leave with one data story you can deliver in 60 seconds, and feedback from the smart board.",
+    li:[["Making numbers human","find the story behind each statistic"],["The science of the presenter","where self-confidence limits come from, what stress does in the body, self-talk and the inner critic"],["The room","audience dynamics, attention dips and how to bring the room back"],["Career and interview readiness","arrive ready to lead from day one"]],
+    ex:["60-second story: one number, one story, what the group remembers","Smart-board round: present for a minute while the AI and observers read your delivery"]},
+   {m:"Module 3",t:"Organise",pr:"Leave with your own Closed-Loop system running and a team board where every request has an owner.",
+    li:[["Mental clutter to clear control","an external capture habit, next steps, waiting-for items"],["Priority control","urgent noise versus real importance; commitments, approvals, dependencies"],["Weekly review rhythm","keeps you ahead of the work, not trailing behind it"],["The “nobody owns it” problem","requests from email or chat become visible tasks on Align-AI"]],
+    ex:["Clutter dump: write every open item, then sort into next action, waiting-for, calendar or drop","Nobody-owns-it drill: give ten ambiguous requests an owner and a due date on Align-AI"]},
+   {m:"Module 4",t:"Lead",pr:"Leave with a delegation routine, a decision log and a meeting standard for your team.",
+    li:[["Delegation without silence","delegated work stays visible, so nothing waits quietly"],["Proactive productivity board","risks are flagged before they land"],["Writing with AI, with a human in charge","AI drafts, you review; status updates leaders read at a glance"],["Decisions and learning","a decision log, a pre-mortem, an after-action review"]],
+    ex:["Delegation relay: delegate with authority limits and see what comes back","Silent-task simulation: how long does the board take to flag a stalled task?","Pre-mortem: imagine the project failed and list why"]},
+   {m:"Barriers",t:"Why good systems fail",pr:"Leave with your barrier map and one replacement behaviour you have tested.",
+    li:[["Psychology of avoidance","why people delay, overthink and keep tasks in their head"],["Emotional barriers","procrastination, perfectionism, overwhelm, reactivity"],["Personal work patterns","your triggers, habits and pressure responses"],["Sustainable habits","weekly review, closing loops, honouring commitments"]],
+    ex:["Barrier-to-Behaviour Lab: redesign one hard work habit","Barrier naming round and if-then cards, swapped with a partner"]},
+   {m:"Capstone",t:"Team office day",pr:"Leave with a working team board and a 30-day plan.",
+    li:[["End-to-end scenario","email, meetings, a deadline and a surprise, run on one Align-AI board"],["Smart-board assessment","AI captures how you sound and come across; doctors and behavioural analysts read what lies behind it"],["30-minute one-to-one","your Wellbeing and Productivity Index mapped to your own work environment"]],
+    ex:["Meeting audit, limit-work-in-progress game, bad-news drill, handoff clinic","After-action review to close every day"]}
+  ]},
+ me:{n:"03",h:"The Closed-Loop Method",lede:"Four steps for your own work, each tied to how the brain handles open work, then two lenses for work between people. Select a step.",
+  steps:[
+   {t:"Offload",s:"Get it out of your head",d:"Working memory holds only a few items at once. Write every task, promise and request into one visible place, so your head can go back to thinking.",ev:["Evidence: strong","The limited capacity of working memory is well established."]},
+   {t:"Name",s:"Say what is stopping you",d:"Put the barrier into words: dread, perfectionism, uncertainty, overwhelm. Naming a feeling lowers its intensity, and delay is often a way to avoid an unpleasant feeling.",ev:["Evidence: moderate, consistent","Research on naming emotions and on procrastination as emotion regulation."]},
+   {t:"Decide",s:"One next action, one if-then plan",d:"Write one visible next step and an if-then plan: “If it is 9:00, I open the report and write the first paragraph.” A concrete plan reduces how much an unfinished task keeps intruding on your attention.",ev:["Evidence: strong for if-then plans","Listing a task alone does less than making a plan for it."]},
+   {t:"Close",s:"Review weekly, close or reschedule",d:"Once a week, go through every open item and close it or give it a date. A loop that is closed explicitly stops pulling at you.",ev:["A practical design","Consistent with the research above. We do not claim it as a proven mechanism."]}
+  ],
+  note:"CPOM teaches skills based on published research. It is a learning programme, not a medical or psychological treatment.",
+  lens:{h0:"Two lenses for work between people",
+   flow:{k:"Lens 1 · Flow",h:"Communication that hurts the flow of work",
+    in:"Work stalls less from lack of effort than from messages that do not do their job. Using organisational behaviour models, we map where communication breaks the flow and replace each break with a habit.",
+    th:["What breaks the flow","What replaces it"],
+    rows:[["An unclear ask: no owner, no date","Every request states ask, context, owner and date"],["Several asks in one message","One message, one ask"],["The wrong channel for the job","A team channel rule: quick question, formal decision, urgent"],["Copy-all and reply-all overload","Copy only people who must act or decide"],["Updates with no decision","Lead with the decision needed"],["Unspoken disagreement","Raise it early, in a safe format"],["Silent acknowledgement","A short reply: “Received, will do by Thursday”"]],
+    ex:["Flow audit.","The team brings ten real messages from last week, scores each one, and rewrites the three weakest."]},
+   stall:{k:"Lens 1b · Patterns",h:"Why people stall progress without meaning to",
+    in:"Most stalled work is not carelessness. People get stuck in behavioural patterns, and the pattern usually protects them from a feeling they would rather avoid. We teach teams to spot the pattern, not to blame the person.",
+    th:["Pattern","How the team sees it","What is often underneath","Replacement move"],
+    rows:[["No-show","Missed meetings, silence on handoffs, no reply","Unclear ownership, overload, dread of the task or the room","Send two lines before the deadline: “Can’t make it, here is my status”"],["Avoidance","The task keeps moving down the list","Relief from not facing it reinforces the habit","Shrink it to a two-minute first step with a date"],["Slow response","Messages wait for days","Not knowing the answer, or fear of a wrong one","Reply: “Received, I will answer by Thursday”"],["Perfectionism","Nothing is shared until it is flawless","Worry about mistakes and how they will be seen","Agree a good-enough standard and a send-by time"],["Fear of being judged","Questions and bad news stay unspoken","Concern about how others will view you","A team routine for early flags, with no blame"]],
+    ex:["Pattern mirror.","In pairs, each person describes one pattern they notice in themselves, never in a colleague, and agrees one replacement move."],
+    rules:"Patterns, not people. This is an awareness tool, not a diagnosis."},
+   pres:{k:"Lens 2 · Present",h:"Present your data and work, with grounded delivery",
+    in:"Grounded delivery is how you stand in front of your data and work. You steady your pace and breath, plant your posture, and speak from a plan rather than from nerves. The numbers are yours to explain, not to hide behind.",
+    steps:["Settle: one slow breath and one fixed point before your first sentence.","Slow the pace: a pause at the end of each key point.","Anchor the story: open with the decision or finding, then the number, then what it means.","Recover: if you lose the thread, stop, breathe, and restate your last point."],
+    ss:"The Presence smart screen assessment",
+    ssd:"You present, and the AI captures how you sound and come across: voice, pace, words and expression. Our doctors and certified behavioural analysts read what lies behind it. You leave with a personal reading and one habit to practise.",
+    ex:["Grounded round.","Present one chart for 60 seconds. Take the smart-screen reading, name one habit, and run it again."]}}},
+ ba:{n:"04",h:"Find your barrier",lede:"Select the one that sounds most like you this month. It is an awareness tool, not a diagnosis.",
+  items:[
+   {t:"Avoidance",f:"You open the task, feel a flinch, and do something easier.",r:"Shrink it. Write only the first two-minute step and put it in your calendar."},
+   {t:"Perfectionism",f:"Nothing leaves your desk until it feels flawless.",r:"Set a good-enough standard and a send-by time before you start."},
+   {t:"Overwhelm",f:"Too many open items, and you cannot see which matters.",r:"Offload everything, then choose three outcomes for the week."},
+   {t:"Reactivity",f:"Under pressure you answer fast and regret the tone.",r:"Pause for one breath and one question before replying."},
+   {t:"Ambiguity",f:"You are never sure who owns what.",r:"Name one owner and one date on every request."},
+   {t:"Approval-seeking",f:"You say yes when you mean no.",r:"Reply: “I can do it by Thursday if X moves. Which one first?”"},
+   {t:"Self-doubt",f:"You hold back ideas others would value.",r:"Write the idea in one sentence and send it before you edit it again."},
+   {t:"Rumination",f:"Finished work keeps replaying in your head.",r:"Close the loop in writing: what happened, what next, then stop."}],
+  l:["What it feels like","Try this"],empty:"Select a barrier to see a replacement behaviour."},
+ pr:{n:"05",h:"Team experientials",lede:"Hands-on practice, 20 to 30 minutes each, followed by a five-minute debrief.",
+  tabs:["Connect","Present","Organise","Lead","Barriers"],
+  items:[
+   [["Message relay","A message passes through four people. Compare the first and last versions."],["Pressure role-play","Trios swap manager, colleague and observer."],["Handoff clinic","Swap tasks mid-flow using only a handoff note."],["Flow audit","Score ten real messages and rewrite the three weakest."]],
+   [["60-second story","Turn one number into a story. What does the group remember?"],["Smart-board round","Present for a minute. AI and observers read the delivery."],["Pre-read challenge","Cut a report to one page with a decision at the top."],["Grounded round","Present one chart for 60 seconds, take the smart-screen reading, name one habit, run it again."]],
+   [["Clutter dump","Capture every open item on cards and sort them."],["Nobody-owns-it drill","Ten ambiguous requests, each given an owner and a date."],["Limit-work-in-progress game","Run the same workload with and without a cap."]],
+   [["Delegation relay","Delegate with authority limits and watch what comes back."],["Silent-task simulation","How long before the board flags a stalled task?"],["Decision log sprint","Log five real decisions with a reason and a review date."]],
+   [["Barrier naming round","Each person names a top barrier and a replacement behaviour."],["If-then cards","Write three plans and swap them for a challenge."],["Bad-news drill","Raise a risk early, and receive it without blame."],["Pattern mirror","In pairs, describe one pattern you notice in yourself and agree one replacement move."]]],
+  db:"Debrief, every time: what happened, why did it happen, what will you do differently?"},
+ lv:{n:"06",h:"You leave with",
+  li:[["Your own system","A Closed-Loop routine running, and a personal office system."],["A team board","Every request with an owner and a due date, on Align-AI."],["Your barrier map","One replacement behaviour you have tested."],["Your readings","A smart-board assessment and a 30-minute one-to-one."],["A 30-day plan","Written, with your weekly review built in."],["A certificate","Certified Professional in Office Management, British-accredited."]]},
+ el:{n:"07",h:"Eligibility and funding",
+  dl:[["Who it is for","Saudi nationals only."],["Funding","100 nearly fully funded seats across 4 cohorts, through co-investment. Extra funding for interns and postgraduates, in line with Vision 2030’s goal of preparing youth for the labour market."],["The occasion","Two years of strategic partnership, Humantic Digital’s MISA entrepreneurial investment licence through the Vision 2030 portal (IR 24926249749 · Entity ID 1538690), and the launch of co-investment pricing aligned with the Human Capability Development Program and Quality of Life pillars."],["Leadership","Amr Saleh is appointed Chief Learning Officer, leading British-accredited, science-based, AI-enabled programmes in health, wellbeing and human development."]]},
+ ft:{h:"100 seats. 4 cohorts. Is one of them yours?",p:"Message us on WhatsApp and we will confirm your cohort.",cta:"Reserve your seat on WhatsApp",msg:"Hello Humantic, I would like to reserve a seat in CPOM.",addr:"Riyadh Office: King Abdulaziz Ibn Abdulrahman Saud Branch Road, 7930, Al Sahafah, Riyadh 13321 · hello@humanticdigital.sa · support@humanitiesedu.uk · @humantic.sa · Humantic Digital (MISA IR: 24926249749)"}
+},
+ar:{
+ nav:[["overview","نظرة عامة"],["agenda","المحاور"],["method","المنهج"],["barriers","الحواجز"],["practice","التطبيق"],["leave","وش تطلع فيه"],["contact","احجز"]],
+ lang:"English",
+ heroFull:"محترف إدارة المكاتب المعتمد",
+ tag:"تواصل. اعرض. نظّم. قُد. بالعلم.",
+ facts:[["١٠٠","مقعد مدعوم تقريبًا بالكامل"],["٤","دفعات"],["","للسعوديين فقط · شهادة بريطانية معتمدة"]],
+ cta:"احجز مقعدك عبر واتساب",
+ ov:{n:"٠١",h:"الحماس يروح، والمنهج يبقى.",
+  pull:"الأداء ينهار في الفجوة بين إنك تعرف وش تسوي وإنك تنفّذه.",
+  p:["أغلب المحترفين يطلعون من الورش متحمسين بس بدون أدوات، وبعد فترة يرجع الضغط والتشتت ومعهم نفس العادات اللي كانت معطّلتهم. CPOM مبني عشان يسد هالفجوة.",
+     "مو برنامج ثاني يقول لك «صفّي ذهنك» وما يعلّمك كيف. صاحب البرنامج والمدرّبون والإدارة التنفيذية كلهم من خلفية طبية، فالبرنامج يجمع علم الأعصاب والسلوك المؤسسي والتطبيق العملي للإنتاجية في إطار واحد.",
+     "يدرّبك أطباء ومحللون سلوكيون معتمدون، وتفهم كيف ينكسب الانتباه وكيف يضيع، وكيف يتغيّر السلوك تحت الضغط، وكيف تعطّل الحواجز الداخلية اللي ما تنشاف حتى أكفأ الناس."]},
+ ag:{n:"٠٢",h:"المحاور",lede:"كل محور يخلّيك تطلع بشي تستخدمه من أول أسبوع. افتح أي محور.",
+  mods:[
+   {m:"المحور ١",t:"تواصل",pr:"تطلع قادر تطلب بوضوح، وتتأكد إن طلبك وصل، وتحافظ على هدوئك في المحادثات الصعبة.",
+    li:[["تواصل يوصل","نماذج السلوك المؤسسي مبنية على كيف يشتغل الناس"],["الناس والأداء والانضباط المهني","كيف يأثّرون في بعض داخل العمل"],["حواجز التأثير","ليش الرسالة القوية ممكن ما توصل"],["الهدوء وقت الضغط","ردود هادئة على التأخير والخلاف والتذكيرات المتكررة وغموض المسؤولية"]],
+    ex:["تمرين نقل الرسالة: رسالة تمر على أربعة أشخاص، ونقارن أول نسخة بآخر نسخة","تمثيل أدوار تحت الضغط في مجموعات من ثلاثة، ثم نبدّل الأدوار"]},
+   {m:"المحور ٢",t:"اعرض",pr:"تطلع بقصة بيانات تقدر تقولها في ٦٠ ثانية، مع ملاحظات من السبورة الذكية.",
+    li:[["أنسنة الأرقام","تلقى القصة اللي ورا كل إحصائية"],["جانب المتحدّث","من وين تجي حدود الثقة بالنفس، وش يسوي الضغط في الجسم، والحديث الداخلي والناقد اللي جواك"],["القاعة","طبائع الجمهور، ومتى ينزل الانتباه وكيف ترجّعه"],["الجاهزية للمقابلات الوظيفية","تدخل جاهز تقود من أول يوم"]],
+    ex:["قصة في ٦٠ ثانية: رقم واحد وقصة واحدة، ونشوف وش يتذكر الفريق","جولة السبورة الذكية: تعرض دقيقة، والذكاء الاصطناعي والمراقبون يقرؤون أسلوبك"]},
+   {m:"المحور ٣",t:"نظّم",pr:"تطلع بنظام «الحلقة المغلقة» الخاص فيك شغّال، ولوحة فريق كل طلب فيها له مسؤول.",
+    li:[["من التشتت إلى السيطرة","عادة تدوين برّا الراس، وخطوات تالية، وبنود تنتظر ردًا"],["ضبط الأولويات","تفرّق بين الضجيج المستعجل والأهمية الفعلية، وتتابع التزاماتك وموافقاتك"],["المراجعة الأسبوعية","تخليك سابق شغلك، مو لاحقه"],["مشكلة «ما فيه أحد مسؤول»","الطلبات اللي توصل بالإيميل أو الواتساب تصير مهام ظاهرة على Align-AI"]],
+    ex:["تفريغ الراس: تكتب كل شي مفتوح وتفرزه: خطوة تالية، انتظار، تقويم، أو تشيله","تمرين «ما أحد مسؤول»: عشر طلبات غامضة، ولكل واحد مسؤول وموعد على Align-AI"]},
+   {m:"المحور ٤",t:"قُد",pr:"تطلع بروتين تفويض وسجل قرارات ومعيار اجتماعات لفريقك.",
+    li:[["تفويض بدون صمت","الشغل المفوَّض يبقى ظاهر فما يتأخر بصمت"],["لوحة إنتاجية استباقية","المخاطر تنكشف قبل ما تصير"],["الكتابة بالذكاء الاصطناعي وأنت المسؤول","هو يصيغ وأنت تراجع، وتحديثات حالة يقرأها القائد بنظرة"],["القرارات والتعلّم","سجل قرارات، وتمرين الفشل المسبق، ومراجعة ما بعد العمل"]],
+    ex:["تمرين تتابع التفويض: تفوّض بحدود صلاحيات وتشوف وش يرجع لك","محاكاة المهمة الصامتة: كم يأخذ اللوح عشان ينبّه على مهمة واقفة؟","الفشل المسبق: تتخيل إن المشروع فشل وتعدّد الأسباب"]},
+   {m:"الحواجز",t:"ليش الأنظمة الجيدة تفشل",pr:"تطلع بخريطة حواجزك وسلوك بديل جرّبته.",
+    li:[["نفسية التجنّب","ليش الناس تأجّل وتفرط في التفكير وتحمل المهام في راسها"],["الحواجز العاطفية","التسويف والكمالية والإرهاق وردّات الفعل"],["أنماط عملك الشخصية","محفّزاتك وعاداتك وكيف تتصرف تحت الضغط"],["عادات مستدامة","مراجعة أسبوعية، وإقفال الحلقات، والوفاء بالالتزامات"]],
+    ex:["مختبر «من الحاجز إلى السلوك»: تعيد تصميم عادة عمل صعبة","جولة تسمية الحاجز وبطاقات «إذا… فإن…» تتبادلها مع زميل"]},
+   {m:"المشروع الختامي",t:"يوم مكتب للفريق",pr:"تطلع بلوحة فريق شغّالة وخطة لمدة ٣٠ يوم.",
+    li:[["سيناريو متكامل","إيميلات واجتماعات وموعد نهائي ومفاجأة، على لوحة Align-AI واحدة"],["تقييم السبورة الذكية","الذكاء الاصطناعي يلتقط صوتك وحضورك، وأطباؤنا ومحللونا السلوكيون يقرؤون اللي وراه"],["جلسة فردية ٣٠ دقيقة","نربط مؤشر العافية والإنتاجية ببيئة عملك"]],
+    ex:["مراجعة اجتماع، ولعبة تحديد الشغل المفتوح، وتمرين الأخبار السيئة، وعيادة التسليم","مراجعة ما بعد العمل تقفل كل يوم"]}
+  ]},
+ me:{n:"٠٣",h:"منهج الحلقة المغلقة",lede:"أربع خطوات لشغلك أنت، وكل وحدة مربوطة بكيف يتعامل الدماغ مع الشغل المفتوح، ثم عدسان للشغل بين الناس. اختر خطوة.",
+  steps:[
+   {t:"فرّغ",s:"طلّعه من راسك",d:"الذاكرة العاملة تمسك أشياء قليلة بس في وقت واحد. دوّن كل مهمة ووعد وطلب في مكان واحد ظاهر، عشان يرجع راسك للتفكير.",ev:["الدليل: قوي","سعة الذاكرة العاملة المحدودة مثبتة علميًا."]},
+   {t:"سمِّ",s:"قل وش اللي يوقفك",d:"حط الحاجز في كلمات: خوف، كمالية، غموض، إرهاق. تسمية الشعور تخفف حدّته، والتأجيل غالبًا طريقة لتجنّب شعور مزعج.",ev:["الدليل: متوسط ومتّسق","أبحاث عن تسمية المشاعر وعن التسويف كطريقة لتنظيم المشاعر."]},
+   {t:"قرّر",s:"خطوة تالية واحدة وخطة «إذا… فإن…»",d:"اكتب خطوة تالية واضحة وخطة: «إذا صارت ٩:٠٠ أفتح التقرير وأكتب أول فقرة». الخطة المحددة تقلّل كم تزعجك المهمة الناقصة وتشغل انتباهك.",ev:["الدليل: قوي لخطط «إذا… فإن…»","مجرد تدوين المهمة يفيد أقل من وضع خطة لها."]},
+   {t:"أقفل",s:"راجع أسبوعيًا، أقفل أو أجّل بموعد",d:"مرة في الأسبوع راجع كل بند مفتوح، وأقفله أو حدّد له موعد. الحلقة اللي تنقفل بوضوح تبطّل تشدّك.",ev:["تصميم عملي","يتوافق مع الأبحاث أعلاه، وما ندّعي إنه آلية مثبتة."]}
+  ],
+  note:"CPOM يعلّمك مهارات مبنية على أبحاث منشورة. هو برنامج تعلّم، وليس علاجًا طبيًا أو نفسيًا.",
+  lens:{h0:"عدسان للشغل بين الناس",
+   flow:{k:"العدسة ١ · التدفق",h:"التواصل اللي يعطّل تدفق العمل",
+    in:"الشغل يتعطل أحيانًا مو لأن أحد ما اجتهد، بل لأن الرسائل ما تأدي وظيفتها. نستخدم نماذج السلوك المؤسسي عشان نحدد وين ينكسر تدفق العمل في التواصل، ونستبدل كل كسر بعادة.",
+    th:["وش اللي يكسر التدفق","وش يحل محله"],
+    rows:[["طلب غير واضح: بدون مسؤول وبدون موعد","كل طلب فيه: المطلوب، والسياق، والمسؤول، والموعد"],["عدة طلبات في رسالة وحدة","رسالة وحدة لطلب واحد"],["قناة ما تناسب نوع الشغل","قاعدة للفريق: سؤال سريع، قرار رسمي، أو عاجل"],["كثرة النسخ والرد على الجميع","انسخ بس اللي لازم يتصرف أو يقرر"],["تحديثات بدون قرار","ابدأ بالقرار المطلوب"],["اختلاف ما انقال","قله بدري وبطريقة آمنة"],["استلام صامت","ردّ قصير: «استلمت وأخلصه الخميس»"]],
+    ex:["مراجعة التدفق.","الفريق يجيب عشر رسائل حقيقية من الأسبوع اللي فات، ويقيّم كل وحدة، ويعيد كتابة أضعف ثلاث."]},
+   stall:{k:"العدسة ١ب · الأنماط",h:"ليش يعطّل الناس التقدم بدون ما يقصدون",
+    in:"أغلب الشغل المتعطّل ما سببه إهمال. الناس تعلق في أنماط سلوكية، والنمط غالبًا يحميهم من شعور يبون يتجنبونه. نعلّم الفرق تشوف النمط، مو تلوم الشخص.",
+    th:["النمط","كيف يشوفه الفريق","وش اللي تحته غالبًا","الحركة البديلة"],
+    rows:[["الغياب","اجتماعات فايتة وصمت في التسليم وبدون ردّ","غموض في المسؤولية، أو إرهاق، أو رهبة من المهمة أو القاعة","أرسل سطرين قبل الموعد: «ما أقدر أحضر وهذا موقفي»"],["التجنّب","المهمة تنزل في القائمة كل يوم","الراحة اللي تجي من تجنّبها تثبّت العادة","صغّرها لأول خطوة من دقيقتين بتاريخ"],["البطء في الرد","الرسائل تنتظر أيام","ما تعرف الجواب، أو تخاف تغلط","ردّ: «استلمت وأرد عليك الخميس»"],["الكمالية","ما يطلع شي إلا إذا كان مثالي","قلق من الأخطاء ومن نظرة الناس","اتفقوا على مستوى «يكفي» ووقت إرسال"],["الخوف من الحكم عليك","الأسئلة والأخبار السيئة تبقى مكتومة","اهتمام بنظرة الناس لك","روتين للفريق لإنذار مبكر بدون لوم"]],
+    ex:["مرآة الأنماط.","في ثنائيات، كل واحد يوصف نمطًا واحدًا يلاحظه في نفسه، مو في زميل، ويتفق على حركة بديلة."],
+    rules:"أنماط، مو أشخاص. هذي أداة وعي وليست تشخيصًا."},
+   pres:{k:"العدسة ٢ · اعرض",h:"اعرض بياناتك وشغلك بإلقاء متّزن",
+    in:"الإلقاء المتّزن هو كيف تقف قدّام بياناتك وشغلك. تثبّت إيقاعك ونفَسك ووقفتك، وتتكلم من خطة مو من توتر. الأرقام لك تشرحها، مو تختبي وراها.",
+    steps:["هدّي نفسك: نفَس بطيء واحد ونقطة ثابتة تنظر لها قبل أول جملة.","خفّف السرعة: وقفة قصيرة بعد كل نقطة مهمة.","ثبّت القصة: ابدأ بالقرار أو النتيجة، ثم الرقم، ثم معناه.","ارجع لمسارك: إذا ضاع الخيط، وقّف، وخذ نفس، وأعد آخر نقطة قلتها."],
+    ss:"تقييم الحضور على السبورة الذكية",
+    ssd:"تعرض، والذكاء الاصطناعي يلتقط صوتك وحضورك وكلماتك وتعابيرك، وأطباؤنا ومحللونا السلوكيون يقرؤون اللي وراه. تطلع بقراءة تخصّك وعادة وحدة تتمرن عليها.",
+    ex:["جولة الاتزان.","تعرض رسمًا واحدًا لمدة ٦٠ ثانية، وتاخذ قراءة السبورة الذكية، وتسمّي عادة وحدة، وتعيد العرض."]}}},
+ ba:{n:"٠٤",h:"اعرف حاجزك",lede:"اختر اللي أقرب لك هالشهر. هذي أداة وعي، وليست تشخيصًا.",
+  items:[
+   {t:"التجنّب",f:"تفتح المهمة، وتحس بانقباض، وتروح لشي أسهل.",r:"صغّرها. اكتب أول خطوة من دقيقتين بس وحطها في تقويمك."},
+   {t:"الكمالية",f:"ما يطلع شي من مكتبك إلا إذا حسّيته مثالي.",r:"حدد مستوى «يكفي» ووقت إرسال قبل ما تبدأ."},
+   {t:"الإرهاق",f:"بنود مفتوحة كثيرة وما تشوف أيها الأهم.",r:"فرّغ كل شي، ثم اختر ثلاث نتائج للأسبوع."},
+   {t:"ردّة الفعل",f:"تحت الضغط ترد بسرعة وتندم على النبرة.",r:"خذ نفس واحد وسؤال واحد قبل ما ترد."},
+   {t:"الغموض",f:"ما أنت متأكد من مسؤول عن وش.",r:"سمِّ مسؤولًا واحدًا وموعدًا واحدًا لكل طلب."},
+   {t:"طلب الرضا",f:"تقول نعم وأنت تقصد لا.",r:"قل: «أقدر أخلصه الخميس إذا تأجل كذا. أي واحد أبدأ فيه؟»"},
+   {t:"الشك في النفس",f:"تحتفظ بأفكار غيرك بيقدّرها.",r:"اكتب الفكرة في جملة وأرسلها قبل ما تعدّلها مرة ثانية."},
+   {t:"الاجترار",f:"الشغل اللي خلص يرجع يتكرر في راسك.",r:"أقفل الحلقة كتابةً: وش صار، وش التالي، ثم وقّف."}],
+  l:["وش تحس فيه","جرّب هذا"],empty:"اختر حاجزًا لتشوف السلوك البديل."},
+ pr:{n:"٠٥",h:"تمارين الفريق",lede:"تطبيق عملي، من ٢٠ إلى ٣٠ دقيقة لكل تمرين، وبعده نقاش من خمس دقائق.",
+  tabs:["تواصل","اعرض","نظّم","قُد","الحواجز"],
+  items:[
+   [["نقل الرسالة","رسالة تمر على أربعة أشخاص، ونقارن أول نسخة بآخر نسخة."],["تمثيل أدوار تحت الضغط","ثلاثة يبدّلون أدوار المدير والزميل والمراقب."],["عيادة التسليم","تبادل مهام في منتصف العمل بملاحظة تسليم فقط."],["مراجعة التدفق","تقيّم عشر رسائل حقيقية وتعيد كتابة أضعف ثلاث."]],
+   [["قصة في ٦٠ ثانية","تحوّل رقمًا واحدًا إلى قصة. وش يتذكر الفريق؟"],["جولة السبورة الذكية","تعرض دقيقة، والذكاء الاصطناعي والمراقبون يقرؤون أسلوبك."],["تحدّي القراءة المسبقة","تختصر تقريرًا في صفحة وفي أولها القرار."],["جولة الاتزان","تعرض رسمًا واحدًا ٦٠ ثانية، وتاخذ قراءة السبورة الذكية، وتسمّي عادة وحدة، وتعيد العرض."]],
+   [["تفريغ الراس","تكتب كل بند مفتوح على بطاقات وتفرزها."],["تمرين «ما أحد مسؤول»","عشر طلبات غامضة، ولكل واحد مسؤول وموعد."],["لعبة تحديد الشغل المفتوح","نفس حجم الشغل مرة بسقف ومرة بدونه."]],
+   [["تتابع التفويض","تفوّض بحدود صلاحيات وتشوف وش يرجع لك."],["محاكاة المهمة الصامتة","كم يأخذ اللوح عشان ينبّه على مهمة واقفة؟"],["سباق سجل القرارات","تسجّل خمسة قرارات حقيقية مع السبب وموعد المراجعة."]],
+   [["جولة تسمية الحاجز","كل واحد يسمّي أكبر حاجز عنده وسلوكًا بديلًا."],["بطاقات «إذا… فإن…»","تكتب ثلاث خطط وتتبادلونها للتحدّي."],["تمرين الأخبار السيئة","ترفع خطرًا بدري، وتستقبله بدون لوم."],["مرآة الأنماط","في ثنائيات، توصف نمطًا تلاحظه في نفسك وتتفق على حركة بديلة."]]],
+  db:"النقاش بعد كل تمرين: وش صار، وليش صار، وش بتسوي بشكل مختلف؟"},
+ lv:{n:"٠٦",h:"وش تطلع فيه",
+  li:[["نظامك الخاص","روتين «الحلقة المغلقة» شغّال، ونظام مكتب شخصي."],["لوحة فريق","كل طلب له مسؤول وموعد على Align-AI."],["خريطة حواجزك","سلوك بديل واحد جرّبته."],["قراءاتك","تقييم السبورة الذكية وجلسة فردية ٣٠ دقيقة."],["خطة ٣٠ يوم","مكتوبة، ومعها مراجعتك الأسبوعية."],["شهادة","محترف إدارة المكاتب المعتمد، بريطانية معتمدة."]]},
+ el:{n:"٠٧",h:"الأهلية والتمويل",
+  dl:[["لمن البرنامج","للسعوديين فقط."],["التمويل","١٠٠ مقعد مدعوم تقريبًا بالكامل على ٤ دفعات، بالاستثمار المشترك. دعم إضافي للمتدربين وطلاب الدراسات العليا، تماشيًا مع هدف رؤية 2030 في تجهيز الشباب لسوق العمل."],["المناسبة","سنتين من الشراكة الاستراتيجية، ورخصة الاستثمار الريادي من وزارة الاستثمار (MISA) لهيومانتك ديجيتال عبر بوابة رؤية 2030 (تسجيل الاستثمار 24926249749 · رقم المنشأة 1538690)، وإطلاق تسعير الاستثمار المشترك المتوافق مع برنامج تنمية القدرات البشرية ومحور جودة الحياة."],["القيادة","تعيين عمرو صالح رئيسًا تنفيذيًا للتعلّم، ليقود إطلاق برامج بريطانية معتمدة مبنية على العلم والذكاء الاصطناعي في الصحة والعافية والتنمية البشرية."]]},
+ ft:{h:"١٠٠ مقعد. ٤ دفعات. واحد منها لك؟",p:"راسلنا على واتساب ونأكد لك دفعتك.",cta:"احجز مقعدك عبر واتساب",msg:"السلام عليكم هيومانتك، أبي أحجز مقعد في برنامج CPOM.",addr:"مكتب الرياض: طريق الملك عبدالعزيز بن عبدالرحمن آل سعود الفرعي، 7930، حي الصحافة، الرياض 13321 · hello@humanticdigital.sa · support@humanitiesedu.uk · @humantic.sa · هيومانتك ديجيتال (MISA IR: 24926249749)"}
+}};
+let lang="en";try{lang=localStorage.getItem("cpomLang")||((navigator.language||"").startsWith("ar")?"ar":"en")}catch(e){}
+const $=(s,r=document)=>r.querySelector(s),h=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t.msg)}`;
+let step=0,bar=-1,tab=0;
+function lensHTML(t){const L=t.me.lens,f=L.flow,s=L.stall,p=L.pres,tb=(th,rows)=>`<table class="tbl"><thead><tr>${th.map(x=>`<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+ return `<h3 style="margin-top:56px;font-size:2.2rem">${L.h0}</h3>
+ <div class="lens"><span class="k">${f.k}</span><h3>${f.h}</h3><p class="in">${f.in}</p>${tb(f.th,f.rows)}<p class="ex1"><b>${f.ex[0]}</b> ${f.ex[1]}</p></div>
+ <div class="lens"><span class="k">${s.k}</span><h3>${s.h}</h3><p class="in">${s.in}</p>${tb(s.th,s.rows)}<p class="ex1"><b>${s.ex[0]}</b> ${s.ex[1]}</p><p class="rules">${s.rules}</p></div>
+ <div class="lens"><span class="k">${p.k}</span><h3>${p.h}</h3><p class="in">${p.in}</p><div class="pgrid"><ol>${p.steps.map(x=>`<li>${x}</li>`).join("")}</ol><div><h3 style="font-size:1.4rem">${p.ss}</h3><p style="margin-top:8px">${p.ssd}</p></div></div><p class="ex1"><b>${p.ex[0]}</b> ${p.ex[1]}</p></div>`}
+function render(){
+ const t=D[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ $("#nav").innerHTML=t.nav.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join("");
+ $("#lang").textContent=t.lang;
+ const open=[...document.querySelectorAll(".acc details")].map(d=>d.open);
+ $("#top").innerHTML=`
+ <section class="wrap hero"><div><h1>CPOM</h1><p class="full">${t.heroFull}</p><p class="tag">${t.tag}</p><a class="cta" href="${wa(t.ft)}" target="_blank" rel="noopener">${t.cta}</a></div>
+ <div class="facts">${t.facts.map(f=>`<p>${f[0]?`<b>${f[0]}</b>`:""}${f[1]}</p>`).join("")}</div></section>
+ <section class="band" id="overview"><div class="wrap"><span class="num">${t.ov.n}</span><h2>${t.ov.h}</h2>
+ <div class="split"><p class="pull">${t.ov.pull}</p><div class="copy">${t.ov.p.map(p=>`<p>${p}</p>`).join("")}</div></div></div></section>
+ <section class="band" id="agenda"><div class="wrap"><span class="num">${t.ag.n}</span><h2>${t.ag.h}</h2><p class="lede">${t.ag.lede}</p>
+ <div class="acc">${t.ag.mods.map((m,i)=>`<details${open[i]?" open":""}><summary><span class="mn">${m.m}</span><span style="flex:1"><h3>${m.t}</h3><span class="promise">${m.pr}</span></span></summary>
+ <div class="body"><ul>${m.li.map(l=>`<li><b>${l[0]}:</b> ${l[1]}</li>`).join("")}</ul><div class="exp"><h4>${lang==="ar"?"تمارين":"Experientials"}</h4><ul>${m.ex.map(e=>`<li>${e}</li>`).join("")}</ul></div></div></details>`).join("")}</div></div></section>
+ <section class="band method" id="method"><div class="wrap"><span class="num">${t.me.n}</span><h2>${t.me.h}</h2><p class="lede">${t.me.lede}</p><a class="cta ghost" style="margin-top:18px" href="https://humanticdigital.sa/mindflow" target="_blank" rel="noopener">${lang==="ar"?"استكشف MindFlow":"Explore MindFlow"} · humanticdigital.sa/mindflow</a>
+ <div class="steps" role="tablist">${t.me.steps.map((s,i)=>`<button role="tab" aria-selected="${i===step}" data-step="${i}"><span class="n">${i+1}</span><strong>${s.t}</strong><small>${s.s}</small></button>`).join("")}</div>
+ <div class="detail" role="tabpanel"><div><h3>${t.me.steps[step].t}</h3><p>${t.me.steps[step].d}</p></div><div class="ev"><b>${t.me.steps[step].ev[0]}</b>${t.me.steps[step].ev[1]}</div></div>
+ ${lensHTML(t)}<p class="note">${t.me.note}</p></div></section>
+ <section class="band" id="barriers"><div class="wrap"><span class="num">${t.ba.n}</span><h2>${t.ba.h}</h2><p class="lede">${t.ba.lede}</p>
+ <div class="bars">${t.ba.items.map((b,i)=>`<button aria-pressed="${i===bar}" data-bar="${i}">${b.t}</button>`).join("")}</div>
+ <div class="result" aria-live="polite">${bar<0?`<p>${t.ba.empty}</p>`:`<dl><dt>${t.ba.l[0]}</dt><dd>${t.ba.items[bar].f}</dd><dt>${t.ba.l[1]}</dt><dd>${t.ba.items[bar].r}</dd></dl>`}</div></div></section>
+ <section class="band" id="practice"><div class="wrap"><span class="num">${t.pr.n}</span><h2>${t.pr.h}</h2><p class="lede">${t.pr.lede}</p>
+ <div class="tabs" role="tablist">${t.pr.tabs.map((x,i)=>`<button role="tab" aria-selected="${i===tab}" data-tab="${i}">${x}</button>`).join("")}</div>
+ <ul class="ex">${t.pr.items[tab].map(e=>`<li><b>${e[0]}</b>${e[1]}</li>`).join("")}</ul><p class="debrief">${t.pr.db}</p></div></section>
+ <section class="band" id="leave"><div class="wrap"><span class="num">${t.lv.n}</span><h2>${t.lv.h}</h2>
+ <ul class="leave">${t.lv.li.map(l=>`<li><b>${l[0]}</b>${l[1]}</li>`).join("")}</ul></div></section>
+ <section class="band"><div class="wrap elig"><div><span class="num">${t.el.n}</span><h2>${t.el.h}</h2></div><dl>${t.el.dl.map(d=>`<dt>${d[0]}</dt><dd>${d[1]}</dd>`).join("")}</dl></div></section>`;
+ $("#contact").innerHTML=`<div class="wrap"><h2>${t.ft.h}</h2><p>${t.ft.p}</p><a class="cta" href="${wa(t.ft)}" target="_blank" rel="noopener">${t.ft.cta}</a><small><a href="https://humanticdigital.sa/mindflow" target="_blank" rel="noopener" style="color:#fff">humanticdigital.sa/mindflow</a><br>${t.ft.addr}</small></div>`;
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-step],[data-bar],[data-tab]");
+ if(b){if(b.dataset.step!==undefined)step=+b.dataset.step;if(b.dataset.bar!==undefined)bar=+b.dataset.bar;if(b.dataset.tab!==undefined)tab=+b.dataset.tab;
+  const y=scrollY;render();scrollTo(0,y);const f=document.querySelector(`[data-step="${step}"][aria-selected=true],[data-bar="${bar}"][aria-pressed=true],[data-tab="${tab}"][aria-selected=true]`);return}
+ if(e.target.closest("#lang")){lang=lang==="en"?"ar":"en";try{localStorage.setItem("cpomLang",lang)}catch(e){}render()}
+});
+render();
+</script></body></html>
