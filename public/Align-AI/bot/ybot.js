@@ -505,7 +505,7 @@ async function mount(stage, opt = {}) {
     [HOLD, ['jump2', 0, CL('jump2'), 1]],                                                     // stands on the Manager View, then walks along to the risk flags and stops
     [['point2', 0, CL('point2'), 1], ['hangidle', 0, 1, 1], ['shimmy', 0, CL('shimmy'), 1], ['hland', 0, CL('hland'), 1]],   // points at the flags, hangs from the panel, shimmies along, drops to the team board
     [['files', 0, CL('files'), 1], ['jump2', 0, CL('jump2'), 1]],                                         // sorts the inbox files, hops to the priorities
-    [['combat', 0, CL('combat'), 1], ['hangidle', 0, 1.2, 1], ['shimmy', 0, CL('shimmy'), 1], ['hland', 0, CL('hland'), 1]],   // fights for the most important request, then grips the top margin of the weekly-reset board, shimmies along it and drops
+    [HOLD, ['hangidle', 0, 1.2, 1], ['shimmy', 0, CL('shimmy'), 1], ['hland', 0, CL('hland'), 1]],   // fights for the most important request, then grips the top margin of the weekly-reset board, shimmies along it and drops
     [HOLD, ['dodge2', 0, CL('dodge2'), 1], ['jdown', 1, CL('jdown'), 1]],                                       // dodges a task, jumps to the Invite button
     [['edge', 0, CL('edge'), 1], ['jump2', 0, CL('jump2'), 1]],                                       // stands on the top edge of the Chaos to Cohesion banner, wobbles on its margin, then hops into the board below
     [['press', 0, CL('press'), 1], ['roll', 0, CL('roll'), 1]],                                           // presses Invite, rolls out into the Method
