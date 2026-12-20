@@ -897,7 +897,7 @@ function restoreOv(h){if(!h)return;h.querySelectorAll(".lt.fall").forEach((sp,i)
 // the robot from the Humantic Digital page, inside the dark footer card; his scripts are plain deferred tags in the head
 (()=>{
  
- const go=()=>{try{if(!window.YBot)return;const trav=document.createElement("div");trav.className="ybot-travel";trav.setAttribute("aria-hidden","true");document.body.append(trav);window.YBot.mount(trav,{travel:true,reel:reelBox,seat:ybotBox,itemScale:.55,speed:6,wave:22,onLand:landOn,onCollapse:on=>{const t=document.querySelector('#overview h2');on?collapseOv(t):restoreOv(t);settleOv(t,on)}}).catch(()=>trav.remove());$("#contact").prepend(ybotBox);}catch(e){}};
+ const go=()=>{try{if(!window.YBot)return;const trav=document.createElement("div");trav.className="ybot-travel";trav.setAttribute("aria-hidden","true");document.body.append(trav);window.YBot.mount(trav,{travel:true,reel:reelBox,seat:ybotBox,itemScale:.55,speed:6,wave:22,onLand:landOn,onCollapse:on=>{const t=document.querySelector('#overview h2');if(on){if(!window.__ovDone){window.__ovDone=1;collapseOv(t);settleOv(t,true)}}else restoreOv(t)}}).catch(()=>trav.remove());$("#contact").prepend(ybotBox);}catch(e){}};
  if(document.readyState==="complete")go();else addEventListener("load",go)})();
 render();
 
