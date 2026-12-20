@@ -614,7 +614,7 @@ async function mount(stage, opt = {}) {
     const onPractice = !!(R[i] && R[i].el.id === 'practice') || !!(Bn && Bn.el.id === 'practice' && ju > .5);   // "Team experientials": just the one light bulb floats with him
     onBarriersNow = onBarriers && mode === 'feet';
     const onMethod = !!(R[i] && R[i].el.id === 'method') || !!(Bn && Bn.el.id === 'method' && ju > .5), keysK = items.findIndex(it => it.g.userData.keys);   // "The Closed-Loop Method": the keys
-    const sel = onMethod && keysK >= 0 ? keysK : (onPractice || onBarriers) ? 5 : lastStop && dreamK >= 0 ? dreamK : onBoard ? 6 : (stopI === 2 || stopI === 3) ? 0 : ORDER[cardIdx % ORDER.length];   // past the hero only one thing floats down with him at each stop: clock, controller, laptop, calendar, folder...
+    const sel = onMethod && keysK >= 0 ? keysK : onPractice ? 9 : onBarriers ? 5 : lastStop && dreamK >= 0 ? dreamK : onBoard ? 6 : (stopI === 2 || stopI === 3) ? 0 : ORDER[cardIdx % ORDER.length];   // past the hero only one thing floats down with him at each stop: clock, controller, laptop, calendar, folder...
     items.forEach((it, i) => { const w0 = it.w == null ? 1 : it.w; it.w = w0 + ((p > .5 && !allOn ? (i === sel ? 1 : 0) : 1) - w0) * .08; it.o.visible = (fw < .97 || it.g.userData.dream) && it.w > .02;
       const o = it.o.position; o.x /= Z; o.z /= Z; o.y = o.y / Z + 40 * (1 - 1 / Z); it.g.scale.setScalar(1.45 * 1.35 * (opt.itemScale || 1) / Z * (it.g.userData.dream ? 1.7 : 1 - fw) * (it.g.userData.held && onBarriers ? .55 : 1) * Math.max(.001, it.w) * (1 + J.big * ss(Math.min(1, Math.max(0, (p - .5) * 2)))));   // travelling alone, it is shown bigger
       // past the hero they chase him: each trails a little behind and catches up when he lands
