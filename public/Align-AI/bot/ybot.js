@@ -478,6 +478,7 @@ async function mount(stage, opt = {}) {
       const gTop = w => { try { const cs = getComputedStyle(w), c = gTop.c || (gTop.c = document.createElement('canvas').getContext('2d')); c.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; const m = c.measureText(w.textContent.trim()); const tw = document.createTreeWalker(w, NodeFilter.SHOW_TEXT); let n; while ((n = tw.nextNode()) && !n.textContent.trim()); if (!n) return null; const rg = document.createRange(); rg.setStart(n, 0); rg.setEnd(n, 1); const q = rg.getBoundingClientRect(); return q.top + (m.fontBoundingBoxAscent - m.actualBoundingBoxAscent) + 2; } catch (e) { return null; } };   // where the letters really start, not the top of the text box
       let top = word ? (gTop(el) ?? r.top + r.height * .2) : r.top, rgt = r.right;
       let xx = x, hg = word ? r.bottom - r.height * .1 : r.top + 3;
+      if (el.id === 'method' || el === all[all.length - 1]) { const nm = el.querySelector('.num'); if (nm) { const nr = nm.getBoundingClientRect(); if (nr.height) { top = nr.top - 6; hg = top + 3; } } }   /* he stands on the line just above "04 The Closed-Loop Method" */
       if (word && el.closest('#overview') && el.textContent.replace(/[^a-z]/gi, '').toLowerCase() === 'stays') { const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n, k = 3, q = null;   // the 4th character of "stays" is the y, found by measuring the text itself
         while ((n = tw.nextNode())) { const t = n.textContent; if (k < t.length) { const rg = document.createRange(); rg.setStart(n, k); rg.setEnd(n, k + 1); q = rg.getBoundingClientRect(); break; } k -= t.length; }
         if (q && q.width) { xx = q.left - q.width * .4; hg = q.bottom + q.height * .1; } }   // the hand sits on the lower tip of its tail
@@ -498,7 +499,7 @@ async function mount(stage, opt = {}) {
   const PATH = [
     [['wstop', 0, CL('wstop'), 1]],   // he struts over the letters of "Motivation fades." in side view, then walks to a stop
     [['jdown', 1, CL('jdown'), 1]],                                                                       // the letters collapse and he falls with them onto "stays."
-    [['hangidle', 0, 1.6, 1.6 / 3], ['hland', 0, CL('hland'), 1]],                                               // "Method stays.": he hangs from the word by his hands, lets go and lands on the certificate card
+    [['hangidle', 0, 1.6, 1.6 / 3], ['jump2', 0, CL('jump2'), 1]],                                               // "Method stays.": he hangs from the word by his hands, lets go and lands on the certificate card
     [HOLD, ['jdown', 1, CL('jdown'), 1]],                                                           // stands on the certificate card, then jumps onto the teal Align-AI card
     [['teeter', 0, CL('teeter'), 1], ['jumping2', 0, CL('jumping2'), 1]],                                 // wobbles on the card edge, then leaps to the Manager View
     [HOLD, ['jump2', 0, CL('jump2'), 1]],                                                     // stands on the Manager View, then walks along to the risk flags and stops
@@ -556,14 +557,14 @@ async function mount(stage, opt = {}) {
       else { const fromHang = hEnd > 0 && tq >= hEnd; let w0 = Math.max(fromHang ? hEnd : 0, sEnd); const lg = q[q.length - 1]; if (JUMPS.has(lg[0])) w0 = Math.max(w0, len - (lg[2] - lg[1]) / lg[3]);   // he stays on his edge through every move before the jump, then the jump itself carries him straight onto the next stop
         const v = ss(Math.max(0, Math.min(1, (tq - w0) / Math.max(.2, len - w0))));
         const e0 = fromHang ? A.hang + ((J.hy == null ? 120 : J.hy) - (J.fst == null ? -100 : J.fst)) * sc1 / k : A.top;   /* every move at a stop is played on that board's own margin: he rides it up the screen and never slides down its face */
-        let vy = v, vx = v, arc = 0; if (JUMPS.has(lg[0]) && lg[0] === 'jump2' && ju >= 0) { const air = Math.max(0, Math.min(1, (ju - .46) / .34)); vy = Bn.top > e0 ? air * air : air; vx = ss(air); arc = Math.sin(Math.PI * air) * eh * .5; }   /* up and over first, then down faster and faster onto the stop */
+        let vy = v, vx = v, arc = 0; if (JUMPS.has(lg[0]) && lg[0] === 'jump2' && ju >= 0) { const air = Math.max(0, Math.min(1, (ju - .46) / .34)); vy = Bn.top > e0 && i !== 2 ? air * air : air; vx = ss(air); arc = Math.sin(Math.PI * air) * eh * .5; }   /* up and over first, then down faster and faster onto the stop */
         const eS = ju >= 0 ? Math.max(e0, -eh * .3) : e0;   /* only the leap itself travels; if the margin has left the screen he starts it from just above the top */
         edge = eS + (Bn.top - eS) * vy - arc;
         // he travels down the empty margin beside the text, never across it: out to the margin, down, then in to the next stop
         const wr = (document.querySelector('.wrap') || document.body).getBoundingClientRect(), mm = rtl ? wr.left / 2 : (wr.right + W) / 2, mx = Math.max(24, Math.min(W - 24, wr.width > 0 && (rtl ? wr.left : W - wr.right) >= 44 ? mm : rtl ? 24 : W - 24));
         const word = A.el.classList.contains('lw') && Bn.el.classList.contains('lw'), walkQ = q.some(g => WALKS.has(g[0])), wt = Math.abs(Bn.x - A.x) > 120 ? Bn.x : Math.max(80, Math.min(W - 80, A.x - (rtl ? -1 : 1) * 260)), xs = walkQ ? A.x + (wt - A.x) * Math.max(0, Math.min(1, tq / Math.max(.2, w0))) : (fromHang && A.hx != null ? A.hx : A.x);
         if (word && A.el.dataset.p === 'm' && Bn.el.dataset.p === 'm') { const ra = A.el.getBoundingClientRect(), rb = Bn.el.getBoundingClientRect(), xa = rtl ? ra.right - 24 : ra.left + 24, xb = rtl ? rb.left + 24 : rb.right - 24; x1 = xa + (xb - xa) * Math.max(0, Math.min(1, tq / Math.max(.2, len))); }   /* he struts from the first letter of "Motivation" to the last of "fades." at an even pace */
-        else if (word) x1 = A.x + (Bn.x - A.x) * (ju >= 0 ? ss(Math.max(0, Math.min(1, ju / .55))) : vx);   /* a straight hop: he is over the M well before he lands */
+        else if (word || i === 2) { const xs2 = i === 2 && A.hx != null ? A.hx : A.x; x1 = xs2 + (Bn.x - xs2) * (i === 2 ? vx : ju >= 0 ? ss(Math.max(0, Math.min(1, ju / .55))) : vx); }   /* a straight hop (from the y of "stays." straight to the certificate card edge, in one steady arc) */   /* a straight hop: he is over the M well before he lands */
         else { const a = ss(Math.min(1, vx / .18)), b = ss(Math.max(0, (vx - .82) / .18)); x1 = (xs + (mx - xs) * a) + (Bn.x - mx) * b; } } }
     { const lq = q && q[q.length - 1], jj = !!q && ju >= 0 && ju < .96 && !!lq && JUMPS.has(lq[0]);   /* once the jump has finished he is standing again: soles on the edge */ J.stand = mode === 'feet' && !(jj && !(lq[0] === 'jump2' && (ju < .46 || ju > .8))); }
     { let yt = 0; if (q && mode === 'feet') { const sg = q[segAt(q, tq)]; if (sg && (sg[0] === 'strut' || sg[0] === 'wstop' || sg[0] === 'walkstop' || sg[0] === 'walkback')) { const dx = (Bn ? Bn.x : A.x) - A.x; yt = (dx === 0 ? (rtl ? -1 : 1) : Math.sign(dx)) * Math.PI / 2 * (sg[0] === 'walkback' ? -1 : 1); } } J.yawT = yt; }
@@ -580,13 +581,14 @@ async function mount(stage, opt = {}) {
     // the last card: he jumps in and lands sitting
     const fb = opt.seat && opt.seat.getBoundingClientRect(), inFoot = fb && fb.top < Hh * .72;
     if (inFoot !== !!J.foot) { J.foot = inFoot ? 1 : 0; J.ft0 = T; }
-    if (R[i] && R[i].el.id === 'agenda' && Bn && mode === 'feet') { const tg = Math.min(Hh * .97, Bn.top - 4), wq = ju >= 0 ? 1 - ss(Math.min(1, ju / .3)) : 1; edge += (tg - edge) * wq; }   /* at the end of the Agenda he stands on the edge just above "08 Eligibility and funding" */
+    if (R[i] && R[i].el.id === 'agenda' && Bn && mode === 'feet') { const nm8 = Bn.el.querySelector && Bn.el.querySelector('.num'), nr8 = nm8 ? nm8.getBoundingClientRect() : null, tg = Math.min(Hh * .97, (nr8 && nr8.height ? nr8.top : Bn.top) - 6), wq = ju >= 0 ? 1 - ss(Math.min(1, ju / .3)) : 1; edge += (tg - edge) * wq; }   /* at the end of the Agenda he stands on the edge just above "08 Eligibility and funding" */
     const fu = Math.min(1, (T - J.ft0) / 1.6), fw = J.foot ? ss(fu) : 1 - ss(fu);
     let sc = sc0 + (sc1 - sc0) * p, x = ox0 + (ex - ox0) * p, oy = oy0 + (oy1 - oy0) * p;
     // at the teal Align-AI card he grows back to full length and stands behind it: the card is in front of him, his legs are hidden by it
     { const tc = R.find(r => r.el.matches && r.el.matches('.ahx')), g = tc ? ss(Math.max(0, Math.min(1, Math.min((sy - (tc.s - Hh * .3)) / (Hh * .25), ((tc.s + Hh * .5) - sy) / (Hh * .25))))) * (p > .5 ? 1 : 0) : 0;
       J.tw = (J.tw || 0) + (g - (J.tw || 0)) * .12; const w = J.tw;
       if (w > .001) { const ns = sc * (1 + .6 * w); oy -= (J.fst == null ? -100 : -J.fst) * (ns - sc) / k; sc = ns;   /* he grows back to full length with his feet anchored on the card edge: never sunk behind the card */ } }
+    { const lR = R.length > 2 ? R[R.length - 1] : null, gA = lR && sy >= lR.s - Hh * .1 ? 1 : 0; J.gb = (J.gb || 0) + (gA - (J.gb || 0)) * .08; if (J.gb > .001 && !phone) { const ns = sc * (1 + .45 * J.gb); oy -= (J.fst == null ? -100 : -J.fst) * (ns - sc) / k; sc = ns; } }   /* with the whole cloud around him he is bigger, his feet still on the line above "08" */
     if (fb && fw > 0) { const fs = Math.min(fb.height * .78, fb.width * .9 * 1.3) * k / 118, fx = fb.left + fb.width / 2, fy = fb.top + fb.height * .52 + 6 * fs / k;
       const hop = Math.sin(Math.min(1, fw) * Math.PI) * 60 * (J.foot ? 1 : 0);
       sc += (fs - sc) * fw; x += (fx - x) * fw; oy += (fy - oy) * fw - hop; }
