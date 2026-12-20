@@ -223,7 +223,7 @@ async function mount(stage, opt = {}) {
     [[0, -2.2], [2.2, 0], [0, 2.2], [-2.2, 0]].forEach(([x, z], i) => { const b = new THREE.Mesh(new THREE.CylinderGeometry(.95, .95, 1.2, 16), i % 2 ? dk : M(0x12a79f)); b.position.set(8.5 + x, 2.2, -1.5 + z); g.add(b); });
     for (const x of [-4.2, 4.2]) { const st = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 1.9, 1.6, 20), dk); st.position.set(x, 2.4, 3.2); g.add(st); }
     const pad = new THREE.Mesh(new THREE.BoxGeometry(7, 1, 3.6), dk); pad.position.set(0, 2.1, -3.4); g.add(pad);
-    g.rotation.x = .5; g.userData.held = true; add(g, 122, 14, 3.95, [.18, .4, .12]);
+    g.rotation.x = .5; add(g, 122, 14, 3.95, [.18, .4, .12]);
   }
 
   // sticky notes, his life beside his work, in the page's language
@@ -478,7 +478,7 @@ async function mount(stage, opt = {}) {
       const gTop = w => { try { const cs = getComputedStyle(w), c = gTop.c || (gTop.c = document.createElement('canvas').getContext('2d')); c.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; const m = c.measureText(w.textContent.trim()); const tw = document.createTreeWalker(w, NodeFilter.SHOW_TEXT); let n; while ((n = tw.nextNode()) && !n.textContent.trim()); if (!n) return null; const rg = document.createRange(); rg.setStart(n, 0); rg.setEnd(n, 1); const q = rg.getBoundingClientRect(); return q.top + (m.fontBoundingBoxAscent - m.actualBoundingBoxAscent) + 2; } catch (e) { return null; } };   // where the letters really start, not the top of the text box
       let top = word ? (gTop(el) ?? r.top + r.height * .2) : r.top, rgt = r.right;
       let xx = x, hg = word ? r.bottom - r.height * .1 : r.top + 3;
-      if (el.id === 'method' || el === all[all.length - 1]) { const nm = el.querySelector('.num'); if (nm) { const nr = nm.getBoundingClientRect(); if (nr.height) { top = nr.top - 6; hg = top + 3; } } }   /* he stands on the line just above "04 The Closed-Loop Method" */
+      if (el.id === 'method' || el === all[all.length - 1]) { const nm = el.querySelector('.num'); if (nm) { const nr = nm.getBoundingClientRect(); if (nr.height) { top = nr.top - 19; hg = top + 3; } } }   /* he stands on the line just above "04 The Closed-Loop Method" */
       if (word && el.closest('#overview') && el.textContent.replace(/[^a-z]/gi, '').toLowerCase() === 'stays') { const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n, k = 3, q = null;   // the 4th character of "stays" is the y, found by measuring the text itself
         while ((n = tw.nextNode())) { const t = n.textContent; if (k < t.length) { const rg = document.createRange(); rg.setStart(n, k); rg.setEnd(n, k + 1); q = rg.getBoundingClientRect(); break; } k -= t.length; }
         if (q && q.width) { xx = q.left - q.width * .4; hg = q.bottom + q.height * .1; } }   // the hand sits on the lower tip of its tail
@@ -581,7 +581,7 @@ async function mount(stage, opt = {}) {
     // the last card: he jumps in and lands sitting
     const fb = opt.seat && opt.seat.getBoundingClientRect(), inFoot = fb && fb.top < Hh * .72;
     if (inFoot !== !!J.foot) { J.foot = inFoot ? 1 : 0; J.ft0 = T; }
-    if (R[i] && R[i].el.id === 'agenda' && Bn && mode === 'feet') { const nm8 = Bn.el.querySelector && Bn.el.querySelector('.num'), nr8 = nm8 ? nm8.getBoundingClientRect() : null, tg = Math.min(Hh * .97, (nr8 && nr8.height ? nr8.top : Bn.top) - 6), wq = ju >= 0 ? 1 - ss(Math.min(1, ju / .3)) : 1; edge += (tg - edge) * wq; }   /* at the end of the Agenda he stands on the edge just above "08 Eligibility and funding" */
+    if (R[i] && R[i].el.id === 'agenda' && Bn && mode === 'feet') { const nm8 = Bn.el.querySelector && Bn.el.querySelector('.num'), nr8 = nm8 ? nm8.getBoundingClientRect() : null, tg = Math.min(Hh * .97, (nr8 && nr8.height ? nr8.top : Bn.top) - 19), wq = ju >= 0 ? 1 - ss(Math.min(1, ju / .3)) : 1; edge += (tg - edge) * wq; }   /* at the end of the Agenda he stands on the edge just above "08 Eligibility and funding" */
     const fu = Math.min(1, (T - J.ft0) / 1.6), fw = J.foot ? ss(fu) : 1 - ss(fu);
     let sc = sc0 + (sc1 - sc0) * p, x = ox0 + (ex - ox0) * p, oy = oy0 + (oy1 - oy0) * p;
     // at the teal Align-AI card he grows back to full length and stands behind it: the card is in front of him, his legs are hidden by it
@@ -606,7 +606,7 @@ async function mount(stage, opt = {}) {
     radK = (phone ? 1 : 1.25) - (phone ? .35 : .55) * p;   // a close orbit around his body, as in the hero
      const agS = R.length > 2 ? R[R.length - 1] : null, allOn = (!!agS && sy >= agS.s - Hh * .1) || fw > .01;   // the whole set floats around him from the Agenda on, then leaves as he sits   // at the Agenda, and while he sits in the last card, everything floats around him again
     J.big = (J.big == null ? 1.8 : J.big) + ((allOn ? 0 : 1.8) - (J.big == null ? 1.8 : J.big)) * .06;
-    const stopI = i, ORDER = [10, 9, 17, 6, 11, 18, 1, 12, 27, 15, 16, 19, 2, 13, 20, 3, 14, 21, 4, 7, 22, 5, 8, 23, 24, 25, 26].filter(n => n < items.length && !(items[n] && items[n].g.userData.dream));   // 27 different things for 27 cards: none repeats
+    const stopI = i, ORDER = [10, 9, 17, 6, 11, 18, 1, 12, 27, 15, 16, 19, 2, 13, 20, 3, 14, 21, 4, 7, 22, 5, 8, 23, 24, 25, 26].filter(n => n < items.length && !(items[n] && (items[n].g.userData.dream || items[n].g.userData.keys)));   // 27 different things for 27 cards: none repeats
     // the floating thing changes at every card and board he passes; the alarm clock belongs to the moment he holds the y
     if (!J.cards || T - (J.cardsT || 0) > 2) { J.cards = [...document.querySelectorAll('.leave li, .ahx, .awb, #align figure.shot, .shots3 .shot, .sx-step, #method .detail, #method .lens, .acc details')]; J.cardsT = T; }
     let cardIdx = 0; for (const c of J.cards) { const r = c.getBoundingClientRect(); if (r.height > 4 && r.top < Hh * .5) cardIdx++; }
@@ -614,11 +614,11 @@ async function mount(stage, opt = {}) {
     const dreamK = items.findIndex(it => it.g.userData.dream), lastStop = R.length > 2 && (i >= R.length - 1 || (Bn && Bn === R[R.length - 1] && ju > .5));   // the last stop of the page: his daughter at the funfair
     const joyK = 9, onBarriers = joyK >= 0 && (!!(R[i] && R[i].el.id === 'barriers') || !!(Bn && Bn.el.id === 'barriers' && ju > .5));   // "Find your barrier" gets the joystick
     const onPractice = !!(R[i] && R[i].el.id === 'practice') || !!(Bn && Bn.el.id === 'practice' && ju > .5);   // "Team experientials": just the one light bulb floats with him
-    onBarriersNow = onBarriers && mode === 'feet';
-    const onMethod = !!(R[i] && R[i].el.id === 'method') || !!(Bn && Bn.el.id === 'method' && ju > .5), keysK = items.findIndex(it => it.g.userData.keys);   // "The Closed-Loop Method": the keys
+    onBarriersNow = onPractice && mode === 'feet';
+    const onMethod = !!(R[i] && R[i].el.id === 'method' && ju < 0), keysK = items.findIndex(it => it.g.userData.keys);   // "The Closed-Loop Method": the keys
     const sel = onMethod && keysK >= 0 ? keysK : onPractice ? 9 : onBarriers ? 5 : lastStop && dreamK >= 0 ? dreamK : onBoard ? 6 : (stopI === 2 || stopI === 3) ? 0 : ORDER[cardIdx % ORDER.length];   // past the hero only one thing floats down with him at each stop: clock, controller, laptop, calendar, folder...
     items.forEach((it, i) => { const w0 = it.w == null ? 1 : it.w; it.w = w0 + ((p > .5 && !allOn ? (i === sel ? 1 : 0) : 1) - w0) * .08; it.o.visible = (fw < .97 || it.g.userData.dream) && it.w > .02;
-      const o = it.o.position; o.x /= Z; o.z /= Z; o.y = o.y / Z + 40 * (1 - 1 / Z); it.g.scale.setScalar(1.45 * 1.35 * (opt.itemScale || 1) / Z * (it.g.userData.dream ? 1.7 : 1 - fw) * (it.g.userData.held && onBarriers ? .55 : 1) * Math.max(.001, it.w) * (1 + J.big * ss(Math.min(1, Math.max(0, (p - .5) * 2)))));   // travelling alone, it is shown bigger
+      const o = it.o.position; o.x /= Z; o.z /= Z; o.y = o.y / Z + 40 * (1 - 1 / Z); it.g.scale.setScalar(1.45 * 1.35 * (opt.itemScale || 1) / Z * (it.g.userData.dream ? 1.7 : 1 - fw) * (it.g.userData.held && onPractice ? .55 : 1) * Math.max(.001, it.w) * (1 + J.big * ss(Math.min(1, Math.max(0, (p - .5) * 2)))));   // travelling alone, it is shown bigger
       // past the hero they chase him: each trails a little behind and catches up when he lands
       const wx = rig.position.x + o.x * sc, wy = rig.position.y + o.y * sc, wz = rig.position.z + o.z * sc;
       it.lag = new THREE.Vector3(wx, wy, wz);   // no trailing: they circle him exactly as in the hero
