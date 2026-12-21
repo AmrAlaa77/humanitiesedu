@@ -839,7 +839,7 @@ function render(){setTimeout(startRisk,0);
  <div class="shots3">${t.al.shots.filter(s=>s[0]!=="accountability").map(s=>`<figure class="shot"><img src="img/${s[0]}.jpg" alt="${s[1]}" loading="lazy"><figcaption>${s[1]}</figcaption></figure>`).join("")}</div>
  <div style="margin-top:40px;max-width:72ch"><h3>${t.al.ac.h}</h3><p class="lede">${t.al.ac.p}</p><ol class="al-ol">${t.al.ac.li.map(x=>`<li>${x}</li>`).join("")}</ol></div>
  <p class="note">${t.al.note}</p></div></section>
- <section class="band cc" id="chaos"><div class="wrap"><p class="cc1">${lang==="ar"?"من الفوضى إلى التماسك للفرق":"Chaos to cohesion for teams"}</p></div></section>
+ <section class="band cc" id="chaos"><div class="wrap"><p class="cc1">${lang==="ar"?"من فوضى المهام إلى فريق متماسك":"Chaos to cohesion for teams"}</p></div></section>
  ${storyHTML(t)}
  <section class="band method" id="method"><div class="wrap"><span class="num">${t.me.n}</span><h2>${t.me.h}</h2><p class="lede">${t.me.lede}</p>
  <div class="steps" role="tablist">${t.me.steps.map((s,i)=>`<button role="tab" aria-selected="${i===step}" data-step="${i}"><span class="n">${i+1}</span><strong>${s.t}</strong><small>${s.s}</small></button>`).join("")}</div>
