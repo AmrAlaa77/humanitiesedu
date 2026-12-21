@@ -305,14 +305,16 @@ async function mount(stage, opt = {}) {
     const clasp = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.2, .6), M(0x0b6f73)); clasp.position.set(0, 1.2, 2.55); g.add(clasp);
     g.rotation.x = .3; add(g, 118, 76, 4.4, [.1, .4, .1]);
   }
-  { // keys: a ring with three keys
-    const g = new THREE.Group(), sil = M(0xdfe6e6, { roughness: .25, metalness: .4 }), tl = M(0x12a79f, { roughness: .35, metalness: .3 }), dk = M(0x0b6f73, { roughness: .35, metalness: .3 });
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(5, .75, 10, 32), sil); ring.position.y = 7; g.add(ring);
-    [[-.5, sil], [0, tl], [.5, dk]].forEach(([a, mt]) => { const k = new THREE.Group(), hd = new THREE.Mesh(new THREE.TorusGeometry(2.3, .85, 10, 20), mt); hd.position.y = -1.5; k.add(hd);
-      const sh = new THREE.Mesh(new THREE.CylinderGeometry(.75, .75, 11, 10), mt); sh.position.y = -9; k.add(sh);
-      for (const y of [-12, -9.6]) { const t = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.3, 1.2), mt); t.position.set(1.6, y, 0); k.add(t); }
-      k.position.set(Math.sin(a) * 5 * .9, 2.2, 0); k.rotation.z = a; g.add(k); });
-    g.rotation.x = .25; g.userData.keys = true; add(g, 116, 2, 3.15, [.5, .35, .3]);
+  { // keys: four keys, one per step, turning on a closed loop with an arrowhead
+    const g = new THREE.Group(), wheel = new THREE.Group(), sil = M(0xdfe6e6, { roughness: .25, metalness: .4 }), tl = M(0x12a79f, { roughness: .35, metalness: .3 }), dk = M(0x0b6f73, { roughness: .35, metalness: .3 });
+    const R0 = 9, arc = Math.PI * 1.7, loop = new THREE.Mesh(new THREE.TorusGeometry(R0, 1.1, 10, 64, arc), tl); wheel.add(loop);
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(2.8, 5, 18), tl); tip.position.set(Math.cos(arc) * R0, Math.sin(arc) * R0, 0); tip.rotation.z = arc; wheel.add(tip);
+    [0, 1, 2, 3].forEach(n => { const a = n * Math.PI / 2 + Math.PI / 4, mt = n % 2 ? sil : dk, k = new THREE.Group(), hang = new THREE.Group();
+      const hd = new THREE.Mesh(new THREE.TorusGeometry(2.6, .9, 10, n === 1 ? 4 : n === 2 ? 6 : n === 3 ? 3 : 24), mt); hang.add(hd);
+      const sh = new THREE.Mesh(new THREE.CylinderGeometry(.75, .75, 9, 10), mt); sh.position.y = -6.8; hang.add(sh);
+      for (const [y, w] of [[-10.6, 3], [-8.4, 2.2]]) { const t = new THREE.Mesh(new THREE.BoxGeometry(w, 1.3, 1.2), mt); t.position.set(w / 2 + .3, y, 0); hang.add(t); }
+      hang.position.y = -2.4; k.add(hang); k.position.set(Math.cos(a) * R0, Math.sin(a) * R0, 1); k.rotation.z = a + Math.PI / 2; wheel.add(k); });
+    g.add(wheel); g.userData.keys = true; g.userData.tick = T => { wheel.rotation.z = -T * .55; }; add(g, 116, 2, 3.15, [0, 0, 0]);
   }
   { // padlock
     const g = new THREE.Group(), body = new THREE.Mesh(new THREE.BoxGeometry(11, 9, 4), M(0x12a79f, { roughness: .35 })); body.position.y = -2; g.add(body);
@@ -430,6 +432,7 @@ async function mount(stage, opt = {}) {
       else if (it.g.userData.dream) it.g.rotation.set(0, Math.sin(T * .6 + k) * .3, Math.sin(T * .5) * .04);   /* the cloud always faces you and only sways */
       else if (it.g.userData.held && onBarriersNow) it.g.rotation.set(.95, Math.sin(T * 1.1) * .12, 0);
       else if (it === items[9] && J.prac) it.g.rotation.set(.95, Math.sin(T * .8) * .4, 0);   /* Team experientials: the controller faces you and only sways, never edge-on */
+      else if (it.g.userData.keys) it.g.rotation.set(.18, Math.sin(T * .7) * .45, 0);   /* the loop faces you; the wheel itself turns */
       else if (it.g.userData.files) it.g.rotation.set(.3, Math.sin(T * .5) * .35, Math.sin(T * 1.7) * .05);
       else if (it.g.userData.upright) it.g.rotation.set(.28, T * .55 + k, 0);   /* the MacBook stays upright and turns slowly: screen, then the apple on the lid */
       else it.g.rotation.set(it.spin[0] * T * .6 * fast + k, it.spin[1] * T * .6 * fast + k * 1.7, it.spin[2] * T * .6 * fast);
@@ -611,7 +614,7 @@ async function mount(stage, opt = {}) {
         else if (word || i === 2) { const xs2 = i === 2 && A.hx != null ? A.hx : A.x; x1 = xs2 + (Bn.x - xs2) * (i === 2 ? vx : ju >= 0 ? ss(Math.max(0, Math.min(1, ju / .55))) : vx); }   /* a straight hop (from the y of "stays." straight to the certificate card edge, in one steady arc) */   /* a straight hop: he is over the M well before he lands */
         else { const a = ss(Math.min(1, vx / .18)), b = ss(Math.max(0, (vx - .82) / .18)); x1 = (xs + (mx - xs) * a) + (Bn.x - mx) * b; } } }
     { const lq = q && q[q.length - 1], jj = !!q && ju >= 0 && ju < .96 && !!lq && JUMPS.has(lq[0]);   /* once the jump has finished he is standing again: soles on the edge */ J.stand = mode === 'feet' && !(jj && !(lq[0] === 'jump2' && (ju < .46 || ju > .8))); }
-    { let yt = 0; if (q && mode === 'feet') { const sg = q[segAt(q, tq)]; if (sg && (sg[0] === 'strut' || sg[0] === 'wstop' || sg[0] === 'walkstop' || sg[0] === 'walkback')) { const dx = (Bn ? Bn.x : A.x) - A.x; yt = (dx === 0 ? (rtl ? -1 : 1) : Math.sign(dx)) * Math.PI / 2 * (sg[0] === 'walkback' ? -1 : 1); } } if (q) { const sl = q[segAt(q, tq)]; if (sl && (sl[0] === 'lay' || sl[0] === 'standup')) yt = Math.PI / 2; }   /* lying stretched from right to left, seen from the side */ J.yawT = yt; }
+    { let yt = 0; if (q && mode === 'feet') { const sg = q[segAt(q, tq)]; if (sg && (sg[0] === 'strut' || sg[0] === 'wstop' || sg[0] === 'walkstop' || sg[0] === 'walkback')) { const dx = (Bn ? Bn.x : A.x) - A.x; yt = (dx === 0 ? (rtl ? -1 : 1) : Math.sign(dx)) * Math.PI / 2 * (sg[0] === 'walkback' ? -1 : 1); } } if (q) { const sl = q[segAt(q, tq)]; if (sl && (sl[0] === 'lay' || sl[0] === 'standup')) yt = -Math.PI / 2; }   /* lying on the card edge, seen from the side: head on the right, legs on the left */ J.yawT = yt; }
     J.seq = J.wait ? null : q; J.tq = tq; J.ju = ju;   /* waiting for the next stop to come up: he just stands, upright and still, on his edge */ J.oneHand = !!q && i === 2; J.holdF = i === 10 && p > .5;
     { const fi = items.find(it => it.g.userData.files), ch = document.getElementById('chaos'); if (fi) fi.g.userData.on = J.holdF; if (ch) { if (J.holdF && R[i]) ch.style.setProperty('--tx', Math.round(R[i].x + 34) + 'px'); ch.classList.toggle('spill', J.holdF); } } J.side = q ? -.9 * Math.sin(Math.PI * u) : 0;
     // the "Method stays." letters tip once as he lands on the word, and again whenever he comes back to it
