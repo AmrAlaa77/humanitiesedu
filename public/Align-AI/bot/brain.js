@@ -47,7 +47,7 @@
   /* left: the "Professionals leave workshops" paragraph follows "This is not another..." ; right: the tutors line with its +, straight under the best-practices paragraph, then the root causes */
   const tp=ps[i],full=tp.textContent,cut=full.indexOf(ar?'،':',');
   const head=full.slice(0,cut);tp.textContent=full.slice(cut+1).trim();
-  if(ps[i-1]&&i>0)left.append(ps[i-1]);
+  if(ps[i-1]&&i>0){const w=ps[i-1],wt=w.textContent,c=wt.indexOf(ar?'،':'.');w.textContent=wt.slice(c+1).trim();left.append(make(wt.slice(0,c),w))}
   ps[0].after(make(head,tp));
   const rp=ps[i+1],rt=rp.textContent,k=ar?'،':',',c2=rt.indexOf(k,rt.indexOf(k)+1),line=rt.slice(0,c2);rp.textContent=rt.slice(c2+1).trim();
   right.append(make(line,rp))};
