@@ -373,7 +373,7 @@ async function mount(stage, opt = {}) {
     const sheets = []; for (let n = 0; n < 9; n++) { const s = new THREE.Mesh(new THREE.PlaneGeometry(8, 10.5), M(n % 3 ? 0xffffff : 0x9fded8, { side: THREE.DoubleSide })); g.add(s); sheets.push(s); }
     // a cup of tea on top of the pile: it slips off the edge and pours
     const tea = c => new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide });
-    const raw = mesh => { mesh.userData.raw = true; return mesh; };
+    const raw = mesh => mesh;   /* cup and pour share the see-through finish of everything else */
     const cup = new THREE.Group(), body = raw(new THREE.Mesh(new THREE.CylinderGeometry(4, 3, 6, 24, 1, true), tea(0xffffff))), top = raw(new THREE.Mesh(new THREE.CircleGeometry(3.7, 24), tea(0xa65a1e))), base = raw(new THREE.Mesh(new THREE.CircleGeometry(3, 24), tea(0xffffff))), ear = raw(new THREE.Mesh(new THREE.TorusGeometry(2, .6, 8, 18), tea(0xffffff)));
     top.rotation.x = base.rotation.x = -Math.PI / 2; top.position.y = 2.4; base.position.y = -3; ear.position.x = -4.2; cup.add(body, top, base, ear); g.add(cup);
     const drops = []; for (let n = 0; n < 34; n++) { const dr = raw(new THREE.Mesh(new THREE.SphereGeometry(1.3 + (n % 3) * .35, 10, 8), tea(0xa65a1e))); g.add(dr); drops.push(dr); }
@@ -611,7 +611,7 @@ async function mount(stage, opt = {}) {
         else if (word || i === 2) { const xs2 = i === 2 && A.hx != null ? A.hx : A.x; x1 = xs2 + (Bn.x - xs2) * (i === 2 ? vx : ju >= 0 ? ss(Math.max(0, Math.min(1, ju / .55))) : vx); }   /* a straight hop (from the y of "stays." straight to the certificate card edge, in one steady arc) */   /* a straight hop: he is over the M well before he lands */
         else { const a = ss(Math.min(1, vx / .18)), b = ss(Math.max(0, (vx - .82) / .18)); x1 = (xs + (mx - xs) * a) + (Bn.x - mx) * b; } } }
     { const lq = q && q[q.length - 1], jj = !!q && ju >= 0 && ju < .96 && !!lq && JUMPS.has(lq[0]);   /* once the jump has finished he is standing again: soles on the edge */ J.stand = mode === 'feet' && !(jj && !(lq[0] === 'jump2' && (ju < .46 || ju > .8))); }
-    { let yt = 0; if (q && mode === 'feet') { const sg = q[segAt(q, tq)]; if (sg && (sg[0] === 'strut' || sg[0] === 'wstop' || sg[0] === 'walkstop' || sg[0] === 'walkback')) { const dx = (Bn ? Bn.x : A.x) - A.x; yt = (dx === 0 ? (rtl ? -1 : 1) : Math.sign(dx)) * Math.PI / 2 * (sg[0] === 'walkback' ? -1 : 1); } } J.yawT = yt; }
+    { let yt = 0; if (q && mode === 'feet') { const sg = q[segAt(q, tq)]; if (sg && (sg[0] === 'strut' || sg[0] === 'wstop' || sg[0] === 'walkstop' || sg[0] === 'walkback')) { const dx = (Bn ? Bn.x : A.x) - A.x; yt = (dx === 0 ? (rtl ? -1 : 1) : Math.sign(dx)) * Math.PI / 2 * (sg[0] === 'walkback' ? -1 : 1); } } if (q) { const sl = q[segAt(q, tq)]; if (sl && (sl[0] === 'lay' || sl[0] === 'standup')) yt = Math.PI / 2; }   /* lying stretched from right to left, seen from the side */ J.yawT = yt; }
     J.seq = J.wait ? null : q; J.tq = tq; J.ju = ju;   /* waiting for the next stop to come up: he just stands, upright and still, on his edge */ J.oneHand = !!q && i === 2; J.holdF = i === 10 && p > .5;
     { const fi = items.find(it => it.g.userData.files), ch = document.getElementById('chaos'); if (fi) fi.g.userData.on = J.holdF; if (ch) { if (J.holdF && R[i]) ch.style.setProperty('--tx', Math.round(R[i].x + 34) + 'px'); ch.classList.toggle('spill', J.holdF); } } J.side = q ? -.9 * Math.sin(Math.PI * u) : 0;
     // the "Method stays." letters tip once as he lands on the word, and again whenever he comes back to it
