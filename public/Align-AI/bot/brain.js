@@ -47,6 +47,7 @@
   /* left: the "Professionals leave workshops" paragraph follows "This is not another..." ; right: the tutors line with its +, straight under the best-practices paragraph, then the root causes */
   const tp=ps[i],full=tp.textContent,cut=full.indexOf(ar?'،':',');
   const head=full.slice(0,cut);tp.textContent=full.slice(cut+1).trim();
+  const n=left.lastElementChild;if(n&&n.tagName==='P'){const nt=n.textContent,j=nt.indexOf('.');if(j>0&&j<nt.length-2){n.textContent=nt.slice(j+1).trim();left.append(make(nt.slice(0,j),n))}}
   if(ps[i-1]&&i>0){const w=ps[i-1],wt=w.textContent,c=wt.indexOf(ar?'،':'.');w.textContent=wt.slice(c+1).trim();left.append(make(wt.slice(0,c),w))}
   ps[0].after(make(head,tp));
   const rp=ps[i+1],rt=rp.textContent,k=ar?'،':',',c2=rt.indexOf(k,rt.indexOf(k)+1),line=rt.slice(0,c2);rp.textContent=rt.slice(c2+1).trim();
@@ -77,4 +78,13 @@
  const put=()=>{const h=document.querySelector('.hero h1');if(!h)return;const t=document.documentElement.lang==='ar'?'تواصل. نظّم. قُد. بذكاء.':'Organise. Connect. Lead. With Intelligence.';let p=h.parentNode.querySelector('.tagline');
   if(!p){p=document.createElement('p');p.className='tagline';h.after(p)}if(p.textContent!==t)p.textContent=t};
  put();new MutationObserver(put).observe(document.body,{childList:true,subtree:true});new MutationObserver(put).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+
+/* two columns mirror each other: a paragraph then two + rows, the rows on the same lines */
+(()=>{const st=document.createElement('style');st.textContent="@media (min-width:861px){.split .smart summary{min-height:2.8em}}";document.head.append(st);
+ const fit=()=>{const s=[...document.querySelectorAll('.split')].find(x=>x.querySelector('.smart'));if(!s)return;const c=[...s.children].filter(k=>k.querySelector('.smart'));if(c.length!==2)return;
+  const a=c[0].querySelector('.smart'),b=c[1].querySelector('.smart');a.style.marginTop=b.style.marginTop='';const h=[a,b].map(x=>x.querySelector('summary'));h.forEach(x=>x.style.minHeight='');if(innerWidth<861)return;const m=Math.max(...h.map(x=>x.offsetHeight));h.forEach(x=>x.style.minHeight=m+'px');
+  const d=a.getBoundingClientRect().top-b.getBoundingClientRect().top,low=d>0?b:a;if(Math.abs(d)>1)low.style.marginTop=(parseFloat(getComputedStyle(low).marginTop)+Math.abs(d))+'px'};
+ let q=false;const later=()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;fit()})};
+ later();addEventListener('resize',later);if(document.fonts)document.fonts.ready.then(later);new MutationObserver(later).observe(document.body,{childList:true,subtree:true});new MutationObserver(later).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});setTimeout(later,1500);
 })();
