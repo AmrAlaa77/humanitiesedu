@@ -44,7 +44,12 @@
  const put=()=>{const split=[...document.querySelectorAll('.split')].find(s=>s.querySelector('.copy')&&/C-suite|مجالس إدارة/.test(s.textContent));if(!split||split.querySelector('.smart'))return;
   const right=split.querySelector(':scope > .copy'),left=right&&right.previousElementSibling,ps=[...right.querySelectorAll(':scope > p')],i=ps.findIndex(p=>/C-suite|مجالس إدارة/.test(p.textContent));if(!left||i<0||!ps[i+1])return;
   const ar=document.documentElement.lang==='ar',make=(t,p)=>{const d=document.createElement('details');d.className='smart';const s=document.createElement('summary');s.textContent=t;d.append(s,p);return d};
-  left.append(make(ar?'تتعلّم ممن قاد فعلًا':'Learn from people who have led',ps[i]));
-  right.append(make(ar?'نعالج السبب، مو العَرَض':'Root causes, not symptoms',ps[i+1]))};
+  /* left: the "Professionals leave workshops" paragraph follows "This is not another..." ; right: the tutors line with its +, straight under the best-practices paragraph, then the root causes */
+  const tp=ps[i],full=tp.textContent,cut=full.indexOf(ar?'،':',');
+  const head=full.slice(0,cut);tp.textContent=full.slice(cut+1).trim();
+  if(ps[i-1]&&i>0)left.append(ps[i-1]);
+  ps[0].after(make(head,tp));
+  const rp=ps[i+1],rt=rp.textContent,k=ar?'،':',',c2=rt.indexOf(k,rt.indexOf(k)+1),line=rt.slice(0,c2);rp.textContent=rt.slice(c2+1).trim();
+  right.append(make(line,rp))};
  put();new MutationObserver(put).observe(document.body,{childList:true,subtree:true});
 })();
