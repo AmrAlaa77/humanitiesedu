@@ -266,7 +266,7 @@ async function mount(stage, opt = {}) {
     // the fallen fries are free: each one drops out of the packet, tumbles on its own and fades before the next falls
     const lose = [0, 1, 2, 3, 4].map(i => { const fr = new THREE.Mesh(new THREE.BoxGeometry(.95, 6, .95), M(0xf6f7f5, { roughness: .5 })); g.add(fr); return { fr, ph: i / 5, dx: (i % 3 - 1) * 3.4 + i * .5 }; });
     g.userData.tick = t => lose.forEach(o => { const u = (t * .28 + o.ph) % 1; o.fr.position.set(7 + o.dx + Math.sin(u * 6 + o.ph * 9) * 1.4, 9 - u * 26, 2 + Math.cos(o.ph * 9) * 2); o.fr.rotation.set(u * 5 + o.ph, u * 7, u * 9 + o.ph * 3); o.fr.scale.setScalar(Math.max(.01, Math.min(1, u * 8, (1 - u) * 5))); });
-    g.rotation.x = .3; add(g, 118, 46, 2.0, [.2, .4, .1]);
+    g.rotation.x = .3; g.userData.meal = true; add(g, 118, 46, 2.0, [.2, .4, .1]);
   }
   { // smartphone with a notification on its screen
     const g = new THREE.Group(), body = new THREE.Mesh(new THREE.BoxGeometry(11, 21, 1.2), M(ink, { roughness: .35 })); g.add(body);
@@ -294,7 +294,7 @@ async function mount(stage, opt = {}) {
   { // speech bubble
     const g = new THREE.Group(), m = M(0xf6f7f5, { roughness: .4 }), b = new THREE.Mesh(new THREE.BoxGeometry(18, 11, 2), m); g.add(b);
     const tail = new THREE.Mesh(new THREE.ConeGeometry(2.6, 5, 4), m); tail.position.set(-4, -7.5, 0); tail.rotation.z = Math.PI; g.add(tail);
-    for (let i = -1; i <= 1; i++) { const d = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), M(0x12a79f)); d.position.set(i * 4, 0, 1.3); g.add(d); } add(g, 120, 4, 2.6, [.1, .5, .1]);
+    for (let i = -1; i <= 1; i++) { const d = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), M(0x12a79f)); d.position.set(i * 4, 0, 1.3); g.add(d); } g.userData.bubble = true; add(g, 120, 4, 2.6, [.1, .5, .1]);
   }
   { // briefcase (replaces the mug)
     const g = new THREE.Group(), teal = M(0x12a79f, { roughness: .35 }), pale = M(0xf6f7f5, { roughness: .35 });
@@ -386,6 +386,14 @@ async function mount(stage, opt = {}) {
     g.userData.tick = T => spill(T) || sheets.forEach((s, n) => { const u = (T * (.2 + (n % 3) * .05) + n / 9) % 1, a = n * 2.4 + T * .5, r = 6 + u * 26; s.position.set(Math.cos(a) * r, 8 + Math.sin(u * Math.PI) * 22 - u * 10 + (n % 2) * 4, Math.sin(a) * r * .5); s.rotation.set(T * 1.6 + n, T * 1.1 + n * 2, Math.sin(T + n)); s.scale.setScalar(Math.min(1, u * 5, (1 - u) * 5) + .001); });
     add(g, 118, 10, 3.4, [0, 0, 0]);
   }
+  { // "Report": a see-through sheet with the word in white, shown only beside the Agentic AI card
+    const c = document.createElement('canvas'); c.width = 320; c.height = 400; const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4;
+    const draw = () => { const x = c.getContext('2d'), ar = lang() === 'ar'; x.clearRect(0, 0, 320, 400); x.fillStyle = 'rgba(11,150,143,.62)'; x.fillRect(0, 0, 320, 400); x.strokeStyle = 'rgba(160,250,244,.95)'; x.lineWidth = 8; x.strokeRect(4, 4, 312, 392);
+      x.fillStyle = 'rgba(255,255,255,.95)'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.direction = ar ? 'rtl' : 'ltr'; x.font = ar ? '700 86px "Noto Naskh Arabic", sans-serif' : '700 72px Poppins, system-ui, sans-serif'; x.fillText(ar ? 'تقرير' : 'Report', 160, 92);
+      x.fillStyle = 'rgba(255,255,255,.55)'; [[40, 170, 240], [40, 208, 200], [40, 246, 224]].forEach(r => x.fillRect(r[0], r[1], r[2], 10)); [[60, 58], [130, 92], [200, 72]].forEach(b => x.fillRect(b[0], 360 - b[1], 46, b[1])); t.needsUpdate = true; };
+    draw(); document.fonts?.ready.then(draw); new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    const g = new THREE.Group(), sheet = new THREE.Mesh(new THREE.PlaneGeometry(16, 20), new THREE.MeshBasicMaterial({ map: t, transparent: true, side: THREE.DoubleSide, depthWrite: false })); sheet.userData.raw = true; g.add(sheet); g.userData.report = true; add(g, 118, 14, 1.2, [0, 0, 0]);
+  }
   paint(); Promise.all([document.fonts?.load('500 29px Poppins'), document.fonts?.load('600 32px "Noto Naskh Arabic"', 'ع')]).then(paint, () => {}); document.fonts?.ready.then(paint);
   new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
@@ -425,6 +433,7 @@ async function mount(stage, opt = {}) {
       const by = opt.oneItem ? 10 + Math.sin(a * 2) * 12 : it.y * 1.1 - 32 + Math.sin(a * 2 + k) * 4 + (opt.wave ? Math.sin(T * 1.3 + k * 1.9) * opt.wave : 0);
       it.o.position.set(Math.cos(a) * r, by + (HEADY + Math.sin(a * 2 + k) * 5 - by) * hk, Math.sin(a) * r * .62);
       if (it.g.userData.dream) it.o.position.set(46, HEADY + 30 + Math.sin(T * 1.1) * 2.5, 16);   /* a real thought bubble: above and beside his head, never orbiting */
+      if (it.g.userData.report) it.o.position.set(innerWidth < 1500 ? -34 : 36, HEADY - 66 + Math.sin(T * 1.3) * 2, 18);
       const zs = Math.sin(a); if (it.zs != null && (it.zs < 0) !== (zs < 0) && headK > .5 && it.o.visible) whoosh(k); it.zs = zs;
       if (it.g.userData.held && onBarriersNow) it.o.position.set(0, HEADY - 74 + Math.sin(T * 1.6) * 1.2, 13);   /* at "Find your barrier" the bot holds the PlayStation controller in front of him */
       if (it.g.userData.files && J.holdF) it.o.position.set(0, HEADY - 86 + Math.sin(T * 1.4) * .8, 30);
@@ -433,6 +442,9 @@ async function mount(stage, opt = {}) {
       else if (it.g.userData.held && onBarriersNow) it.g.rotation.set(.95, Math.sin(T * 1.1) * .12, 0);
       else if (it === items[9] && J.prac) it.g.rotation.set(.95, Math.sin(T * .8) * .4, 0);   /* Team experientials: the controller faces you and only sways, never edge-on */
       else if (it.g.userData.keys) it.g.rotation.set(.18, Math.sin(T * .7) * .45, 0);   /* the loop faces you; the wheel itself turns */
+      else if (it.g.userData.report) it.g.rotation.set(.1, -.32 + Math.sin(T * .8) * .16, .03);   /* the report faces you */
+      else if (it.g.userData.meal && J.past) it.g.rotation.set(.3, Math.sin(T * .7) * .4, 0);   /* the sandwich and fries face you */
+      else if (it.g.userData.bubble && J.past) it.g.rotation.set(.12, .5 + Math.sin(T * .8) * .2, .07);   /* the speech bubble keeps its three-quarter view, never flat */
       else if (it.g.userData.files) it.g.rotation.set(.3, Math.sin(T * .5) * .35, Math.sin(T * 1.7) * .05);
       else if (it.g.userData.upright) it.g.rotation.set(.28, T * .55 + k, 0);   /* the MacBook stays upright and turns slowly: screen, then the apple on the lid */
       else it.g.rotation.set(it.spin[0] * T * .6 * fast + k, it.spin[1] * T * .6 * fast + k * 1.7, it.spin[2] * T * .6 * fast);
@@ -569,7 +581,7 @@ async function mount(stage, opt = {}) {
     // on computers he stands beside the title, head near the top of the hero, as big as the close-up on the Humantic Digital page
     // the top of his head starts just under the "Align-AI" title; a close-up of his head and shoulders fills the rest of the screen
     const h1 = document.querySelector('.hero h1'), tp = h1 ? h1.getBoundingClientRect().bottom + 22 : rr.top, span = Math.max(120, Hh - tp);
-    const sc0 = phone ? span * k / 58 : Math.min(span * k / 58, W * .96 * k / 95), ox0 = W * .5, oy0 = tp + 84 * sc0 / k;
+    const sc0 = phone ? span * k / 58 : Math.min(span * k / 58, W * .96 * k / 95), ox0 = phone ? W * .5 : W * (rtl ? .32 : .68), oy0 = tp + 84 * sc0 / k;
     // end: full body, small, beside the text, moving top to bottom as the page goes
     const eh = phone ? Hh * .22 : Math.min(300, Hh * .34), sc1 = eh * k / 188;
     // ---- his path down the page is tied straight to the scroll, and kept a little ahead of it:
@@ -615,7 +627,7 @@ async function mount(stage, opt = {}) {
         else { const a = ss(Math.min(1, vx / .18)), b = ss(Math.max(0, (vx - .82) / .18)); x1 = (xs + (mx - xs) * a) + (Bn.x - mx) * b; } } }
     { const lq = q && q[q.length - 1], jj = !!q && ju >= 0 && ju < .96 && !!lq && JUMPS.has(lq[0]);   /* once the jump has finished he is standing again: soles on the edge */ J.stand = mode === 'feet' && !(jj && !(lq[0] === 'jump2' && (ju < .46 || ju > .8))); }
     { let yt = 0; if (q && mode === 'feet') { const sg = q[segAt(q, tq)]; if (sg && (sg[0] === 'strut' || sg[0] === 'wstop' || sg[0] === 'walkstop' || sg[0] === 'walkback')) { const dx = (Bn ? Bn.x : A.x) - A.x; yt = (dx === 0 ? (rtl ? -1 : 1) : Math.sign(dx)) * Math.PI / 2 * (sg[0] === 'walkback' ? -1 : 1); } } if (q) { const sl = q[segAt(q, tq)]; if (sl && (sl[0] === 'lay' || sl[0] === 'standup')) yt = -Math.PI / 2; }   /* lying on the card edge, seen from the side: head on the right, legs on the left */ J.yawT = yt; }
-    J.seq = J.wait ? null : q; J.tq = tq; J.ju = ju;   /* waiting for the next stop to come up: he just stands, upright and still, on his edge */ J.oneHand = !!q && i === 2; J.holdF = i === 10 && p > .5;
+    J.seq = J.wait ? null : q; J.tq = tq; J.ju = ju;   /* waiting for the next stop to come up: he just stands, upright and still, on his edge */ J.oneHand = !!q && i === 2; J.holdF = i === 10 && p > .5 && mode === 'feet' && ju < 0 && Math.abs(edge - A.top) < 3;   /* pile and spill only while he is on the card's top margin, never in a jump */
     { const fi = items.find(it => it.g.userData.files), ch = document.getElementById('chaos'); if (fi) fi.g.userData.on = J.holdF; if (ch) { if (J.holdF && R[i]) ch.style.setProperty('--tx', Math.round(R[i].x + 34) + 'px'); ch.classList.toggle('spill', J.holdF); } } J.side = q ? -.9 * Math.sin(Math.PI * u) : 0;
     // the "Method stays." letters tip once as he lands on the word, and again whenever he comes back to it
     const st = R[2] || R[0];
@@ -655,7 +667,7 @@ async function mount(stage, opt = {}) {
     radK = (phone ? 1 : 1.25) - (phone ? .35 : .55) * p;   // a close orbit around his body, as in the hero
      const agS = R.length > 2 ? R[R.length - 1] : null, allOn = (!!agS && sy >= agS.s - Hh * .1) || fw > .01;   // the whole set floats around him from the Agenda on, then leaves as he sits   // at the Agenda, and while he sits in the last card, everything floats around him again
     J.big = (J.big == null ? 1.8 : J.big) + ((allOn ? 0 : 1.8) - (J.big == null ? 1.8 : J.big)) * .06;
-    const stopI = i, ORDER = [10, 9, 17, 6, 11, 18, 1, 12, 27, 15, 16, 19, 2, 13, 20, 3, 14, 21, 4, 7, 22, 5, 8, 23, 24, 25, 26].filter(n => n < items.length && !(items[n] && (items[n].g.userData.dream || items[n].g.userData.keys || items[n].g.userData.gone || items[n].g.userData.ice || items[n].g.userData.files)));   // 27 different things for 27 cards: none repeats
+    const stopI = i, ORDER = [10, 9, 17, 6, 11, 18, 1, 12, 27, 15, 16, 19, 2, 13, 20, 3, 14, 21, 4, 7, 22, 5, 8, 23, 24, 25, 26].filter(n => n < items.length && !(items[n] && (items[n].g.userData.dream || items[n].g.userData.keys || items[n].g.userData.gone || items[n].g.userData.ice || items[n].g.userData.files || items[n].g.userData.report)));   // 27 different things for 27 cards: none repeats
     // the floating thing changes at every card and board he passes; the alarm clock belongs to the moment he holds the y
     if (!J.cards || T - (J.cardsT || 0) > 2) { J.cards = [...document.querySelectorAll('.leave li, .ahx, .awb, #align figure.shot, .shots3 .shot, .sx-step, #method .detail, #method .lens, .acc details')]; J.cardsT = T; }
     let cardIdx = 0; for (const c of J.cards) { const r = c.getBoundingClientRect(); if (r.height > 4 && r.top < Hh * .5) cardIdx++; }
@@ -666,9 +678,13 @@ async function mount(stage, opt = {}) {
     onBarriersNow = onPractice && mode === 'feet'; J.prac = onPractice;
     const onMethod = !!(R[i] && R[i].el.id === 'method'), keysK = items.findIndex(it => it.g.userData.keys), iceK = items.findIndex(it => it.g.userData.ice), certK = items.findIndex(it => it.g.userData.rosette), trophyK = items.findIndex(it => it.g.userData.trophy);   // "The Closed-Loop Method": the keys
     const filesK = items.findIndex(it => it.g.userData.files);
-    const sel = stopI === 10 && filesK >= 0 ? filesK : stopI === 8 && iceK >= 0 ? iceK : onMethod && keysK >= 0 ? keysK : onPractice ? 9 : onBarriers ? 5 : lastStop && dreamK >= 0 ? dreamK : onBoard ? 6 : stopI === 2 ? 0 : stopI === 3 && certK >= 0 ? certK : ORDER[cardIdx % ORDER.length];   // past the hero only one thing floats down with him at each stop: clock, controller, laptop, calendar, folder...
-    items.forEach((it, i) => { const w0 = it.w == null ? 1 : it.w; it.w = w0 + ((p > .5 && !allOn ? (i === sel && stopI > 1 ? 1 : 0) : 1) - w0) * .08; it.o.visible = !it.g.userData.gone && (fw < .97 || it.g.userData.dream) && it.w > .02;
+    const reportK = items.findIndex(it => it.g.userData.report), isAg = r => !!(r && r.el.matches && r.el.matches('#align-hero .ahx')), onReport = isAg(R[i]) || (isAg(Bn) && ju > .5);
+    const sel = onReport && reportK >= 0 ? reportK : stopI === 10 && filesK >= 0 ? filesK : stopI === 8 && iceK >= 0 ? iceK : onMethod && keysK >= 0 ? keysK : onPractice ? 9 : onBarriers ? 5 : lastStop && dreamK >= 0 ? dreamK : onBoard ? Math.max(0, items.findIndex(it => it.g.userData.meal)) : stopI === 2 ? 0 : stopI === 3 && certK >= 0 ? certK : ORDER[cardIdx % ORDER.length];   // past the hero only one thing floats down with him at each stop: clock, controller, laptop, calendar, folder...
+    J.past = p > .5; const solo = !!(items[sel] && (items[sel].g.userData.bubble || items[sel].g.userData.report || items[sel].g.userData.meal)) && p > .5 && !allOn && stopI > 1;   /* the speech bubble floats alone: nothing fading out behind it */
+    items.forEach((it, i) => { if (solo && i !== sel) it.w = 0; const w0 = it.w == null ? 1 : it.w; it.w = w0 + ((p > .5 && !allOn ? (i === sel && stopI > 1 ? 1 : 0) : 1) - w0) * .08; it.o.visible = !it.g.userData.gone && (fw < .97 || it.g.userData.dream) && it.w > .02;
       const o = it.o.position; o.x /= Z; o.z /= Z; o.y = o.y / Z + 40 * (1 - 1 / Z); it.g.scale.setScalar(1.45 * 1.35 * (opt.itemScale || 1) / Z * (it.g.userData.dream ? 1.7 : 1 - fw) * (it.g.userData.held && onPractice ? .55 : 1) * Math.max(.001, it.w) * (1 + J.big * ss(Math.min(1, Math.max(0, (p - .5) * 2)))));   // travelling alone, it is shown bigger
+      if (it.g.userData.report) it.g.visible = i === sel && p > .5 && !allOn;
+      if (it.g.userData.files) it.g.visible = J.holdF || allOn || !(p > .5);
       // past the hero they chase him: each trails a little behind and catches up when he lands
       const wx = rig.position.x + o.x * sc, wy = rig.position.y + o.y * sc, wz = rig.position.z + o.z * sc;
       it.lag = new THREE.Vector3(wx, wy, wz);   // no trailing: they circle him exactly as in the hero

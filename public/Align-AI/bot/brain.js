@@ -6,3 +6,13 @@
  const put=()=>{const c=document.querySelector('.pdc');if(c&&!c.querySelector('.pd-cup'))c.insertAdjacentHTML('afterbegin',svg)};
  put();new MutationObserver(put).observe(document.body,{childList:true,subtree:true});
 })();
+/* hero: the clutter line under Align-AI, and a 5-second hold on opening */
+(function(){
+ const st=document.createElement('style');st.textContent=".hero .clutter{position:relative;z-index:3;max-width:min(400px,36vw);margin-top:18px;font:600 clamp(1.3rem,2.1vw,1.9rem)/1.45 var(--disp);color:var(--teal-d);text-align:start}@media(max-width:760px){.hero .clutter{max-width:100%;font-size:1.2rem}}";document.head.appendChild(st);
+ const put=()=>{const h=document.querySelector('.hero h1');if(!h||h.parentNode.querySelector('.clutter'))return;const p=document.createElement('p');p.className='clutter';p.textContent=document.documentElement.lang==='ar'?'كل هالمهام اللي تدور في راسك؟ مجرد ما تشوفها تحس بالضغط. خلنا نرتبها، والعلم عنده الطريقة.':'All those tasks swirling in your head? Just watching them can feel overwhelming. Let’s sort it out: science has a way.';h.after(p)};
+ put();new MutationObserver(put).observe(document.body,{childList:true,subtree:true});
+ /* the visitor sees the whole load of clutter first: the page holds still for 5 seconds on opening */
+ if(!location.hash&&scrollY<10){const keys=[' ','ArrowDown','PageDown','End'],stop=e=>{if(e.type!=='keydown'||keys.includes(e.key))e.preventDefault()},top=()=>{if(scrollY>0)scrollTo({top:0,behavior:'instant'})},ev=['wheel','touchmove','keydown'];
+  ev.forEach(n=>addEventListener(n,stop,{passive:false,capture:true}));addEventListener('scroll',top);
+  setTimeout(()=>{ev.forEach(n=>removeEventListener(n,stop,{capture:true}));removeEventListener('scroll',top)},5000)}
+})();
