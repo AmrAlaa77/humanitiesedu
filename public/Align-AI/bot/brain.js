@@ -26,7 +26,7 @@
 (function(){
  const L=[['When pressure rises, old habits win.','لما يزيد الضغط، تغلب العادات القديمة.'],
   ['A system you use on Monday, not notes you file away.','نظام تستخدمه من يوم الأحد، مو ملاحظات تنحفظ في الدرج.'],
-  ['Tested where the stakes are high.','مجرّب في أماكن ما تحتمل الغلط.'],
+  ['Tested where the stakes are high.','مجرّب في مؤسسات ما تحتمل الغلط.'],
   ['One live view, so nothing waits unseen.','شاشة وحدة لحظية، وما يبقى شي ينتظر بدون ما أحد يشوفه.'],
   ['If it matters, it has an owner.','إذا كان مهم، له مسؤول.'],
   ['From noise to done, one loop at a time.','من الزحمة إلى الإنجاز، حلقة ورا حلقة.'],
