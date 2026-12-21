@@ -440,6 +440,7 @@ async function mount(stage, opt = {}) {
       if (it.g.userData.dream) it.o.position.set(46, HEADY + 30 + Math.sin(T * 1.1) * 2.5, 16);   /* a real thought bubble: above and beside his head, never orbiting */
       if (it.g.userData.report || it.g.userData.son) it.o.position.set((innerWidth < 1500 ? 46 : -46) + Math.sin(T * .65) * 6, HEADY - 62 + Math.sin(T * 1.25) * 9 + Math.sin(T * .5) * 3, 18);
       if (it.g.userData.son) it.o.position.set((innerWidth < 1500 ? -52 : 52) + Math.sin(T * .8) * 11, HEADY - 60 + Math.sin(T * 1.5) * 17 + Math.sin(T * .6) * 5, 18);   /* the note really floats */
+      if (it.g.userData.son || it.g.userData.report) { const a = T * .7 + (it.g.userData.report ? Math.PI : 0), rx = innerWidth < 1500 ? 58 : 66; it.o.position.set(Math.cos(a) * rx, HEADY - 62 + Math.sin(a) * 14 + Math.sin(T * 1.5) * 4, Math.sin(a) * 46); }   /* note and report orbit him as one system */
       if (k === J.board && J.past) it.o.position.set((innerWidth < 1500 ? -40 : 40) + Math.sin(T * .65) * 4, HEADY - 66 + Math.sin(T * 1.25) * 6, 18);
       const zs = Math.sin(a); if (it.zs != null && (it.zs < 0) !== (zs < 0) && headK > .5 && it.o.visible) whoosh(k); it.zs = zs;
       if (it.g.userData.held && onBarriersNow) it.o.position.set(0, HEADY - 74 + Math.sin(T * 1.6) * 1.2, 13);   /* at "Find your barrier" the bot holds the PlayStation controller in front of him */
