@@ -382,7 +382,7 @@ async function mount(stage, opt = {}) {
     let t0 = null;
     const spill = T => { if (!g.userData.on) t0 = null; else if (t0 == null) t0 = T; const t = t0 == null ? 0 : T - t0, k = Math.min(1, Math.max(0, (t - 1.2) / .9)), e = k * k * (3 - 2 * k);
       cup.position.set(2 + 11 * e, 11.8 - 3.5 * e, 1); cup.rotation.z = -2.05 * e;
-      drops.forEach((dr, n) => { const u = (t * .9 + n / drops.length) % 1; dr.visible = t > 1.8; dr.position.set(15.5 + u * 5 + Math.sin(n * 7) * .7, 8 - u * u * 52, 1 + Math.cos(n * 5) * .7); dr.scale.set(1 - u * .35, 1.3 + u * 1.2, 1 - u * .35); }); };
+      drops.forEach((dr, n) => { const u = (t * .9 + n / drops.length) % 1; dr.userData.drop = 1; dr.visible = t > 1.8; dr.position.set(15.5 + u * 5 + Math.sin(n * 7) * .7, 8 - u * u * 52, 1 + Math.cos(n * 5) * .7); dr.scale.set(1 - u * .35, 1.3 + u * 1.2, 1 - u * .35); }); };
     g.userData.tick = T => spill(T) || sheets.forEach((s, n) => { const u = (T * (.2 + (n % 3) * .05) + n / 9) % 1, a = n * 2.4 + T * .5, r = 6 + u * 26; s.position.set(Math.cos(a) * r, 8 + Math.sin(u * Math.PI) * 22 - u * 10 + (n % 2) * 4, Math.sin(a) * r * .5); s.rotation.set(T * 1.6 + n, T * 1.1 + n * 2, Math.sin(T + n)); s.scale.setScalar(Math.min(1, u * 5, (1 - u) * 5) + .001); });
     add(g, 118, 10, 3.4, [0, 0, 0]);
   }
@@ -644,7 +644,7 @@ async function mount(stage, opt = {}) {
     { const lq = q && q[q.length - 1], jj = !!q && ju >= 0 && ju < .96 && !!lq && JUMPS.has(lq[0]);   /* once the jump has finished he is standing again: soles on the edge */ J.stand = mode === 'feet' && !(jj && !(lq[0] === 'jump2' && (ju < .46 || ju > .8))); }
     { let yt = 0; if (q && mode === 'feet') { const sg = q[segAt(q, tq)]; if (sg && (sg[0] === 'strut' || sg[0] === 'wstop' || sg[0] === 'walkstop' || sg[0] === 'walkback')) { const dx = (Bn ? Bn.x : A.x) - A.x; yt = (dx === 0 ? (rtl ? -1 : 1) : Math.sign(dx)) * Math.PI / 2 * (sg[0] === 'walkback' ? -1 : 1); } } if (q) { const sl = q[segAt(q, tq)]; if (sl && (sl[0] === 'lay' || sl[0] === 'standup')) yt = -Math.PI / 2; }   /* lying on the card edge, seen from the side: head on the right, legs on the left */ J.yawT = yt; }
     J.seq = J.wait ? null : q; J.tq = tq; J.ju = ju;   /* waiting for the next stop to come up: he just stands, upright and still, on his edge */ J.oneHand = !!q && i === 2; J.edge = edge; J.holdF = i === 10 && p > .5 && mode === 'feet' && ju < 0 && Math.abs(edge - A.top) < 3;   /* pile and spill only while he is on the card's top margin, never in a jump */
-    { const fi = items.find(it => it.g.userData.files), ch = document.getElementById('chaos'); if (fi) fi.g.userData.on = J.holdF; if (ch) { if (J.holdF && R[i]) ch.style.setProperty('--tx', Math.round(R[i].x + 34) + 'px'); J.spilled = J.holdF || (!!J.spilled && i >= 10); if (!J.spilled) J.spillT = null; else if (J.spillT == null) J.spillT = T; const wet = J.spilled && T - J.spillT < 7; if (fi) fi.g.userData.on = J.holdF && wet; ch.classList.toggle('spill', J.spilled);   /* the pour runs seven seconds; what spilled stays on the card */ }   /* once the tea has spilled it stays on the card, also while he jumps away */ } J.side = q ? -.9 * Math.sin(Math.PI * u) : 0;
+    { const fi = items.find(it => it.g.userData.files), ch = document.getElementById('chaos'); if (fi) fi.g.userData.on = J.holdF; if (ch) { if (J.holdF && R[i]) ch.style.setProperty('--tx', Math.round(Math.min(R[i].x + 34, ch.clientWidth - 110)) + 'px'); J.spilled = J.holdF || (!!J.spilled && i >= 10); if (!J.spilled) J.spillT = null; else if (J.spillT == null) J.spillT = T; const wet = J.spilled && T - J.spillT < 7; if (fi) fi.g.userData.on = J.holdF && wet; ch.classList.toggle('spill', J.spilled);   /* the pour runs seven seconds; what spilled stays on the card */ }   /* once the tea has spilled it stays on the card, also while he jumps away */ } J.side = q ? -.9 * Math.sin(Math.PI * u) : 0;
     // the "Method stays." letters tip once as he lands on the word, and again whenever he comes back to it
     const st = R[2] || R[0];
     if (p > .5 && st && sy >= st.s && !J.ann) { J.ann = true; opt.onLand && opt.onLand(st.el.closest('h2') || st.el, st.x); }
@@ -713,6 +713,7 @@ async function mount(stage, opt = {}) {
     items.forEach(it => { const o = it.o.position, wx = rig.position.x + o.x * sc, wy = rig.position.y + o.y * sc;
       const cx = Math.max(-hw + m, Math.min(hw - m, wx)), cy2 = Math.max(-hv + m + 60 * k, Math.min(hv - m, wy));
       o.x += (cx - wx) / sc; o.y += (cy2 - wy) / sc; });
+    { J.cl = (J.cl || 0) + ((J.oneHand && stopI === 2 ? 1 : 0) - (J.cl || 0)) * .12; const c = items[0]; if (c && J.cl > .001) c.o.position.x -= J.cl * 240 * k / sc; }   /* on the y he holds only the tail: the clock floats well off to the side of him */
     stage.style.opacity = fw > .5 && phone ? .45 : 1; stage.style.mixBlendMode = 'normal';   /* always in front of everything, never blended into a card */   /* same see-through finish all the way down; multiply keeps the text dark on top of him */ //   // about 90% see-through once he leaves the hero, so text stays readable
     // the same turn as the robot on the Humantic Digital page: by 12% of the page he has turned half way round,
     // by 40% he has completed the full turn, and on top of that a slow constant turn of one full turn every 40 s
@@ -721,7 +722,17 @@ async function mount(stage, opt = {}) {
     const ry = Math.PI * 2 * Math.min(1, Math.max(0, scrollY / endY)); 
     const kk = .35;   // his turn follows the scroll almost at once
     const face = Math.round((ry + slow) / (Math.PI * 2)) * Math.PI * 2 + Math.sin(T * .35) * .25; root.rotation.y = L(root.rotation.y, J.yawT || 0, kk); /* facing forward, except when he walks: then in side view, facing the way he goes */ root.rotation.x = L(root.rotation.x, L(-.05, -.2, tA) * (1 - p) , kk); root.rotation.z = L(root.rotation.z, L(-.126, 0, tA) * (1 - p), kk); };
-  const draw = T => { uTime.value = T; pose(T); place(T); if (opt.travel) { travel(T); R.render(scene, cam); return; } items.forEach(it => it.o.visible = !small || !!opt.oneItem);
+  /* at the top of the page the floating things stay to the right of the tagline, past the word "Intelligence" */
+  const clearHero = () => { if (innerWidth < 760 || document.documentElement.dir === 'rtl') return; const h = 1 - Math.min(1, Math.max(0, (scrollY - innerHeight * .4) / (innerHeight * .4))); if (h <= 0) return;
+    const tg = document.querySelector('.hero .tagline'); if (!tg) return; const rg = document.createRange(); rg.selectNodeContents(tg);
+    const cr = R.domElement.getBoundingClientRect(), W = cr.width, left = Math.min(W * .72, rg.getBoundingClientRect().right - cr.left + 110);
+    scene.updateMatrixWorld(); cam.updateMatrixWorld();
+    items.forEach(it => { if (!it.o.visible) return; const v = it.o.getWorldPosition(new THREE.Vector3()).project(cam), sx = (v.x + 1) / 2 * W, to = left + (W - left) * Math.min(1, Math.max(0, sx / W));
+      if (to <= sx) return; v.x = (sx + (to - sx) * h) / W * 2 - 1; it.o.position.copy(it.o.parent.worldToLocal(v.unproject(cam))); }); };
+  /* falling tea never goes lower than the spot it makes on the card */
+  const keepSpill = () => { const ch = document.getElementById('chaos'), fi = items.find(it => it.g.userData.files); if (!ch || !fi) return; const cr = R.domElement.getBoundingClientRect(), low = ch.getBoundingClientRect().top + 92; scene.updateMatrixWorld(); cam.updateMatrixWorld();
+    fi.g.traverse(o => { if (o.userData.drop && o.visible) { const v = o.getWorldPosition(new THREE.Vector3()).project(cam); if (cr.top + (1 - v.y) / 2 * cr.height > low) o.visible = false; } }); };
+  const draw = T => { uTime.value = T; pose(T); place(T); if (opt.travel) { travel(T); clearHero(); keepSpill(); R.render(scene, cam); return; } items.forEach(it => it.o.visible = !small || !!opt.oneItem);
     if (sit) { const k = opt.items === false ? .45 : 1; root.rotation.y = Math.sin(T * .35 * k) * .25; rig.position.set(0, Math.sin(T * 1.1 * k) * (k < 1 ? 3 : 6) + 24, 0); }
     else { const goal = scrolled() * Math.PI * 6 + (opt.hero ? scrollY / innerHeight * Math.PI * 2 + T * .25 : 0); spin += (goal - spin) * .12; root.rotation.y = spin; rig.position.set(0, opt.hero ? Math.sin(T * .7) * 5 : small ? 0 : Math.sin(T * .7) * 30 + 30, 0); }
     R.render(scene, cam); };
