@@ -9,7 +9,7 @@
 /* hero: the clutter line under Align-AI, and a 5-second hold on opening */
 (function(){
  const st=document.createElement('style');st.textContent=".hero .clutter{position:relative;z-index:3;max-width:min(400px,36vw);margin-top:18px;font:600 clamp(1.3rem,2.1vw,1.9rem)/1.45 var(--disp);color:var(--teal-d);text-align:start}@media(max-width:760px){.hero .clutter{max-width:100%;font-size:1.2rem}}";document.head.appendChild(st);
- const put=()=>{const h=document.querySelector('.hero h1');if(!h||h.parentNode.querySelector('.clutter'))return;const p=document.createElement('p');p.className='clutter';p.textContent=document.documentElement.lang==='ar'?'كل هالمهام اللي تدور في راسك؟ مجرد ما تشوفها تحس بالضغط. خلنا نرتبها، والعلم عنده الطريقة.':'All those tasks swirling in your head? Just watching them can feel overwhelming. Let’s sort it out: science has a way.';h.after(p)};
+ const put=()=>{const h=document.querySelector('.hero h1');if(!h||h.parentNode.querySelector('.clutter'))return;const p=document.createElement('p');p.className='clutter';p.textContent=document.documentElement.lang==='ar'?'كل هالمهام اللي تدور في راسك؟ مجرد ما تشوفها هنا تحس بالضغط. خلنا نرتبها، والعلم عنده الطريقة.':'All those tasks swirling in your head? Just watching them here can feel overwhelming. Let’s sort it out: science has a way.';h.after(p)};
  put();new MutationObserver(put).observe(document.body,{childList:true,subtree:true});
  /* the visitor sees the whole load of clutter first: the page holds still for 5 seconds on opening */
  if(!location.hash&&scrollY<10){const keys=[' ','ArrowDown','PageDown','End'],stop=e=>{if(e.type!=='keydown'||keys.includes(e.key))e.preventDefault()},top=()=>{if(scrollY>0)scrollTo({top:0,behavior:'instant'})},ev=['wheel','touchmove','keydown'];
@@ -19,7 +19,7 @@
 /* the funding line under Eligibility and funding */
 (function(){
  const put=()=>{const h=[...document.querySelectorAll('main section h2')].find(x=>/Eligibility|الأهلية|التأهل|الاستحقاق|التمويل/.test(x.textContent));if(!h||h.parentNode.querySelector('.fundline'))return;const p=document.createElement('p');p.className='fundline';p.style.cssText='margin:6px 0 18px;font:600 1.25rem/1.5 var(--disp);color:var(--teal-d)';
-  p.textContent=document.documentElement.lang==='ar'?'تأكد إن مقعدك مشمول. تمويل الشهادات ساري حتى ٢٧ ديسمبر. سجّل الحين وادفع بعدين.':'Check your seat is covered. Certificate funding is valid until 27 December. Register now, pay later.';h.after(p)};
+  p.textContent=document.documentElement.lang==='ar'?'احجز مقعدك. تمويل الشهادة ساري حتى ٢٧ ديسمبر. سجّل الحين وادفع بعدين.':'Check your seat is covered. Certificate funding is valid until 27 December. Register now, pay later.';h.after(p)};
  put();new MutationObserver(put).observe(document.body,{childList:true,subtree:true});
 })();
 /* a catchy line under every section title */
@@ -52,4 +52,14 @@
   const rp=ps[i+1],rt=rp.textContent,k=ar?'،':',',c2=rt.indexOf(k,rt.indexOf(k)+1),line=rt.slice(0,c2);rp.textContent=rt.slice(c2+1).trim();
   right.append(make(line,rp))};
  put();new MutationObserver(put).observe(document.body,{childList:true,subtree:true});
+})();
+
+/* "You leave with": each card shows two lines, + opens the rest */
+(()=>{const st=document.createElement('style');st.textContent=".leave li .cl{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:0}.leave li.open .cl{display:block}.leave li .more{border:0;background:none;padding:2px 0 0;font:400 1.7rem/1 var(--disp);color:var(--teal-d);cursor:pointer}";document.head.append(st);
+ const fit=()=>document.querySelectorAll('.leave li').forEach(li=>{let p=li.querySelector('.cl'),m=li.querySelector('.more');
+  if(!p){const b=li.querySelector('b');if(!b)return;p=document.createElement('p');p.className='cl';while(b.nextSibling)p.append(b.nextSibling);
+   m=document.createElement('button');m.type='button';m.className='more';m.textContent='+';m.setAttribute('aria-expanded','false');
+   m.onclick=()=>{const o=li.classList.toggle('open');m.textContent=o?'−':'+';m.setAttribute('aria-expanded',o)};li.append(p,m)}
+  if(!li.classList.contains('open'))m.hidden=p.scrollHeight<=p.clientHeight+2});
+ fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);new MutationObserver(()=>requestAnimationFrame(fit)).observe(document.body,{childList:true,subtree:true});
 })();
