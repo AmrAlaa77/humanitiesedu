@@ -303,7 +303,7 @@ async function mount(stage, opt = {}) {
     const han = new THREE.Mesh(new THREE.TorusGeometry(2.6, .55, 10, 24, Math.PI), pale); han.position.y = 5.7; g.add(han);
     for (const s of [-1, 1]) { const l = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.7, .6), pale); l.position.set(s * 3.6, 1.2, 2.5); g.add(l); }
     const clasp = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.2, .6), M(0x0b6f73)); clasp.position.set(0, 1.2, 2.55); g.add(clasp);
-    g.rotation.x = .3; add(g, 118, 76, 4.4, [.1, .4, .1]);
+    g.rotation.x = .3; g.userData.brief = true; add(g, 118, 76, 4.4, [.1, .4, .1]);
   }
   { // keys: four keys, one per step, turning on a closed loop with an arrowhead
     const g = new THREE.Group(), wheel = new THREE.Group(), sil = M(0xdfe6e6, { roughness: .25, metalness: .4 }), tl = M(0x12a79f, { roughness: .35, metalness: .3 }), dk = M(0x0b6f73, { roughness: .35, metalness: .3 });
@@ -439,6 +439,7 @@ async function mount(stage, opt = {}) {
       it.o.position.set(Math.cos(a) * r, by + (HEADY + Math.sin(a * 2 + k) * 5 - by) * hk, Math.sin(a) * r * .62);
       if (it.g.userData.dream) it.o.position.set(46, HEADY + 30 + Math.sin(T * 1.1) * 2.5, 16);   /* a real thought bubble: above and beside his head, never orbiting */
       if (it.g.userData.report || it.g.userData.son) it.o.position.set((innerWidth < 1500 ? -44 : 44) + Math.sin(T * .65) * 6, HEADY - 62 + Math.sin(T * 1.25) * 9 + Math.sin(T * .5) * 3, 18);
+      if (k === J.board && J.past) it.o.position.set((innerWidth < 1500 ? -40 : 40) + Math.sin(T * .65) * 4, HEADY - 66 + Math.sin(T * 1.25) * 6, 18);
       const zs = Math.sin(a); if (it.zs != null && (it.zs < 0) !== (zs < 0) && headK > .5 && it.o.visible) whoosh(k); it.zs = zs;
       if (it.g.userData.held && onBarriersNow) it.o.position.set(0, HEADY - 74 + Math.sin(T * 1.6) * 1.2, 13);   /* at "Find your barrier" the bot holds the PlayStation controller in front of him */
       if (it.g.userData.files && J.holdF) it.o.position.set(0, HEADY - 86 + Math.sin(T * 1.4) * .8, 30);
@@ -549,7 +550,7 @@ async function mount(stage, opt = {}) {
       if (word) { /* the letters of the heading fall, tumble and come back: his stops are measured while they are at rest and held while they move, so the stops never shift under his feet */ const c = J.lwc || (J.lwc = new WeakMap()), hh = el.closest('h2'), busy = !!(hh && (hh.querySelector('.lt.fall') || (hh.getAnimations && hh.getAnimations({ subtree: true }).some(a => a.playState === 'running')))), kk = W + 'x' + Hh + (rtl ? 'r' : ''), ch = c.get(el);
         if (busy && ch && ch.k === kk) { top = ch.top - scrollY; hg = ch.hg - scrollY; xx = ch.xx; rgt = ch.rgt; hx = ch.hx; } else if (!busy) c.set(el, { k: kk, top: top + scrollY, hg: hg + scrollY, xx, rgt, hx }); }
       if (false) {  }   // he holds the lower end of the "y"
-      out.push({ el, top, rgt, hx, hang: hg, x: Math.max(50, Math.min(W - 50, xx)), s: top + scrollY - Hh * .6, idx: els.indexOf(el) }); }
+      out.push({ el, top, rgt, hx, hang: hg, x: Math.max(50, Math.min(W - 50, xx)), s: top + scrollY - Hh * .6 + (W >= 760 ? Math.max(0, sh.indexOf(el)) * Hh * .2 : 0), idx: els.indexOf(el) }); }
     out.sort((a, b) => a.s - b.s);
     { const wl = out.filter(o => o.el.classList.contains('lw')).sort((a, b) => a.idx - b.idx); if (wl.length) { const rest = out.filter(o => !o.el.classList.contains('lw')); out.length = 0; out.push(...wl, ...rest); } }   // the three word stops always stay in order, whatever the size of their letters
     if (out.length > 2 && out[0].el.classList.contains('lw')) { const b0 = out[0].s; out[1].s = b0 + Hh * .3; out[2].s = b0 + Hh * .62; out[1].x = Math.max(50, (out[1].rgt != null ? out[1].rgt : out[1].el.getBoundingClientRect().right) - 40); if (out[3] && out[3].s < out[2].s + Hh * .3) out[3].s = out[2].s + Hh * .3; }   // the three stops on the first heading get their own stretch of scroll
@@ -688,8 +689,10 @@ async function mount(stage, opt = {}) {
     const filesK = items.findIndex(it => it.g.userData.files);
     const reportK = items.findIndex(it => it.g.userData.son), isAg = r => !!(r && r.el.matches && r.el.matches('#align-hero .ahx')), onReport = isAg(R[i]) || (isAg(Bn) && ju > .5);
     const isShot = r => !!(r && r.el.matches && r.el.matches('#align figure.shot')), onShot = isShot(R[i]) || (isShot(Bn) && ju > .5), bubbleK = items.findIndex(it => it.g.userData.bubble);   /* the Manager View card always has the talking cloud, never a file */
-    const sel = onShot && bubbleK >= 0 ? bubbleK : onReport && reportK >= 0 ? reportK : stopI === 10 && filesK >= 0 ? filesK : stopI === 8 && iceK >= 0 ? iceK : onMethod && keysK >= 0 ? keysK : onPractice ? 9 : onBarriers ? 5 : lastStop && dreamK >= 0 ? dreamK : onBoard ? items.findIndex(it => it.g.userData.cal) : stopI === 2 ? 0 : stopI === 3 && certK >= 0 ? certK : ORDER[cardIdx % ORDER.length];   // past the hero only one thing floats down with him at each stop: clock, controller, laptop, calendar, folder...
-    J.past = p > .5; const solo = !!(items[sel] && (items[sel].g.userData.bubble || items[sel].g.userData.report || items[sel].g.userData.meal || items[sel].g.userData.cal || items[sel].g.userData.son)) && p > .5 && !allOn && stopI > 1;   /* the speech bubble floats alone: nothing fading out behind it */
+    const shots = [...document.querySelectorAll('#align .shots3 .shot')], si = R[i] ? shots.indexOf(R[i].el) : -1, boardK = si === 0 ? 6 : si === 1 ? iceK : si === 2 ? items.findIndex(it => it.g.userData.brief) : -1; J.board = boardK;
+    let pick = ORDER[cardIdx % ORDER.length]; if (pick === bubbleK) pick = ORDER[(cardIdx + 1) % ORDER.length];
+    const sel = boardK >= 0 ? boardK : onShot && bubbleK >= 0 ? bubbleK : onReport && reportK >= 0 ? reportK : stopI === 10 && filesK >= 0 ? filesK : stopI === 8 && iceK >= 0 ? iceK : onMethod && keysK >= 0 ? keysK : onPractice ? 9 : onBarriers ? 5 : lastStop && dreamK >= 0 ? dreamK : onBoard ? items.findIndex(it => it.g.userData.cal) : stopI === 2 ? 0 : stopI === 3 && certK >= 0 ? certK : pick;   // past the hero only one thing floats down with him at each stop: clock, controller, laptop, calendar, folder...
+    J.past = p > .5; const solo = !!(items[sel] && (items[sel].g.userData.bubble || items[sel].g.userData.report || items[sel].g.userData.meal || items[sel].g.userData.cal || items[sel].g.userData.son || sel === J.board)) && p > .5 && !allOn && stopI > 1;   /* the speech bubble floats alone: nothing fading out behind it */
     items.forEach((it, i) => { if (solo && i !== sel) it.w = 0; const w0 = it.w == null ? 1 : it.w; it.w = w0 + ((p > .5 && !allOn ? (i === sel && stopI > 1 ? 1 : 0) : 1) - w0) * .08; it.o.visible = !it.g.userData.gone && (fw < .97 || it.g.userData.dream) && it.w > .02;
       const o = it.o.position; o.x /= Z; o.z /= Z; o.y = o.y / Z + 40 * (1 - 1 / Z); it.g.scale.setScalar(1.45 * 1.35 * (opt.itemScale || 1) / Z * (it.g.userData.dream ? 1.7 : 1 - fw) * (it.g.userData.held && onPractice ? .55 : 1) * Math.max(.001, it.w) * (1 + J.big * ss(Math.min(1, Math.max(0, (p - .5) * 2)))));   // travelling alone, it is shown bigger
       if (it.g.userData.report || it.g.userData.son) it.g.visible = i === sel && p > .5 && !allOn;
