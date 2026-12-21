@@ -1,2 +1,12 @@
-/* the whitish spill on the Chaos banner */
+/* the whitish spill on the Chaos banner, and the stamp on "Proven delivery" */
 (()=>{const st=document.createElement('style');st.textContent="#chaos{position:relative}#chaos::before{content:\"\";position:absolute;top:0;left:var(--tx,80%);width:170px;height:102px;transform:translateX(-50%) scaleY(0);transform-origin:top;opacity:0;pointer-events:none;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120'%3E%3Cpath fill='%23effffd' d='M20 0H178C186 14 160 16 158 30C156 46 172 52 170 66C168 80 150 80 149 66C148 50 140 38 122 40C104 42 110 70 108 92C106 116 82 116 82 92C82 70 84 40 66 36C52 34 56 52 44 54C32 54 36 32 30 22C24 14 12 10 20 0Z'/%3E%3Ccircle fill='%23effffd' cx='136' cy='100' r='7'/%3E%3Ccircle fill='%23effffd' cx='52' cy='78' r='5'/%3E%3C/svg%3E\") top/100% 100% no-repeat;transition:opacity .4s,transform .4s}\n#chaos.spill::before{opacity:.55;transform:translateX(-50%) scaleY(1);transition:opacity .6s 2.1s,transform 2.4s 2.1s cubic-bezier(.2,.7,.3,1)}\n";document.head.appendChild(st);})();
+(function(){
+ const st=document.createElement('style');st.textContent=".pdc{position:relative}.pd-stamp{position:absolute;top:26px;inset-inline-end:48px;width:176px;transform:rotate(-12deg);opacity:.82;pointer-events:none}@media(max-width:760px){.pd-stamp{position:static;display:block;width:128px;margin:0 auto 10px}}";document.head.appendChild(st);
+ const C='#0b7d78';
+ const svg=ar=>'<svg class="pd-stamp" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="'+C+'"><circle cx="100" cy="100" r="95" stroke-width="4"/><circle cx="100" cy="100" r="87" stroke-width="1.5"/><circle cx="100" cy="100" r="56" stroke-width="1.5" stroke-dasharray="3 4"/></g>'+
+  (ar?'<g fill="'+C+'" text-anchor="middle" font-weight="700" direction="rtl"><text x="100" y="42" font-size="19">خبرة مثبتة</text><text x="100" y="178" font-size="19">في التنفيذ</text></g>':
+  '<defs><path id="pdst" d="M100 29a71 71 0 1 1-.1 0"/></defs><text fill="'+C+'" font-size="17" font-weight="700" letter-spacing="3"><textPath href="#pdst" startOffset="0" textLength="440" lengthAdjust="spacing">PROVEN DELIVERY ★ HUMANTIC DIGITAL ★</textPath></text>')+
+  '<path d="M72 101l19 20 38-42" fill="none" stroke="'+C+'" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ const put=()=>{const c=document.querySelector('.pdc');if(c&&!c.querySelector('.pd-stamp'))c.insertAdjacentHTML('afterbegin',svg(document.documentElement.dir==='rtl'))};
+ put();new MutationObserver(put).observe(document.body,{childList:true,subtree:true});
+})();
