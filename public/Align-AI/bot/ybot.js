@@ -161,7 +161,7 @@ async function mount(stage, opt = {}) {
       x.fillStyle = '#d5dadb'; for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) x.fillRect(22 + c * 44, 84 + r * 42, 34, 30); x.fillStyle = tealCss; x.fillRect(22 + 2 * 44, 84 + 42, 34, 30); });
     const b = new THREE.Mesh(new THREE.BoxGeometry(26, 28, 3), [M(paper), M(paper), M(paper), M(paper), new THREE.MeshStandardMaterial({ map: page, roughness: .6 }), M(grey)]);
     g.add(b); for (const x of [-7, 7]) { const r = new THREE.Mesh(new THREE.TorusGeometry(2, .5, 8, 16), M(ink, { metalness: .6, roughness: .3 })); r.position.set(x, 14, 0); r.rotation.y = Math.PI / 2; g.add(r); }
-    add(g, 124, -8, 2.1, [.3, -.4, .1]);
+    g.userData.cal = true; add(g, 124, -8, 2.1, [.3, -.4, .1]);
   }
   { // file folder with papers
     const g = new THREE.Group(), f = M(0xdfe6e6), tab = M(0x12a79f);
@@ -250,7 +250,7 @@ async function mount(stage, opt = {}) {
     const geo = new THREE.PlaneGeometry(24, 24, 16, 16);
     geo.computeVertexNormals();
     const g = new THREE.Group(), face = new THREE.Mesh(geo, M(0xffffff, { map: t, side: THREE.DoubleSide }));
-    face.userData.solid = true; g.add(face); g.userData.note = geo; if (i === 0) g.userData.gone = true;   /* the "Football game with my son" note is removed */   // the back shows the same words the right way round
+    face.userData.solid = true; g.add(face); g.userData.note = geo; if (i === 0) g.userData.son = true;   /* the "Football game with my son" note is removed */   // the back shows the same words the right way round
     add(g, [126, 114, 120, 130, 112][i], [12, 50, 92, -20, -48][i], [1.6, 4.75, .68, 2.9, 5.72][i], [.12, .3, .08]); }
   { // a meal: burger beside a fries packet, the fries sticking out of the top and a few loose ones
     const g = new THREE.Group(), tan = 0xdfe6e6;
@@ -388,11 +388,13 @@ async function mount(stage, opt = {}) {
   }
   { // "Report": a see-through sheet with the word in white, shown only beside the Agentic AI card
     const c = document.createElement('canvas'); c.width = 320; c.height = 400; const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4;
-    const draw = () => { const x = c.getContext('2d'), ar = lang() === 'ar'; x.clearRect(0, 0, 320, 400); x.fillStyle = 'rgba(11,150,143,.62)'; x.fillRect(0, 0, 320, 400); x.strokeStyle = 'rgba(160,250,244,.95)'; x.lineWidth = 8; x.strokeRect(4, 4, 312, 392);
+    const draw = () => { const x = c.getContext('2d'), ar = lang() === 'ar'; x.clearRect(0, 0, 320, 400); x.shadowColor = 'rgba(6,110,105,.75)'; x.shadowBlur = 8;
       x.fillStyle = 'rgba(255,255,255,.95)'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.direction = ar ? 'rtl' : 'ltr'; x.font = ar ? '700 86px "Noto Naskh Arabic", sans-serif' : '700 72px Poppins, system-ui, sans-serif'; x.fillText(ar ? 'تقرير' : 'Report', 160, 92);
-      x.fillStyle = 'rgba(255,255,255,.55)'; [[40, 170, 240], [40, 208, 200], [40, 246, 224]].forEach(r => x.fillRect(r[0], r[1], r[2], 10)); [[60, 58], [130, 92], [200, 72]].forEach(b => x.fillRect(b[0], 360 - b[1], 46, b[1])); t.needsUpdate = true; };
+      x.fillStyle = 'rgba(255,255,255,.85)'; [[40, 170, 240], [40, 208, 200], [40, 246, 224]].forEach(r => x.fillRect(r[0], r[1], r[2], 10)); [[60, 58], [130, 92], [200, 72]].forEach(b => x.fillRect(b[0], 360 - b[1], 46, b[1])); t.needsUpdate = true; };
     draw(); document.fonts?.ready.then(draw); new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-    const g = new THREE.Group(), sheet = new THREE.Mesh(new THREE.PlaneGeometry(16, 20), new THREE.MeshBasicMaterial({ map: t, transparent: true, side: THREE.DoubleSide, depthWrite: false })); sheet.userData.raw = true; g.add(sheet); g.userData.report = true; add(g, 118, 14, 1.2, [0, 0, 0]);
+    const g = new THREE.Group(), words = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false });
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(16, 20, .8), M(0xf6f7f5, { roughness: .4 })));   /* the same see-through teal as everything else that floats */
+    for (const [z, ry] of [[.6, 0], [-.6, Math.PI]]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(16, 20), words); p.position.z = z; p.rotation.y = ry; p.renderOrder = 3; p.userData.raw = true; g.add(p); } g.userData.report = true; add(g, 118, 14, 1.2, [0, 0, 0]);
   }
   paint(); Promise.all([document.fonts?.load('500 29px Poppins'), document.fonts?.load('600 32px "Noto Naskh Arabic"', 'ع')]).then(paint, () => {}); document.fonts?.ready.then(paint);
   new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
@@ -412,7 +414,10 @@ async function mount(stage, opt = {}) {
   const ease = x => x < .5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;
   const floatPose = out => { for (let k = 0; k < NB; k++) out.q[k].copy(float.q[k]); out.y = 0; return out; };
   const standPose = out => sample('press', 0, out);
-  const breathe = t => { const b = Math.sin(t * 1.3) * .02; bones.Spine1.quaternion.multiply(qa.setFromAxisAngle(new THREE.Vector3(1, 0, 0), b)); };
+  const breathe = t => { const b = Math.sin(t * 1.3) * .02; bones.Spine1.quaternion.multiply(qa.setFromAxisAngle(new THREE.Vector3(1, 0, 0), b));
+    /* he looks around at the tasks: slow turns, small nods and tilts */
+    const yaw = Math.sin(t * .7) * .38 + Math.sin(t * 1.73) * .12, pit = Math.sin(t * .93) * .1, rol = Math.sin(t * .47) * .08;
+    for (const [n, w] of [['Neck', .4], ['Head', .6]]) bones[n].quaternion.multiply(qa.setFromEuler(new THREE.Euler(pit * w, yaw * w, rol * w))); };
   const EN = head.clips.entry.n / 30, ez = head.clips.entry.p, last = (head.clips.entry.n - 1) * 3;
   const T1 = EN, T2 = T1 + UP, T3 = T2 + FLOAT, T4 = T3 + STANDUP;      // entry ends, float begins, float ends, standing
   const ground = FLOOR + STAND;
@@ -433,17 +438,19 @@ async function mount(stage, opt = {}) {
       const by = opt.oneItem ? 10 + Math.sin(a * 2) * 12 : it.y * 1.1 - 32 + Math.sin(a * 2 + k) * 4 + (opt.wave ? Math.sin(T * 1.3 + k * 1.9) * opt.wave : 0);
       it.o.position.set(Math.cos(a) * r, by + (HEADY + Math.sin(a * 2 + k) * 5 - by) * hk, Math.sin(a) * r * .62);
       if (it.g.userData.dream) it.o.position.set(46, HEADY + 30 + Math.sin(T * 1.1) * 2.5, 16);   /* a real thought bubble: above and beside his head, never orbiting */
-      if (it.g.userData.report) it.o.position.set(innerWidth < 1500 ? -34 : 36, HEADY - 66 + Math.sin(T * 1.3) * 2, 18);
+      if (it.g.userData.report || it.g.userData.son) it.o.position.set((innerWidth < 1500 ? -44 : 44) + Math.sin(T * .65) * 6, HEADY - 62 + Math.sin(T * 1.25) * 9 + Math.sin(T * .5) * 3, 18);
       const zs = Math.sin(a); if (it.zs != null && (it.zs < 0) !== (zs < 0) && headK > .5 && it.o.visible) whoosh(k); it.zs = zs;
       if (it.g.userData.held && onBarriersNow) it.o.position.set(0, HEADY - 74 + Math.sin(T * 1.6) * 1.2, 13);   /* at "Find your barrier" the bot holds the PlayStation controller in front of him */
       if (it.g.userData.files && J.holdF) it.o.position.set(0, HEADY - 86 + Math.sin(T * 1.4) * .8, 30);
-      if (it.g.userData.note) { flutter(it.g.userData.note, T, k); it.g.rotation.set(Math.sin(T * .6 + k) * .45, T * (k % 2 ? .42 : -.36) + k, Math.sin(T * .45 + k) * .3); }   // they flutter and turn as they float, never upside down
+      if (it.g.userData.son && J.past) { flutter(it.g.userData.note, T, k); it.g.rotation.set(.1 + Math.sin(T * .9) * .14, Math.sin(T * .7) * .4, Math.sin(T * 1.05) * .14); }   /* his son's note floats facing you */
+      else if (it.g.userData.note) { flutter(it.g.userData.note, T, k); it.g.rotation.set(Math.sin(T * .6 + k) * .45, T * (k % 2 ? .42 : -.36) + k, Math.sin(T * .45 + k) * .3); }   // they flutter and turn as they float, never upside down
       else if (it.g.userData.dream) it.g.rotation.set(0, Math.sin(T * .6 + k) * .3, Math.sin(T * .5) * .04);   /* the cloud always faces you and only sways */
       else if (it.g.userData.held && onBarriersNow) it.g.rotation.set(.95, Math.sin(T * 1.1) * .12, 0);
       else if (it === items[9] && J.prac) it.g.rotation.set(.95, Math.sin(T * .8) * .4, 0);   /* Team experientials: the controller faces you and only sways, never edge-on */
       else if (it.g.userData.keys) it.g.rotation.set(.18, Math.sin(T * .7) * .45, 0);   /* the loop faces you; the wheel itself turns */
-      else if (it.g.userData.report) it.g.rotation.set(.1, -.32 + Math.sin(T * .8) * .16, .03);   /* the report faces you */
+      else if (it.g.userData.report) it.g.rotation.set(.1 + Math.sin(T * .9) * .14, -.2 + Math.sin(T * .7) * .45, Math.sin(T * 1.05) * .14);   /* the report floats: drifting, turning and tilting, never edge-on */
       else if (it.g.userData.meal && J.past) it.g.rotation.set(.3, Math.sin(T * .7) * .4, 0);   /* the sandwich and fries face you */
+      else if (it.g.userData.cal && J.past) it.g.rotation.set(.15 + Math.sin(T * .9) * .1, Math.sin(T * .7) * .45, Math.sin(T * 1.05) * .1);   /* the calendar floats facing you */
       else if (it.g.userData.bubble && J.past) it.g.rotation.set(.12, .5 + Math.sin(T * .8) * .2, .07);   /* the speech bubble keeps its three-quarter view, never flat */
       else if (it.g.userData.files) it.g.rotation.set(.3, Math.sin(T * .5) * .35, Math.sin(T * 1.7) * .05);
       else if (it.g.userData.upright) it.g.rotation.set(.28, T * .55 + k, 0);   /* the MacBook stays upright and turns slowly: screen, then the apple on the lid */
@@ -530,6 +537,7 @@ async function mount(stage, opt = {}) {
       let top = word ? (gTop(el) ?? r.top + r.height * .2) : r.top, rgt = r.right;
       let xx = x, hg = word ? r.bottom - r.height * .1 : r.top + 3;
       if (el.id === 'method' || el.id === 'practice' || el === all[all.length - 1]) { const nm = el.querySelector('.num'); if (nm) { const nr = nm.getBoundingClientRect(); if (nr.height) { top = nr.top - (el.id === 'method' || el.id === 'practice' ? 10 : 19); hg = top + 3; } } }   /* he stands on the line just above "04 The Closed-Loop Method" */
+      if (el.matches('#align-hero .ahx')) { const li = el.querySelector('li'); if (li) { const q = li.getBoundingClientRect(); if (q.height) { top = q.top; hg = top + 3; xx = rtl ? q.left + 70 : q.right - 70; } } }   /* he stands on the edge of "Protect the bottom line" */
       if (el.id === 'practice') { top = r.bottom; hg = top + 3; }   /* Team experientials: he stands on the line under the text, before 07 */
       if (word && el.closest('#overview') && el.textContent.replace(/[^a-z]/gi, '').toLowerCase() === 'stays') { const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n, k = 3, q = null;   // the 4th character of "stays" is the y, found by measuring the text itself
         while ((n = tw.nextNode())) { const t = n.textContent; if (k < t.length) { const rg = document.createRange(); rg.setStart(n, k); rg.setEnd(n, k + 1); q = rg.getBoundingClientRect(); break; } k -= t.length; }
@@ -627,8 +635,8 @@ async function mount(stage, opt = {}) {
         else { const a = ss(Math.min(1, vx / .18)), b = ss(Math.max(0, (vx - .82) / .18)); x1 = (xs + (mx - xs) * a) + (Bn.x - mx) * b; } } }
     { const lq = q && q[q.length - 1], jj = !!q && ju >= 0 && ju < .96 && !!lq && JUMPS.has(lq[0]);   /* once the jump has finished he is standing again: soles on the edge */ J.stand = mode === 'feet' && !(jj && !(lq[0] === 'jump2' && (ju < .46 || ju > .8))); }
     { let yt = 0; if (q && mode === 'feet') { const sg = q[segAt(q, tq)]; if (sg && (sg[0] === 'strut' || sg[0] === 'wstop' || sg[0] === 'walkstop' || sg[0] === 'walkback')) { const dx = (Bn ? Bn.x : A.x) - A.x; yt = (dx === 0 ? (rtl ? -1 : 1) : Math.sign(dx)) * Math.PI / 2 * (sg[0] === 'walkback' ? -1 : 1); } } if (q) { const sl = q[segAt(q, tq)]; if (sl && (sl[0] === 'lay' || sl[0] === 'standup')) yt = -Math.PI / 2; }   /* lying on the card edge, seen from the side: head on the right, legs on the left */ J.yawT = yt; }
-    J.seq = J.wait ? null : q; J.tq = tq; J.ju = ju;   /* waiting for the next stop to come up: he just stands, upright and still, on his edge */ J.oneHand = !!q && i === 2; J.holdF = i === 10 && p > .5 && mode === 'feet' && ju < 0 && Math.abs(edge - A.top) < 3;   /* pile and spill only while he is on the card's top margin, never in a jump */
-    { const fi = items.find(it => it.g.userData.files), ch = document.getElementById('chaos'); if (fi) fi.g.userData.on = J.holdF; if (ch) { if (J.holdF && R[i]) ch.style.setProperty('--tx', Math.round(R[i].x + 34) + 'px'); ch.classList.toggle('spill', J.holdF); } } J.side = q ? -.9 * Math.sin(Math.PI * u) : 0;
+    J.seq = J.wait ? null : q; J.tq = tq; J.ju = ju;   /* waiting for the next stop to come up: he just stands, upright and still, on his edge */ J.oneHand = !!q && i === 2; J.edge = edge; J.holdF = i === 10 && p > .5 && mode === 'feet' && ju < 0 && Math.abs(edge - A.top) < 3;   /* pile and spill only while he is on the card's top margin, never in a jump */
+    { const fi = items.find(it => it.g.userData.files), ch = document.getElementById('chaos'); if (fi) fi.g.userData.on = J.holdF; if (ch) { if (J.holdF && R[i]) ch.style.setProperty('--tx', Math.round(R[i].x + 34) + 'px'); J.spilled = J.holdF || (!!J.spilled && i >= 10); ch.classList.toggle('spill', J.spilled); }   /* once the tea has spilled it stays on the card, also while he jumps away */ } J.side = q ? -.9 * Math.sin(Math.PI * u) : 0;
     // the "Method stays." letters tip once as he lands on the word, and again whenever he comes back to it
     const st = R[2] || R[0];
     if (p > .5 && st && sy >= st.s && !J.ann) { J.ann = true; opt.onLand && opt.onLand(st.el.closest('h2') || st.el, st.x); }
@@ -667,7 +675,7 @@ async function mount(stage, opt = {}) {
     radK = (phone ? 1 : 1.25) - (phone ? .35 : .55) * p;   // a close orbit around his body, as in the hero
      const agS = R.length > 2 ? R[R.length - 1] : null, allOn = (!!agS && sy >= agS.s - Hh * .1) || fw > .01;   // the whole set floats around him from the Agenda on, then leaves as he sits   // at the Agenda, and while he sits in the last card, everything floats around him again
     J.big = (J.big == null ? 1.8 : J.big) + ((allOn ? 0 : 1.8) - (J.big == null ? 1.8 : J.big)) * .06;
-    const stopI = i, ORDER = [10, 9, 17, 6, 11, 18, 1, 12, 27, 15, 16, 19, 2, 13, 20, 3, 14, 21, 4, 7, 22, 5, 8, 23, 24, 25, 26].filter(n => n < items.length && !(items[n] && (items[n].g.userData.dream || items[n].g.userData.keys || items[n].g.userData.gone || items[n].g.userData.ice || items[n].g.userData.files || items[n].g.userData.report)));   // 27 different things for 27 cards: none repeats
+    const stopI = i, ORDER = [10, 9, 17, 6, 11, 18, 1, 12, 27, 15, 16, 19, 2, 13, 20, 3, 14, 21, 4, 7, 22, 5, 8, 23, 24, 25, 26].filter(n => n < items.length && !(items[n] && (items[n].g.userData.dream || items[n].g.userData.keys || items[n].g.userData.gone || items[n].g.userData.ice || items[n].g.userData.files || items[n].g.userData.report || items[n].g.userData.son)));   // 27 different things for 27 cards: none repeats
     // the floating thing changes at every card and board he passes; the alarm clock belongs to the moment he holds the y
     if (!J.cards || T - (J.cardsT || 0) > 2) { J.cards = [...document.querySelectorAll('.leave li, .ahx, .awb, #align figure.shot, .shots3 .shot, .sx-step, #method .detail, #method .lens, .acc details')]; J.cardsT = T; }
     let cardIdx = 0; for (const c of J.cards) { const r = c.getBoundingClientRect(); if (r.height > 4 && r.top < Hh * .5) cardIdx++; }
@@ -678,12 +686,13 @@ async function mount(stage, opt = {}) {
     onBarriersNow = onPractice && mode === 'feet'; J.prac = onPractice;
     const onMethod = !!(R[i] && R[i].el.id === 'method'), keysK = items.findIndex(it => it.g.userData.keys), iceK = items.findIndex(it => it.g.userData.ice), certK = items.findIndex(it => it.g.userData.rosette), trophyK = items.findIndex(it => it.g.userData.trophy);   // "The Closed-Loop Method": the keys
     const filesK = items.findIndex(it => it.g.userData.files);
-    const reportK = items.findIndex(it => it.g.userData.report), isAg = r => !!(r && r.el.matches && r.el.matches('#align-hero .ahx')), onReport = isAg(R[i]) || (isAg(Bn) && ju > .5);
-    const sel = onReport && reportK >= 0 ? reportK : stopI === 10 && filesK >= 0 ? filesK : stopI === 8 && iceK >= 0 ? iceK : onMethod && keysK >= 0 ? keysK : onPractice ? 9 : onBarriers ? 5 : lastStop && dreamK >= 0 ? dreamK : onBoard ? Math.max(0, items.findIndex(it => it.g.userData.meal)) : stopI === 2 ? 0 : stopI === 3 && certK >= 0 ? certK : ORDER[cardIdx % ORDER.length];   // past the hero only one thing floats down with him at each stop: clock, controller, laptop, calendar, folder...
-    J.past = p > .5; const solo = !!(items[sel] && (items[sel].g.userData.bubble || items[sel].g.userData.report || items[sel].g.userData.meal)) && p > .5 && !allOn && stopI > 1;   /* the speech bubble floats alone: nothing fading out behind it */
+    const reportK = items.findIndex(it => it.g.userData.son), isAg = r => !!(r && r.el.matches && r.el.matches('#align-hero .ahx')), onReport = isAg(R[i]) || (isAg(Bn) && ju > .5);
+    const isShot = r => !!(r && r.el.matches && r.el.matches('#align figure.shot')), onShot = isShot(R[i]) || (isShot(Bn) && ju > .5), bubbleK = items.findIndex(it => it.g.userData.bubble);   /* the Manager View card always has the talking cloud, never a file */
+    const sel = onShot && bubbleK >= 0 ? bubbleK : onReport && reportK >= 0 ? reportK : stopI === 10 && filesK >= 0 ? filesK : stopI === 8 && iceK >= 0 ? iceK : onMethod && keysK >= 0 ? keysK : onPractice ? 9 : onBarriers ? 5 : lastStop && dreamK >= 0 ? dreamK : onBoard ? items.findIndex(it => it.g.userData.cal) : stopI === 2 ? 0 : stopI === 3 && certK >= 0 ? certK : ORDER[cardIdx % ORDER.length];   // past the hero only one thing floats down with him at each stop: clock, controller, laptop, calendar, folder...
+    J.past = p > .5; const solo = !!(items[sel] && (items[sel].g.userData.bubble || items[sel].g.userData.report || items[sel].g.userData.meal || items[sel].g.userData.cal || items[sel].g.userData.son)) && p > .5 && !allOn && stopI > 1;   /* the speech bubble floats alone: nothing fading out behind it */
     items.forEach((it, i) => { if (solo && i !== sel) it.w = 0; const w0 = it.w == null ? 1 : it.w; it.w = w0 + ((p > .5 && !allOn ? (i === sel && stopI > 1 ? 1 : 0) : 1) - w0) * .08; it.o.visible = !it.g.userData.gone && (fw < .97 || it.g.userData.dream) && it.w > .02;
       const o = it.o.position; o.x /= Z; o.z /= Z; o.y = o.y / Z + 40 * (1 - 1 / Z); it.g.scale.setScalar(1.45 * 1.35 * (opt.itemScale || 1) / Z * (it.g.userData.dream ? 1.7 : 1 - fw) * (it.g.userData.held && onPractice ? .55 : 1) * Math.max(.001, it.w) * (1 + J.big * ss(Math.min(1, Math.max(0, (p - .5) * 2)))));   // travelling alone, it is shown bigger
-      if (it.g.userData.report) it.g.visible = i === sel && p > .5 && !allOn;
+      if (it.g.userData.report || it.g.userData.son) it.g.visible = i === sel && p > .5 && !allOn;
       if (it.g.userData.files) it.g.visible = J.holdF || allOn || !(p > .5);
       // past the hero they chase him: each trails a little behind and catches up when he lands
       const wx = rig.position.x + o.x * sc, wy = rig.position.y + o.y * sc, wz = rig.position.z + o.z * sc;
