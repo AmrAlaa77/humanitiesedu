@@ -71,3 +71,10 @@
  let q=false;const later=()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;run()})};
  run();new MutationObserver(later).observe(document.body,{childList:true,subtree:true});new MutationObserver(later).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
+
+/* tagline under the Align-AI title */
+(()=>{const st=document.createElement('style');st.textContent=".hero .tagline{font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:600;line-height:1.35;color:var(--teal-d);margin:6px 0 14px}";document.head.append(st);
+ const put=()=>{const h=document.querySelector('.hero h1');if(!h)return;const t=document.documentElement.lang==='ar'?'نظّم. اربط. قُد. بذكاء.':'Organise. Connect. Lead. With Intelligence.';let p=h.parentNode.querySelector('.tagline');
+  if(!p){p=document.createElement('p');p.className='tagline';h.after(p)}if(p.textContent!==t)p.textContent=t};
+ put();new MutationObserver(put).observe(document.body,{childList:true,subtree:true});new MutationObserver(put).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
