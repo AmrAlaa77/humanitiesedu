@@ -63,3 +63,11 @@
   if(!li.classList.contains('open'))m.hidden=p.scrollHeight<=p.clientHeight+2});
  fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);new MutationObserver(()=>requestAnimationFrame(fit)).observe(document.body,{childList:true,subtree:true});
 })();
+
+/* Arabic view: names and board labels that were still in English */
+(()=>{const T={"King Salman Hospital":"مستشفى الملك سلمان","King Abdulaziz Medical City":"مدينة الملك عبدالعزيز الطبية","King Saud bin Abdulaziz University for Health Sciences (KSAU-HS)":"جامعة الملك سعود بن عبدالعزيز للعلوم الصحية","Ministry of National Guard Health Affairs":"الشؤون الصحية بوزارة الحرس الوطني","Jamjoom Health":"مجموعة جمجوم الصحية","Saudi Aramco":"أرامكو السعودية","Umm Al Qura Construction & Development":"شركة أم القرى للتنمية والإعمار","Maaden":"معادن","Microsoft":"مايكروسوفت","Royal Commission for AlUla (RCU)":"الهيئة الملكية لمحافظة العلا","Abdul Latif Jameel":"عبداللطيف جميل",
+ "Search tasks, people, threads":"ابحث في المهام والأشخاص والمحادثات","Overview & Align AI":"نظرة عامة و Align AI","Team Board":"لوحة الفريق","Follow-Through":"المتابعة","Waiting For":"بانتظار الرد","Objectives":"الأهداف","Productivity Index":"مؤشر الإنتاجية"};
+ const run=()=>{const ar=document.documentElement.lang==='ar',w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(ar){const k=n.textContent.trim();if(Object.prototype.hasOwnProperty.call(T,k)){n._en=n.textContent;n.textContent=n.textContent.replace(k,()=>T[k])}}else if(n._en){n.textContent=n._en;n._en=null}}};
+ let q=false;const later=()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;run()})};
+ run();new MutationObserver(later).observe(document.body,{childList:true,subtree:true});new MutationObserver(later).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
