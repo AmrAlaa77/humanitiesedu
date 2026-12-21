@@ -490,6 +490,7 @@ async function mount(stage, opt = {}) {
       let top = word ? (gTop(el) ?? r.top + r.height * .2) : r.top, rgt = r.right;
       let xx = x, hg = word ? r.bottom - r.height * .1 : r.top + 3;
       if (el.id === 'method' || el.id === 'practice' || el === all[all.length - 1]) { const nm = el.querySelector('.num'); if (nm) { const nr = nm.getBoundingClientRect(); if (nr.height) { top = nr.top - (el.id === 'method' || el.id === 'practice' ? 10 : 19); hg = top + 3; } } }   /* he stands on the line just above "04 The Closed-Loop Method" */
+      if (el.id === 'practice') { top = r.bottom; hg = top + 3; }   /* Team experientials: he stands on the line under the text, before 07 */
       if (word && el.closest('#overview') && el.textContent.replace(/[^a-z]/gi, '').toLowerCase() === 'stays') { const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n, k = 3, q = null;   // the 4th character of "stays" is the y, found by measuring the text itself
         while ((n = tw.nextNode())) { const t = n.textContent; if (k < t.length) { const rg = document.createRange(); rg.setStart(n, k); rg.setEnd(n, k + 1); q = rg.getBoundingClientRect(); break; } k -= t.length; }
         if (q && q.width) { xx = q.left - q.width * .4; hg = q.bottom + q.height * .1; } }   // the hand sits on the lower tip of its tail
@@ -508,7 +509,7 @@ async function mount(stage, opt = {}) {
   // the move between each stop and the next, in order down the page
   const HOLD = ['teeter', 0, .03, .03];   // he stands still on the edge for about a second (the first, upright frame of the wobble)
   const PATH = [
-    [['wstop', 0, CL('wstop'), 1.5]],   // he struts over the letters of "Motivation fades." in side view, then walks to a stop
+    [['wstop', 0, CL('wstop'), 2.2]],   // he struts over the letters of "Motivation fades." in side view, then walks to a stop
     [['jdown', 1, CL('jdown'), 1]],                                                                       // the letters collapse and he falls with them onto "stays."
     [['teeter', 0, .06, .03], ['hangidle', 0, 1.6, 1.6 / 2], ['jump2', 0, CL('jump2'), 1]],                                               // "Method stays.": he hangs from the word by his hands, lets go and lands on the certificate card
     [HOLD, ['jdown', 1, CL('jdown'), 1]],                                                           // stands on the certificate card, then jumps onto the teal Align-AI card
@@ -615,7 +616,7 @@ async function mount(stage, opt = {}) {
     { standPose(Ps); let B = Ps, yo = 0;
       if (J.seq) { const t = J.tq, len = seqLen(J.seq), r = play(J.seq, t, Pj), e = Math.min(1, t / .2, (len - t) / (JUMPS.has(J.seq[J.seq.length - 1][0]) ? .6 : .2)) * r.w * (JUMPS.has(J.seq[J.seq.length - 1][0]) && J.ju >= .7 ? 1 - .94 * ss(Math.min(1, (J.ju - .7) / .13)) : 1);   /* after a leap he rises out of the landing crouch early and stands up straight */ yo = r.yo * e; B = mix(Ps, Pj, Math.max(0, e), Pf); B.y = 0; }
       if (J.seq && B !== Ps) { const sg0 = J.seq[segAt(J.seq, J.tq)]; if (sg0 && WALKS.has(sg0[0])) head.bones.forEach((n, k) => { if (/^(Left|Right)(Shoulder|Arm|ForeArm|Hand)/.test(n)) B.q[k].copy(Ps.q[k]); }); }   /* no raised hands: while he walks his arms hang relaxed at his sides */
-      if (J.seq && J.oneHand) { const hs = J.seq[segAt(J.seq, J.tq)]; if (hs && HANG.has(hs[0]) && B !== Ps) head.bones.forEach((n, k) => { if (/^Right(Shoulder|Arm|ForeArm|Hand)/.test(n)) B.q[k].copy(Ps.q[k]); }); }   // the right hand lets go, the left keeps holding
+      if (J.seq && J.oneHand) { const hs = J.seq[segAt(J.seq, J.tq)]; if (hs && B !== Ps) head.bones.forEach((n, k) => { if (/^Right(Shoulder|Arm|ForeArm|Hand)/.test(n)) B.q[k].copy(Ps.q[k]); }); }   // one hand only: the right arm stays down through the whole hang and the jump
       if (fw > 0) { floatPose(Pj); B = mix(B, Pj, ss(Math.min(1, Math.max(0, fw * 1.4 - .2))), Pf); yo = yo * (1 - fw) + FLOATY * ss(fw); }
       apply(B, ground + B.y + yo + STAND); breathe(T); contact(); }
     // items keep their own size and circle around his chest, whatever his size
