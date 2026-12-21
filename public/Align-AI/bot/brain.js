@@ -16,3 +16,25 @@
   ev.forEach(n=>addEventListener(n,stop,{passive:false,capture:true}));addEventListener('scroll',top);
   setTimeout(()=>{ev.forEach(n=>removeEventListener(n,stop,{capture:true}));removeEventListener('scroll',top)},5000)}
 })();
+/* the funding line under Eligibility and funding */
+(function(){
+ const put=()=>{const h=[...document.querySelectorAll('main section h2')].find(x=>/Eligibility|الأهلية|التأهل|الاستحقاق|التمويل/.test(x.textContent));if(!h||h.parentNode.querySelector('.fundline'))return;const p=document.createElement('p');p.className='fundline';p.style.cssText='margin:6px 0 18px;font:600 1.25rem/1.5 var(--disp);color:var(--teal-d)';
+  p.textContent=document.documentElement.lang==='ar'?'تأكد إن مقعدك مشمول. تمويل الشهادات ساري حتى ٢٧ ديسمبر.':'Check your seat is covered. Certificate funding is valid until 27 December.';h.after(p)};
+ put();new MutationObserver(put).observe(document.body,{childList:true,subtree:true});
+})();
+/* a catchy line under every section title */
+(function(){
+ const L=[['When pressure rises, old habits win.','لما يزيد الضغط، تغلب العادات القديمة.'],
+  ['A system you use on Monday, not notes you file away.','نظام تستخدمه من يوم الأحد، مو ملاحظات تنحفظ في الدرج.'],
+  ['Tested where the stakes are high.','مجرّب في أماكن ما تحتمل الغلط.'],
+  ['One live view, so nothing waits unseen.','شاشة وحدة لحظية، وما يبقى شي ينتظر بدون ما أحد يشوفه.'],
+  ['If it matters, it has an owner.','إذا كان مهم، له مسؤول.'],
+  ['From noise to done, one loop at a time.','من الزحمة إلى الإنجاز، حلقة ورا حلقة.'],
+  ['What is really holding you back?','وش اللي يعطّلك فعلًا؟'],
+  ['Don’t just hear it. Practise it.','لا تكتفي تسمعها، طبّقها.'],
+  ['Every module leaves you with something real.','كل وحدة تطلع منها بشي ملموس.']];
+ const put=()=>{const hs=[...document.querySelectorAll('main section h2')];if(hs.length<10)return;const ar=document.documentElement.lang==='ar';
+  L.forEach((t,i)=>{const h=hs[i];if(h.parentNode.querySelector(':scope > .hookline'))return;const p=document.createElement('p');p.className='hookline';const cs=getComputedStyle(h);
+   p.style.cssText='margin:4px 0 16px;font:600 1.25rem/1.5 var(--disp);font-style:italic;color:'+(h.closest('.ahx')?'#a8f3ee':'var(--teal-d)')+';text-align:'+cs.textAlign;p.textContent=t[ar?1:0];h.after(p)})};
+ put();new MutationObserver(put).observe(document.body,{childList:true,subtree:true});
+})();
