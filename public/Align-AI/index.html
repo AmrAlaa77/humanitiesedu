@@ -112,6 +112,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .steps button[aria-selected=true] .n,.steps button[aria-selected=true] small{color:#e6fbfa}
 .detail{background:#fff;border:1px solid var(--line);border-top:0;padding:26px clamp(18px,3vw,36px);display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(20px,4vw,56px)}
 .detail h3{margin-bottom:8px}
+.detail{grid-template-columns:1fr!important}   
 .ev{border-inline-start:3px solid var(--line);padding-inline-start:16px;font-size:.92rem;color:var(--mute)}
 .ev b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
 .note{font-size:.84rem;color:var(--mute);margin-top:18px;max-width:70ch}
@@ -844,7 +845,7 @@ function render(){setTimeout(startRisk,0);
  ${storyHTML(t)}
  <section class="band method" id="method"><div class="wrap"><span class="num">${t.me.n}</span><h2>${t.me.h}</h2><p class="lede">${t.me.lede}</p>
  <div class="steps" role="tablist">${t.me.steps.map((s,i)=>`<button role="tab" aria-selected="${i===step}" data-step="${i}"><span class="n">${i+1}</span><strong>${s.t}</strong><small>${s.s}</small></button>`).join("")}</div>
- <div class="detail" role="tabpanel"><div><h3>${t.me.steps[step].t}</h3><p>${t.me.steps[step].d}</p></div><div class="ev"><b>${t.me.steps[step].ev[0]}</b>${t.me.steps[step].ev[1]}</div></div>
+ <div class="detail" role="tabpanel"><div><h3>${t.me.steps[step].t}</h3><p>${t.me.steps[step].d}</p></div></div>
  ${lensHTML(t)}</div></section>
  <section class="band" id="barriers"><div class="wrap"><span class="num">${t.ba.n}</span><h2>${t.ba.h}</h2><p class="lede" style="max-width:70ch">${t.ba.why}</p></div></section>
  <section class="band" id="practice"><div class="wrap"><span class="num">${t.pr.n}</span><h2>${t.pr.h}</h2><p class="lede">${t.pr.lede}</p>
