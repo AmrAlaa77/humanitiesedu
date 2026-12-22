@@ -283,7 +283,7 @@ async function mount(stage, opt = {}) {
     const g = new THREE.Group(), m = M(ink, { roughness: .35 }), band = new THREE.Mesh(new THREE.TorusGeometry(8, .9, 10, 28, Math.PI), m); g.add(band);
     for (const s of [-1, 1]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.4, 3, 20), M(0x12a79f)); c.rotation.z = Math.PI / 2; c.position.set(s * 8, -.5, 0); g.add(c); }
     const boom = new THREE.Mesh(new THREE.CylinderGeometry(.35, .35, 9, 8), m); boom.position.set(-6, -5.5, 1.5); boom.rotation.z = .9; g.add(boom);
-    const mic = new THREE.Mesh(new THREE.SphereGeometry(1.1, 10, 8), m); mic.position.set(-2.4, -9, 2.5); g.add(mic); g.userData.headset = true; add(g, 116, 34, .9, [.2, .5, .1]);
+    const mic = new THREE.Mesh(new THREE.SphereGeometry(1.1, 10, 8), m); mic.position.set(-2.4, -9, 2.5); g.add(mic); g.userData.headset = true; g.userData.gone = true; add(g, 116, 34, .9, [.2, .5, .1]);
   }
   { // trophy
     const g = new THREE.Group(); g.userData.trophy = true; const gold = M(0xdfe6e6, { roughness: .25, metalness: .4 });
@@ -332,7 +332,7 @@ async function mount(stage, opt = {}) {
     const g = new THREE.Group(), gl = M(0xdfe6e6, { roughness: .2, transparent: true, opacity: .75 });
     const a = new THREE.Mesh(new THREE.CylinderGeometry(5, .8, 7, 20, 1, true), gl); a.position.y = 3.6; g.add(a); const b = new THREE.Mesh(new THREE.CylinderGeometry(.8, 5, 7, 20, 1, true), gl); b.position.y = -3.6; g.add(b);
     for (const y of [-7.4, 7.4]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(6, 6, 1.2, 20), M(ink)); c.position.y = y; g.add(c); }
-    const sand = new THREE.Mesh(new THREE.ConeGeometry(3.4, 4, 16), M(0x12a79f)); sand.position.y = -5; g.add(sand); g.userData.hourglass = true; add(g, 116, -44, 5.5, [.1, .6, .1]);
+    const sand = new THREE.Mesh(new THREE.ConeGeometry(3.4, 4, 16), M(0x12a79f)); sand.position.y = -5; g.add(sand); g.userData.hourglass = true; g.userData.gone = true; add(g, 116, -44, 5.5, [.1, .6, .1]);
   }
   { // plant
     const g = new THREE.Group(), pot = new THREE.Mesh(new THREE.CylinderGeometry(4.4, 3.2, 6, 20), M(0xf6f7f5)); pot.position.y = -5; g.add(pot);
