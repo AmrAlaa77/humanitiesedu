@@ -1,0 +1,147 @@
+/* Align · night glass theme
+   A deep navy shell, a light neutral working area and one teal accent that matches the bot.
+   Loaded after the app's own styles, so it only changes the look, not the wording or the behaviour. */
+@font-face{font-family:"Poppins";font-weight:300;font-display:swap;src:url(fonts/poppins-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-weight:400;font-display:swap;src:url(fonts/poppins-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-weight:500;font-display:swap;src:url(fonts/poppins-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-weight:600;font-display:swap;src:url(fonts/poppins-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
+
+:root{
+  /* the palette */
+  --night:oklch(0.21 0.035 252);      /* deep navy: the shell and the hero */
+  --night-2:oklch(0.26 0.04 252);     /* navy, one step up */
+  --night-line:oklch(0.34 0.035 252);
+  --mist:oklch(0.975 0.004 240);      /* light neutral: the working area */
+  --paper:oklch(0.995 0.002 240);
+  --hair:oklch(0.91 0.008 240);
+  --txt:oklch(0.25 0.025 252);
+  --ink-soft:oklch(0.52 0.02 250);
+  --on-night:oklch(0.95 0.008 240);
+  --on-night-soft:oklch(0.76 0.02 245);
+  --teal:oklch(0.70 0.115 186);       /* the one accent, the bot's colour */
+  --teal-deep:oklch(0.52 0.095 188);
+  --teal-wash:oklch(0.96 0.025 186);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .075 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --disp:"Cormorant Garamond",Georgia,serif;
+  --body:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* the app's own variables, re-pointed */
+  --bg:var(--mist);--panel:var(--paper);--text:var(--txt);--muted:var(--ink-soft);--line:var(--hair);
+  --ai:var(--teal-deep);--ai2:var(--teal);--purple:oklch(0.55 0.06 255);--shadow:0 24px 60px -28px oklch(0.2 0.04 252 / .45);
+}
+body,body button,body input,body select,body textarea{font-family:var(--body)}
+body{background:var(--mist);color:var(--txt);font-weight:400;letter-spacing:0}
+h1,h2,h3,.view-head h1,.sectiontitle,.drawertitle,.modal h3{font-family:var(--disp);font-weight:600;letter-spacing:0}
+.view-head h1{font-size:38px;line-height:1.1}
+.sectiontitle{font-size:26px;margin:44px 0 16px}
+
+/* ---- shell: top bar and side bar ---- */
+.topbar{background:var(--grain),var(--night);box-shadow:none;border-bottom:1px solid var(--night-line);gap:14px}
+.logo{font-family:var(--disp);font-weight:600;font-size:22px;letter-spacing:0}
+.logo .mark{display:none}
+.logo small{text-transform:none;letter-spacing:0;font-family:var(--body);font-size:12px;font-weight:400;opacity:.7}
+.top-search input{background:oklch(1 0 0 / .06);border:1px solid var(--night-line);border-radius:8px;color:var(--on-night)}
+.top-search input::placeholder{color:var(--on-night-soft)}
+.iconbtn{background:transparent;border:1px solid var(--night-line);border-radius:8px;color:var(--on-night)}
+.iconbtn:hover{border-color:var(--teal)}
+.iconbtn .badge{border-radius:6px}
+.modechip{border-radius:6px;text-transform:none;letter-spacing:0;font-weight:500;font-size:12px}
+.modechip.demo{background:transparent;border:1px solid var(--night-line);color:var(--on-night-soft)}
+.modechip.live{background:var(--teal);color:var(--night)}
+
+.sidebar{background:var(--grain),var(--night);border-right:1px solid var(--night-line);color:var(--on-night);padding:22px 14px 32px}
+.profile strong{color:var(--on-night);font-weight:500}
+.sidebar label{color:var(--on-night-soft);font-weight:400}
+.sidebar select{background:var(--night-2);border-color:var(--night-line);color:var(--on-night)}
+.navsep{background:var(--night-line);margin:16px 8px}
+.navtitle{text-transform:none;letter-spacing:0;font-size:13px;color:var(--on-night-soft);padding:8px 12px 6px}
+.navtitle.ai{color:var(--teal)}
+.navitem{color:var(--on-night);font-weight:400;border-radius:6px;padding:8px 12px;position:relative;gap:12px}
+.navitem:hover{background:oklch(1 0 0 / .05)}
+.navitem.active{background:oklch(1 0 0 / .07);color:var(--on-night)}
+.navitem.active::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;border-radius:2px;background:var(--teal)}
+.navitem>span:first-child{background:none!important;width:18px;height:18px;flex:0 0 18px;border-radius:0}
+.navitem .hic,.navitem.active .hic{width:17px;height:17px;color:var(--on-night-soft)}
+.navitem.active .hic{color:var(--teal)}
+.navitem .count{color:var(--on-night-soft)}
+.navitem .count.hot{background:transparent;color:oklch(0.78 0.13 25);padding:0;font-weight:600}
+.project-dot{border-radius:2px}
+
+/* ---- the working area ---- */
+.main{background:var(--mist)}
+.view{padding:40px 48px 96px}
+.view-head{margin-bottom:30px}
+.subtle{color:var(--ink-soft)}
+.panel,.card,.pillar,.goalcard,.kanban,.contact,.capcard,.rbox,.lp,.why-card,.why-item,.calday,.onode{border-radius:10px;border-color:var(--hair);box-shadow:none;background:var(--paper)}
+.panelhead{font-weight:500;padding:16px 20px}
+.panelbody{padding:20px}
+.card .label,.memb .k,.memb.headrow,.dtable th,.claim-dept,.cap-k,.hd-sub,.calhead,.rtile span{text-transform:none;letter-spacing:0;font-weight:500}
+.card .num{font-weight:500;font-family:var(--disp);font-size:32px}
+.column{background:oklch(0.95 0.006 240);border-radius:10px}
+
+.btn{border-radius:8px;font-weight:500;border-color:var(--hair);color:var(--txt);background:var(--paper)}
+.btn.ai,.btn.primary{background:var(--night);border-color:var(--night);color:var(--on-night)}
+.btn.ai:hover,.btn.primary:hover{background:var(--night-2)}
+.btn.accent{background:var(--teal);border-color:var(--teal);color:var(--night)}
+.btn.siren,.btn.siren.pulse{animation:none}
+
+.pill,.status,.tagpill,.chip,.tbadge,.ack,.pick,.sugg,.pp,.dchip,.onode .dchip{border-radius:6px!important;font-weight:500}
+.pill.active{background:var(--teal-wash);border-color:var(--teal);color:var(--teal-deep)}
+.status.ai{background:var(--teal-wash);color:var(--teal-deep)}
+
+/* no glossy gradients: flat fills */
+.goalbar div,.mood-hist i{background:var(--teal)!important}
+.rank{background:var(--night);border-radius:6px}.rank.lo{background:oklch(0.93 0.006 240);color:var(--ink-soft)}
+.aibox,.ag-trace,.why-panel,.capcard.decision,.help-note{background:var(--paper)!important;border-color:var(--hair)!important}
+.aibox .aihead,.ag-trace b.t{color:var(--teal-deep);font-weight:500}
+.esc-banner{background:oklch(0.97 0.02 25)}
+.mood-btn.on{animation:none}
+.timerbtn{background:var(--night)}.timerbtn.running{background:oklch(0.6 0.16 25)}
+.check.done{background:var(--teal-deep);border-color:var(--teal-deep)}
+
+/* no icon boxes: the line icons stand on their own */
+.pillar .ic,.insight .ic,.why-ic,.why-num{background:none!important;width:auto;height:auto;border-radius:0;justify-content:start}
+.pillar .ic{color:var(--teal-deep);margin-bottom:14px}
+.pillar .ic .hic{width:22px;height:22px}
+.pillar{padding:22px}
+.pillar strong{font-weight:500}
+.pillars{gap:16px}
+
+/* ---- the hero, with the bot as the main character ---- */
+.hero{background:var(--grain),linear-gradient(160deg,oklch(0.25 0.045 252) 0%,var(--night) 55%,oklch(0.27 0.055 214) 100%);border-radius:14px;padding:44px 48px 40px;min-height:440px;box-shadow:none;isolation:isolate}
+.hero>*{position:relative;z-index:1;max-width:min(560px,56%)}
+.hero h1{font-family:var(--disp);font-weight:600;font-size:46px;line-height:1.06;margin:22px 0 16px;color:var(--on-night)}
+.hero p{color:var(--on-night-soft);line-height:1.7;font-size:15px}
+.hero .eyebrow,.hero-top .eyebrow{background:none!important;padding:0;border-radius:0;text-transform:none;letter-spacing:0;font-weight:400;font-size:13px;color:var(--teal)}
+.hero-top{margin-top:0;max-width:none!important}
+.hero-brand{position:absolute;right:0;top:0}
+.hd-logo{filter:none}
+.hd-name{font-family:var(--disp);font-weight:600}
+.hd-sub{letter-spacing:.04em;color:var(--on-night-soft)}
+.hero .ctas{gap:12px;margin-top:26px}
+.hero .btn{border-radius:8px}
+.hero .btn.ai{background:var(--teal);color:var(--night);border-color:var(--teal)}
+.hero .btn:not(.ai){background:transparent;color:var(--on-night);border:1px solid var(--night-line)!important}
+.hero .btn:not(.ai):hover{border-color:var(--on-night-soft)!important}
+
+.align-bot{position:absolute!important;z-index:0!important;right:0;top:56px;bottom:0;width:44%;max-width:none!important;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+.align-bot.on{opacity:1}
+.align-bot canvas{width:100%;height:100%;display:block}
+.bot-dock{display:none;position:relative;height:200px;margin:4px 4px 14px;border:1px solid var(--night-line);border-radius:10px;background:var(--grain),var(--night-2);overflow:hidden}
+.bot-dock.on{display:block}
+.bot-dock .align-bot{position:absolute!important;inset:0!important;width:100%;top:0}
+.bot-dock-label{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--on-night-soft);z-index:1}
+
+@media(max-width:1100px){.hero>*{max-width:min(520px,60%)}}
+@media(max-width:760px){
+  .view{padding:24px 16px 72px}
+  .view-head h1{font-size:30px}
+  .hero{padding:28px 20px 300px;min-height:0}
+  .hero>*{max-width:none}
+  .hero h1{font-size:34px}
+  .hero-brand{position:static}
+  .align-bot{top:auto;height:290px;width:100%;bottom:0;left:0}
+  .bot-dock{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){.align-bot{transition:none}}
