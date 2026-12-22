@@ -641,9 +641,9 @@ async function mount(stage, opt = {}) {
     // on computers he stands beside the title, head near the top of the hero, as big as the close-up on the Humantic Digital page
     // the top of his head starts just under the "Align-AI" title; a close-up of his head and shoulders fills the rest of the screen
     const h1 = document.querySelector('.hero h1'), tp = h1 ? h1.getBoundingClientRect().bottom + 22 : rr.top, span = Math.max(120, Hh - tp);
-    /* computers: he fits in the empty space beside the title, head level with the top of the title block, down to his thighs at the bottom of the screen */
+    /* computers: he fills the empty space beside the title, head level with the top of the title block, cut just below his waist at the bottom of the screen */
     const tpD = h1 ? Math.max(76, h1.getBoundingClientRect().top - 50) : tp, spanD = Math.max(160, Hh - tpD - 8);
-    const sc0 = phone ? span * k / 58 : Math.min(spanD * k / 136, W * .42 * k / 95), ox0 = phone ? W * .5 : W * (rtl ? .28 : .72), oy0 = phone ? tp + 84 * sc0 / k : tpD + 84 * sc0 / k;
+    const sc0 = phone ? span * k / 58 : Math.min(spanD * k / 106, W * .5 * k / 95), ox0 = phone ? W * .5 : W * (rtl ? .28 : .72), oy0 = phone ? tp + 84 * sc0 / k : tpD + 84 * sc0 / k;
     // end: full body, small, beside the text, moving top to bottom as the page goes
     const eh = phone ? Hh * .22 : Math.min(300, Hh * .34), sc1 = eh * k / 188;
     // ---- his path down the page is tied straight to the scroll, and kept a little ahead of it:
@@ -803,7 +803,7 @@ async function mount(stage, opt = {}) {
     const L = (a, b, t) => a + (b - a) * t, tA = 1 - p, ah = document.getElementById('align-hero'), endY = ah ? Math.max(Hh * .5, ah.getBoundingClientRect().bottom + scrollY - Hh * .6) : Hh * 2;
     const ry = Math.PI * 2 * Math.min(1, Math.max(0, scrollY / endY)); 
     const kk = .35;   // his turn follows the scroll almost at once
-    const face = Math.round((ry + slow) / (Math.PI * 2)) * Math.PI * 2 + Math.sin(T * .35) * .25; root.rotation.y = L(root.rotation.y, J.yawT || 0, kk); /* facing forward, except when he walks: then in side view, facing the way he goes */ root.rotation.x = L(root.rotation.x, L(-.05, -.2, tA) * (1 - p) , kk); root.rotation.z = L(root.rotation.z, L(-.126, 0, tA) * (1 - p), kk); };
+    const face = Math.round((ry + slow) / (Math.PI * 2)) * Math.PI * 2 + Math.sin(T * .35) * .25; root.rotation.y = L(root.rotation.y, (J.yawT || 0) + (!phone && p < .5 ? Math.sin(T * .3) * Math.PI / 4 * (1 - 2 * p) : 0), kk);   /* computers, at the top: he turns no more than 45 degrees each way */ /* facing forward, except when he walks: then in side view, facing the way he goes */ root.rotation.x = L(root.rotation.x, L(-.05, -.2, tA) * (1 - p) , kk); root.rotation.z = L(root.rotation.z, L(-.126, 0, tA) * (1 - p), kk); };
   /* at the top of the page the floating things stay to the right of the tagline, past the word "Intelligence" */
   const clearHero = () => { if (innerWidth < 760 || document.documentElement.dir === 'rtl') return; const h = 1 - Math.min(1, Math.max(0, (scrollY - innerHeight * .4) / (innerHeight * .4))); if (h <= 0) return;
     const tg = document.querySelector('.hero .tagline'); if (!tg) return; const rg = document.createRange(); rg.selectNodeContents(tg);
