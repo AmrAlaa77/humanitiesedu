@@ -444,6 +444,13 @@ async function mount(stage, opt = {}) {
     items.forEach((it, k) => { const a = it.a0 + T * .09 * fast, hk = 0, r = it.r * (opt.radius || 1) * radK * (1 - .72 * hk);   // down the page the orbit narrows and runs through his head
       const by = opt.oneItem ? 10 + Math.sin(a * 2) * 12 : it.y * 1.1 - 32 + Math.sin(a * 2 + k) * 4 + (opt.wave ? Math.sin(T * 1.3 + k * 1.9) * opt.wave : 0);
       it.o.position.set(Math.cos(a) * r, by + (HEADY + Math.sin(a * 2 + k) * 5 - by) * hk, Math.sin(a) * r * .62);
+      /* computers, at the top: the tasks fly in at him, hit him, and bounce away, up or off to the left under the words */
+      it.fs = 1; if (opt.travel && innerWidth >= 760 && headK < .5 && !it.g.userData.dream && !it.g.userData.report && !it.g.userData.son) { const P = 5.2, u = ((T + k * P / Math.max(1, items.length) * 2.3) % P) / P, cy = by * .6 + 6, up = k % 3 === 0;
+        const sx = 230 + (k % 4) * 18, sy = cy + ((k * 37) % 90) - 45;   // where it comes from, off to his right
+        if (u < .42) { const e = u / .42, ee = e * e; it.o.position.set(sx + (14 - sx) * ee, sy + (cy - sy) * ee, 40 * (1 - e) + 22); }   // flying in, faster as it comes
+        else if (u < .5) { const e = (u - .42) / .08; it.o.position.set(14 - Math.sin(e * Math.PI) * 10, cy + Math.sin(e * Math.PI) * 4, 22); }   // the hit
+        else { const e = (u - .5) / .5, ee = 1 - (1 - e) * (1 - e); const zl = J.Zl || 1; it.o.position.set(up ? 14 - 70 * ee : 14 - 300 * zl * ee, up ? cy + 150 * ee : cy + (6 * ee + 12 * Math.sin(e * Math.PI)) * zl, 60 * ee + 22); it.fs = e > (up ? .55 : .85) ? Math.max(0, 1 - (e - (up ? .55 : .85)) / (up ? .3 : .15)) : 1; }   // bounced away, fading as it goes
+      }
       if (it.g.userData.dream) it.o.position.set(46, HEADY + 30 + Math.sin(T * 1.1) * 2.5, 16);   /* a real thought bubble: above and beside his head, never orbiting */
       if (it.g.userData.report || it.g.userData.son) it.o.position.set((innerWidth < 1500 ? 46 : -46) + Math.sin(T * .65) * 6, HEADY - 62 + Math.sin(T * 1.25) * 9 + Math.sin(T * .5) * 3, 18);
       if (it.g.userData.son) it.o.position.set((innerWidth < 1500 ? -52 : 52) + Math.sin(T * .8) * 11, HEADY - 60 + Math.sin(T * 1.5) * 17 + Math.sin(T * .6) * 5, 18);   /* the note really floats */
@@ -577,8 +584,8 @@ async function mount(stage, opt = {}) {
   const HOLD = ['teeter', 0, .03, .03];   // he stands still on the edge for about a second (the first, upright frame of the wobble)
   /* hard conversations: the angry point three times, each one quicker and harder, then a breath before it starts again */
   const ANGRY = () => [['point2', 0, CL('point2'), 1], ['point2', 0, CL('point2'), 1.2], ['point2', 0, CL('point2'), 1.45], ['teeter', 0, .06, .03]];
-  /* three bolts circling his head: small and mint while he is calm, spinning faster, growing and turning orange red as his anger builds, then cooling off */
-  const BOLT_A = new THREE.Color(0x8fdcd6), BOLT_B = new THREE.Color(0xff5a2e);
+  /* three bolts circling his head: small and mint while he is calm, spinning faster, growing and turning red as his anger builds, then cooling off */
+  const BOLT_A = new THREE.Color(0x8fdcd6), BOLT_B = new THREE.Color(0xe3241b);
   const mkBolts = () => { const g = new THREE.Group(), sh = new THREE.Shape(); [[0, 14], [-4.5, 2], [-.6, 2.4], [-3, -9], [5, 4.2], [1, 3.8], [3.6, 14]].forEach(([x, y], n) => n ? sh.lineTo(x, y) : sh.moveTo(x, y)); sh.closePath();
     const geo = new THREE.ShapeGeometry(sh), ms = [0, 1, 2].map(() => { const mat = new THREE.MeshBasicMaterial({ color: 0x8fdcd6, transparent: true, opacity: .9, side: THREE.DoubleSide, depthTest: false }); const m = new THREE.Mesh(geo, mat); m.renderOrder = 9; g.add(m); return m; });
     g.visible = false; return { g, ms }; };
@@ -741,7 +748,7 @@ async function mount(stage, opt = {}) {
         const lt = letterTop(A.el, fx0 - 6, fx1 + 6); ty = (py - (lt == null ? A.top : lt)) * k; tx = onW ? 0 : (A.x - sx) * k; }
       J.mwy = (J.mwy || 0) + (ty - (J.mwy || 0)) * .3; J.mwx = (J.mwx || 0) + (tx - (J.mwx || 0)) * .3; rig.position.y += J.mwy; rig.position.x += J.mwx; }
     // items keep their own size and circle around his chest, whatever his size
-    const Z = Math.max(1, sc / (Hh * k / 188));   // the floating items: same size and flight as in the version you recorded (kept as is)
+    const Z = Math.max(1, sc / (Hh * k / 188)); J.Zl = Z;   // the floating items: same size and flight as in the version you recorded (kept as is)
     headK = p;
     radK = (phone ? 1 : 1.25) - (phone ? .35 : .55) * p;   // a close orbit around his body, as in the hero
      const agS = R.length > 2 ? R[R.length - 1] : null, allOn = (!!agS && sy >= agS.s - Hh * .1) || fw > .01;   // the whole set floats around him from the Agenda on, then leaves as he sits   // at the Agenda, and while he sits in the last card, everything floats around him again
@@ -765,7 +772,7 @@ async function mount(stage, opt = {}) {
     J.past = p > .5; J.dual = onReport; const solo = !!(items[sel] && (items[sel].g.userData.bubble || items[sel].g.userData.report || items[sel].g.userData.meal || items[sel].g.userData.cal || items[sel].g.userData.son || sel === J.board)) && p > .5 && !allOn && stopI > 1;   /* the speech bubble floats alone: nothing fading out behind it */
     const bI = R.findIndex(r => r.el.id === 'barriers'), bulbOK = p <= .5 || (bI >= 0 && i >= bI && R[bI].el.getBoundingClientRect().top < Hh * .75 && (i > bI || !J.seq || (J.ju || 0) >= .6));   /* only once the Barriers card's top edge is on screen and he has leapt across it: never while he still stands on the C above */   /* past the hero the light bulb only shows once he has crossed the top edge of the Barriers card */
     items.forEach((it, i) => { const also = J.dual && it.g.userData.report; if (solo && i !== sel && !also) it.w = 0; const w0 = it.w == null ? 1 : it.w; it.w = w0 + ((p > .5 && !allOn ? ((i === sel || also) && stopI > 1 ? 1 : 0) : 1) - w0) * .08; it.o.visible = !it.g.userData.gone && (fw < .97 || it.g.userData.dream) && it.w > .02 && (!it.g.userData.bulb || bulbOK);
-      const o = it.o.position; o.x /= Z; o.z /= Z; o.y = o.y / Z + 40 * (1 - 1 / Z); it.g.scale.setScalar(1.45 * 1.35 * (opt.itemScale || 1) / Z * (i === 6 && J.board === 6 ? 1 / (1 + J.big * ss(Math.min(1, Math.max(0, (p - .5) * 2)))) : 1) * (it.g.userData.dream ? 1.7 : 1 - fw) * (it.g.userData.held && onPractice ? .55 : 1) * Math.max(.001, it.w) * (1 + J.big * ss(Math.min(1, Math.max(0, (p - .5) * 2)))));   // travelling alone, it is shown bigger
+      const o = it.o.position; o.x /= Z; o.z /= Z; o.y = o.y / Z + 40 * (1 - 1 / Z); it.g.scale.setScalar(1.45 * 1.35 * (opt.itemScale || 1) * (it.fs == null ? 1 : Math.max(.001, it.fs)) / Z * 1 * (it.g.userData.dream ? 1.7 : 1 - fw) * (it.g.userData.held && onPractice ? .55 : 1) * Math.max(.001, it.w) * (1 + J.big * ss(Math.min(1, Math.max(0, (p - .5) * 2)))));   // travelling alone, it is shown bigger
       if (it.g.userData.report || it.g.userData.son) it.g.visible = (i === sel || also) && p > .5 && !allOn;
       if (it.g.userData.files) it.g.visible = J.holdF || allOn || !(p > .5);
       // past the hero they chase him: each trails a little behind and catches up when he lands
@@ -774,7 +781,10 @@ async function mount(stage, opt = {}) {
       o.set((it.lag.x - rig.position.x) / sc, (it.lag.y - rig.position.y) / sc, (it.lag.z - rig.position.z) / sc); });
     /* on the burnout board the burger and fries float just above his head while he lies there */
     if (J.l9 != null && iceK >= 0 && items[iceK] && bones.Head) { rig.updateMatrixWorld(true); bones.Head.getWorldPosition(vL); rig.worldToLocal(vL); const o = items[iceK].o.position; o.set(vL.x * .8, vL.y + 40 + Math.sin(T * 1.6) * 3, vL.z + 8); items[iceK].g.rotation.set(.45, Math.sin(T * .8) * .5, 0); }   /* tipped toward you so the bun and the fries show */
-    // keep every floating item whole inside the screen edges
+    /* the team board: the laptop spins and flips around him, drops down over the board below, then climbs back up to him, again and again */
+    if (J.l7 != null && J.board === 6 && items[6]) { rig.updateMatrixWorld(true); bones.Hips.getWorldPosition(vL); rig.worldToLocal(vL); const u = (T % 7) / 7, o = items[6].o.position, a = T * 1.6;
+      const dn = u < .4 ? 0 : u < .7 ? ss((u - .4) / .3) : 1 - ss((u - .7) / .3);   // 0 beside him, 1 at the foot of the board
+      o.set(vL.x + Math.cos(a) * 70 * (1 - .4 * dn), vL.y + 40 - 300 * dn, vL.z + Math.sin(a) * 50 + 20); items[6].g.rotation.set(T * 2.1, T * 1.4, Math.sin(T * 1.3) * .4); }
     const hw = 150 * W / Hh, hv = 150, m = 34 * (opt.itemScale || 1) * sc / Z + 6 * k;
     items.forEach(it => { const o = it.o.position, wx = rig.position.x + o.x * sc, wy = rig.position.y + o.y * sc;
       const cx = Math.max(-hw + m, Math.min(hw - m, wx)), cy2 = Math.max(-hv + m + 60 * k, Math.min(hv - m, wy));
@@ -791,10 +801,10 @@ async function mount(stage, opt = {}) {
   /* at the top of the page the floating things stay to the right of the tagline, past the word "Intelligence" */
   const clearHero = () => { if (innerWidth < 760 || document.documentElement.dir === 'rtl') return; const h = 1 - Math.min(1, Math.max(0, (scrollY - innerHeight * .4) / (innerHeight * .4))); if (h <= 0) return;
     const tg = document.querySelector('.hero .tagline'); if (!tg) return; const rg = document.createRange(); rg.selectNodeContents(tg);
-    const cr = R.domElement.getBoundingClientRect(), W = cr.width, left = Math.min(W * .72, rg.getBoundingClientRect().right - cr.left + 110);
+    const cr = R.domElement.getBoundingClientRect(), W = cr.width, left = Math.min(W * .72, rg.getBoundingClientRect().right - cr.left + 110), tb = rg.getBoundingClientRect().bottom, txb = Math.max(tb, ...[...document.querySelectorAll('.hero p, .hero h1')].map(e => e.getBoundingClientRect()).filter(r => r.height && r.top < tb + 170).map(r => r.bottom)) - cr.top + 18;   /* below the words the space is free: the tasks may fly through it */
     scene.updateMatrixWorld(); cam.updateMatrixWorld();
     items.forEach(it => { if (!it.o.visible) return; const v = it.o.getWorldPosition(new THREE.Vector3()).project(cam), sx = (v.x + 1) / 2 * W, to = left + (W - left) * Math.min(1, Math.max(0, sx / W));
-      if (to <= sx) return; v.x = (sx + (to - sx) * h) / W * 2 - 1; it.o.position.copy(it.o.parent.worldToLocal(v.unproject(cam))); }); };
+      if (to <= sx || (1 - v.y) / 2 * cr.height > txb) return; v.x = (sx + (to - sx) * h) / W * 2 - 1; it.o.position.copy(it.o.parent.worldToLocal(v.unproject(cam))); }); };
   /* falling tea never goes lower than the spot it makes on the card */
   const keepSpill = () => { const ch = document.getElementById('chaos'), fi = items.find(it => it.g.userData.files); if (!ch || !fi) return; const cr = R.domElement.getBoundingClientRect(), low = ch.getBoundingClientRect().top + 92; scene.updateMatrixWorld(); cam.updateMatrixWorld();
     let sx = 0, nx = 0; fi.g.traverse(o => { if (o.userData.drop && o.visible) { const v = o.getWorldPosition(new THREE.Vector3()).project(cam); sx += cr.left + (v.x + 1) / 2 * cr.width; nx++; if (cr.top + (1 - v.y) / 2 * cr.height > low) o.visible = false; } });
@@ -840,7 +850,7 @@ async function mount(stage, opt = {}) {
       /* the camera sees him a little from the front: measure where his soles land on the screen and lift or lower him onto the edge */
       b.g.updateMatrixWorld(true); let px = -1e9; for (const nm of feet) { const o = b.bs[nm]; if (!o) continue; o.getWorldPosition(b.v).project(cam); px = Math.max(px, (1 - b.v.y) / 2 * Hh); }
       const cr = (px - fyPx) * k; b.fy = b.fy == null ? cr : b.fy + (cr - b.fy) * .3; b.g.position.y += b.fy;
-      if (b.it && n === 2 && b.bs.Head) { b.bs.Head.getWorldPosition(b.v); b.g.worldToLocal(b.v); b.it.position.set(b.v.x * .8, b.v.y + 44 + Math.sin(T * 1.6 + n) * 3, b.v.z + 8); b.it.rotation.set(.45, Math.sin(T * .8 + n) * .5, 0); b.it.scale.setScalar(1.45 * 1.35 * 1.7 * (opt.itemScale || 1)); } else if (b.it && n === 0 && b.bs.Hips) { b.bs.Hips.getWorldPosition(b.v); b.g.worldToLocal(b.v); const a = T * 1.1; b.it.position.set(b.v.x + Math.cos(a) * 46, b.v.y + 40 + Math.sin(T * 1.6) * 6, b.v.z + Math.sin(a) * 46); b.it.rotation.set(T * 1.3, -a, Math.sin(T * .9) * .3); }   /* the laptop circles him, turning and flipping over as it goes */ else if (b.it) { b.it.position.set(rtl ? 52 : -52, b.hd * .72 + Math.sin(T * 1.6 + n) * 4, 10); b.it.rotation.y = Math.sin(T * .8 + n) * .5; } });
+      if (b.it && n === 2 && b.bs.Head) { b.bs.Head.getWorldPosition(b.v); b.g.worldToLocal(b.v); b.it.position.set(b.v.x * .8, b.v.y + 44 + Math.sin(T * 1.6 + n) * 3, b.v.z + 8); b.it.rotation.set(.45, Math.sin(T * .8 + n) * .5, 0); b.it.scale.setScalar(1.45 * 1.35 * 1.7 * (opt.itemScale || 1)); } else if (b.it && n === 0 && b.bs.Hips) { b.bs.Hips.getWorldPosition(b.v); b.g.worldToLocal(b.v); const a = T * 1.6, u = (T % 7) / 7, dn = u < .4 ? 0 : u < .7 ? ss((u - .4) / .3) : 1 - ss((u - .7) / .3); b.it.position.set(b.v.x + Math.cos(a) * 70 * (1 - .4 * dn), b.v.y + 40 - 300 * dn, b.v.z + Math.sin(a) * 50 + 20); b.it.rotation.set(T * 2.1, T * 1.4, Math.sin(T * 1.3) * .4); b.it.scale.setScalar(1.45 * 1.35 * 2.8 * (opt.itemScale || 1)); }   /* the bigger laptop spins, flips, drops down over the board and climbs back up */   /* the laptop circles him, turning and flipping over as it goes */ else if (b.it) { b.it.position.set(rtl ? 52 : -52, b.hd * .72 + Math.sin(T * 1.6 + n) * 4, 10); b.it.rotation.y = Math.sin(T * .8 + n) * .5; } });
   };
   const draw = T => { uTime.value = T; pose(T); place(T); if (opt.travel) { travel(T); clearHero(); keepSpill(); crewRun(T); R.render(scene, cam); return; } items.forEach(it => it.o.visible = !small || !!opt.oneItem);
     if (sit) { const k = opt.items === false ? .45 : 1; root.rotation.y = Math.sin(T * .35 * k) * .25; rig.position.set(0, Math.sin(T * 1.1 * k) * (k < 1 ? 3 : 6) + 24, 0); }
