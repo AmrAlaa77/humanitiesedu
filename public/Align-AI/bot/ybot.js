@@ -11,7 +11,7 @@ const FLOAT = 10, UP = 1.4, STANDUP = 1.6, FLOATY = -36;
 async function mount(stage, opt = {}) {
   const sit = !!opt.sit, fast = opt.speed || 1;   // the hero reel: seated, with everything circling faster
   const R = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: !!stage.dataset.debug });
-  R.setPixelRatio(Math.min(devicePixelRatio, opt.travel ? 1.25 : 1.5)); R.setClearColor(0, 0);   // a full-screen layer: keep the graphics memory modest
+  R.setPixelRatio(Math.min(devicePixelRatio, opt.travel ? (innerWidth < 760 ? 2 : 1.5) : 2));   // sharper edges: drawn at the screen's own pixel density, capped so phones stay smooth R.setClearColor(0, 0);   // a full-screen layer: keep the graphics memory modest
   let lost = false; R.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; }); R.domElement.addEventListener('webglcontextrestored', () => { lost = false; });
   R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
   R.outputEncoding = THREE.sRGBEncoding;
@@ -194,7 +194,7 @@ async function mount(stage, opt = {}) {
     const tip = new THREE.Mesh(new THREE.SphereGeometry(1.8, 14, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), M(ink)); tip.position.y = -10.8; g.add(tip);
     const fil = new THREE.Mesh(new THREE.TorusGeometry(2, .3, 8, 20, Math.PI), M(0x12a79f)); fil.position.y = 2.6; fil.rotation.z = Math.PI; g.add(fil);
     for (const sx of [-2, 2]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(.25, .25, 5, 8), M(grey)); w.position.set(sx, 0, 0); g.add(w); }
-    g.rotation.z = .2; add(g, 122, 70, 5.25, [.25, .45, .1]);
+    g.rotation.z = .2; g.userData.bulb = true; add(g, 122, 70, 5.25, [.25, .45, .1]);
   }
   { // MacBook: thin aluminium body, keyboard and trackpad, a notched screen, the apple on the lid
     const g = new THREE.Group(), al = 0xc9d0d2;
@@ -377,12 +377,12 @@ async function mount(stage, opt = {}) {
     const tea = c => new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide });
     const raw = mesh => mesh;   /* cup and pour share the see-through finish of everything else */
     const cup = new THREE.Group(), body = raw(new THREE.Mesh(new THREE.CylinderGeometry(4, 3, 6, 24, 1, true), tea(0xffffff))), top = raw(new THREE.Mesh(new THREE.CircleGeometry(3.7, 24), tea(0xa65a1e))), base = raw(new THREE.Mesh(new THREE.CircleGeometry(3, 24), tea(0xffffff))), ear = raw(new THREE.Mesh(new THREE.TorusGeometry(2, .6, 8, 18), tea(0xffffff)));
-    top.rotation.x = base.rotation.x = -Math.PI / 2; top.position.y = 2.4; base.position.y = -3; ear.position.x = -4.2; cup.add(body, top, base, ear); g.add(cup);
-    const drops = []; for (let n = 0; n < 34; n++) { const dr = raw(new THREE.Mesh(new THREE.SphereGeometry(1.3 + (n % 3) * .35, 10, 8), tea(0xa65a1e))); g.add(dr); drops.push(dr); }
+    top.rotation.x = base.rotation.x = -Math.PI / 2; top.position.y = 2.4; base.position.y = -3; ear.position.x = 4.2; cup.add(body, top, base, ear); cup.scale.setScalar(.55); g.add(cup);   /* a small coffee cup */
+    const drops = []; for (let n = 0; n < 34; n++) { const dr = raw(new THREE.Mesh(new THREE.SphereGeometry(.7 + (n % 3) * .2, 10, 8), tea(0xa65a1e))); g.add(dr); drops.push(dr); }
     let t0 = null;
     const spill = T => { if (!g.userData.on) t0 = null; else if (t0 == null) t0 = T; const t = t0 == null ? 0 : T - t0, k = Math.min(1, Math.max(0, (t - 1.2) / .9)), e = k * k * (3 - 2 * k);
-      cup.position.set(2 + 11 * e, 11.8 - 3.5 * e, 1); cup.rotation.z = -2.05 * e;
-      drops.forEach((dr, n) => { const u = (t * .9 + n / drops.length) % 1; dr.userData.drop = 1; dr.visible = t > 1.8; dr.position.set(15.5 + u * 5 + Math.sin(n * 7) * .7, 8 - u * u * 52, 1 + Math.cos(n * 5) * .7); dr.scale.set(1 - u * .35, 1.3 + u * 1.2, 1 - u * .35); }); };
+      cup.position.set(-2 - 8 * e, 11.8 - 3 * e, 1); cup.rotation.z = 2.05 * e;   /* the cup tips over the left side of the pile */
+      drops.forEach((dr, n) => { const u = (t * .9 + n / drops.length) % 1; dr.userData.drop = 1; dr.visible = t > 1.8; dr.position.set(-11.5 - u * 3 + Math.sin(n * 7) * .4, 9 - u * u * 52, 1 + Math.cos(n * 5) * .4); dr.scale.set(1 - u * .35, 1.3 + u * 1.2, 1 - u * .35); }); };
     g.userData.tick = T => spill(T) || sheets.forEach((s, n) => { const u = (T * (.2 + (n % 3) * .05) + n / 9) % 1, a = n * 2.4 + T * .5, r = 6 + u * 26; s.position.set(Math.cos(a) * r, 8 + Math.sin(u * Math.PI) * 22 - u * 10 + (n % 2) * 4, Math.sin(a) * r * .5); s.rotation.set(T * 1.6 + n, T * 1.1 + n * 2, Math.sin(T + n)); s.scale.setScalar(Math.min(1, u * 5, (1 - u) * 5) + .001); });
     add(g, 118, 10, 3.4, [0, 0, 0]);
   }
@@ -530,59 +530,92 @@ async function mount(stage, opt = {}) {
   const route = (W, Hh, rtl) => { const ov = document.querySelector('#overview h2'), ws = ov ? ov.querySelectorAll('.lw') : [], all = [...document.querySelectorAll('section.band')], $q = q => document.querySelector(q);
     const sh = [...document.querySelectorAll('#align .shots3 .shot')];
     // every stop is a real piece of the page: the heading he starts on, cards, the boards, the Invite button, the sections, the last card
-    const mw = [...ws].filter(w => w.dataset.p === 'm'), els = [mw[0] || ws[0] || ov, mw[mw.length - 1] || ws[0] || ov, ws.length ? ws[ws.length - 1] : ov, $q('.leave li.qc'), $q('#align-hero .ahx'), $q('#align figure.shot'), $q('#risk'), sh[0], sh[1], sh[2], $q('#chaos'), $q('.sx-board'),
-      $q('#method'), $q('#barriers'), $q('#practice'), $q('#agenda'), all[all.length - 1], $q('#contact')];   /* the last stop is the top edge of the green footer: the whole cloud and the bigger bot belong to that edge only */
+    /* "04 The Closed-Loop Method": he stands on the C of "Closed", then on the M of "Method" (Arabic: on the two words) */
+    const wrapIn = (root, re, cls) => { const had = root.querySelector('.' + cls); if (had) return had; const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
+      while ((n = tw.nextNode())) { const m = re.exec(n.textContent); if (m) { const rg = document.createRange(); rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length); const sp = document.createElement('span'); sp.className = 'mw ' + cls; rg.surroundContents(sp); return sp; } } return null; };
+    const mh = $q('#method h2'), mC = mh && wrapIn(mh, /C(?=losed)|المغلقة/, 'mwc'), mM = mh && wrapIn(mh, /Method|منهج/, 'mwm');
+    const mw = [...ws].filter(w => w.dataset.p === 'm'), els = [mw[0] || ws[0] || ov, mw[mw.length - 1] || ws[0] || ov, ws.length ? ws[ws.length - 1] : ov, $q('.leave li.qc'), $q('#align-hero .ahx'), $q('#align figure.shot'), $q('#risk'), sh[0], (sh[1] && sh[1].querySelector('figcaption')) || sh[1], sh[2], $q('#chaos'), $q('.sx-board'),
+      mC || $q('#method'), $q('#barriers'), $q('#practice'), $q('#agenda'), all[all.length - 1], $q('#contact')];   /* the last stop is the top edge of the green footer: the whole cloud and the bigger bot belong to that edge only */
     const out = []; let side = 0;
     for (const el of els) { if (!el) continue; const r = el.getBoundingClientRect(); if (r.width < 4 || r.height < 4) continue;
-      const word = el.classList.contains('lw'), line = el.matches('section.band'), btn = el.id === 'a-btn';
+      const mword = el.classList.contains('mw'), word = el.classList.contains('lw') || mword, line = el.matches('section.band'), btn = el.id === 'a-btn';
       const x = word ? (r.left + r.right) / 2 : btn ? (r.left + r.right) / 2 : line ? (rtl ? (side++ % 2 ? W * .2 : W * .1) : (side++ % 2 ? W * .8 : W * .9)) : rtl ? r.left + 70 : r.right - 70;
       const gTop = w => { try { const cs = getComputedStyle(w), c = gTop.c || (gTop.c = document.createElement('canvas').getContext('2d')); c.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; const m = c.measureText(w.textContent.trim()); const tw = document.createTreeWalker(w, NodeFilter.SHOW_TEXT); let n; while ((n = tw.nextNode()) && !n.textContent.trim()); if (!n) return null; const rg = document.createRange(); rg.setStart(n, 0); rg.setEnd(n, 1); const q = rg.getBoundingClientRect(); return q.top + (m.fontBoundingBoxAscent - m.actualBoundingBoxAscent) + 2; } catch (e) { return null; } };   // where the letters really start, not the top of the text box
       let top = word ? (gTop(el) ?? r.top + r.height * .2) : r.top, rgt = r.right;
-      let xx = x, hg = word ? r.bottom - r.height * .1 : r.top + 3;
+      let xx = x;
+      if (mword && !rtl) { const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n = tw.nextNode(); if (n) { const rg = document.createRange(); rg.setStart(n, 0); rg.setEnd(n, 1); const q = rg.getBoundingClientRect(); if (q.width) xx = (q.left + q.right) / 2; } }   // his feet right over the C, then the M
+      let hg = word ? r.bottom - r.height * .1 : r.top + 3;
       if (el.id === 'method' || el.id === 'practice' || el === all[all.length - 1]) { const nm = el.querySelector('.num'); if (nm) { const nr = nm.getBoundingClientRect(); if (nr.height) { top = nr.top - (el.id === 'method' || el.id === 'practice' ? 10 : 19); hg = top + 3; } } }   /* he stands on the line just above "04 The Closed-Loop Method" */
       if (el.matches('#align-hero .ahx')) { const li = el.querySelector('li'); if (li) { const q = li.getBoundingClientRect(); if (q.height) { top = q.top; hg = top + 3; xx = rtl ? q.left + 70 : q.right - 70; } } }   /* he stands on the edge of "Protect the bottom line" */
       if (el.id === 'practice') { top = r.bottom; hg = top + 3; }   /* Team experientials: he stands on the line under the text, before 07 */
       if (word && el.closest('#overview') && el.textContent.replace(/[^a-z]/gi, '').toLowerCase() === 'stays') { const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n, k = 3, q = null;   // the 4th character of "stays" is the y, found by measuring the text itself
         while ((n = tw.nextNode())) { const t = n.textContent; if (k < t.length) { const rg = document.createRange(); rg.setStart(n, k); rg.setEnd(n, k + 1); q = rg.getBoundingClientRect(); break; } k -= t.length; }
         if (q && q.width) { xx = q.left - q.width * .4; hg = q.bottom + q.height * .1; } }   // the hand sits on the lower tip of its tail
-      let hx = null;   /* the leap from the collapsing letters lands on the M of "Method"; the hang that follows still happens at the tail of the y */
+      let hx = null, fh = null;   /* the leap from the collapsing letters lands on the M of "Method"; the hang that follows still happens at the tail of the y */
       if (word && el === ws[ws.length - 1] && ws.length > 1 && ws[ws.length - 2].dataset.p !== 'm') { const mwd = ws[ws.length - 2], tw2 = document.createTreeWalker(mwd, NodeFilter.SHOW_TEXT); let n2; while ((n2 = tw2.nextNode()) && !n2.textContent.trim()); if (n2) { const chs = []; { const tw3 = document.createTreeWalker(mwd, NodeFilter.SHOW_TEXT); let n3; while ((n3 = tw3.nextNode())) for (let ci = 0; ci < n3.textContent.length; ci++) if (n3.textContent[ci].trim()) chs.push([n3, ci]); }   /* every letter of the word, whether it is one text or one element per letter */
-        const chr = k => { const g = document.createRange(); if (!chs[k]) return { width: 0, left: 0, right: 0, top: 0 }; g.setStart(chs[k][0], chs[k][1]); g.setEnd(chs[k][0], chs[k][1] + 1); return g.getBoundingClientRect(); }; const qE = chr(1), qO = chr(4); let mt = null; try { const cs2 = getComputedStyle(mwd), c2 = document.createElement('canvas').getContext('2d'); c2.font = cs2.fontStyle + ' ' + cs2.fontWeight + ' ' + cs2.fontSize + ' ' + cs2.fontFamily; const m2 = c2.measureText('eo'); mt = qE.top + (m2.fontBoundingBoxAscent - m2.actualBoundingBoxAscent) + 2; } catch (e) { }   /* he settles with his feet over the e and the o of "Method", on the tops of those two letters */
-        if (qE.width && qO.width && mt != null) { hx = xx; xx = (qE.left + qE.right + qO.left + qO.right) / 4; top = mt; } } }
-      if (word) { /* the letters of the heading fall, tumble and come back: his stops are measured while they are at rest and held while they move, so the stops never shift under his feet */ const c = J.lwc || (J.lwc = new WeakMap()), hh = el.closest('h2'), busy = !!(hh && (hh.querySelector('.lt.fall') || (hh.getAnimations && hh.getAnimations({ subtree: true }).some(a => a.playState === 'running')))), kk = W + 'x' + Hh + (rtl ? 'r' : ''), ch = c.get(el);
-        if (busy && ch && ch.k === kk) { top = ch.top - scrollY; hg = ch.hg - scrollY; xx = ch.xx; rgt = ch.rgt; hx = ch.hx; } else if (!busy) c.set(el, { k: kk, top: top + scrollY, hg: hg + scrollY, xx, rgt, hx }); }
+        const chr = k => { const g = document.createRange(); if (!chs[k]) return { width: 0, left: 0, right: 0, top: 0 }; g.setStart(chs[k][0], chs[k][1]); g.setEnd(chs[k][0], chs[k][1] + 1); return g.getBoundingClientRect(); }; const qE = chr(3), qO = chr(5); let mt = null; try { const cs2 = getComputedStyle(mwd), c2 = document.createElement('canvas').getContext('2d'); c2.font = cs2.fontStyle + ' ' + cs2.fontWeight + ' ' + cs2.fontSize + ' ' + cs2.fontFamily; const m2 = c2.measureText('hd'); mt = qE.top + (m2.fontBoundingBoxAscent - m2.actualBoundingBoxAscent) + 4; } catch (e) { }   /* he stands over the h, o and d of "Method", his soles on the tops of the h and the d */
+        if (qE.width && qO.width && mt != null) { hx = xx; xx = (qE.left + qE.right + qO.left + qO.right) / 4; top = mt; fh = [(qE.left + qE.right) / 2, (qO.left + qO.right) / 2]; }   /* one foot on the h, the other on the d */ } }
+      if (word && !mword) { /* the letters of the heading fall, tumble and come back: his stops are measured while they are at rest and held while they move, so the stops never shift under his feet */ const c = J.lwc || (J.lwc = new WeakMap()), hh = el.closest('h2'), busy = !!(hh && (hh.querySelector('.lt.fall') || (hh.getAnimations && hh.getAnimations({ subtree: true }).some(a => a.playState === 'running')))), kk = W + 'x' + Hh + (rtl ? 'r' : ''), ch = c.get(el);
+        if (busy && ch && ch.k === kk) { top = ch.top - scrollY; hg = ch.hg - scrollY; xx = ch.xx; rgt = ch.rgt; hx = ch.hx; fh = ch.fh; } else if (!busy) c.set(el, { k: kk, top: top + scrollY, hg: hg + scrollY, xx, rgt, hx, fh }); }
       if (false) {  }   // he holds the lower end of the "y"
-      out.push({ el, top, rgt, hx, hang: hg, x: Math.max(50, Math.min(W - 50, xx)), s: top + scrollY - Hh * .6 + (W >= 760 ? Math.max(0, sh.indexOf(el)) * Hh * .2 : 0), idx: els.indexOf(el) }); }
+      out.push({ el, top, rgt, hx, fh, hang: hg, x: Math.max(50, Math.min(W - 50, xx)), s: top + scrollY - Hh * .6 + (W >= 760 ? Math.max(0, sh.indexOf(el.closest ? (el.closest('.shot') || el) : el)) * Hh * .2 : 0), idx: els.indexOf(el) }); }
+    // phone: give the Hard conversations corner room to play before the next board takes over
+    if (W < 760) for (const o of out) { if (o.el.tagName === 'FIGCAPTION' && sh[1] && sh[1].contains(o.el)) o.s -= Hh * .12; else if (o.el === sh[2]) o.s += Hh * .3; }
+    { const oc = out.find(o => o.el.classList.contains('mwc')), om = out.find(o => o.el.classList.contains('mwm')); if (oc && om) { const nx = out.filter(o => o !== oc && o !== om && o.s > oc.s).reduce((m, o) => Math.min(m, o.s), 1e9); om.s = Math.max(om.s, oc.s + Hh * .32); for (const o of out) if (o !== oc && o !== om && o.s > oc.s && o.s < om.s + Hh * .3) o.s = om.s + Hh * .3; } }   /* a good while on the C, then a good while on the M, before he moves on */   // first the C of "Closed", then a little further down the page the M of "Method"
     out.sort((a, b) => a.s - b.s);
     { const wl = out.filter(o => o.el.classList.contains('lw')).sort((a, b) => a.idx - b.idx); if (wl.length) { const rest = out.filter(o => !o.el.classList.contains('lw')); out.length = 0; out.push(...wl, ...rest); } }   // the three word stops always stay in order, whatever the size of their letters
     if (out.length > 2 && out[0].el.classList.contains('lw')) { const b0 = out[0].s; out[1].s = b0 + Hh * .3; out[2].s = b0 + Hh * .62; out[1].x = Math.max(50, (out[1].rgt != null ? out[1].rgt : out[1].el.getBoundingClientRect().right) - 40); if (out[3] && out[3].s < out[2].s + Hh * .3) out[3].s = out[2].s + Hh * .3; }   // the three stops on the first heading get their own stretch of scroll
     return out; };
   // the move between each stop and the next, in order down the page
   const HOLD = ['teeter', 0, .03, .03];   // he stands still on the edge for about a second (the first, upright frame of the wobble)
+  /* hard conversations: the angry point three times, each one quicker and harder, then a breath before it starts again */
+  const ANGRY = () => [['point2', 0, CL('point2'), 1], ['point2', 0, CL('point2'), 1.2], ['point2', 0, CL('point2'), 1.45], ['teeter', 0, .06, .03]];
+  /* three bolts circling his head: small and mint while he is calm, spinning faster, growing and turning orange red as his anger builds, then cooling off */
+  const BOLT_A = new THREE.Color(0x8fdcd6), BOLT_B = new THREE.Color(0xff5a2e);
+  const mkBolts = () => { const g = new THREE.Group(), sh = new THREE.Shape(); [[0, 14], [-4.5, 2], [-.6, 2.4], [-3, -9], [5, 4.2], [1, 3.8], [3.6, 14]].forEach(([x, y], n) => n ? sh.lineTo(x, y) : sh.moveTo(x, y)); sh.closePath();
+    const geo = new THREE.ShapeGeometry(sh), ms = [0, 1, 2].map(() => { const mat = new THREE.MeshBasicMaterial({ color: 0x8fdcd6, transparent: true, opacity: .9, side: THREE.DoubleSide, depthTest: false }); const m = new THREE.Mesh(geo, mat); m.renderOrder = 9; g.add(m); return m; });
+    g.visible = false; return { g, ms }; };
+  const boltsFx = (b, ph, T) => { const a = ph < .78 ? ss(ph / .78) : 1 - ss((ph - .78) / .22);   // anger: builds over the three points, then cools in the breath
+    const dt = Math.min(.1, Math.max(0, T - (b.lt == null ? T : b.lt))); b.lt = T; b.ang = (b.ang || 0) + dt * (1.2 + 3.4 * a); const spin = b.ang, r = 30 + 12 * a, c = new THREE.Color().copy(BOLT_A).lerp(BOLT_B, a);
+    b.ms.forEach((m, n) => { const an = spin + n * Math.PI * 2 / 3, z = Math.sin(an); m.position.set(Math.cos(an) * r, Math.sin(T * 3 + n) * (2 + 4 * a), z * r * .5); m.scale.setScalar(1.1 + 1.9 * a); m.rotation.z = Math.cos(an) * .5;
+      m.material.color.copy(c); m.material.opacity = z < 0 ? .45 : .92; }); };
   const PATH = [
     [['wstop', 0, CL('wstop'), 2.2]],   // he struts over the letters of "Motivation fades." in side view, then walks to a stop
     [['jdown', 1, CL('jdown'), 1]],                                                                       // the letters collapse and he falls with them onto "stays."
-    [['teeter', 0, .06, .03], ['hangidle', 0, 1.6, 1.6 / 2], ['jump2', 0, CL('jump2'), 1]],                                               // "Method stays.": he hangs from the word by his hands, lets go and lands on the certificate card
+    [['teeter', 0, .06, .0075], ['jdown', 1, CL('jdown'), 1], ['hangidle', 0, 1.6, 1.6 / 2], ['jump2', 0, CL('jump2'), 1]],   /* he stands on stays. for 5 seconds, hops down and catches the tail of the y */                                               // "Method stays.": he hangs from the word by his hands, lets go and lands on the certificate card
     [HOLD, ['jdown', 1, CL('jdown'), 1]],                                                           // stands on the certificate card, then jumps onto the teal Align-AI card
     [['teeter', 0, CL('teeter'), 1], ['jumping2', 0, CL('jumping2'), 1]],                                 // wobbles on the card edge, then leaps to the Manager View
     [HOLD, ['jump2', 0, CL('jump2'), 1]],                                                     // stands on the Manager View, then walks along to the risk flags and stops
     [['point2', 0, CL('point2'), 1], ['hangidle', 0, 1, 1], ['shimmy', 0, CL('shimmy'), 1], ['hland', 0, CL('hland'), 1]],   // points at the flags, hangs from the panel, shimmies along, drops to the team board
-    [['files', 0, CL('files'), 1], ['jump2', 0, CL('jump2'), 1]],                                         // sorts the inbox files, hops to the priorities
-    [...(has('lay') && has('standup') ? [['lay', 0, 4, 1], ['standup', 0, CL('standup'), 1.8]] : [HOLD]), ['hangidle', 0, 1.2, 1], ['shimmy', 0, CL('shimmy'), 1], ['hland', 0, CL('hland'), 1]],   // lies down on the top edge of the weekly-reset board with an ice cream, gets up, then fights for the most important request, then grips the top margin of the weekly-reset board, shimmies along it and drops
-    [HOLD, ['dodge2', 0, CL('dodge2'), 1], ['jdown', 1, CL('jdown'), 1]],                                       // dodges a task, jumps to the Invite button
+    [...(has('files') ? [['files', CL('files') - .3, CL('files') - .29, .0025]] : [HOLD]), ['jump2', 0, CL('jump2'), 1]],   // he stays crouched over the laptop the whole time, then hops to the priorities                                         // sorts the inbox files, hops to the priorities
+    [HOLD, ['hangidle', 0, 1.2, 1], ['shimmy', 0, CL('shimmy'), 1], ['hland', 0, CL('hland'), 1]],   // the priorities and hard conversations board: he stands with the briefcase, plays the angry point, then grips the top margin, shimmies along it and drops to the weekly-reset board
+    [...(has('lay') ? [['lay', 3.6, 3.61, .0025]] : [HOLD]), ['jdown', 1, CL('jdown'), 1]],   // burnout: he lies down on the top edge of the weekly-reset board with an ice cream, gets up, then jumps to the Invite button
     [['teeter', 0, CL('teeter'), 1], ['edge', 0, CL('edge'), 1], ['jump2', 0, CL('jump2'), 1]],                 // chaos: he wobbles on the top edge of the Chaos to Cohesion banner (teeter), then slips along it (edge slip), then hops into the board below, wobbles on its margin, then hops into the board below
     [['press', 0, CL('press'), 1], ['roll', 0, CL('roll'), 1]],                                           // presses Invite, rolls out into the Method
-    [HOLD, ['jumping2', 0, CL('jumping2'), 1]],                                          // backs away from the tasks, leaps
+    [HOLD, ['jumping2', 0, CL('jumping2'), 1]],                                          // stands with both feet on the C of "Closed" until the reader reaches the Barriers, then leaps on
     [['hangidle', 0, 1, 1], ['lshimmy', 0, CL('lshimmy'), 1], ['hophl', 0, CL('hophl'), 1], ['hland', 0, CL('hland'), 1]],   // hangs, shimmies, hops, drops
     [['edge', 0, CL('edge'), 1], ['jdown', 1, CL('jdown'), 1]],                                           // a wobble on the edge, down to the agenda
     [['teeter', 0, CL('teeter'), 1], ['jump2', 0, CL('jump2'), 1]],                                       // another wobble, a hop to the last card
     [['beckon', 0, CL('beckon'), 1], ['jdown', 1, CL('jdown'), 1]]];                                      // beckons you on to the footer, where he sits
   const WALKS = new Set(['walkstop', 'walkback', 'strut', 'wstop']);
   const JUMPS = new Set(['jdown', 'jump2', 'jumping2', 'roll']);
-  const STILL = new Set(['teeter', 'point2', 'files', 'combat', 'press', 'beckon', 'lay', 'standup']);   // these play on the spot he is standing on, then he moves
+  const STILL = new Set(['teeter', 'point2', 'files', 'combat', 'press', 'beckon', 'lay', 'standup', 'dodge2']);   // these play on the spot he is standing on, then he moves
   const ord = (a, b) => a && b && a !== b ? (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? 1 : -1) : 0;
+  const qP = new THREE.Quaternion(), qA = new THREE.Quaternion(), vZ = new THREE.Vector3(0, 0, 1), SPR = window.__SPR || 1;
   const vL = new THREE.Vector3(), contact = () => { rig.updateMatrixWorld(true); const y = n => { bones[n].getWorldPosition(vL); return rig.worldToLocal(vL).y; };
     J.hy = Math.max(y('LeftHand'), y('RightHand')); const fy = Math.min(y('LeftToeBase'), y('RightToeBase')); J.fy = fy; J.hd = y('Head'); if (!J.seq) J.fst = J.fst == null ? fy : J.fst + (fy - J.fst) * .1; };
+
+  /* the top of the letters right under his feet, measured from the letters themselves (capitals and tall letters included), so his soles rest on them and his legs never cross the text */
+  const LT = { c: null, m: new Map() };
+  const letterTop = (el, x0, x1) => { try { const h2 = el.closest('h2') || el, er = el.getBoundingClientRect(), cs = getComputedStyle(h2), font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+      const c = LT.c || (LT.c = document.createElement('canvas').getContext('2d')); c.font = font; let best = null;
+      const tw = document.createTreeWalker(h2, NodeFilter.SHOW_TEXT); let n;
+      while ((n = tw.nextNode())) { const par = n.parentElement; if (par && par.closest('.lt.fall')) continue; const t = n.textContent;
+        for (let i = 0; i < t.length; i++) { const ch = t[i]; if (!ch.trim()) continue; const rg = document.createRange(); rg.setStart(n, i); rg.setEnd(n, i + 1); const r = rg.getBoundingClientRect();
+          if (!r.width || r.right < x0 || r.left > x1 || Math.abs((r.top + r.bottom) / 2 - (er.top + er.bottom) / 2) > er.height * .6) continue;
+          const key = font + ch; let mm = LT.m.get(key); if (!mm) { const m = c.measureText(ch); mm = [m.fontBoundingBoxAscent, m.actualBoundingBoxAscent]; LT.m.set(key, mm); }
+          const top = r.top + (mm[0] - mm[1]); if (best == null || top < best) best = top; } }
+      return best; } catch (e) { return null; } };
   const travel = T => {
     const W = innerWidth, Hh = innerHeight, k = 300 / Hh, rtl = document.documentElement.dir === 'rtl', phone = W < 760;
     const dt = Math.min(.1, Math.max(0, T - lastT)); lastT = T;
@@ -599,16 +632,18 @@ async function mount(stage, opt = {}) {
     // each stop is reached while it is still low on the screen, he waits there briefly, then the move to the next stop
     // plays frame by frame with the scroll (scroll back and it plays backwards; stop scrolling and he stops)
     const vy = (scrollY - (J.ly == null ? scrollY : J.ly)) / Math.max(.008, dt); J.ly = scrollY; J.v = (J.v || 0) + (vy - (J.v || 0)) * .15;   // how fast the page is moving
-    const lead = Hh * .34 + Math.max(-Hh * .08, Math.min(Hh * .3, J.v * .3));   // he is always that far ahead of the reader, and further ahead the faster the page moves
+    const lead = Hh * .5 + Math.max(-Hh * .08, Math.min(Hh * .55, J.v * 2 * .5));   // about two seconds ahead of the reader: he reaches each stop and starts its scene before they get there
     const R = route(W, Hh, rtl); let sy = scrollY + lead;
     /* the opening is a short clip: once he reaches "Motivation" the page scrolls itself (input is held) while he walks the letters, they collapse, he lands on the word, stands, hangs from the y and leaps onto the certificate card. Each stop plays on the clock first; only then does the page carry him on to the next one */
+    J.autoDone = true;   /* the page is never scrolled for the reader and never held: it moves only when they scroll */
     if (!J.autoDone && R.length > 3) { const pi = J.pi == null ? 0 : J.pi;
-      if (!J.auto) { if (sy >= R[3].s) J.autoDone = true; else if (sy >= R[0].s + 8 && scrollY > 0) { J.auto = true; J.at0 = T; J.stage = pi; J.kd = e => { if ([' ', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'].includes(e.key)) e.preventDefault(); }; J.sf = e => e.preventDefault(); addEventListener('wheel', J.sf, { passive: false }); addEventListener('touchmove', J.sf, { passive: false }); addEventListener('keydown', J.kd); } }
+      if (!J.auto) { if (sy >= R[3].s) J.autoDone = true; else if (sy >= R[0].s + 8 && scrollY > 0) { J.auto = true; J.at0 = T; J.stage = pi; J.user = false; J.sf = () => { J.user = true; }; J.kd = J.sf; addEventListener('wheel', J.sf, { passive: true }); addEventListener('touchstart', J.sf, { passive: true }); addEventListener('keydown', J.kd);   /* the page is never held: the moment the reader scrolls, the opening hands the page back to them */ } }
       if (J.auto) { if (J.fin && pi === J.stage) J.stage++;
-        if ((J.stage >= 3 && pi >= 3 && J.hold === -1) || T - J.at0 > 45) { J.auto = false; J.autoDone = true; removeEventListener('wheel', J.sf); removeEventListener('touchmove', J.sf); removeEventListener('keydown', J.kd); }
+        if ((J.stage >= 3 && pi >= 3 && J.hold === -1) || (pi === 2 && J.hung) || J.user || T - J.at0 > 45) {   /* once he hangs from the y the page is the reader's again: he holds the hang until they scroll to the certificate card */ J.auto = false; J.autoDone = true; removeEventListener('wheel', J.sf); removeEventListener('touchstart', J.sf); removeEventListener('keydown', J.kd); }
         else { const st = Math.min(J.stage, 2), a0 = R[st], nx = R[st + 1], g0 = Math.max(1, nx.s - a0.s), d00 = a0.s + g0 * .2, tgtSy = J.stage > st ? nx.s + 14 : (J.wait && pi === st) ? nx.s + 4 : d00 + 6, tgt = tgtSy - Hh * .34; scrollTo({ top: scrollY + (tgt - scrollY) * Math.min(1, dt * (J.wait ? 7 : 3)), behavior: 'instant' }); } } }
     /* after the opening clip the scroll only says which stop to go to; the move there then plays on the clock, quickly, even if the page is not moving */
     if (J.autoDone && !J.auto && R.length > 1) { let n = 0; while (n < R.length - 1 && sy >= R[n + 1].s + Hh * .05) n++;   /* the next stop is on screen */
+      if (R.length > 3 && n < 2 && sy >= R[0].s && J.pi != null && J.pi < 3) n = Math.max(n, Math.min(2, J.pi + (J.fin ? 1 : 0)));   /* the opening plays through by itself, without moving the page: he walks Motivation, falls with its letters onto stays and hangs from the y, one stop after the other */
       const goal = n === 0 ? sy : n === R.length - 1 ? Math.max(sy, R[n].s + 1) : R[n].s + 1; if (J.vs == null) J.vs = sy;
       const step = Math.max(Hh * 1.8, Math.abs(goal - J.vs) * 3) * dt; J.vs += Math.max(-step, Math.min(step, goal - J.vs)); sy = J.vs; }
     else J.vs = sy;
@@ -616,7 +651,7 @@ async function mount(stage, opt = {}) {
     if (J.pi != null && i < J.pi && R[J.pi] && sy >= R[J.pi].s - Hh * .1) i = J.pi; J.pi = i;   /* a stop he has reached is not given up again for a small wobble of the scroll lead: a timed move is never restarted */
     const A = R[i] || { top: Hh * .5, hang: Hh * .5, x: W - 120, s: 0 }, Bn = R[i + 1];
     let mode = 'feet', edge = A.top, x1 = A.x, q = null, u = 0, tq = 0, ju = -1;
-    if (Bn && sy > A.s) { const g = Math.max(1, Bn.s - A.s), d0 = A.s + g * .2; if (sy > d0 || J.tI === i) { u = Math.max(0, Math.min(1, (sy - d0) / (g * .8))); q = ok(PATH[i % PATH.length]); if (!q.length) q = null; } }
+    if (Bn && sy > A.s) { const g = Math.max(1, Bn.s - A.s), d0 = A.s + g * .2; if (sy > d0 || J.tI === i || (i <= 2 && R.length > 3)) { u = Math.max(0, Math.min(1, (sy - d0) / (g * .8))); q = ok(PATH[i % PATH.length]); if (!q.length) q = null; } }
     if (q) { /* the move plays by itself once he has reached the stop; the scroll only starts it. The leap waits until the next stop is at the bottom of the screen, then runs on time alone and lands before the stops swap over */ if (J.tI !== i) { J.tI = i; J.t0 = T; J.jt0 = null; } const L0 = seqLen(q), lj0 = q[q.length - 1], isJ = JUMPS.has(lj0[0]), dj0 = Math.max(.2, (lj0[2] - lj0[1]) / lj0[3]), pre0 = L0 - dj0, tT = (T - J.t0) * 1.6;
       J.wait = false;
       if (isJ) { if (J.jt0 == null) { u = Math.min(.8, Math.max(u, .8 * tT / Math.max(.01, pre0))); if (u >= .8 && Bn.top <= Hh * 1.02) { J.jt0 = T; J.hold = i; } else if (u >= .8) J.wait = true; }
@@ -624,10 +659,11 @@ async function mount(stage, opt = {}) {
       else { u = Math.max(u, Math.min(1, tT / L0)); if (Bn.top > Hh * 1.02) u = Math.min(u, .85); }
       J.fin = isJ ? (J.jt0 != null && (T - J.jt0) * 1.6 >= dj0) : (tT >= L0);
     } else { J.tI = -1; J.fin = false; }
-    if (q) { const len = seqLen(q); tq = u * len; { const lj = q[q.length - 1]; if (JUMPS.has(lj[0]) && q.length > 0) { const dj = (lj[2] - lj[1]) / lj[3], pre = len - dj, cut = .8; if (J.wait) { const pd = q.length > 1 ? (q[q.length - 2][2] - q[q.length - 2][1]) / q[q.length - 2][3] : 0; tq = pd > .5 ? pre - pd + ((T - J.t0) % pd) : pre - .001; }   /* waiting for the next stop to come up: he stays on his edge, upright, playing the last move on a loop, never held in the crouch of the leap */
-        else if (u < cut) tq = pre * (u / cut); else { ju = (u - cut) / (1 - cut); let fr = ju; if (lj[0] === 'jump2') { const D = lj[2] - lj[1]; fr = (ju < .3 ? .2 : ju < .46 ? .2 + .42 * (ju - .3) / .16 : ju < .8 ? .62 + .78 * (ju - .46) / .34 : 1.4 + (D - 1.4) * (ju - .8) / .2) / D; } tq = pre + dj * fr; } } } /* the first four fifths of the scroll he stands and plays his move; the last fifth is the jump, straight onto the next stop */ let hEnd = 0, acc = 0, hang = false, sEnd = 0, still = false;
+    if (q) { const len = seqLen(q); tq = u * len; { const lj = q[q.length - 1]; if (JUMPS.has(lj[0]) && q.length > 0) { const dj = (lj[2] - lj[1]) / lj[3], pre = len - dj, cut = .8; if (J.wait) { const pd = q.length > 1 ? (q[q.length - 2][2] - q[q.length - 2][1]) / q[q.length - 2][3] : 0; tq = i === 2 ? pre - .02 : pd > .5 ? pre - pd + ((T - J.t0) % pd) : pre - .001; }   /* on the y he holds the hang perfectly still */   /* waiting for the next stop to come up: he stays on his edge, upright, playing the last move on a loop, never held in the crouch of the leap */
+        else if (u < cut) { tq = pre * (u / cut); if (i === 2) { const d1 = q.slice(0, q.length > 3 ? 2 : 1).reduce((a, g) => a + (g[2] - g[1]) / g[3], 0); if (tq > d1) tq = pre - .02; } }   /* once he grips the y he holds one still pose */ else { ju = (u - cut) / (1 - cut); let fr = ju; if (lj[0] === 'jump2') { const D = lj[2] - lj[1]; fr = (ju < .3 ? .2 : ju < .46 ? .2 + .42 * (ju - .3) / .16 : ju < .8 ? .62 + .78 * (ju - .46) / .34 : 1.4 + (D - 1.4) * (ju - .8) / .2) / D; } tq = pre + dj * fr; } } } /* the first four fifths of the scroll he stands and plays his move; the last fifth is the jump, straight onto the next stop */ let hEnd = 0, acc = 0, hang = false, sEnd = 0, still = false;
       for (let n = 0; n < q.length; n++) { const d = (q[n][2] - q[n][1]) / q[n][3]; if (HANG.has(q[n][0])) hEnd = acc + d; if (STILL.has(q[n][0])) sEnd = acc + d; if (tq >= acc && tq < acc + d) { hang = HANG.has(q[n][0]); still = STILL.has(q[n][0]); } acc += d; }
-      if (hang) { mode = 'hang'; edge = A.hang; x1 = (i === 2 && A.hx != null ? A.x + (A.hx - A.x) * ss(Math.max(0, Math.min(1, tq / .9))) : A.x) - (i === 2 ? .095 * (J.hy == null ? 120 : J.hy) * sc1 / k : 0); }   // his raised hand, not his body, is what sits on the tail of the y
+      J.jdx = null; if (i === 2 && q.length > 3 && q[1][0] === 'jdown') { const a1 = (q[0][2] - q[0][1]) / q[0][3], d2 = (q[1][2] - q[1][1]) / q[1][3]; if (tq >= a1 && tq < a1 + d2) J.jdx = (tq - a1) / d2; }   /* the hop from the word down to the tail of the y */
+      if (hang) { mode = 'hang'; if (i === 2) { J.hung = true; J.hyH = J.hy; } edge = A.hang; x1 = (i === 2 && A.hx != null ? A.x + (A.hx - A.x) * ss(Math.max(0, Math.min(1, tq / .9))) : A.x) - (i === 2 ? .095 * (J.hy == null ? 120 : J.hy) * sc1 / k : 0); }   // his raised hand, not his body, is what sits on the tail of the y
       else if (still) { edge = A.top; x1 = A.x; }
       else { const fromHang = hEnd > 0 && tq >= hEnd; let w0 = Math.max(fromHang ? hEnd : 0, sEnd); const lg = q[q.length - 1]; if (JUMPS.has(lg[0])) w0 = Math.max(w0, len - (lg[2] - lg[1]) / lg[3]);   // he stays on his edge through every move before the jump, then the jump itself carries him straight onto the next stop
         const v = ss(Math.max(0, Math.min(1, (tq - w0) / Math.max(.2, len - w0))));
@@ -641,10 +677,16 @@ async function mount(stage, opt = {}) {
         if (word && A.el.dataset.p === 'm' && Bn.el.dataset.p === 'm') { const ra = A.el.getBoundingClientRect(), rb = Bn.el.getBoundingClientRect(), xa = rtl ? ra.right - 24 : ra.left + 24, xb = rtl ? rb.left + 24 : rb.right - 24; x1 = xa + (xb - xa) * Math.max(0, Math.min(1, tq / Math.max(.2, len))); }   /* he struts from the first letter of "Motivation" to the last of "fades." at an even pace */
         else if (word || i === 2) { const xs2 = i === 2 && A.hx != null ? A.hx : A.x; x1 = xs2 + (Bn.x - xs2) * (i === 2 ? vx : ju >= 0 ? ss(Math.max(0, Math.min(1, ju / .55))) : vx); }   /* a straight hop (from the y of "stays." straight to the certificate card edge, in one steady arc) */   /* a straight hop: he is over the M well before he lands */
         else { const a = ss(Math.min(1, vx / .18)), b = ss(Math.max(0, (vx - .82) / .18)); x1 = (xs + (mx - xs) * a) + (Bn.x - mx) * b; } } }
+    if (i === 8 && has('point2') && p > .5 && (!q || (q[0] === HOLD && u >= .849))) { if (J.l8 == null) J.l8 = T; q = ANGRY(); const L8 = seqLen(q); J.l8L = L8; tq = .2 + ((T - J.l8) % Math.max(.5, L8 - .4)); } else J.l8 = null;   /* hard conversations, back to back, at the corner of the card where he waits: the angry point, he turns his back on it (dismissing), dodges, points again, then a breath, and round again until he moves on */
+    if (i === 7 && !q && has('files') && p > .5) { if (J.l7 == null) J.l7 = T; q = [['files', 0, CL('files'), 1]]; tq = Math.min(CL('files') - .3, T - J.l7); } else if (i !== 7) J.l7 = null;   /* the team board: he crouches over the laptop as soon as he gets there and stays down until he hops on */
+    if (i === 9 && !q && has('lay') && p > .5) { if (J.l9 == null) J.l9 = T; q = [['lay', 0, 3.9, 1]]; tq = Math.min(3.6, T - J.l9); } else if (i !== 9) J.l9 = null;   /* on the burnout board he lies down as soon as he gets there and stays lying until he jumps on */
+    { if (!J.bolts) { const b = mkBolts(); rig.add(b.g); J.bolts = b.g; J.boltB = b; }
+      const on = i === 8 && J.l8 != null && p > .5; J.bolts.visible = on; if (on) { J.bolts.position.set(0, (J.hd == null ? 160 : J.hd) + 30, 0); boltsFx(J.boltB, ((T - J.l8) % (J.l8L || 6)) / (J.l8L || 6), T); } } /* angry: three small bolts flash around his head on the hard conversations card */
     { const lq = q && q[q.length - 1], jj = !!q && ju >= 0 && ju < .96 && !!lq && JUMPS.has(lq[0]);   /* once the jump has finished he is standing again: soles on the edge */ J.stand = mode === 'feet' && !(jj && !(lq[0] === 'jump2' && (ju < .46 || ju > .8))); }
-    { let yt = 0; if (q && mode === 'feet') { const sg = q[segAt(q, tq)]; if (sg && (sg[0] === 'strut' || sg[0] === 'wstop' || sg[0] === 'walkstop' || sg[0] === 'walkback')) { const dx = (Bn ? Bn.x : A.x) - A.x; yt = (dx === 0 ? (rtl ? -1 : 1) : Math.sign(dx)) * Math.PI / 2 * (sg[0] === 'walkback' ? -1 : 1); } } if (q) { const sl = q[segAt(q, tq)]; if (sl && (sl[0] === 'lay' || sl[0] === 'standup')) yt = -Math.PI / 2; }   /* lying on the card edge, seen from the side: head on the right, legs on the left */ J.yawT = yt; }
-    J.seq = J.wait ? null : q; J.tq = tq; J.ju = ju;   /* waiting for the next stop to come up: he just stands, upright and still, on his edge */ J.oneHand = !!q && i === 2; J.edge = edge; J.holdF = i === 10 && p > .5 && mode === 'feet' && ju < 0 && Math.abs(edge - A.top) < 3;   /* pile and spill only while he is on the card's top margin, never in a jump */
-    { const fi = items.find(it => it.g.userData.files), ch = document.getElementById('chaos'); if (fi) fi.g.userData.on = J.holdF; if (ch) { if (J.holdF && R[i]) ch.style.setProperty('--tx', Math.round(Math.min(R[i].x + 34, ch.clientWidth - 110)) + 'px'); J.spilled = J.holdF || (!!J.spilled && i >= 10); if (!J.spilled) J.spillT = null; else if (J.spillT == null) J.spillT = T; const wet = J.spilled && T - J.spillT < 7; if (fi) fi.g.userData.on = J.holdF && wet; ch.classList.toggle('spill', J.spilled);   /* the pour runs seven seconds; what spilled stays on the card */ }   /* once the tea has spilled it stays on the card, also while he jumps away */ } J.side = q ? -.9 * Math.sin(Math.PI * u) : 0;
+    { let yt = 0; if (q && mode === 'feet') { const sg = q[segAt(q, tq)]; if (sg && (sg[0] === 'strut' || sg[0] === 'wstop' || sg[0] === 'walkstop' || sg[0] === 'walkback')) { const dx = (Bn ? Bn.x : A.x) - A.x; yt = (dx === 0 ? (rtl ? -1 : 1) : Math.sign(dx)) * Math.PI / 2 * (sg[0] === 'walkback' ? -1 : 1); } } if (q) { const sl = q[segAt(q, tq)]; if (sl && (sl[0] === 'lay' || sl[0] === 'standup')) yt = -Math.PI / 2; }   /* lying on the card edge, seen from the side: head on the right, legs on the left */ 
+      J.yawT = yt; }
+    J.seq = J.wait && i !== 2 ? null : q;   /* on the y he keeps his still hang while he waits */ J.tq = tq; J.ju = ju;   /* waiting for the next stop to come up: he just stands, upright and still, on his edge */ J.oneHand = !!q && i === 2; J.edge = edge; J.holdF = i === 10 && p > .5 && mode === 'feet' && ju < 0 && Math.abs(edge - A.top) < 3;   /* pile and spill only while he is on the card's top margin, never in a jump */
+    { const fi = items.find(it => it.g.userData.files), ch = document.getElementById('chaos'); if (fi) fi.g.userData.on = J.holdF; if (ch) { if (J.holdF && R[i] && J.dropX == null) ch.style.setProperty('--tx', Math.round(Math.max(110, Math.min(R[i].x - 34, ch.clientWidth - 110))) + 'px'); J.spilled = J.holdF || (!!J.spilled && i >= 10); if (!J.spilled) { J.spillT = null; J.dropX = null; } else if (J.spillT == null) J.spillT = T; const wet = J.spilled && T - J.spillT < 7; if (fi) fi.g.userData.on = J.holdF && wet; ch.classList.toggle('spill', J.spilled);   /* the pour runs seven seconds; what spilled stays on the card */ }   /* once the tea has spilled it stays on the card, also while he jumps away */ } J.side = q ? -.9 * Math.sin(Math.PI * u) : 0;
     // the "Method stays." letters tip once as he lands on the word, and again whenever he comes back to it
     const st = R[2] || R[0];
     if (p > .5 && st && sy >= st.s && !J.ann) { J.ann = true; opt.onLand && opt.onLand(st.el.closest('h2') || st.el, st.x); }
@@ -652,7 +694,9 @@ async function mount(stage, opt = {}) {
     let col = p > .5 && R.length > 2 && ((i === 1 && ju >= 0) || i === 2 || i === 3); if (J.col && i >= 1 && i <= 3 && p > .5) col = true;   /* one event: the letters give way as he jumps onto the word, and stay down until he is past the certificate card */ if (col !== !!J.col) { J.col = col; opt.onCollapse && opt.onCollapse(col); }   // the letters give way while he falls, and come back once he has moved on
     if (p > .5) edge = Math.min(edge, Hh * .9);   // never lower than the bottom of the screen: he waits there, just ahead of the reader
     if (J.stand && J.seq && J.fy != null && J.fst != null) J.fa = (J.fa || 0) + ((J.fy - J.fst) - (J.fa || 0)) * .3; else if (!J.seq) J.fa = (J.fa || 0) * .85;   /* standing: his soles, as posed right now, rest on the margin; in the air the last value is kept */
-    const oy1 = edge + (mode === 'hang' ? (J.hy == null ? 120 : J.hy) : (J.fst == null ? -100 : J.fst) + (J.fa || 0)) * sc1 / k;
+    let oy1 = edge + (mode === 'hang' ? (J.hy == null ? 120 : J.hy) : (J.fst == null ? -100 : J.fst) + (J.fa || 0)) * sc1 / k;
+    if (J.jdx != null && A.hang != null) { const f = ss(Math.min(1, J.jdx)), hy0 = J.hyH == null ? 120 : J.hyH, oF = A.top + ((J.fst == null ? -100 : J.fst) + (J.fa || 0)) * sc1 / k, oH = A.hang + hy0 * sc1 / k, hx0 = (A.hx != null ? A.hx : A.x) - .095 * hy0 * sc1 / k;
+      oy1 = oF + (oH - oF) * f - Math.sin(Math.PI * Math.min(1, J.jdx)) * eh * .12; x1 = A.x + (hx0 - A.x) * f; }   /* a small hop up and over, then down until his hand meets the tail of the y */
     J.oy = oy1; J.ox = x1; const ex = x1;
     // the last card: he jumps in and lands sitting
     const fb = opt.seat && opt.seat.getBoundingClientRect(), inFoot = fb && fb.top < Hh * .72;
@@ -677,6 +721,15 @@ async function mount(stage, opt = {}) {
       if (J.holdF) head.bones.forEach((n, k) => { if (/^(Left|Right)(Arm|ForeArm|Hand)/.test(n)) B.q[k].copy(hold.q[k]); });   // "Chaos to cohesion": he carries the file pile
       if (fw > 0) { floatPose(Pj); B = mix(B, Pj, ss(Math.min(1, Math.max(0, fw * 1.4 - .2))), Pf); yo = yo * (1 - fw) + FLOATY * ss(fw); }
       apply(B, ground + B.y + yo + STAND); breathe(T); contact(); }
+    /* on the letters of "The Closed-Loop Method" his soles sit exactly on the top of the C and the M, as the camera shows them */
+    { const onW = !!(A && A.el.classList && A.el.classList.contains('lw') && mode === 'feet' && p > .5 && rig.scale.x <= sc1 * 1.05 && (J.stand || A === R[0])),   /* only once he is his small size on the page, never while he is still the big figure from the top */ onL = !!(A && A.el.classList && A.el.classList.contains('mw') && mode === 'feet' && J.stand) || onW; let ty = 0, tx = 0;   /* on every word he stands on (Motivation, fades., stays.): his soles on the tops of the letters, legs above the word, never through it */
+      /* on "Method": his legs open so one sole lands on the h and the other on the d */
+      { const want = onW && A.fh ? Math.abs(A.fh[1] - A.fh[0]) : 0; if (!want) J.spr = (J.spr || 0) * .85;
+        if (J.spr > .002) { for (const [nm, sg, f] of [['LeftUpLeg', 1, 1], ['RightUpLeg', -1, 1], ['LeftFoot', 1, -1], ['RightFoot', -1, -1]]) { const b = bones[nm]; if (!b) continue; b.parent.getWorldQuaternion(qP); qA.setFromAxisAngle(vZ, sg * f * J.spr * SPR); b.quaternion.premultiply(qP.clone().invert().multiply(qA).multiply(qP)); b.updateMatrixWorld(true); } }
+        if (want) { rig.updateMatrixWorld(true); const xs = ['LeftToeBase', 'RightToeBase'].map(nm => (bones[nm].getWorldPosition(vL).project(cam).x + 1) / 2 * W), cur = Math.abs(xs[1] - xs[0]); J.spr = Math.max(0, Math.min(.6, (J.spr || 0) + (want - cur) * .002)); } }
+      if (onL) { rig.updateMatrixWorld(true); let py = -1e9, sx = 0, fx0 = 1e9, fx1 = -1e9; for (const nm of ['LeftToeBase', 'RightToeBase']) { bones[nm].getWorldPosition(vL).project(cam); py = Math.max(py, (1 - vL.y) / 2 * Hh); const fxp = (vL.x + 1) / 2 * W; sx += fxp / 2; fx0 = Math.min(fx0, fxp); fx1 = Math.max(fx1, fxp); }
+        const lt = letterTop(A.el, fx0 - 6, fx1 + 6); ty = (py - (lt == null ? A.top : lt)) * k; tx = onW ? 0 : (A.x - sx) * k; }
+      J.mwy = (J.mwy || 0) + (ty - (J.mwy || 0)) * .3; J.mwx = (J.mwx || 0) + (tx - (J.mwx || 0)) * .3; rig.position.y += J.mwy; rig.position.x += J.mwx; }
     // items keep their own size and circle around his chest, whatever his size
     const Z = Math.max(1, sc / (Hh * k / 188));   // the floating items: same size and flight as in the version you recorded (kept as is)
     headK = p;
@@ -692,15 +745,16 @@ async function mount(stage, opt = {}) {
     const joyK = 9, onBarriers = joyK >= 0 && (!!(R[i] && R[i].el.id === 'barriers') || !!(Bn && Bn.el.id === 'barriers' && ju > .5));   // "Find your barrier" gets the joystick
     const onPractice = !!(R[i] && (R[i].el.id === 'practice' || R[i].el.id === 'agenda')) ||   /* the line under Team experientials is also the agenda's top edge */ !!(Bn && Bn.el.id === 'practice' && ju > .5);   // "Team experientials": just the one light bulb floats with him
     onBarriersNow = onPractice && mode === 'feet'; J.prac = onPractice;
-    const onMethod = !!(R[i] && R[i].el.id === 'method'), keysK = items.findIndex(it => it.g.userData.keys), iceK = items.findIndex(it => it.g.userData.ice), certK = items.findIndex(it => it.g.userData.rosette), trophyK = items.findIndex(it => it.g.userData.trophy);   // "The Closed-Loop Method": the keys
+    const onMethod = !!(R[i] && R[i].el.closest && R[i].el.closest('#method')), keysK = items.findIndex(it => it.g.userData.keys), iceK = items.findIndex(it => it.g.userData.ice), certK = items.findIndex(it => it.g.userData.rosette), trophyK = items.findIndex(it => it.g.userData.trophy);   // "The Closed-Loop Method": the keys
     const filesK = items.findIndex(it => it.g.userData.files);
     const reportK = items.findIndex(it => it.g.userData.son), isAg = r => !!(r && r.el.matches && r.el.matches('#align-hero .ahx')), onReport = isAg(R[i]) || (isAg(Bn) && ju > .5);
     const isShot = r => !!(r && r.el.matches && r.el.matches('#align figure.shot')), onShot = isShot(R[i]) || (isShot(Bn) && ju > .5), bubbleK = items.findIndex(it => it.g.userData.bubble);   /* the Manager View card always has the talking cloud, never a file */
-    const shots = [...document.querySelectorAll('#align .shots3 .shot')], si = R[i] ? shots.indexOf(R[i].el) : -1, boardK = si === 0 ? 6 : si === 1 ? iceK : si === 2 ? items.findIndex(it => it.g.userData.brief) : -1; J.board = boardK;
+    const shots = [...document.querySelectorAll('#align .shots3 .shot')], si = R[i] ? shots.indexOf(R[i].el.closest ? (R[i].el.closest('.shot') || R[i].el) : R[i].el) : -1, boardK = si === 0 ? 6 : si === 1 ? -2 : si === 2 ? iceK : -1;   /* briefcase at the priorities, ice cream at the burnout board */ J.board = boardK;
     let pick = ORDER[cardIdx % ORDER.length]; if (pick === bubbleK) pick = ORDER[(cardIdx + 1) % ORDER.length];
-    const sel = boardK >= 0 ? boardK : onShot && bubbleK >= 0 ? bubbleK : onReport && reportK >= 0 ? reportK : stopI === 10 && filesK >= 0 ? filesK : stopI === 8 && iceK >= 0 ? iceK : onMethod && keysK >= 0 ? keysK : onPractice ? 9 : onBarriers ? 5 : lastStop && dreamK >= 0 ? dreamK : onBoard ? items.findIndex(it => it.g.userData.cal) : stopI === 2 ? 0 : stopI === 3 && certK >= 0 ? certK : pick;   // past the hero only one thing floats down with him at each stop: clock, controller, laptop, calendar, folder...
+    const sel = boardK === -2 ? -2 : boardK >= 0 ? boardK : onShot && bubbleK >= 0 ? bubbleK : onReport && reportK >= 0 ? reportK : stopI === 10 && filesK >= 0 ? filesK : stopI === 9 && iceK >= 0 ? iceK : onMethod && keysK >= 0 ? keysK : onPractice ? 9 : onBarriers ? 5 : lastStop && dreamK >= 0 ? dreamK : onBoard ? items.findIndex(it => it.g.userData.cal) : stopI === 2 ? 0 : stopI === 3 && certK >= 0 ? certK : pick;   // past the hero only one thing floats down with him at each stop: clock, controller, laptop, calendar, folder...
     J.past = p > .5; J.dual = onReport; const solo = !!(items[sel] && (items[sel].g.userData.bubble || items[sel].g.userData.report || items[sel].g.userData.meal || items[sel].g.userData.cal || items[sel].g.userData.son || sel === J.board)) && p > .5 && !allOn && stopI > 1;   /* the speech bubble floats alone: nothing fading out behind it */
-    items.forEach((it, i) => { const also = J.dual && it.g.userData.report; if (solo && i !== sel && !also) it.w = 0; const w0 = it.w == null ? 1 : it.w; it.w = w0 + ((p > .5 && !allOn ? ((i === sel || also) && stopI > 1 ? 1 : 0) : 1) - w0) * .08; it.o.visible = !it.g.userData.gone && (fw < .97 || it.g.userData.dream) && it.w > .02;
+    const bI = R.findIndex(r => r.el.id === 'barriers'), bulbOK = p <= .5 || (bI >= 0 && i >= bI);   /* past the hero the light bulb only shows once he has crossed the top edge of the Barriers card */
+    items.forEach((it, i) => { const also = J.dual && it.g.userData.report; if (solo && i !== sel && !also) it.w = 0; const w0 = it.w == null ? 1 : it.w; it.w = w0 + ((p > .5 && !allOn ? ((i === sel || also) && stopI > 1 ? 1 : 0) : 1) - w0) * .08; it.o.visible = !it.g.userData.gone && (fw < .97 || it.g.userData.dream) && it.w > .02 && (!it.g.userData.bulb || bulbOK);
       const o = it.o.position; o.x /= Z; o.z /= Z; o.y = o.y / Z + 40 * (1 - 1 / Z); it.g.scale.setScalar(1.45 * 1.35 * (opt.itemScale || 1) / Z * (it.g.userData.dream ? 1.7 : 1 - fw) * (it.g.userData.held && onPractice ? .55 : 1) * Math.max(.001, it.w) * (1 + J.big * ss(Math.min(1, Math.max(0, (p - .5) * 2)))));   // travelling alone, it is shown bigger
       if (it.g.userData.report || it.g.userData.son) it.g.visible = (i === sel || also) && p > .5 && !allOn;
       if (it.g.userData.files) it.g.visible = J.holdF || allOn || !(p > .5);
@@ -713,7 +767,7 @@ async function mount(stage, opt = {}) {
     items.forEach(it => { const o = it.o.position, wx = rig.position.x + o.x * sc, wy = rig.position.y + o.y * sc;
       const cx = Math.max(-hw + m, Math.min(hw - m, wx)), cy2 = Math.max(-hv + m + 60 * k, Math.min(hv - m, wy));
       o.x += (cx - wx) / sc; o.y += (cy2 - wy) / sc; });
-    { J.cl = (J.cl || 0) + ((J.oneHand && stopI === 2 ? 1 : 0) - (J.cl || 0)) * .12; const c = items[0]; if (c && J.cl > .001) c.o.position.x -= J.cl * 240 * k / sc; }   /* on the y he holds only the tail: the clock floats well off to the side of him */
+    /* on the y the alarm clock alone floats around him while he hangs */
     stage.style.opacity = fw > .5 && phone ? .45 : 1; stage.style.mixBlendMode = 'normal';   /* always in front of everything, never blended into a card */   /* same see-through finish all the way down; multiply keeps the text dark on top of him */ //   // about 90% see-through once he leaves the hero, so text stays readable
     // the same turn as the robot on the Humantic Digital page: by 12% of the page he has turned half way round,
     // by 40% he has completed the full turn, and on top of that a slow constant turn of one full turn every 40 s
@@ -731,8 +785,45 @@ async function mount(stage, opt = {}) {
       if (to <= sx) return; v.x = (sx + (to - sx) * h) / W * 2 - 1; it.o.position.copy(it.o.parent.worldToLocal(v.unproject(cam))); }); };
   /* falling tea never goes lower than the spot it makes on the card */
   const keepSpill = () => { const ch = document.getElementById('chaos'), fi = items.find(it => it.g.userData.files); if (!ch || !fi) return; const cr = R.domElement.getBoundingClientRect(), low = ch.getBoundingClientRect().top + 92; scene.updateMatrixWorld(); cam.updateMatrixWorld();
-    fi.g.traverse(o => { if (o.userData.drop && o.visible) { const v = o.getWorldPosition(new THREE.Vector3()).project(cam); if (cr.top + (1 - v.y) / 2 * cr.height > low) o.visible = false; } }); };
-  const draw = T => { uTime.value = T; pose(T); place(T); if (opt.travel) { travel(T); clearHero(); keepSpill(); R.render(scene, cam); return; } items.forEach(it => it.o.visible = !small || !!opt.oneItem);
+    let sx = 0, nx = 0; fi.g.traverse(o => { if (o.userData.drop && o.visible) { const v = o.getWorldPosition(new THREE.Vector3()).project(cam); sx += cr.left + (v.x + 1) / 2 * cr.width; nx++; if (cr.top + (1 - v.y) / 2 * cr.height > low) o.visible = false; } });
+    if (nx) { const cb = ch.getBoundingClientRect(), tx = Math.round(Math.max(90, Math.min(sx / nx - cb.left, ch.clientWidth - 90))); J.dropX = tx; ch.style.setProperty('--tx', tx + 'px'); } };   /* the stain lands right under the falling tea */
+
+  /* computers: the three boards sit side by side, so each gets its own robot and all three scenes play at once:
+     sorting the inbox files, the angry point with the bolts, lying down with the ice cream */
+  const CREW = { bots: [], on: false, t0: 0 };
+  const mkBot = () => { const m = new FBXLoader().parse(buf(window.HUMANTIC_FBX || window.YBOT_FBX), ''), bs = {}, ms = [];
+    m.traverse(o => { if (o.isBone && !bs[clean(o.name)]) bs[clean(o.name)] = o; if (o.isSkinnedMesh) ms.push(o); });
+    for (const x of ms) { x.material = holo({ skinning: true }); x.frustumCulled = false; }
+    const g = new THREE.Group(), r = new THREE.Group(); r.position.y = -STAND; r.add(m); g.add(r); g.visible = false; scene.add(g);
+    return { g, r, bs, list: head.bones.map(n => bs[n]), P: mk(), S: mk(), M: mk(), fy: null, hd: 160, v: new THREE.Vector3() }; };
+  const crewPose = (b, q, t) => { standPose(b.S); let B = b.S, yo = 0;
+    if (q) { const len = seqLen(q), r = play(q, t, b.P), e = Math.max(0, Math.min(1, t / .3, (len - t) / .3)) * r.w; yo = r.yo * e; B = mix(b.S, b.P, e, b.M); B.y = 0; }
+    b.list.forEach((x, k) => x && x.quaternion.copy(B.q[k])); b.bs.Hips.position.set(head.rest[0], ground + yo + STAND, head.rest[2]); };
+  const crewLow = (b, names) => { b.g.updateMatrixWorld(true); let lo = 1e9; for (const n of names) { const o = b.bs[n]; if (!o) continue; o.getWorldPosition(b.v); lo = Math.min(lo, b.g.worldToLocal(b.v).y); } return lo; };
+  const crewItem = (b, k) => { if (b.it !== undefined) return; b.it = null; if (k >= 0 && items[k]) { const c = items[k].g.clone(true); c.scale.setScalar(1.45 * 1.35 * (opt.itemScale || 1)); c.visible = true; b.g.add(c); b.it = c; } };
+  const crewRun = T => {
+    const W = innerWidth, Hh = innerHeight, k = 300 / Hh, rtl = document.documentElement.dir === 'rtl';
+    const sh = [...document.querySelectorAll('#align .shots3 .shot')], im = sh.map(f => f.querySelector('img'));
+    const rs = im.map(x => x && x.getBoundingClientRect()), row = rs.length === 3 && rs.every(r => r && r.height > 40) && Math.abs(rs[0].top - rs[2].top) < 4;
+    const on = W >= 760 && row && rs[1].top < Hh * 1.02 && rs[1].bottom > Hh * .1;   // they start just before the boards come into view
+    if (on && CREW.bots.length < 3) { CREW.bots.push(mkBot()); return; }   // built one per frame, the first time the boards come near
+    if (on !== CREW.on) { CREW.on = on; CREW.t0 = T; CREW.bots.forEach(b => { b.fy = null; }); }
+    rig.visible = !on; CREW.bots.forEach(b => b.g.visible = on); if (!on) return;
+    const t = T - CREW.t0, filesK = items.findIndex(it => it.g.userData.files), iceK = items.findIndex(it => it.g.userData.ice);
+    CREW.bots.forEach((b, n) => { const r = rs[n], eh = Math.min(200, r.height * .48), sc = eh * k / 188; b.g.scale.setScalar(sc);
+      let q, tq, feet = ['LeftToeBase', 'RightToeBase'], fx, fyPx = r.bottom, yaw = 0;
+      if (n === 0) { q = [['files', 0, CL('files'), 1]]; tq = has('files') ? Math.min(CL('files') - .3, t) : null; if (!has('files')) q = null; fx = rtl ? r.left + eh * .3 : r.right - eh * .3; crewItem(b, filesK >= 0 ? filesK : 6); }
+      else if (n === 1) { q = ANGRY(); const L = seqLen(q); tq = .2 + t % Math.max(.5, L - .4); fx = rtl ? r.left + eh * .3 : r.right - eh * .3; crewItem(b, -1);
+        if (!b.bolts) { b.bolts = mkBolts(); b.g.add(b.bolts.g); } b.bolts.g.visible = true; b.bolts.g.position.set(0, b.hd + 30, 0); boltsFx(b.bolts, (t % L) / L, T); }
+      else { q = has('lay') ? [['lay', 0, 3.9, 1]] : null; tq = Math.min(3.6, t); fx = r.left + r.width * (rtl ? .38 : .62); fyPx = r.top; yaw = -Math.PI / 2; feet = ['LeftToeBase', 'RightToeBase', 'Hips', 'Head', 'Spine1', 'LeftHand', 'RightHand']; crewItem(b, iceK); }
+      crewPose(b, q, tq); b.r.rotation.y = yaw; b.g.position.set((fx - W / 2) * k, 0, 0);
+      const lo = crewLow(b, feet); b.hd = crewLow(b, ['Head']); b.g.position.y = (Hh / 2 - fyPx) * k - lo * sc;
+      /* the camera sees him a little from the front: measure where his soles land on the screen and lift or lower him onto the edge */
+      b.g.updateMatrixWorld(true); let px = -1e9; for (const nm of feet) { const o = b.bs[nm]; if (!o) continue; o.getWorldPosition(b.v).project(cam); px = Math.max(px, (1 - b.v.y) / 2 * Hh); }
+      const cr = (px - fyPx) * k; b.fy = b.fy == null ? cr : b.fy + (cr - b.fy) * .3; b.g.position.y += b.fy;
+      if (b.it) { b.it.position.set(rtl ? 52 : -52, (n === 2 ? 40 : b.hd * .72) + Math.sin(T * 1.6 + n) * 4, 10); b.it.rotation.y = Math.sin(T * .8 + n) * .5; } });
+  };
+  const draw = T => { uTime.value = T; pose(T); place(T); if (opt.travel) { travel(T); clearHero(); keepSpill(); crewRun(T); R.render(scene, cam); return; } items.forEach(it => it.o.visible = !small || !!opt.oneItem);
     if (sit) { const k = opt.items === false ? .45 : 1; root.rotation.y = Math.sin(T * .35 * k) * .25; rig.position.set(0, Math.sin(T * 1.1 * k) * (k < 1 ? 3 : 6) + 24, 0); }
     else { const goal = scrolled() * Math.PI * 6 + (opt.hero ? scrollY / innerHeight * Math.PI * 2 + T * .25 : 0); spin += (goal - spin) * .12; root.rotation.y = spin; rig.position.set(0, opt.hero ? Math.sin(T * .7) * 5 : small ? 0 : Math.sin(T * .7) * 30 + 30, 0); }
     R.render(scene, cam); };
