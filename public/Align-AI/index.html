@@ -11,6 +11,7 @@
 <script defer src="bot/ybot-moves2.js"></script>
 <script defer src="bot/ybot-moves3.js"></script>
 <script defer src="bot/ybot-moves5.js"></script>
+<script defer src="bot/ybot-moves6.js"></script>
 <script defer src="bot/brain.js"></script>
 <script defer src="bot/ybot.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -567,6 +568,8 @@ footer small{max-width:min(560px,58%)}
 #chaos{position:relative}#chaos::before{content:"";position:absolute;top:0;left:var(--tx,80%);width:96px;height:58px;transform:translateX(-50%) scaleY(0);transform-origin:top;opacity:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120'%3E%3Cpath fill='%23a65a1e' d='M20 0H178C186 14 160 16 158 30C156 46 172 52 170 66C168 80 150 80 149 66C148 50 140 38 122 40C104 42 110 70 108 92C106 116 82 116 82 92C82 70 84 40 66 36C52 34 56 52 44 54C32 54 36 32 30 22C24 14 12 10 20 0Z'/%3E%3Ccircle fill='%23a65a1e' cx='136' cy='100' r='7'/%3E%3Ccircle fill='%23a65a1e' cx='52' cy='78' r='5'/%3E%3C/svg%3E") top/100% 100% no-repeat;transition:opacity .4s,transform .4s}
 #chaos.spill::before{opacity:.92;transform:translateX(-50%) scaleY(1);transition:opacity .6s 2.1s,transform 2.4s 2.1s cubic-bezier(.2,.7,.3,1)}
 
+
+#align .shots3 .shot img{filter:blur(1.6px)}   /* the six boards: the layout reads, the detail stays soft */
 </style></head>
 <body>
 <header class="nav"><div class="wrap"><a class="brand" href="#top" aria-label="Humantic Digital"><span class="logo-glow" role="img"></span></a>

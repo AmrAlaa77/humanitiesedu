@@ -78,6 +78,9 @@ async function mount(stage, opt = {}) {
   try { const m5 = window.YBOT_MOVES5;
     if (m5 && m5.bones && m5.bones.join() === head.bones.join()) { const q5 = new Int16Array(buf(m5.bin)), all5 = new Int16Array(Q.length + q5.length); all5.set(Q); all5.set(q5, Q.length);
       head.clips = Object.assign({}, head.clips); for (const k in m5.clips) head.clips[k] = Object.assign({}, m5.clips[k], { o: m5.clips[k].o + Q.length }); Q = all5; } } catch (e) { }
+  try { const m6 = window.YBOT_MOVES6;   /* your Sitting move */
+    if (m6 && m6.bones && m6.bones.join() === head.bones.join()) { const q6 = new Int16Array(buf(m6.bin)), all6 = new Int16Array(Q.length + q6.length); all6.set(Q); all6.set(q6, Q.length);
+      head.clips = Object.assign({}, head.clips); for (const k in m6.clips) head.clips[k] = Object.assign({}, m6.clips[k], { o: m6.clips[k].o + Q.length }); Q = all6; } } catch (e) { }
   const clean = n => n.replace(/^mixamorig\d*:?/, ''), bones = {}, meshes = [];
   model.traverse(o => { if (o.isBone && !bones[clean(o.name)]) bones[clean(o.name)] = o; if (o.isSkinnedMesh) meshes.push(o); });
   const list = head.bones.map(n => bones[n]), hips = bones.Hips;
@@ -196,14 +199,12 @@ async function mount(stage, opt = {}) {
     for (const sx of [-2, 2]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(.25, .25, 5, 8), M(grey)); w.position.set(sx, 0, 0); g.add(w); }
     g.rotation.z = .2; g.userData.bulb = true; add(g, 122, 70, 5.25, [.25, .45, .1]);
   }
-  { // MacBook: thin aluminium body, keyboard and trackpad, a notched screen, the apple on the lid
+  { // MacBook: thin aluminium body, keyboard and trackpad, a notched screen, a plain lid
     const g = new THREE.Group(), al = 0xc9d0d2;
     const keys = tex(x => { x.fillStyle = '#c9d0d2'; x.fillRect(0, 0, 256, 256); x.fillStyle = '#5e6a6e'; for (let r = 0; r < 5; r++) for (let c = 0; c < 14; c++) x.fillRect(12 + c * 16.4, 20 + r * 24, 13, 18); x.fillStyle = '#aeb7ba'; x.fillRect(86, 150, 84, 62); x.strokeStyle = '#8b979b'; x.lineWidth = 2; x.strokeRect(86, 150, 84, 62); });
     const base = new THREE.Mesh(new THREE.BoxGeometry(34, 1, 23), [M(al, { metalness: .6, roughness: .3 }), M(al, { metalness: .6, roughness: .3 }), new THREE.MeshStandardMaterial({ map: keys, roughness: .45, metalness: .3 }), M(al), M(al, { metalness: .6, roughness: .3 }), M(al, { metalness: .6, roughness: .3 })]);
     const scr = tex(x => { x.fillStyle = '#0d1b1e'; x.fillRect(0, 0, 256, 256); const gr = x.createLinearGradient(0, 0, 256, 256); gr.addColorStop(0, '#12a79f'); gr.addColorStop(1, '#0b6f73'); x.fillStyle = gr; x.fillRect(9, 14, 238, 232); x.fillStyle = 'rgba(255,255,255,.85)'; x.fillRect(26, 44, 120, 14); x.fillStyle = 'rgba(255,255,255,.45)'; for (let i = 0; i < 4; i++) x.fillRect(26, 78 + i * 34, 200 - i * 22, 12); x.fillStyle = '#0d1b1e'; x.fillRect(100, 0, 56, 16); });
-    const logo = tex(x => { x.fillStyle = '#c9d0d2'; x.fillRect(0, 0, 256, 256); x.translate(128, 128); x.scale(.17, .27); x.translate(-135, -135); x.fillStyle = '#ffffff'; x.shadowColor = 'rgba(0,0,0,.25)'; x.shadowBlur = 6;   /* a small mark in the middle of the lid, in the lid's own proportions */
-      x.beginPath(); x.moveTo(128, 100); x.bezierCurveTo(112, 80, 76, 90, 76, 136); x.bezierCurveTo(76, 174, 98, 210, 116, 210); x.bezierCurveTo(124, 210, 126, 205, 134, 205); x.bezierCurveTo(142, 205, 146, 210, 154, 210); x.bezierCurveTo(168, 210, 190, 176, 194, 152); x.bezierCurveTo(176, 144, 170, 118, 184, 104); x.bezierCurveTo(172, 90, 148, 88, 128, 100); x.closePath(); x.fill();
-      x.beginPath(); x.moveTo(130, 90); x.bezierCurveTo(130, 70, 142, 58, 160, 56); x.bezierCurveTo(160, 74, 150, 88, 130, 90); x.fill(); x.shadowBlur = 0; x.fillStyle = '#c9d0d2'; x.beginPath(); x.arc(196, 122, 15, 0, 7); x.fill(); });
+    const logo = tex(x => { x.fillStyle = '#c9d0d2'; x.fillRect(0, 0, 256, 256); });   /* a plain lid */
     const lid = new THREE.Mesh(new THREE.BoxGeometry(34, 22, .7), [M(al, { metalness: .6, roughness: .3 }), M(al, { metalness: .6, roughness: .3 }), M(al), M(al), new THREE.MeshStandardMaterial({ map: scr, roughness: .35 }), new THREE.MeshStandardMaterial({ map: logo, roughness: .35, metalness: .3 })]);
     lid.geometry.translate(0, 11, 0); lid.position.set(0, .5, -11.5); lid.rotation.x = -.34; const half = new THREE.Group(); half.add(base, lid); half.scale.setScalar(.5); half.position.y = -2; g.add(half); g.userData.upright = true; add(g, 128, -30, .3, [.1, .3, .08]);
   }
@@ -684,7 +685,7 @@ async function mount(stage, opt = {}) {
         else if (word || i === 2) { const xs2 = i === 2 && A.hx != null ? A.hx : A.x; x1 = xs2 + (Bn.x - xs2) * (i === 2 ? vx : ju >= 0 ? ss(Math.max(0, Math.min(1, ju / .55))) : vx); }   /* a straight hop (from the y of "stays." straight to the certificate card edge, in one steady arc) */   /* a straight hop: he is over the M well before he lands */
         else { const a = ss(Math.min(1, vx / .18)), b = ss(Math.max(0, (vx - .82) / .18)); x1 = (xs + (mx - xs) * a) + (Bn.x - mx) * b; } } }
     if (i === 8 && has('point2') && p > .5 && (!q || (q[0] === HOLD && u >= .849))) { if (J.l8 == null) J.l8 = T; q = ANGRY(); const L8 = seqLen(q); J.l8L = L8; tq = .2 + ((T - J.l8) % Math.max(.5, L8 - .4)); } else J.l8 = null;   /* hard conversations, back to back, at the corner of the card where he waits: the angry point, he turns his back on it (dismissing), dodges, points again, then a breath, and round again until he moves on */
-    if (i === 7 && !q && has('files') && p > .5) { if (J.l7 == null) J.l7 = T; q = [['files', 0, CL('files'), 1]]; tq = Math.min(CL('files') - .3, T - J.l7); } else if (i !== 7) J.l7 = null;   /* the team board: he crouches over the laptop as soon as he gets there and stays down until he hops on */
+    if (i === 7 && !q && (has('sitting') || has('files')) && p > .5) { if (J.l7 == null) J.l7 = T; if (has('sitting')) { q = [['sitting', 0, CL('sitting'), 1]]; tq = .35 + (T - J.l7) % Math.max(.5, CL('sitting') - .7); } else { q = [['files', 0, CL('files'), 1]]; tq = Math.min(CL('files') - .3, T - J.l7); } } else if (i !== 7) J.l7 = null;   /* the team board: he sits on the card's top edge with your Sitting move, as on computers, until he hops on */
     if (i === 9 && !q && has('lay') && p > .5) { if (J.l9 == null) J.l9 = T; q = [['lay', 0, 3.9, 1]]; tq = Math.min(3.6, T - J.l9); } else if (i !== 9) J.l9 = null;   /* on the burnout board he lies down as soon as he gets there and stays lying until he jumps on */
     { if (!J.bolts) { const b = mkBolts(); rig.add(b.g); J.bolts = b.g; J.boltB = b; }
       const on = i === 8 && J.l8 != null && p > .5; J.bolts.visible = on; if (on) { J.bolts.position.set(0, (J.hd == null ? 160 : J.hd) + 30, 0); boltsFx(J.boltB, ((T - J.l8) % (J.l8L || 6)) / (J.l8L || 6), T); } } /* angry: three small bolts flash around his head on the hard conversations card */
@@ -727,6 +728,9 @@ async function mount(stage, opt = {}) {
       if (J.holdF) head.bones.forEach((n, k) => { if (/^(Left|Right)(Arm|ForeArm|Hand)/.test(n)) B.q[k].copy(hold.q[k]); });   // "Chaos to cohesion": he carries the file pile
       if (fw > 0) { floatPose(Pj); B = mix(B, Pj, ss(Math.min(1, Math.max(0, fw * 1.4 - .2))), Pf); yo = yo * (1 - fw) + FLOATY * ss(fw); }
       apply(B, ground + B.y + yo + STAND); breathe(T); contact(); }
+    /* sitting on the team board card: his seat, not his feet, rests on the card's top edge, legs hanging over it */
+    { let dy = 0; if (J.l7 != null && has('sitting') && J.seq && J.seq[0] && J.seq[0][0] === 'sitting') { rig.updateMatrixWorld(true); const hy = bones.Hips.getWorldPosition(vL).y; let fy = 1e9; for (const nm of ['LeftToeBase', 'RightToeBase']) fy = Math.min(fy, bones[nm].getWorldPosition(vL).y); dy = Math.max(0, hy - fy - 6 * rig.scale.x); }
+      J.sitDy = (J.sitDy || 0) + (dy - (J.sitDy || 0)) * .25; rig.position.y -= J.sitDy; }
     /* on the letters of "The Closed-Loop Method" his soles sit exactly on the top of the C and the M, as the camera shows them */
     { const onW = !!(A && A.el.classList && A.el.classList.contains('lw') && mode === 'feet' && p > .5 && rig.scale.x <= sc1 * 1.05 && (J.stand || A === R[0])),   /* only once he is his small size on the page, never while he is still the big figure from the top */ onL = !!(A && A.el.classList && A.el.classList.contains('mw') && mode === 'feet' && J.stand) || onW; let ty = 0, tx = 0;   /* on every word he stands on (Motivation, fades., stays.): his soles on the tops of the letters, legs above the word, never through it */
       /* on "Method": his legs open so one sole lands on the h and the other on the d */
@@ -761,7 +765,7 @@ async function mount(stage, opt = {}) {
     J.past = p > .5; J.dual = onReport; const solo = !!(items[sel] && (items[sel].g.userData.bubble || items[sel].g.userData.report || items[sel].g.userData.meal || items[sel].g.userData.cal || items[sel].g.userData.son || sel === J.board)) && p > .5 && !allOn && stopI > 1;   /* the speech bubble floats alone: nothing fading out behind it */
     const bI = R.findIndex(r => r.el.id === 'barriers'), bulbOK = p <= .5 || (bI >= 0 && i >= bI && R[bI].el.getBoundingClientRect().top < Hh * .75 && (i > bI || !J.seq || (J.ju || 0) >= .6));   /* only once the Barriers card's top edge is on screen and he has leapt across it: never while he still stands on the C above */   /* past the hero the light bulb only shows once he has crossed the top edge of the Barriers card */
     items.forEach((it, i) => { const also = J.dual && it.g.userData.report; if (solo && i !== sel && !also) it.w = 0; const w0 = it.w == null ? 1 : it.w; it.w = w0 + ((p > .5 && !allOn ? ((i === sel || also) && stopI > 1 ? 1 : 0) : 1) - w0) * .08; it.o.visible = !it.g.userData.gone && (fw < .97 || it.g.userData.dream) && it.w > .02 && (!it.g.userData.bulb || bulbOK);
-      const o = it.o.position; o.x /= Z; o.z /= Z; o.y = o.y / Z + 40 * (1 - 1 / Z); it.g.scale.setScalar(1.45 * 1.35 * (opt.itemScale || 1) / Z * (it.g.userData.dream ? 1.7 : 1 - fw) * (it.g.userData.held && onPractice ? .55 : 1) * Math.max(.001, it.w) * (1 + J.big * ss(Math.min(1, Math.max(0, (p - .5) * 2)))));   // travelling alone, it is shown bigger
+      const o = it.o.position; o.x /= Z; o.z /= Z; o.y = o.y / Z + 40 * (1 - 1 / Z); it.g.scale.setScalar(1.45 * 1.35 * (opt.itemScale || 1) / Z * (i === 6 && J.board === 6 ? 1 / (1 + J.big * ss(Math.min(1, Math.max(0, (p - .5) * 2)))) : 1) * (it.g.userData.dream ? 1.7 : 1 - fw) * (it.g.userData.held && onPractice ? .55 : 1) * Math.max(.001, it.w) * (1 + J.big * ss(Math.min(1, Math.max(0, (p - .5) * 2)))));   // travelling alone, it is shown bigger
       if (it.g.userData.report || it.g.userData.son) it.g.visible = (i === sel || also) && p > .5 && !allOn;
       if (it.g.userData.files) it.g.visible = J.holdF || allOn || !(p > .5);
       // past the hero they chase him: each trails a little behind and catches up when he lands
@@ -807,6 +811,11 @@ async function mount(stage, opt = {}) {
   const crewPose = (b, q, t) => { standPose(b.S); let B = b.S, yo = 0;
     if (q) { const len = seqLen(q), r = play(q, t, b.P), e = Math.max(0, Math.min(1, t / .3, (len - t) / .3)) * r.w; yo = r.yo * e; B = mix(b.S, b.P, e, b.M); B.y = 0; }
     b.list.forEach((x, k) => x && x.quaternion.copy(B.q[k])); b.bs.Hips.position.set(head.rest[0], ground + yo + STAND, head.rest[2]); };
+  /* sitting as on a chair: thighs straight out in front, shins hanging down, forearms forward over the laptop */
+  const cqP = new THREE.Quaternion(), cqA = new THREE.Quaternion(), cX = new THREE.Vector3(1, 0, 0);
+  const turnW = (bn, ang) => { if (!bn) return; bn.parent.updateMatrixWorld(true); bn.parent.getWorldQuaternion(cqP); cqA.setFromAxisAngle(cX, ang); bn.quaternion.premultiply(cqP.clone().invert().multiply(cqA).multiply(cqP)); bn.updateMatrixWorld(true); };
+  const chairPose = b => { b.g.updateMatrixWorld(true); for (const sd of ['Left', 'Right']) { turnW(b.bs[sd + 'UpLeg'], -Math.PI / 2 * CHS); turnW(b.bs[sd + 'Leg'], Math.PI / 2 * CHS); turnW(b.bs[sd + 'Foot'], -.15 * CHS); turnW(b.bs[sd + 'Arm'], -.55 * CHS); turnW(b.bs[sd + 'ForeArm'], -.9 * CHS); } };
+  const CHS = window.__CHS || 1;
   const crewLow = (b, names) => { b.g.updateMatrixWorld(true); let lo = 1e9; for (const n of names) { const o = b.bs[n]; if (!o) continue; o.getWorldPosition(b.v); lo = Math.min(lo, b.g.worldToLocal(b.v).y); } return lo; };
   const crewItem = (b, k) => { if (b.it !== undefined) return; b.it = null; if (k >= 0 && items[k]) { const c = items[k].g.clone(true); c.scale.setScalar(1.45 * 1.35 * (opt.itemScale || 1)); c.visible = true; b.g.add(c); b.it = c; } };
   const crewRun = T => {
@@ -820,16 +829,18 @@ async function mount(stage, opt = {}) {
     const t = T - CREW.t0, filesK = items.findIndex(it => it.g.userData.files), iceK = items.findIndex(it => it.g.userData.ice);
     CREW.bots.forEach((b, n) => { const r = rs[n], eh = Math.min(200, r.height * .48), sc = eh * k / 188; b.g.scale.setScalar(sc);
       let q, tq, feet = ['LeftToeBase', 'RightToeBase'], fx, fyPx = r.bottom, yaw = 0;
-      if (n === 0) { q = [['files', 0, CL('files'), 1]]; tq = has('files') ? Math.min(CL('files') - .3, t) : null; if (!has('files')) q = null; fx = rtl ? r.left + eh * .3 : r.right - eh * .3; crewItem(b, filesK >= 0 ? filesK : 6); }
+      if (n === 0) { /* he sits on the top edge of the Team board card, as he crouches there on phones, the laptop open on his knees */
+        if (has('sitting')) { q = [['sitting', 0, CL('sitting'), 1]]; tq = .35 + t % Math.max(.5, CL('sitting') - .7); b.chair = false; } else { q = null; tq = null; b.chair = true; } feet = ['Hips'];
+        fx = r.left + r.width * (rtl ? .25 : .75); fyPx = r.top - 2; crewItem(b, 6); }
       else if (n === 1) { q = ANGRY(); const L = seqLen(q); tq = .2 + t % Math.max(.5, L - .4); fx = rtl ? r.left + eh * .3 : r.right - eh * .3; crewItem(b, -1);
         if (!b.bolts) { b.bolts = mkBolts(); b.g.add(b.bolts.g); } b.bolts.g.visible = true; b.bolts.g.position.set(0, b.hd + 30, 0); boltsFx(b.bolts, (t % L) / L, T); }
       else { q = has('lay') ? [['lay', 0, 3.9, 1]] : null; tq = Math.min(3.6, t); fx = r.left + r.width * (rtl ? .38 : .62); fyPx = r.top; yaw = -Math.PI / 2; feet = ['LeftToeBase', 'RightToeBase', 'Hips', 'Head', 'Spine1', 'LeftHand', 'RightHand']; crewItem(b, iceK); }
-      crewPose(b, q, tq); b.r.rotation.y = yaw; b.g.position.set((fx - W / 2) * k, 0, 0);
+      crewPose(b, q, tq); if (b.chair) chairPose(b); b.r.rotation.y = yaw; b.g.position.set((fx - W / 2) * k, 0, 0);
       const lo = crewLow(b, feet); b.hd = crewLow(b, ['Head']); b.g.position.y = (Hh / 2 - fyPx) * k - lo * sc;
       /* the camera sees him a little from the front: measure where his soles land on the screen and lift or lower him onto the edge */
       b.g.updateMatrixWorld(true); let px = -1e9; for (const nm of feet) { const o = b.bs[nm]; if (!o) continue; o.getWorldPosition(b.v).project(cam); px = Math.max(px, (1 - b.v.y) / 2 * Hh); }
       const cr = (px - fyPx) * k; b.fy = b.fy == null ? cr : b.fy + (cr - b.fy) * .3; b.g.position.y += b.fy;
-      if (b.it && n === 2 && b.bs.Head) { b.bs.Head.getWorldPosition(b.v); b.g.worldToLocal(b.v); b.it.position.set(b.v.x * .8, b.v.y + 44 + Math.sin(T * 1.6 + n) * 3, b.v.z + 8); b.it.rotation.set(.45, Math.sin(T * .8 + n) * .5, 0); b.it.scale.setScalar(1.45 * 1.35 * 1.7 * (opt.itemScale || 1)); } else if (b.it) { b.it.position.set(rtl ? 52 : -52, b.hd * .72 + Math.sin(T * 1.6 + n) * 4, 10); b.it.rotation.y = Math.sin(T * .8 + n) * .5; } });
+      if (b.it && n === 2 && b.bs.Head) { b.bs.Head.getWorldPosition(b.v); b.g.worldToLocal(b.v); b.it.position.set(b.v.x * .8, b.v.y + 44 + Math.sin(T * 1.6 + n) * 3, b.v.z + 8); b.it.rotation.set(.45, Math.sin(T * .8 + n) * .5, 0); b.it.scale.setScalar(1.45 * 1.35 * 1.7 * (opt.itemScale || 1)); } else if (b.it && n === 0 && b.bs.Hips) { b.bs.Hips.getWorldPosition(b.v); b.g.worldToLocal(b.v); const a = T * 1.1; b.it.position.set(b.v.x + Math.cos(a) * 46, b.v.y + 40 + Math.sin(T * 1.6) * 6, b.v.z + Math.sin(a) * 46); b.it.rotation.set(T * 1.3, -a, Math.sin(T * .9) * .3); }   /* the laptop circles him, turning and flipping over as it goes */ else if (b.it) { b.it.position.set(rtl ? 52 : -52, b.hd * .72 + Math.sin(T * 1.6 + n) * 4, 10); b.it.rotation.y = Math.sin(T * .8 + n) * .5; } });
   };
   const draw = T => { uTime.value = T; pose(T); place(T); if (opt.travel) { travel(T); clearHero(); keepSpill(); crewRun(T); R.render(scene, cam); return; } items.forEach(it => it.o.visible = !small || !!opt.oneItem);
     if (sit) { const k = opt.items === false ? .45 : 1; root.rotation.y = Math.sin(T * .35 * k) * .25; rig.position.set(0, Math.sin(T * 1.1 * k) * (k < 1 ? 3 : 6) + 24, 0); }
