@@ -49,7 +49,8 @@
   function canDraw3D() {
     try { var c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; }
   }
-  var BASE = '/Align-AI/bot/';
+  var ME = (document.currentScript && document.currentScript.src) || location.href;
+  var BASE = new URL('../../Align-AI/bot/', ME).href;   /* works on the site and on a preview copy */
   var FILES = ['three.min.js', 'fflate.min.js', 'FBXLoader.js', 'xbot-model.js', 'ybot-moves.js', 'ybot-moves2.js', 'ybot-moves3.js', 'ybot-moves5.js', 'ybot.js'];
   function load(i) {
     if (i >= FILES.length) return Promise.resolve();

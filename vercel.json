@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/align/app",
+      "destination": "/align/app/",
+      "permanent": false
+    },
+    {
       "source": "/Align-AI",
       "destination": "/Align-AI/",
       "permanent": false
