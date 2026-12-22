@@ -361,12 +361,18 @@ async function mount(stage, opt = {}) {
     const face = new THREE.Mesh(new THREE.PlaneGeometry(12.4, 17), new THREE.MeshStandardMaterial({ map: t, roughness: .45, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: .28 })); face.position.z = 1.12; cal.add(face);
     add(g, 120, -24, 2.2, [.1, .5, .1]);
   }
-  { // ice cream: a waffle cone, two scoops and a cherry, turning slowly; it floats beside him while he lies on the weekly-reset board
-    const g = new THREE.Group(); g.userData.ice = true;
-    const cone = new THREE.Mesh(new THREE.ConeGeometry(4.6, 13, 20), M(0xd9c7a0, { roughness: .6 })); cone.rotation.x = Math.PI; cone.position.y = -4; g.add(cone);
-    const s1 = new THREE.Mesh(new THREE.SphereGeometry(5.4, 24, 16), M(0xffffff, { roughness: .4 })); s1.position.y = 4.2; g.add(s1);
-    const s2 = new THREE.Mesh(new THREE.SphereGeometry(4.6, 24, 16), M(0x12a79f, { roughness: .4 })); s2.position.y = 9.6; g.add(s2);
-    const ch = new THREE.Mesh(new THREE.SphereGeometry(1.3, 12, 8), M(0x3a3f42)); ch.position.y = 14.2; g.add(ch);
+  { // burger and fries (the comfort meal): it floats above his head while he lies on the weekly-reset board
+    const g = new THREE.Group(); g.userData.ice = true; const bg = new THREE.Group(); bg.position.x = -6.5; g.add(bg);
+    const bun = M(0xd9b98a, { roughness: .55 });
+    const top = new THREE.Mesh(new THREE.SphereGeometry(7.6, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), bun); top.scale.y = .62; top.position.y = 4.4; bg.add(top);
+    for (let n = 0; n < 9; n++) { const a = n * 2.4, rr = 2 + (n % 3) * 1.6, sd = new THREE.Mesh(new THREE.SphereGeometry(.45, 8, 6), M(0xfbf6ea)); const yy = Math.sqrt(Math.max(0, 1 - (rr / 7.6) ** 2)) * 7.6 * .62; sd.scale.set(1, .5, 1.4); sd.position.set(Math.cos(a) * rr, 4.4 + yy, Math.sin(a) * rr); bg.add(sd); }
+    const lettuce = new THREE.Mesh(new THREE.CylinderGeometry(8.2, 8.2, .9, 24), M(0x12a79f, { roughness: .5 })); lettuce.position.y = 3.8; bg.add(lettuce);
+    const cheese = new THREE.Mesh(new THREE.BoxGeometry(12.5, .7, 12.5), M(0xf0d27a, { roughness: .5 })); cheese.position.y = 3.0; cheese.rotation.y = .4; bg.add(cheese);
+    const patty = new THREE.Mesh(new THREE.CylinderGeometry(7.8, 7.8, 2.4, 24), M(0x5a463c, { roughness: .8 })); patty.position.y = 1.3; bg.add(patty);
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(7.4, 7, 2.6, 24), bun); base.position.y = -1.2; bg.add(base);
+    const fg = new THREE.Group(); fg.position.set(8.5, -1, 0); g.add(fg);
+    const box = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 3.4, 8.5, 4, 1, true), M(0x12a79f, { roughness: .5, side: THREE.DoubleSide })); box.rotation.y = Math.PI / 4; fg.add(box);
+    for (let n = 0; n < 11; n++) { const f = new THREE.Mesh(new THREE.BoxGeometry(.9, 8 + (n % 4) * 1.2, .9), M(0xf2cf73, { roughness: .6 })); f.position.set(-2.4 + (n % 5) * 1.2, 4 + (n % 3) * .8, -1.2 + Math.floor(n / 5) * 1.2); f.rotation.z = ((n % 5) - 2) * .09; fg.add(f); }
     add(g, 118, 22, 2.6, [.12, .55, .1]);
   }
   { // a pile of files with loose papers flying about: the "Chaos to cohesion" banner
@@ -762,6 +768,8 @@ async function mount(stage, opt = {}) {
       const wx = rig.position.x + o.x * sc, wy = rig.position.y + o.y * sc, wz = rig.position.z + o.z * sc;
       it.lag = new THREE.Vector3(wx, wy, wz);   // no trailing: they circle him exactly as in the hero
       o.set((it.lag.x - rig.position.x) / sc, (it.lag.y - rig.position.y) / sc, (it.lag.z - rig.position.z) / sc); });
+    /* on the burnout board the burger and fries float just above his head while he lies there */
+    if (J.l9 != null && iceK >= 0 && items[iceK] && bones.Head) { rig.updateMatrixWorld(true); bones.Head.getWorldPosition(vL); rig.worldToLocal(vL); const o = items[iceK].o.position; o.set(vL.x * .8, vL.y + 40 + Math.sin(T * 1.6) * 3, vL.z + 8); items[iceK].g.rotation.set(.45, Math.sin(T * .8) * .5, 0); }   /* tipped toward you so the bun and the fries show */
     // keep every floating item whole inside the screen edges
     const hw = 150 * W / Hh, hv = 150, m = 34 * (opt.itemScale || 1) * sc / Z + 6 * k;
     items.forEach(it => { const o = it.o.position, wx = rig.position.x + o.x * sc, wy = rig.position.y + o.y * sc;
@@ -821,7 +829,7 @@ async function mount(stage, opt = {}) {
       /* the camera sees him a little from the front: measure where his soles land on the screen and lift or lower him onto the edge */
       b.g.updateMatrixWorld(true); let px = -1e9; for (const nm of feet) { const o = b.bs[nm]; if (!o) continue; o.getWorldPosition(b.v).project(cam); px = Math.max(px, (1 - b.v.y) / 2 * Hh); }
       const cr = (px - fyPx) * k; b.fy = b.fy == null ? cr : b.fy + (cr - b.fy) * .3; b.g.position.y += b.fy;
-      if (b.it) { b.it.position.set(rtl ? 52 : -52, (n === 2 ? 40 : b.hd * .72) + Math.sin(T * 1.6 + n) * 4, 10); b.it.rotation.y = Math.sin(T * .8 + n) * .5; } });
+      if (b.it && n === 2 && b.bs.Head) { b.bs.Head.getWorldPosition(b.v); b.g.worldToLocal(b.v); b.it.position.set(b.v.x * .8, b.v.y + 44 + Math.sin(T * 1.6 + n) * 3, b.v.z + 8); b.it.rotation.set(.45, Math.sin(T * .8 + n) * .5, 0); b.it.scale.setScalar(1.45 * 1.35 * 1.7 * (opt.itemScale || 1)); } else if (b.it) { b.it.position.set(rtl ? 52 : -52, b.hd * .72 + Math.sin(T * 1.6 + n) * 4, 10); b.it.rotation.y = Math.sin(T * .8 + n) * .5; } });
   };
   const draw = T => { uTime.value = T; pose(T); place(T); if (opt.travel) { travel(T); clearHero(); keepSpill(); crewRun(T); R.render(scene, cam); return; } items.forEach(it => it.o.visible = !small || !!opt.oneItem);
     if (sit) { const k = opt.items === false ? .45 : 1; root.rotation.y = Math.sin(T * .35 * k) * .25; rig.position.set(0, Math.sin(T * 1.1 * k) * (k < 1 ? 3 : 6) + 24, 0); }
