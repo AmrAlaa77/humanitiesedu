@@ -570,6 +570,10 @@ footer small{max-width:min(560px,58%)}
 
 
 #align .shots3 .shot img{filter:blur(1.6px)}   /* the six boards: the layout reads, the detail stays soft */
+
+/* balanced lines: no word left alone on a line, on phones and computers */
+p,li{text-wrap:pretty}.hero .full,.hero .clutter,.num{text-wrap:balance}
+@media(max-width:760px){.factsl{flex-direction:column;align-items:flex-start;gap:6px}.factsl span+span::before{content:none}}
 </style></head>
 <body>
 <header class="nav"><div class="wrap"><a class="brand" href="#top" aria-label="Humantic Digital"><span class="logo-glow" role="img"></span></a>
@@ -828,7 +832,7 @@ function render(){setTimeout(startRisk,0);
  $("#lang").textContent=t.lang;
  const open=[...document.querySelectorAll(".acc details")].map(d=>d.open);
  $("#top").innerHTML=`
- <section class="wrap hero"><div><span class="num">${lang==="ar"?"إنتاجية بالذكاء الاصطناعي وعلم الدماغ":"Productivity Powered By AI & Neuroscience"}</span><h1>Align-AI</h1><p class="full" style="margin-top:14px">${t.heroFull}</p><p class="full" style="margin-top:6px">${t.heroSci}</p><a class="cta" href="${wa(t.ft)}" target="_blank" rel="noopener">${t.cta}</a>
+ <section class="wrap hero"><div><span class="num">${lang==="ar"?"إنتاجية بالذكاء الاصطناعي وعلم الدماغ":"Productivity Powered By AI & Neuroscience"}</span><h1>Align-AI</h1><p class="full" style="margin-top:14px">${t.heroFull.replace(/:\s*/,":<br>")}</p><p class="full" style="margin-top:6px">${t.heroSci}</p><a class="cta" href="${wa(t.ft)}" target="_blank" rel="noopener">${t.cta}</a>
  <p class="factsl">${t.facts.flatMap(f=>f[0]?[`<span><b>${f[0]}</b>${f[1]}</span>`]:f[1].split(" · ").map(x=>`<span>${x}</span>`)).join("")}</p></div></section>
  <section class="band" id="overview"><div class="wrap"><span class="num">${t.ov.n}</span><h2>${t.ov.h}</h2>
  <div class="split"><div><p class="pull">${t.ov.pull}</p><p class="lede" style="margin-top:18px">${t.ov.not}</p></div><div class="copy">${[t.ov.p[1],t.ov.p[0],...t.ov.p.slice(2)].map(p=>`<p>${p}</p>`).join("")}</div></div></div></section>

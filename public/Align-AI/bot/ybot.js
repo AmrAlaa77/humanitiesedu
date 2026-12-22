@@ -188,7 +188,7 @@ async function mount(stage, opt = {}) {
     const inner = new THREE.Mesh(new THREE.CylinderGeometry(4.3, 4.3, 2.0, 36), pl); inner.rotation.x = Math.PI / 2; inner.position.y = 3; g.add(inner);
     const core = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.4, 2.4, 24), dk); core.rotation.x = Math.PI / 2; core.position.y = 3; g.add(core);
     for (const s of [-1, 1]) { const r = new THREE.Mesh(new THREE.BoxGeometry(3.6, 11, .8), s < 0 ? tl : dk); r.position.set(s * 2.4, -6.5, -.2); r.rotation.z = s * .22; g.add(r); }
-    g.userData.rosette = true; add(g, 122, -30, 3.0, [.1, .5, .2]);
+    g.userData.rosette = true; g.userData.rosette = true; add(g, 122, -30, 3.0, [.1, .5, .2]);
   }
   { // light bulb: glass globe, screw base, filament, the idea that lights up
     const g = new THREE.Group(), globe = new THREE.Mesh(new THREE.SphereGeometry(7, 28, 20), M(0xdfe6e6, { roughness: .25 })); globe.position.y = 3; g.add(globe);
@@ -276,14 +276,14 @@ async function mount(stage, opt = {}) {
     const face = new THREE.Mesh(new THREE.PlaneGeometry(9.4, 18.6), new THREE.MeshStandardMaterial({ map: scr, roughness: .4 })); face.position.z = .65; g.add(face);
     const cam = new THREE.Mesh(new THREE.CylinderGeometry(.5, .5, .3, 12), M(grey)); cam.rotation.x = Math.PI / 2; cam.position.set(0, 9.1, .75); g.add(cam);
     const dot = new THREE.Mesh(new THREE.SphereGeometry(1.5, 16, 12), M(0xd9534f, { roughness: .4 })); dot.position.set(4.6, 9.4, 1.4); g.add(dot);
-    g.rotation.set(.15, .3, -.15); add(g, 121, 30, 3.4, [.18, .5, .1]);
+    g.userData.phone = true; g.rotation.set(.15, .3, -.15); add(g, 121, 30, 3.4, [.18, .5, .1]);
   }
   // twelve more floating things, so no card shares its item with another
   { // headset
     const g = new THREE.Group(), m = M(ink, { roughness: .35 }), band = new THREE.Mesh(new THREE.TorusGeometry(8, .9, 10, 28, Math.PI), m); g.add(band);
     for (const s of [-1, 1]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.4, 3, 20), M(0x12a79f)); c.rotation.z = Math.PI / 2; c.position.set(s * 8, -.5, 0); g.add(c); }
     const boom = new THREE.Mesh(new THREE.CylinderGeometry(.35, .35, 9, 8), m); boom.position.set(-6, -5.5, 1.5); boom.rotation.z = .9; g.add(boom);
-    const mic = new THREE.Mesh(new THREE.SphereGeometry(1.1, 10, 8), m); mic.position.set(-2.4, -9, 2.5); g.add(mic); add(g, 116, 34, .9, [.2, .5, .1]);
+    const mic = new THREE.Mesh(new THREE.SphereGeometry(1.1, 10, 8), m); mic.position.set(-2.4, -9, 2.5); g.add(mic); g.userData.headset = true; add(g, 116, 34, .9, [.2, .5, .1]);
   }
   { // trophy
     const g = new THREE.Group(); g.userData.trophy = true; const gold = M(0xdfe6e6, { roughness: .25, metalness: .4 });
@@ -403,6 +403,24 @@ async function mount(stage, opt = {}) {
     g.add(new THREE.Mesh(new THREE.BoxGeometry(16, 20, .8), M(0xf6f7f5, { roughness: .4 })));   /* the same see-through teal as everything else that floats */
     for (const [z, ry] of [[.6, 0], [-.6, Math.PI]]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(16, 20), words); p.position.z = z; p.rotation.y = ry; p.renderOrder = 3; p.userData.raw = true; g.add(p); } g.userData.report = true; add(g, 118, 14, 1.2, [0, 0, 0]);
   }
+  { // office desk phone: a sloped base with a screen and keypad, the handset in its cradle; it lifts and dials on its own (generic, no brand)
+    const g = new THREE.Group(), body = M(ink, { roughness: .4 }), lite = M(0xdfe6e6, { roughness: .4 }), base = new THREE.Group(); g.add(base);
+    const b0 = new THREE.Mesh(new THREE.BoxGeometry(20, 13, 2.6), body); base.add(b0);
+    const scr = new THREE.Mesh(new THREE.PlaneGeometry(8.4, 4.2), new THREE.MeshStandardMaterial({ color: 0xc9eeea, roughness: .35, emissive: 0x12a79f, emissiveIntensity: .15 })); scr.position.set(4.2, 3.4, 1.35); base.add(scr);
+    const keys = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) { const mk = new THREE.MeshStandardMaterial({ color: 0xf6f7f5, roughness: .45, emissive: 0x12a79f, emissiveIntensity: 0 }), kb = new THREE.Mesh(new THREE.BoxGeometry(1.9, 1.3, .7), mk); kb.position.set(1.6 + c * 2.6, .2 - r * 1.75, 1.5); base.add(kb); keys.push(mk); }
+    const cradle = new THREE.Mesh(new THREE.BoxGeometry(5.6, 12, .8), lite); cradle.position.set(-6.4, 0, 1.4); base.add(cradle);
+    const hs = new THREE.Group(), grip = new THREE.Mesh(new THREE.BoxGeometry(3, 11, 2.2), body); hs.add(grip);
+    for (const yy of [5.6, -5.6]) { const cup = new THREE.Mesh(new THREE.BoxGeometry(4.2, 3, 2.8), body); cup.position.y = yy; hs.add(cup); }
+    hs.position.set(-6.4, 0, 3.2); base.add(hs);
+    const cord = new THREE.Mesh(new THREE.TorusGeometry(1.1, .3, 6, 14), lite); cord.position.set(-9.6, -4.6, 1.6); cord.rotation.y = Math.PI / 2; base.add(cord);
+    base.rotation.x = -.35;
+    g.userData.deskphone = true;
+    g.userData.tick = T => { const u = (T % 5) / 5, up = u < .7 ? Math.min(1, u / .12) : Math.max(0, 1 - (u - .7) / .12);   /* he lifts the handset, dials, then puts it back */
+      hs.position.set(-6.4 - 2.5 * up, 3.5 * up, 3.2 + 3 * up); hs.rotation.z = .35 * up;
+      const d = Math.floor((u - .14) / .045); keys.forEach((m, n) => { m.emissiveIntensity = u > .14 && u < .62 && n === [1, 4, 7, 2, 0, 5, 8, 3, 6, 10][d % 10] ? .9 : 0; });
+      scr.material.emissiveIntensity = u > .14 && u < .7 ? .45 : .15; };
+    add(g, 120, 6, 4.6, [.12, .4, .1]);
+  }
   paint(); Promise.all([document.fonts?.load('500 29px Poppins'), document.fonts?.load('600 32px "Noto Naskh Arabic"', 'ع')]).then(paint, () => {}); document.fonts?.ready.then(paint);
   new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
@@ -441,17 +459,21 @@ async function mount(stage, opt = {}) {
     pp.needsUpdate = true; geo.computeVertexNormals(); };
   let onBarriersNow = false;
   const place = T => {
+    /* computers, at the top: the hits run on their own clock, slow most of the time, with a fast burst for a few seconds now and then */
+    { if (J.hT == null) J.hT = T; const dT = Math.min(.1, Math.max(0, T - J.hT)), c = T % 10, bst = c < 3 ? Math.sin(Math.PI * c / 3) : 0; J.hT = T; J.hw = (J.hw || 0) + dT * (.7 + 1.3 * bst); }
     items.forEach((it, k) => { const a = it.a0 + T * .09 * fast, hk = 0, r = it.r * (opt.radius || 1) * radK * (1 - .72 * hk);   // down the page the orbit narrows and runs through his head
       const by = opt.oneItem ? 10 + Math.sin(a * 2) * 12 : it.y * 1.1 - 32 + Math.sin(a * 2 + k) * 4 + (opt.wave ? Math.sin(T * 1.3 + k * 1.9) * opt.wave : 0);
       it.o.position.set(Math.cos(a) * r, by + (HEADY + Math.sin(a * 2 + k) * 5 - by) * hk, Math.sin(a) * r * .62);
       /* computers, at the top: the tasks fly in at him, hit him, and bounce away, up or off to the left under the words */
-      it.fs = 1; it.rl = null; if (opt.travel && innerWidth >= 760 && headK < .5 && !it.g.userData.dream && !it.g.userData.report && !it.g.userData.son) { const mr = document.documentElement.dir === 'rtl' ? -1 : 1, P = 8, u = ((T + k * P / Math.max(1, items.length) * 2.3) % P) / P, cy = by * .6 + 6, up = k % 3 === 0, zl = J.Zl || 1;
-        const sx = 230 + (k % 4) * 18, sy = cy + ((k * 37) % 90) - 45;   // where it comes from, off to his right (his left in Arabic, mirrored)
-        const lx = up ? 14 - 70 : 14 - 300 * zl, ly = up ? cy + 150 : cy + 6 * zl;   // where the hit sends it: up, or off to the left under the words
-        if (u < .3) { const e = u / .3, ee = e * e; it.o.position.set(mr * (sx + (14 - sx) * ee), sy + (cy - sy) * ee, 40 * (1 - e) + 22); }   // flying in, faster as it comes
-        else if (u < .36) { const e = (u - .3) / .06; it.o.position.set(mr * (14 - Math.sin(e * Math.PI) * 10), cy + Math.sin(e * Math.PI) * 4, 22); }   // the hit
-        else if (u < .6) { const e = (u - .36) / .24, ee = 1 - (1 - e) * (1 - e); it.o.position.set(mr * (14 + (lx - 14) * ee), cy + (ly - cy) * ee + (up ? 0 : 12 * zl * Math.sin(e * Math.PI)), 22 + 60 * ee); }   // knocked away
-        else { const e = (u - .6) / .4, ee = e * e * (3 - 2 * e); it.o.position.set(mr * (lx + (sx - lx) * ee), ly + (sy - ly) * ee + Math.sin(e * Math.PI) * 30 * (k % 2 ? 1 : -1), 82 - 60 * e); it.rl = { e, d: [(k % 2 ? 1 : -1), (k % 3 ? 1 : -1), (k % 5 > 1 ? 1 : -1)] }; }   // it rolls back across from left to right, flipping, ready to come in again
+      it.fs = 1; it.rl = null; it.kn = null; if (opt.travel && innerWidth >= 760 && headK < .5 && it.g.userData.phone) it.fs = 1.6; if (headK < .5 && it.g.userData.deskphone) it.fs = 2.1;   /* the desk phone reads at a glance */ if (opt.travel && innerWidth >= 760 && headK < .5 && it.g.userData.bulb) { const mrb = document.documentElement.dir === 'rtl' ? -1 : 1; it.o.position.set(mrb * (46 + Math.sin(T * .37) * 22 + Math.sin(T * .91) * 6), HEADY - 24 + Math.sin(T * .29 + 1) * 34 + Math.sin(T * 1.1) * 5, 14 + Math.sin(T * .5) * 18); }   /* the idea floats freely, but only on his right, never off to the left */
+      else if (opt.travel && innerWidth >= 760 && headK < .5 && !it.g.userData.dream && !it.g.userData.report && !it.g.userData.son && !it.g.userData.rosette && !it.g.userData.headset) { const mr = document.documentElement.dir === 'rtl' ? -1 : 1, cy = by * .6 + 6, up = k % 3 === 0, zl = J.Zl || 1, ox = it.o.position.x, oy = it.o.position.y, oz = it.o.position.z;   // where it floats when it is not its turn
+        const hp = J.hp && J.hp.n === items.length ? J.hp : (J.hp = { n: items.length, m: new Map(items.filter(q => !q.g.userData.dream && !q.g.userData.report && !q.g.userData.son && !q.g.userData.bulb && !q.g.userData.rosette && !q.g.userData.headset).map((q, jj) => [q, jj])) }), jn = hp.m.get(it), nn = Math.max(1, hp.m.size), GAP = 2, D = 6, C = Math.max(D + GAP, nn * GAP), t = (((J.hw - jn * GAP) % C) + C) % C;   /* one at a time, every 2 seconds, each takes its turn: flies at him, hits, gets knocked away, rolls back to where it floated */
+        if (t < D) { const u = t / D, diss = !up && jn % 3 === 1, lx = up ? ox - 40 : 14 - 300 * zl, ly = up ? cy + 150 : cy + 6 * zl;
+          if (u < .25) { const e = u / .25, ee = e * e; it.o.position.set(ox + (mr * 14 - ox) * ee, oy + (cy - oy) * ee, oz + (22 - oz) * e); it.kn = { p: -1 }; }   // it flies at him, faster as it comes
+          else if (u < .32) { const e = (u - .25) / .07; it.o.position.set(mr * (14 - Math.sin(e * Math.PI) * 10), cy + Math.sin(e * Math.PI) * 4, 22); }   // the hit
+          else if (u < .55) { const e = (u - .32) / .23, ee = 1 - (1 - e) * (1 - e); it.o.position.set(mr * (14 + (lx - 14) * ee), cy + (ly - cy) * ee + (up ? 0 : 12 * zl * Math.sin(e * Math.PI)), 22 + 60 * ee); if (!up) it.kn = { p: 0, ee, hx: mr * 14, hy: cy, fx: ox, fy: oy, fz: oz, mr }; if (diss) { const q = Math.max(0, Math.min(1, (ee - .72) / .28)); it.fs = 1 - q * q * (3 - 2 * q); } }   /* some of them fade away at the far left edge */   // knocked away, up or off to the left under the words
+          else if (diss) { const e = (u - .55) / .45, q = Math.max(0, Math.min(1, (e - .7) / .3)); it.o.position.set(ox, oy, oz); it.fs = Math.max(.001, q * q * (3 - 2 * q)); }   // gone, then it quietly grows back where it floated
+          else { const e = (u - .55) / .45, ee = e * e * (3 - 2 * e); it.o.position.set(mr * lx + (ox - mr * lx) * ee, ly + (oy - ly) * ee + Math.sin(e * Math.PI) * 30 * (k % 2 ? 1 : -1), 82 + (oz - 82) * e); if (!up) it.kn = { p: 1, ee, hx: mr * 14, hy: cy, fx: ox, fy: oy, fz: oz, mr }; it.rl = { e, d: [(k % 2 ? 1 : -1), (k % 3 ? 1 : -1), (k % 5 > 1 ? 1 : -1)] }; } }   // it rolls straight back from left to right, flipping its own way, never left waiting in the corner
       }
       if (it.g.userData.dream) it.o.position.set(46, HEADY + 30 + Math.sin(T * 1.1) * 2.5, 16);   /* a real thought bubble: above and beside his head, never orbiting */
       if (it.g.userData.report || it.g.userData.son) it.o.position.set((innerWidth < 1500 ? 46 : -46) + Math.sin(T * .65) * 6, HEADY - 62 + Math.sin(T * 1.25) * 9 + Math.sin(T * .5) * 3, 18);
@@ -473,6 +495,7 @@ async function mount(stage, opt = {}) {
       else if (it.g.userData.bubble && J.past) it.g.rotation.set(.12, .5 + Math.sin(T * .8) * .2, .07);   /* the speech bubble keeps its three-quarter view, never flat */
       else if (it.g.userData.files) it.g.rotation.set(.3, Math.sin(T * .5) * .35, Math.sin(T * 1.7) * .05);
       else if (it.g.userData.upright) it.g.rotation.set(.28, T * .55 + k, 0);   /* the MacBook stays upright and turns slowly: screen, then the apple on the lid */
+      else if (opt.travel && innerWidth >= 760 && headK < .5 && !(it.kn && it.kn.p >= 0)) it.g.rotation.set(.22 + Math.sin(T * .6 + k) * .22, Math.sin(T * .5 + k * 1.3) * .6, Math.sin(T * .45 + k) * .12);   /* computers, at the top: while a thing floats it faces you and only sways, so it always reads as what it is; it tumbles only when knocked */
       else it.g.rotation.set(it.spin[0] * T * .6 * fast + k, it.spin[1] * T * .6 * fast + k * 1.7, it.spin[2] * T * .6 * fast);
       it.g.userData.tick && it.g.userData.tick(T); });
   };
@@ -567,14 +590,14 @@ async function mount(stage, opt = {}) {
       if (word && el.closest('#overview') && el.textContent.replace(/[^a-z]/gi, '').toLowerCase() === 'stays') { const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n, k = 3, q = null;   // the 4th character of "stays" is the y, found by measuring the text itself
         while ((n = tw.nextNode())) { const t = n.textContent; if (k < t.length) { const rg = document.createRange(); rg.setStart(n, k); rg.setEnd(n, k + 1); q = rg.getBoundingClientRect(); break; } k -= t.length; }
         if (q && q.width) { xx = q.left - q.width * .4; hg = q.bottom + q.height * .1; } }   // the hand sits on the lower tip of its tail
-      let hx = null, fh = null;   /* the leap from the collapsing letters lands on the M of "Method"; the hang that follows still happens at the tail of the y */
+      let hx = null, fh = null, fy = null;   /* the leap from the collapsing letters lands on the M of "Method"; the hang that follows still happens at the tail of the y */
       if (word && el === ws[ws.length - 1] && ws.length > 1 && ws[ws.length - 2].dataset.p !== 'm') { const mwd = ws[ws.length - 2], tw2 = document.createTreeWalker(mwd, NodeFilter.SHOW_TEXT); let n2; while ((n2 = tw2.nextNode()) && !n2.textContent.trim()); if (n2) { const chs = []; { const tw3 = document.createTreeWalker(mwd, NodeFilter.SHOW_TEXT); let n3; while ((n3 = tw3.nextNode())) for (let ci = 0; ci < n3.textContent.length; ci++) if (n3.textContent[ci].trim()) chs.push([n3, ci]); }   /* every letter of the word, whether it is one text or one element per letter */
-        const chr = k => { const g = document.createRange(); if (!chs[k]) return { width: 0, left: 0, right: 0, top: 0 }; g.setStart(chs[k][0], chs[k][1]); g.setEnd(chs[k][0], chs[k][1] + 1); return g.getBoundingClientRect(); }; const qE = chr(3), qO = chr(5); let mt = null; try { const cs2 = getComputedStyle(mwd), c2 = document.createElement('canvas').getContext('2d'); c2.font = cs2.fontStyle + ' ' + cs2.fontWeight + ' ' + cs2.fontSize + ' ' + cs2.fontFamily; const m2 = c2.measureText('hd'); mt = qE.top + (m2.fontBoundingBoxAscent - m2.actualBoundingBoxAscent) + 4; } catch (e) { }   /* he stands over the h, o and d of "Method", his soles on the tops of the h and the d */
-        if (qE.width && qO.width && mt != null) { hx = xx; xx = (qE.left + qE.right + qO.left + qO.right) / 4; top = mt; fh = [(qE.left + qE.right) / 2, (qO.left + qO.right) / 2]; }   /* one foot on the h, the other on the d */ } }
+        const chr = k => { const g = document.createRange(); if (!chs[k]) return { width: 0, left: 0, right: 0, top: 0 }; g.setStart(chs[k][0], chs[k][1]); g.setEnd(chs[k][0], chs[k][1] + 1); return g.getBoundingClientRect(); }; const qE = chr(2), qO = chr(5); let mt = null, fyy = null; try { const cs2 = getComputedStyle(mwd), c2 = document.createElement('canvas').getContext('2d'); c2.font = cs2.fontStyle + ' ' + cs2.fontWeight + ' ' + cs2.fontSize + ' ' + cs2.fontFamily; const mT = c2.measureText('t'), mD = c2.measureText('d'), yT = qE.top + (mT.fontBoundingBoxAscent - mT.actualBoundingBoxAscent) + 3, yD = qO.top + (mD.fontBoundingBoxAscent - mD.actualBoundingBoxAscent) + 3; mt = Math.min(yT, yD); fyy = [yT, yD]; } catch (e) { }   /* the user's pick: one toe on the tip of the t, the other on the tip of the d */   /* he stands over the h, o and d of "Method", his soles on the tops of the h and the d */
+        if (qE.width && qO.width && mt != null) { hx = xx; xx = (qE.left + qE.right + qO.left + qO.right) / 4; top = mt; fh = [(qE.left + qE.right) / 2, (qO.left + qO.right) / 2]; fy = fyy; }   /* one foot on the h, the other on the d */ } }
       if (word && !mword) { /* the letters of the heading fall, tumble and come back: his stops are measured while they are at rest and held while they move, so the stops never shift under his feet */ const c = J.lwc || (J.lwc = new WeakMap()), hh = el.closest('h2'), busy = !!(hh && (hh.querySelector('.lt.fall') || (hh.getAnimations && hh.getAnimations({ subtree: true }).some(a => a.playState === 'running')))), kk = W + 'x' + Hh + (rtl ? 'r' : ''), ch = c.get(el);
-        if (busy && ch && ch.k === kk) { top = ch.top - scrollY; hg = ch.hg - scrollY; xx = ch.xx; rgt = ch.rgt; hx = ch.hx; fh = ch.fh; } else if (!busy) c.set(el, { k: kk, top: top + scrollY, hg: hg + scrollY, xx, rgt, hx, fh }); }
+        if (busy && ch && ch.k === kk) { top = ch.top - scrollY; hg = ch.hg - scrollY; xx = ch.xx; rgt = ch.rgt; hx = ch.hx; fh = ch.fh; fy = ch.fy && ch.fy.map(v => v - scrollY); } else if (!busy) c.set(el, { k: kk, top: top + scrollY, hg: hg + scrollY, xx, rgt, hx, fh, fy: fy && fy.map(v => v + scrollY) }); }
       if (false) {  }   // he holds the lower end of the "y"
-      out.push({ el, top, rgt, hx, fh, hang: hg, x: Math.max(50, Math.min(W - 50, xx)), s: top + scrollY - Hh * .6 + (W >= 760 ? Math.max(0, sh.indexOf(el.closest ? (el.closest('.shot') || el) : el)) * Hh * .2 : 0), idx: els.indexOf(el) }); }
+      out.push({ el, top, rgt, hx, fh, fy, hang: hg, x: Math.max(50, Math.min(W - 50, xx)), s: top + scrollY - Hh * .6 + (W >= 760 ? Math.max(0, sh.indexOf(el.closest ? (el.closest('.shot') || el) : el)) * Hh * .2 : 0), idx: els.indexOf(el) }); }
     // phone: give the Hard conversations corner room to play before the next board takes over
     if (W < 760) for (const o of out) { if (o.el.tagName === 'FIGCAPTION' && sh[1] && sh[1].contains(o.el)) o.s -= Hh * .12; else if (o.el === sh[2]) o.s += Hh * .3; }
     { const oc = out.find(o => o.el.classList.contains('mwc')), om = out.find(o => o.el.classList.contains('mwm')); if (oc && om) { const nx = out.filter(o => o !== oc && o !== om && o.s > oc.s).reduce((m, o) => Math.min(m, o.s), 1e9); om.s = Math.max(om.s, oc.s + Hh * .32); for (const o of out) if (o !== oc && o !== om && o.s > oc.s && o.s < om.s + Hh * .3) o.s = om.s + Hh * .3; } }   /* a good while on the C, then a good while on the M, before he moves on */   // first the C of "Closed", then a little further down the page the M of "Method"
@@ -623,13 +646,14 @@ async function mount(stage, opt = {}) {
 
   /* the top of the letters right under his feet, measured from the letters themselves (capitals and tall letters included), so his soles rest on them and his legs never cross the text */
   const LT = { c: null, m: new Map() };
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { if (LT.m) LT.m.clear(); });
   const letterTop = (el, x0, x1) => { try { const h2 = el.closest('h2') || el, er = el.getBoundingClientRect(), cs = getComputedStyle(h2), font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
       const c = LT.c || (LT.c = document.createElement('canvas').getContext('2d')); c.font = font; let best = null;
       const tw = document.createTreeWalker(h2, NodeFilter.SHOW_TEXT); let n;
       while ((n = tw.nextNode())) { const par = n.parentElement; if (par && par.closest('.lt.fall')) continue; const t = n.textContent;
         for (let i = 0; i < t.length; i++) { const ch = t[i]; if (!ch.trim()) continue; const rg = document.createRange(); rg.setStart(n, i); rg.setEnd(n, i + 1); const r = rg.getBoundingClientRect();
           if (!r.width || r.right < x0 || r.left > x1 || Math.abs((r.top + r.bottom) / 2 - (er.top + er.bottom) / 2) > er.height * .6) continue;
-          const key = font + ch; let mm = LT.m.get(key); if (!mm) { const m = c.measureText(ch); mm = [m.fontBoundingBoxAscent, m.actualBoundingBoxAscent]; LT.m.set(key, mm); }
+          const key = font + ch; let mm = LT.m.get(key); if (!mm) { const m = c.measureText(ch); mm = [m.fontBoundingBoxAscent, m.actualBoundingBoxAscent]; if (!document.fonts || document.fonts.status === 'loaded') LT.m.set(key, mm); }   /* letter heights are kept only once the page's fonts have loaded, so a fallback font measured on opening never leaves his feet floating above the real letters */
           const top = r.top + (mm[0] - mm[1]); if (best == null || top < best) best = top; } }
       return best; } catch (e) { return null; } };
   const travel = T => {
@@ -714,7 +738,7 @@ async function mount(stage, opt = {}) {
     if (J.stand && J.seq && J.fy != null && J.fst != null) J.fa = (J.fa || 0) + ((J.fy - J.fst) - (J.fa || 0)) * .3; else if (!J.seq) J.fa = (J.fa || 0) * .85;   /* standing: his soles, as posed right now, rest on the margin; in the air the last value is kept */
     let oy1 = edge + (mode === 'hang' ? (J.hy == null ? 120 : J.hy) : (J.fst == null ? -100 : J.fst) + (J.fa || 0)) * sc1 / k;
     if (J.jdx != null && A.hang != null) { const f = ss(Math.min(1, J.jdx)), hy0 = J.hyH == null ? 120 : J.hyH, oF = A.top + ((J.fst == null ? -100 : J.fst) + (J.fa || 0)) * sc1 / k, oH = A.hang + hy0 * sc1 / k, hx0 = (A.hx != null ? A.hx : A.x) - .095 * hy0 * sc1 / k;
-      oy1 = oF + (oH - oF) * f - Math.sin(Math.PI * Math.min(1, J.jdx)) * eh * .12; x1 = A.x + (hx0 - A.x) * f; }   /* a small hop up and over, then down until his hand meets the tail of the y */
+      const jx = Math.min(1, J.jdx), cl = v => Math.max(0, Math.min(1, v)), fxj = ss(cl((jx - .18) / .5)), fyj = ss(cl((jx - .22) / .62)); oy1 = oF + (oH - oF) * fyj - Math.sin(Math.PI * cl(jx / .8)) * eh * .42; x1 = A.x + (hx0 - A.x) * fxj; }   /* a real jump: he pushes off the h and d, flies up and over in the air (no gliding along the word), then drops until his hand catches the tail of the y */
     J.oy = oy1; J.ox = x1; const ex = x1;
     // the last card: he jumps in and lands sitting
     const fb = opt.seat && opt.seat.getBoundingClientRect(), inFoot = fb && fb.top < Hh * .72;
@@ -745,11 +769,13 @@ async function mount(stage, opt = {}) {
     /* on the letters of "The Closed-Loop Method" his soles sit exactly on the top of the C and the M, as the camera shows them */
     { const onW = !!(A && A.el.classList && A.el.classList.contains('lw') && mode === 'feet' && p > .5 && rig.scale.x <= sc1 * 1.05 && (J.stand || A === R[0])),   /* only once he is his small size on the page, never while he is still the big figure from the top */ onL = !!(A && A.el.classList && A.el.classList.contains('mw') && mode === 'feet' && J.stand) || onW; let ty = 0, tx = 0;   /* on every word he stands on (Motivation, fades., stays.): his soles on the tops of the letters, legs above the word, never through it */
       /* on "Method": his legs open so one sole lands on the h and the other on the d */
-      { const want = onW && A.fh ? Math.abs(A.fh[1] - A.fh[0]) : 0; if (!want) J.spr = (J.spr || 0) * .85;
+      { const want = onW && A.fh ? Math.abs(A.fh[1] - A.fh[0]) : 0; if (!want) { J.spr = (J.spr || 0) * .85; J.tz = (J.tz || 0) * .85; }
         if (J.spr > .002) { for (const [nm, sg, f] of [['LeftUpLeg', 1, 1], ['RightUpLeg', -1, 1], ['LeftFoot', 1, -1], ['RightFoot', -1, -1]]) { const b = bones[nm]; if (!b) continue; b.parent.getWorldQuaternion(qP); qA.setFromAxisAngle(vZ, sg * f * J.spr * SPR); b.quaternion.premultiply(qP.clone().invert().multiply(qA).multiply(qP)); b.updateMatrixWorld(true); } }
         if (want) { rig.updateMatrixWorld(true); const xs = ['LeftToeBase', 'RightToeBase'].map(nm => (bones[nm].getWorldPosition(vL).project(cam).x + 1) / 2 * W), cur = Math.abs(xs[1] - xs[0]); J.spr = Math.max(0, Math.min(.6, (J.spr || 0) + (want - cur) * .002)); } }
       if (onL) { rig.updateMatrixWorld(true); let py = -1e9, sx = 0, fx0 = 1e9, fx1 = -1e9; for (const nm of ['LeftToeBase', 'RightToeBase']) { bones[nm].getWorldPosition(vL).project(cam); py = Math.max(py, (1 - vL.y) / 2 * Hh); const fxp = (vL.x + 1) / 2 * W; sx += fxp / 2; fx0 = Math.min(fx0, fxp); fx1 = Math.max(fx1, fxp); }
-        const lt = letterTop(A.el, fx0 - 6, fx1 + 6); ty = (py - (lt == null ? A.top : lt)) * k; tx = onW ? 0 : (A.x - sx) * k; }
+        const lt = letterTop(A.el, fx0 - 6, fx1 + 6); ty = (py - (lt == null ? A.top : lt)) * k; tx = onW ? (A.fh ? ((A.fh[0] + A.fh[1]) / 2 - sx) * k : 0) : (A.x - sx) * k;   /* on "Method" his feet are centred exactly between the t and the d, whatever the screen size */
+        if (onW && A.fh && A.fy) { const ts = ['LeftToeBase', 'RightToeBase'].map(nm => { bones[nm].getWorldPosition(vL).project(cam); return [(vL.x + 1) / 2 * W, (1 - vL.y) / 2 * Hh]; }).sort((a, b) => a[0] - b[0]);   /* each toe on its own tip: the left one on the t, the right one on the d */
+          ty = (ts[1][1] - A.fy[1]) * k; const want = A.fy[0] - A.fy[1], cur = ts[0][1] - ts[1][1]; J.tz = Math.max(-.3, Math.min(.3, (J.tz || 0) + (want - cur) * .0008)); } }
       J.mwy = (J.mwy || 0) + (ty - (J.mwy || 0)) * .3; J.mwx = (J.mwx || 0) + (tx - (J.mwx || 0)) * .3; rig.position.y += J.mwy; rig.position.x += J.mwx; }
     // items keep their own size and circle around his chest, whatever his size
     const Z = Math.max(1, sc / (Hh * k / 188)); J.Zl = Z;   // the floating items: same size and flight as in the version you recorded (kept as is)
@@ -775,7 +801,7 @@ async function mount(stage, opt = {}) {
     const sel = boardK === -2 ? -2 : boardK >= 0 ? boardK : onShot && bubbleK >= 0 ? bubbleK : onReport && reportK >= 0 ? reportK : stopI === 10 && filesK >= 0 ? filesK : stopI === 9 && iceK >= 0 ? iceK : onMethod && keysK >= 0 ? keysK : onPractice ? 9 : onBarriers ? 5 : lastStop && dreamK >= 0 ? dreamK : onBoard ? items.findIndex(it => it.g.userData.cal) : stopI === 2 ? 0 : stopI === 3 && certK >= 0 ? certK : pick;   // past the hero only one thing floats down with him at each stop: clock, controller, laptop, calendar, folder...
     J.past = p > .5; J.dual = onReport; const solo = !!(items[sel] && (items[sel].g.userData.bubble || items[sel].g.userData.report || items[sel].g.userData.meal || items[sel].g.userData.cal || items[sel].g.userData.son || sel === J.board)) && p > .5 && !allOn && stopI > 1;   /* the speech bubble floats alone: nothing fading out behind it */
     const bI = R.findIndex(r => r.el.id === 'barriers'), bulbOK = p <= .5 || (bI >= 0 && i >= bI && R[bI].el.getBoundingClientRect().top < Hh * .75 && (i > bI || !J.seq || (J.ju || 0) >= .6));   /* only once the Barriers card's top edge is on screen and he has leapt across it: never while he still stands on the C above */   /* past the hero the light bulb only shows once he has crossed the top edge of the Barriers card */
-    items.forEach((it, i) => { const also = J.dual && it.g.userData.report; if (solo && i !== sel && !also) it.w = 0; const w0 = it.w == null ? 1 : it.w; it.w = w0 + ((p > .5 && !allOn ? ((i === sel || also) && stopI > 1 ? 1 : 0) : 1) - w0) * .08; it.o.visible = !it.g.userData.gone && (fw < .97 || it.g.userData.dream) && it.w > .02 && (!it.g.userData.bulb || bulbOK);
+    items.forEach((it, i) => { const also = J.dual && it.g.userData.report; if (solo && i !== sel && !also) it.w = 0; const w0 = it.w == null ? 1 : it.w; it.w = w0 + ((p > .5 && !allOn ? ((i === sel || also) && stopI > 1 ? 1 : 0) : 1) - w0) * .08; it.o.visible = !it.g.userData.gone && (fw < .97 || it.g.userData.dream) && it.w > .02 && (!it.g.userData.bulb || bulbOK) && !(p <= .5 && (it.g.userData.rosette || it.g.userData.headset)) && (!it.g.userData.deskphone || p <= .5);   /* at the top: no rosette and no headset; the desk phone floats only there */
       const o = it.o.position; o.x /= Z; o.z /= Z; o.y = o.y / Z + 40 * (1 - 1 / Z); it.g.scale.setScalar(1.45 * 1.35 * (opt.itemScale || 1) * (it.fs == null ? 1 : Math.max(.001, it.fs)) / Z * 1 * (it.g.userData.dream ? 1.7 : 1 - fw) * (it.g.userData.held && onPractice ? .55 : 1) * Math.max(.001, it.w) * (1 + J.big * ss(Math.min(1, Math.max(0, (p - .5) * 2)))));   // travelling alone, it is shown bigger
       if (it.g.userData.report || it.g.userData.son) it.g.visible = (i === sel || also) && p > .5 && !allOn;
       if (it.g.userData.files) it.g.visible = J.holdF || allOn || !(p > .5);
@@ -803,14 +829,23 @@ async function mount(stage, opt = {}) {
     const L = (a, b, t) => a + (b - a) * t, tA = 1 - p, ah = document.getElementById('align-hero'), endY = ah ? Math.max(Hh * .5, ah.getBoundingClientRect().bottom + scrollY - Hh * .6) : Hh * 2;
     const ry = Math.PI * 2 * Math.min(1, Math.max(0, scrollY / endY)); 
     const kk = .35;   // his turn follows the scroll almost at once
-    const face = Math.round((ry + slow) / (Math.PI * 2)) * Math.PI * 2 + Math.sin(T * .35) * .25; root.rotation.y = L(root.rotation.y, (J.yawT || 0) + (!phone && p < .5 ? Math.sin(T * .3) * Math.PI / 4 * (1 - 2 * p) : 0), kk);   /* computers, at the top: he turns no more than 45 degrees each way */ /* facing forward, except when he walks: then in side view, facing the way he goes */ root.rotation.x = L(root.rotation.x, L(-.05, -.2, tA) * (1 - p) , kk); root.rotation.z = L(root.rotation.z, L(-.126, 0, tA) * (1 - p), kk); };
+    const face = Math.round((ry + slow) / (Math.PI * 2)) * Math.PI * 2 + Math.sin(T * .35) * .25; root.rotation.y = L(root.rotation.y, (J.yawT || 0) + (!phone && p < .5 ? Math.sin(T * .3) * Math.PI / 4 * (1 - 2 * p) : 0), kk);   /* computers, at the top: he turns no more than 45 degrees each way */ /* facing forward, except when he walks: then in side view, facing the way he goes */ root.rotation.x = L(root.rotation.x, L(-.05, -.2, tA) * (1 - p) , kk); root.rotation.z = L(root.rotation.z, L(-.126, 0, tA) * (1 - p) + (J.tz || 0), kk); };
   /* at the top of the page the floating things stay to the right of the tagline, past the word "Intelligence" */
-  const clearHero = () => { if (innerWidth < 760 || document.documentElement.dir === 'rtl') return; const h = 1 - Math.min(1, Math.max(0, (scrollY - innerHeight * .4) / (innerHeight * .4))); if (h <= 0) return;
+  const clearHero = () => { J.chp = null; if (innerWidth < 760 || document.documentElement.dir === 'rtl') return; const h = 1 - Math.min(1, Math.max(0, (scrollY - innerHeight * .4) / (innerHeight * .4))); if (h <= 0) return;
     const tg = document.querySelector('.hero .tagline'); if (!tg) return; const rg = document.createRange(); rg.selectNodeContents(tg);
     const cr = R.domElement.getBoundingClientRect(), W = cr.width, left = Math.min(W * .72, rg.getBoundingClientRect().right - cr.left + 110), tb = rg.getBoundingClientRect().bottom, txb = Math.max(tb, ...[...document.querySelectorAll('.hero p, .hero h1')].map(e => e.getBoundingClientRect()).filter(r => r.height && r.top < tb + 170).map(r => r.bottom)) - cr.top + 18;   /* below the words the space is free: the tasks may fly through it */
+    J.chp = { left, W, txb, h };   /* kept so a task rolling home lands where the clearing puts its float spot */
     scene.updateMatrixWorld(); cam.updateMatrixWorld();
-    items.forEach(it => { if (!it.o.visible) return; const v = it.o.getWorldPosition(new THREE.Vector3()).project(cam), sx = (v.x + 1) / 2 * W, to = left + (W - left) * Math.min(1, Math.max(0, sx / W));
-      if (to <= sx || (1 - v.y) / 2 * cr.height > txb) return; v.x = (sx + (to - sx) * h) / W * 2 - 1; it.o.position.copy(it.o.parent.worldToLocal(v.unproject(cam))); }); };
+    items.forEach(it => { if (!it.o.visible || it.g.userData.bulb) return; const v = it.o.getWorldPosition(new THREE.Vector3()).project(cam), sx = (v.x + 1) / 2 * W, to = left + (W - left) * Math.min(1, Math.max(0, sx / W));
+      const yy = (1 - v.y) / 2 * cr.height, g = Math.max(0, Math.min(1, (yy - txb) / 280)), hg = h * (1 - g * g * (3 - 2 * g)); if (to <= sx || hg <= 0) return; v.x = (sx + (to - sx) * hg) / W * 2 - 1;   /* eased over a band below the words, so a task drifting down past them glides across instead of jumping from one side to the other */ it.o.position.copy(it.o.parent.worldToLocal(v.unproject(cam))); }); };
+  /* computers, at the top: a task knocked to the left sails all the way to the far edge of the page, then rolls back from there to where it floated */
+  const sweepHero = () => { if (innerWidth < 760) return; const cr = R.domElement.getBoundingClientRect(), W = cr.width, Z = J.Zl || 1, v = new THREE.Vector3(); let done = false;
+    const hp = [...document.querySelectorAll('.hero h1, .hero .tagline, .hero .clutter')].map(e => e.getBoundingClientRect()).filter(r => r.height), tb = hp.length ? Math.max(...hp.map(r => r.bottom)) - cr.top : null;
+    const P = (x, y, z) => { v.set(x / Z, y / Z + 40 * (1 - 1 / Z), z / Z); rig.localToWorld(v); v.project(cam); const c = J.chp; if (!c || document.documentElement.dir === 'rtl') return v.x; const sx = (v.x + 1) / 2 * c.W, yy = (1 - v.y) / 2 * cr.height, to = c.left + (c.W - c.left) * Math.min(1, Math.max(0, sx / c.W)), g = Math.max(0, Math.min(1, (yy - c.txb) / 280)), hg = c.h * (1 - g * g * (3 - 2 * g)); return to <= sx || hg <= 0 ? v.x : (sx + (to - sx) * hg) / c.W * 2 - 1; };
+    items.forEach(it => { const n = it.kn; if (!n || !it.o.visible) return; if (!done) { scene.updateMatrixWorld(); cam.updateMatrixWorld(); done = true; }
+      const w0 = it.o.getWorldPosition(new THREE.Vector3()).project(cam), L = (n.mr > 0 ? -.96 : .96), x = n.p < 0 ? w0.x : n.p === 0 ? w0.x + (L - w0.x) * n.ee : L + (w0.x - L) * n.ee;   /* blended from where it really is, so it leaves the hit and lands home with no jump */
+      const w = w0; w.x = x; const sy = (1 - w.y) / 2 * cr.height; if (tb != null && sy < tb + 46) w.y = 1 - (tb + 46) / cr.height * 2;   /* always under the words, never across them */
+      it.o.position.copy(it.o.parent.worldToLocal(w.unproject(cam))); }); };
   /* falling tea never goes lower than the spot it makes on the card */
   const keepSpill = () => { const ch = document.getElementById('chaos'), fi = items.find(it => it.g.userData.files); if (!ch || !fi) return; const cr = R.domElement.getBoundingClientRect(), low = ch.getBoundingClientRect().top + 92; scene.updateMatrixWorld(); cam.updateMatrixWorld();
     let sx = 0, nx = 0; fi.g.traverse(o => { if (o.userData.drop && o.visible) { const v = o.getWorldPosition(new THREE.Vector3()).project(cam); sx += cr.left + (v.x + 1) / 2 * cr.width; nx++; if (cr.top + (1 - v.y) / 2 * cr.height > low) o.visible = false; } });
@@ -858,7 +893,7 @@ async function mount(stage, opt = {}) {
       const cr = (px - fyPx) * k; b.fy = b.fy == null ? cr : b.fy + (cr - b.fy) * .3; b.g.position.y += b.fy;
       if (b.it && n === 2 && b.bs.Head) { b.bs.Head.getWorldPosition(b.v); b.g.worldToLocal(b.v); b.it.position.set(b.v.x * .8, b.v.y + 44 + Math.sin(T * 1.6 + n) * 3, b.v.z + 8); b.it.rotation.set(.45, Math.sin(T * .8 + n) * .5, 0); b.it.scale.setScalar(1.45 * 1.35 * 1.7 * (opt.itemScale || 1)); } else if (b.it && n === 0 && b.bs.Hips) { b.bs.Hips.getWorldPosition(b.v); b.g.worldToLocal(b.v); const a = T * 1.6, u = (T % 7) / 7, dn = u < .4 ? 0 : u < .7 ? ss((u - .4) / .3) : 1 - ss((u - .7) / .3); b.it.position.set(b.v.x + Math.cos(a) * 70 * (1 - .4 * dn), b.v.y + 40 - 300 * dn, b.v.z + Math.sin(a) * 50 + 20); b.it.rotation.set(T * 2.1, T * 1.4, Math.sin(T * 1.3) * .4); b.it.scale.setScalar(1.45 * 1.35 * 2.8 * (opt.itemScale || 1)); }   /* the bigger laptop spins, flips, drops down over the board and climbs back up */   /* the laptop circles him, turning and flipping over as it goes */ else if (b.it) { b.it.position.set(rtl ? 52 : -52, b.hd * .72 + Math.sin(T * 1.6 + n) * 4, 10); b.it.rotation.y = Math.sin(T * .8 + n) * .5; } });
   };
-  const draw = T => { uTime.value = T; pose(T); place(T); if (opt.travel) { travel(T); clearHero(); keepSpill(); crewRun(T); R.render(scene, cam); return; } items.forEach(it => it.o.visible = !small || !!opt.oneItem);
+  const draw = T => { uTime.value = T; pose(T); place(T); if (opt.travel) { travel(T); clearHero(); sweepHero(); keepSpill(); crewRun(T); R.render(scene, cam); return; } items.forEach(it => it.o.visible = !small || !!opt.oneItem);
     if (sit) { const k = opt.items === false ? .45 : 1; root.rotation.y = Math.sin(T * .35 * k) * .25; rig.position.set(0, Math.sin(T * 1.1 * k) * (k < 1 ? 3 : 6) + 24, 0); }
     else { const goal = scrolled() * Math.PI * 6 + (opt.hero ? scrollY / innerHeight * Math.PI * 2 + T * .25 : 0); spin += (goal - spin) * .12; root.rotation.y = spin; rig.position.set(0, opt.hero ? Math.sin(T * .7) * 5 : small ? 0 : Math.sin(T * .7) * 30 + 30, 0); }
     R.render(scene, cam); };
