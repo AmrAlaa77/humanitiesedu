@@ -614,11 +614,19 @@ async function mount(stage, opt = {}) {
   const BOLT_A = new THREE.Color(0x8fdcd6), BOLT_B = new THREE.Color(0xe3241b);
   const mkBolts = () => { const g = new THREE.Group(), sh = new THREE.Shape(); [[0, 14], [-4.5, 2], [-.6, 2.4], [-3, -9], [5, 4.2], [1, 3.8], [3.6, 14]].forEach(([x, y], n) => n ? sh.lineTo(x, y) : sh.moveTo(x, y)); sh.closePath();
     const geo = new THREE.ShapeGeometry(sh), ms = [0, 1, 2].map(() => { const mat = new THREE.MeshBasicMaterial({ color: 0x8fdcd6, transparent: true, opacity: .9, side: THREE.DoubleSide, depthTest: false }); const m = new THREE.Mesh(geo, mat); m.renderOrder = 9; g.add(m); return m; });
-    g.visible = false; return { g, ms }; };
+    /* fire around his head when he turns red: flames in the same deep red as the darkest bolt */
+    const fs = new THREE.Shape(); fs.moveTo(0, 0); fs.bezierCurveTo(4.2, 0, 5, 5.5, 2.6, 9); fs.bezierCurveTo(1.6, 11, 1.4, 13, 0, 17); fs.bezierCurveTo(-1.2, 13, -3.4, 11.5, -3.6, 8.5); fs.bezierCurveTo(-5, 5, -4, 0, 0, 0);
+    const fgeo = new THREE.ShapeGeometry(fs), fire = new THREE.Group(); g.add(fire);
+    const fl = [0, 1, 2, 3, 4, 5, 6].map(n => { const m = new THREE.Mesh(fgeo, new THREE.MeshBasicMaterial({ color: 0xe3241b, transparent: true, opacity: 0, side: THREE.DoubleSide, depthTest: false })); m.renderOrder = 8; fire.add(m); return m; });
+    g.visible = false; return { g, ms, fire, fl }; };
   const boltsFx = (b, ph, T) => { const a = ph < .78 ? ss(ph / .78) : 1 - ss((ph - .78) / .22);   // anger: builds over the three points, then cools in the breath
     const dt = Math.min(.1, Math.max(0, T - (b.lt == null ? T : b.lt))); b.lt = T; b.ang = (b.ang || 0) + dt * (1.2 + 3.4 * a); const spin = b.ang, r = 30 + 12 * a, c = new THREE.Color().copy(BOLT_A).lerp(BOLT_B, a);
     b.ms.forEach((m, n) => { const an = spin + n * Math.PI * 2 / 3, z = Math.sin(an); m.position.set(Math.cos(an) * r, Math.sin(T * 3 + n) * (2 + 4 * a), z * r * .5); m.scale.setScalar(1.1 + 1.9 * a); m.rotation.z = Math.cos(an) * .5;
-      m.material.color.copy(c); m.material.opacity = z < 0 ? .45 : .92; }); };
+      m.material.color.copy(c); m.material.opacity = z < 0 ? .45 : .92; });
+    if (b.fl) { const f = ss(Math.max(0, Math.min(1, (a - .62) / .3)));   // the fire flares up only when he is red, and dies down as he cools
+      b.fire.visible = f > .01; b.fl.forEach((m, n) => { const an = n * Math.PI * 2 / b.fl.length + Math.sin(T * .8 + n) * .2, rr = 19 + Math.sin(T * 5 + n * 2.1) * 1.5, z = Math.sin(an);
+        m.position.set(Math.cos(an) * rr, -38 + Math.sin(T * 9 + n) * 1.2, z * rr * .55); m.rotation.set(0, 0, -Math.cos(an) * .35 + Math.sin(T * 11 + n) * .12);
+        m.scale.set(f * 1.4 * (.8 + .15 * Math.sin(T * 13 + n)), f * 1.4 * (1.1 + .35 * Math.sin(T * 10 + n * 1.7)), 1); m.material.color.copy(BOLT_B); m.material.opacity = (z < 0 ? .5 : .9) * f; }); } };
   const PATH = [
     [['wstop', 0, CL('wstop'), 2.2]],   // he struts over the letters of "Motivation fades." in side view, then walks to a stop
     [['jdown', 1, CL('jdown'), 1]],                                                                       // the letters collapse and he falls with them onto "stays."
@@ -722,7 +730,7 @@ async function mount(stage, opt = {}) {
         else { const a = ss(Math.min(1, vx / .18)), b = ss(Math.max(0, (vx - .82) / .18)); x1 = (xs + (mx - xs) * a) + (Bn.x - mx) * b; } } }
     if (i === 8 && has('point2') && p > .5 && (!q || (q[0] === HOLD && u >= .849))) { if (J.l8 == null) J.l8 = T; q = ANGRY(); const L8 = seqLen(q); J.l8L = L8; tq = .2 + ((T - J.l8) % Math.max(.5, L8 - .4)); } else J.l8 = null;   /* hard conversations, back to back, at the corner of the card where he waits: the angry point, he turns his back on it (dismissing), dodges, points again, then a breath, and round again until he moves on */
     if (i === 7 && !q && (has('sitting') || has('files')) && p > .5) { if (J.l7 == null) J.l7 = T; if (has('sitting')) { q = [['sitting', 0, CL('sitting'), 1]]; tq = .35 + (T - J.l7) % Math.max(.5, CL('sitting') - .7); } else { q = [['files', 0, CL('files'), 1]]; tq = Math.min(CL('files') - .3, T - J.l7); } } else if (i !== 7) J.l7 = null;   /* the team board: he sits on the card's top edge with your Sitting move, as on computers, until he hops on */
-    if (i === 9 && !q && has('lay') && p > .5) { if (J.l9 == null) J.l9 = T; q = [['lay', 0, 3.9, 1]]; tq = Math.min(3.6, T - J.l9); } else if (i !== 9) J.l9 = null;   /* on the burnout board he lies down as soon as he gets there and stays lying until he jumps on */
+    if (i === 9 && !q && (has('msit') || has('lay')) && p > .5) { if (J.l9 == null) J.l9 = T; if (has('msit')) { q = [['msit', 0, .03, .0025]]; tq = 6; } else { q = [['lay', 0, 3.9, 1]]; tq = Math.min(3.6, T - J.l9); } } else if (i !== 9) J.l9 = null;   /* on the burnout board he sits on the card's top edge in your sitting pose, burger and fries above his head, until he jumps on */
     { if (!J.bolts) { const b = mkBolts(); rig.add(b.g); J.bolts = b.g; J.boltB = b; }
       const on = i === 8 && J.l8 != null && p > .5; J.bolts.visible = on; if (on) { J.bolts.position.set(0, (J.hd == null ? 160 : J.hd) + 30, 0); boltsFx(J.boltB, ((T - J.l8) % (J.l8L || 6)) / (J.l8L || 6), T); } } /* angry: three small bolts flash around his head on the hard conversations card */
     { const lq = q && q[q.length - 1], jj = !!q && ju >= 0 && ju < .96 && !!lq && JUMPS.has(lq[0]);   /* once the jump has finished he is standing again: soles on the edge */ J.stand = mode === 'feet' && !(jj && !(lq[0] === 'jump2' && (ju < .46 || ju > .8))); }
@@ -765,7 +773,7 @@ async function mount(stage, opt = {}) {
       if (fw > 0) { floatPose(Pj); B = mix(B, Pj, ss(Math.min(1, Math.max(0, fw * 1.4 - .2))), Pf); yo = yo * (1 - fw) + FLOATY * ss(fw); }
       apply(B, ground + B.y + yo + STAND); breathe(T); contact(); }
     /* sitting on the team board card: his seat, not his feet, rests on the card's top edge, legs hanging over it */
-    { let dy = 0; if (J.l7 != null && has('sitting') && J.seq && J.seq[0] && J.seq[0][0] === 'sitting') { rig.updateMatrixWorld(true); const hy = bones.Hips.getWorldPosition(vL).y; let fy = 1e9; for (const nm of ['LeftToeBase', 'RightToeBase']) fy = Math.min(fy, bones[nm].getWorldPosition(vL).y); dy = Math.max(0, hy - fy - 6 * rig.scale.x); }
+    { let dy = 0; if ((J.l7 != null && has('sitting') && J.seq && J.seq[0] && J.seq[0][0] === 'sitting') || (J.l9 != null && J.seq && J.seq[0] && J.seq[0][0] === 'msit')) { rig.updateMatrixWorld(true); const hy = bones.Hips.getWorldPosition(vL).y; let fy = 1e9; for (const nm of ['LeftToeBase', 'RightToeBase']) fy = Math.min(fy, bones[nm].getWorldPosition(vL).y); dy = Math.max(0, hy - fy - 6 * rig.scale.x); }
       J.sitDy = (J.sitDy || 0) + (dy - (J.sitDy || 0)) * .25; rig.position.y -= J.sitDy; }
     /* on the letters of "The Closed-Loop Method" his soles sit exactly on the top of the C and the M, as the camera shows them */
     { const onW = !!(A && A.el.classList && A.el.classList.contains('lw') && mode === 'feet' && p > .5 && rig.scale.x <= sc1 * 1.05 && (J.stand || A === R[0])),   /* only once he is his small size on the page, never while he is still the big figure from the top */ onL = !!(A && A.el.classList && A.el.classList.contains('mw') && mode === 'feet' && J.stand) || onW; let ty = 0, tx = 0;   /* on every word he stands on (Motivation, fades., stays.): his soles on the tops of the letters, legs above the word, never through it */
@@ -886,7 +894,8 @@ async function mount(stage, opt = {}) {
         fx = r.left + r.width * (rtl ? .25 : .75); fyPx = r.top - 2; crewItem(b, 6); }
       else if (n === 1) { q = ANGRY(); const L = seqLen(q); tq = .2 + t % Math.max(.5, L - .4); fx = rtl ? r.left + eh * .3 : r.right - eh * .3; crewItem(b, -1);
         if (!b.bolts) { b.bolts = mkBolts(); b.g.add(b.bolts.g); } b.bolts.g.visible = true; b.bolts.g.position.set(0, b.hd + 30, 0); boltsFx(b.bolts, (t % L) / L, T); }
-      else { q = has('lay') ? [['lay', 0, 3.9, 1]] : null; tq = Math.min(3.6, t); fx = r.left + r.width * (rtl ? .38 : .62); fyPx = r.top; yaw = -Math.PI / 2; feet = ['LeftToeBase', 'RightToeBase', 'Hips', 'Head', 'Spine1', 'LeftHand', 'RightHand']; crewItem(b, iceK); }
+      else if (has('msit')) { q = [['msit', 0, .03, .0025]]; tq = 6; fx = r.left + r.width * (rtl ? .38 : .62); fyPx = r.top - 2; feet = ['Hips']; crewItem(b, iceK); }   /* burnout: he sits on the card's top edge in your sitting pose, burger and fries above his head */
+        else { q = has('lay') ? [['lay', 0, 3.9, 1]] : null; tq = Math.min(3.6, t); fx = r.left + r.width * (rtl ? .38 : .62); fyPx = r.top; yaw = -Math.PI / 2; feet = ['LeftToeBase', 'RightToeBase', 'Hips', 'Head', 'Spine1', 'LeftHand', 'RightHand']; crewItem(b, iceK); }
       crewPose(b, q, tq); if (b.chair) chairPose(b); b.r.rotation.y = yaw; b.g.position.set((fx - W / 2) * k, 0, 0);
       const lo = crewLow(b, feet); b.hd = crewLow(b, ['Head']); b.g.position.y = (Hh / 2 - fyPx) * k - lo * sc;
       /* the camera sees him a little from the front: measure where his soles land on the screen and lift or lower him onto the edge */
