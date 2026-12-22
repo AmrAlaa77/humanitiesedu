@@ -445,11 +445,13 @@ async function mount(stage, opt = {}) {
       const by = opt.oneItem ? 10 + Math.sin(a * 2) * 12 : it.y * 1.1 - 32 + Math.sin(a * 2 + k) * 4 + (opt.wave ? Math.sin(T * 1.3 + k * 1.9) * opt.wave : 0);
       it.o.position.set(Math.cos(a) * r, by + (HEADY + Math.sin(a * 2 + k) * 5 - by) * hk, Math.sin(a) * r * .62);
       /* computers, at the top: the tasks fly in at him, hit him, and bounce away, up or off to the left under the words */
-      it.fs = 1; if (opt.travel && innerWidth >= 760 && headK < .5 && !it.g.userData.dream && !it.g.userData.report && !it.g.userData.son) { const P = 5.2, u = ((T + k * P / Math.max(1, items.length) * 2.3) % P) / P, cy = by * .6 + 6, up = k % 3 === 0;
-        const sx = 230 + (k % 4) * 18, sy = cy + ((k * 37) % 90) - 45;   // where it comes from, off to his right
-        if (u < .42) { const e = u / .42, ee = e * e; it.o.position.set(sx + (14 - sx) * ee, sy + (cy - sy) * ee, 40 * (1 - e) + 22); }   // flying in, faster as it comes
-        else if (u < .5) { const e = (u - .42) / .08; it.o.position.set(14 - Math.sin(e * Math.PI) * 10, cy + Math.sin(e * Math.PI) * 4, 22); }   // the hit
-        else { const e = (u - .5) / .5, ee = 1 - (1 - e) * (1 - e); const zl = J.Zl || 1; it.o.position.set(up ? 14 - 70 * ee : 14 - 300 * zl * ee, up ? cy + 150 * ee : cy + (6 * ee + 12 * Math.sin(e * Math.PI)) * zl, 60 * ee + 22); it.fs = e > (up ? .55 : .85) ? Math.max(0, 1 - (e - (up ? .55 : .85)) / (up ? .3 : .15)) : 1; }   // bounced away, fading as it goes
+      it.fs = 1; it.rl = null; if (opt.travel && innerWidth >= 760 && headK < .5 && !it.g.userData.dream && !it.g.userData.report && !it.g.userData.son) { const mr = document.documentElement.dir === 'rtl' ? -1 : 1, P = 8, u = ((T + k * P / Math.max(1, items.length) * 2.3) % P) / P, cy = by * .6 + 6, up = k % 3 === 0, zl = J.Zl || 1;
+        const sx = 230 + (k % 4) * 18, sy = cy + ((k * 37) % 90) - 45;   // where it comes from, off to his right (his left in Arabic, mirrored)
+        const lx = up ? 14 - 70 : 14 - 300 * zl, ly = up ? cy + 150 : cy + 6 * zl;   // where the hit sends it: up, or off to the left under the words
+        if (u < .3) { const e = u / .3, ee = e * e; it.o.position.set(mr * (sx + (14 - sx) * ee), sy + (cy - sy) * ee, 40 * (1 - e) + 22); }   // flying in, faster as it comes
+        else if (u < .36) { const e = (u - .3) / .06; it.o.position.set(mr * (14 - Math.sin(e * Math.PI) * 10), cy + Math.sin(e * Math.PI) * 4, 22); }   // the hit
+        else if (u < .6) { const e = (u - .36) / .24, ee = 1 - (1 - e) * (1 - e); it.o.position.set(mr * (14 + (lx - 14) * ee), cy + (ly - cy) * ee + (up ? 0 : 12 * zl * Math.sin(e * Math.PI)), 22 + 60 * ee); }   // knocked away
+        else { const e = (u - .6) / .4, ee = e * e * (3 - 2 * e); it.o.position.set(mr * (lx + (sx - lx) * ee), ly + (sy - ly) * ee + Math.sin(e * Math.PI) * 30 * (k % 2 ? 1 : -1), 82 - 60 * e); it.rl = { e, d: [(k % 2 ? 1 : -1), (k % 3 ? 1 : -1), (k % 5 > 1 ? 1 : -1)] }; }   // it rolls back across from left to right, flipping, ready to come in again
       }
       if (it.g.userData.dream) it.o.position.set(46, HEADY + 30 + Math.sin(T * 1.1) * 2.5, 16);   /* a real thought bubble: above and beside his head, never orbiting */
       if (it.g.userData.report || it.g.userData.son) it.o.position.set((innerWidth < 1500 ? 46 : -46) + Math.sin(T * .65) * 6, HEADY - 62 + Math.sin(T * 1.25) * 9 + Math.sin(T * .5) * 3, 18);
@@ -639,7 +641,9 @@ async function mount(stage, opt = {}) {
     // on computers he stands beside the title, head near the top of the hero, as big as the close-up on the Humantic Digital page
     // the top of his head starts just under the "Align-AI" title; a close-up of his head and shoulders fills the rest of the screen
     const h1 = document.querySelector('.hero h1'), tp = h1 ? h1.getBoundingClientRect().bottom + 22 : rr.top, span = Math.max(120, Hh - tp);
-    const sc0 = phone ? span * k / 58 : Math.min(span * k / 58, W * .96 * k / 95), ox0 = phone ? W * .5 : W * (rtl ? .32 : .68), oy0 = tp + 84 * sc0 / k;
+    /* computers: he fits in the empty space beside the title, head level with the top of the title block, down to his thighs at the bottom of the screen */
+    const tpD = h1 ? Math.max(76, h1.getBoundingClientRect().top - 50) : tp, spanD = Math.max(160, Hh - tpD - 8);
+    const sc0 = phone ? span * k / 58 : Math.min(spanD * k / 136, W * .42 * k / 95), ox0 = phone ? W * .5 : W * (rtl ? .28 : .72), oy0 = phone ? tp + 84 * sc0 / k : tpD + 84 * sc0 / k;
     // end: full body, small, beside the text, moving top to bottom as the page goes
     const eh = phone ? Hh * .22 : Math.min(300, Hh * .34), sc1 = eh * k / 188;
     // ---- his path down the page is tied straight to the scroll, and kept a little ahead of it:
@@ -781,6 +785,8 @@ async function mount(stage, opt = {}) {
       o.set((it.lag.x - rig.position.x) / sc, (it.lag.y - rig.position.y) / sc, (it.lag.z - rig.position.z) / sc); });
     /* on the burnout board the burger and fries float just above his head while he lies there */
     if (J.l9 != null && iceK >= 0 && items[iceK] && bones.Head) { rig.updateMatrixWorld(true); bones.Head.getWorldPosition(vL); rig.worldToLocal(vL); const o = items[iceK].o.position; o.set(vL.x * .8, vL.y + 40 + Math.sin(T * 1.6) * 3, vL.z + 8); items[iceK].g.rotation.set(.45, Math.sin(T * .8) * .5, 0); }   /* tipped toward you so the bun and the fries show */
+    /* rolling back from left to right, each one flips its own way */
+    items.forEach((it, n) => { if (it.rl) it.g.rotation.set(it.rl.d[0] * it.rl.e * Math.PI * 4 + n, it.rl.d[1] * it.rl.e * Math.PI * 2, it.rl.d[2] * it.rl.e * Math.PI * 3); });
     /* the team board: the laptop spins and flips around him, drops down over the board below, then climbs back up to him, again and again */
     if (J.l7 != null && J.board === 6 && items[6]) { rig.updateMatrixWorld(true); bones.Hips.getWorldPosition(vL); rig.worldToLocal(vL); const u = (T % 7) / 7, o = items[6].o.position, a = T * 1.6;
       const dn = u < .4 ? 0 : u < .7 ? ss((u - .4) / .3) : 1 - ss((u - .7) / .3);   // 0 beside him, 1 at the foot of the board
