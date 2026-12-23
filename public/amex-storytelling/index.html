@@ -407,49 +407,6 @@
 </section>
 
 <!-- ================= BOARD SHOWCASE ================= -->
-<section id="board-showcase">
-  <div class="wrap">
-    <div class="sc-head">
-    <div class="sec-head">
-      <div class="eyebrow">Present with Intelligence</div>
-      <h2>How every presentation is evaluated, live.</h2>
-      <p>Each participant presents on the Present with Intelligence board: the presenter at the centre, every evaluation point linked to what the audience sees and hears, with the live score and AI evaluation alongside.</p>
-      <p>Over three days, participants work on their own reports and dashboards, ideally the ones built in the Excel programme, so what they practise is what they present next.</p>
-    </div>
-    <div class="brandbox"><span class="brand-brow">Created by</span><div class="brand">
-<span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span><div><b>Humantic</b><span>Digital</span></div></div><span class="vibe"><i aria-hidden="true">&#10022;</i>AI that gets your vibe</span></div>
-    </div>
-
-    <div class="showcase">
-      <figure><img src="/amex-storytelling/media/board-1.jpg" alt="The Present with Intelligence evaluation board with a female presenter at the centre, linked to Confidence and presence, Voice, Gesture and movement, Story and data, and Body language panels"><figcaption><span>Board view, female presenter</span><button type="button" class="vid-btn" data-video="/amex-storytelling/media/video-woman.mp4" data-label="Board view, female presenter" aria-label="Watch the female presenter video"><b aria-hidden="true">+</b>Watch</button></figcaption></figure>
-      <figure><img src="/amex-storytelling/media/board-2.jpg" alt="The Present with Intelligence evaluation board with a male presenter at the centre, linked to the same evaluation panels, with the live score and AI evaluation panel on the right"><figcaption><span>Board view, male presenter</span><button type="button" class="vid-btn" data-video="/amex-storytelling/media/video-man.mp4" data-label="Board view, male presenter" aria-label="Watch the male presenter video"><b aria-hidden="true">+</b>Watch</button></figcaption></figure>
-    </div>
-    <p class="showcase-note">Illustrative views of the board. Panel content is shown blurred.</p>
-    <dialog class="vid-dlg" id="vidDlg" aria-label="Presenter video">
-      <video id="vidEl" controls playsinline preload="none"></video>
-      <p class="vid-soon">This video is coming soon.</p>
-      <div class="vid-bar"><span id="vidLabel"></span><button type="button" id="vidClose">Close</button></div>
-    </dialog>
-    <script>
-      (function () {
-        var dlg = document.getElementById('vidDlg'), v = document.getElementById('vidEl'), lab = document.getElementById('vidLabel');
-        function close() { v.pause(); v.removeAttribute('src'); v.load(); dlg.close(); }
-        v.addEventListener('error', function () { dlg.classList.add('missing'); });
-        document.querySelectorAll('.vid-btn').forEach(function (b) {
-          b.addEventListener('click', function () {
-            dlg.classList.remove('missing'); lab.textContent = b.dataset.label;
-            v.src = b.dataset.video; dlg.showModal(); v.play().catch(function () {});
-          });
-        });
-        document.getElementById('vidClose').addEventListener('click', close);
-        dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
-        dlg.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
-      })();
-    </script>
-  </div>
-</section>
-
-
 <!-- ================= FILM ================= -->
 <section>
   <div class="wrap film-grid">
