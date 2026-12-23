@@ -1204,7 +1204,10 @@ function reveal(t,buf){
   
   const mask=blackFace(cleanHelmet(helmet));
   const gl=cv.getContext('webgl2',{antialias:false});
-  if(!gl){const i=new Image();i.src=mask.toDataURL();i.style.width='100%';cv.replaceWith(i);return;}
+  if(!gl){     // no 3D graphics: a still of the helmet, cut out of its backdrop like the moving one, fading away at the shoulders
+    const q=mask.getContext('2d'); q.globalCompositeOperation='destination-in'; q.drawImage(cutout(mask.width,mask.height),0,0);
+    const fade=q.createLinearGradient(0,750,0,925); fade.addColorStop(0,'#000'); fade.addColorStop(1,'rgba(0,0,0,0)'); q.fillStyle=fade; q.fillRect(0,0,mask.width,mask.height);
+    const i=new Image(); i.src=mask.toDataURL(); i.alt=cv.getAttribute('aria-label')||''; i.style.width='100%'; cv.replaceWith(i); return; }
   const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
     if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;};
   const pr=gl.createProgram();
