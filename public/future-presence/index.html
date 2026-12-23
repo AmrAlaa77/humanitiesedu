@@ -1197,6 +1197,44 @@ function reveal(t,buf){
   buf[12]=PO[0]; buf[13]=PO[1]; buf[14]=PO[2];
 }
 
+/* ---------- where 3D can't start (graphics acceleration off): the same scan, drawn flat ---------- */
+function scan2D(cv,mask,face,helmet){
+  const W=mask.width,H=mask.height, c=document.createElement('canvas'); c.width=W; c.height=H; c.style.width='100%'; c.style.display='block';
+  c.setAttribute('role','img'); c.setAttribute('aria-label',cv.getAttribute('aria-label')||''); cv.replaceWith(c);
+  const g=c.getContext('2d');
+  const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a))); return x*x*(3-2*x);};
+  // the opening of visor and chin shield
+  const V=visorField(helmet.width,helmet.height), [vh,vg]=canvas2d(V.w,V.h), vd=vg.createImageData(V.w,V.h);
+  for(let i=0;i<V.out.length;i++){ const y=((i/V.w)|0)*2; vd.data[i*4+3]=255*(1-sm(-46,4,V.out[i]))*(1-sm(766,800,y)); }
+  vg.putImageData(vd,0,0);
+  const [vc,vx]=canvas2d(W,H); vx.drawImage(vh,0,0,W,H);
+  // the face, placed behind the opening as in the 3D version
+  const [fc,fx]=canvas2d(W,H); fx.setTransform(1.224,0,0,1.224,-112.3,110.8); fx.drawImage(darkFace(face),0,0); fx.setTransform(1,0,0,1,0,0);
+  fx.globalCompositeOperation='destination-in'; fx.drawImage(vc,0,0);
+  const [tc,tx]=canvas2d(W,H), buf=new Float32Array(108);
+  const paint=t=>{
+    reveal(t,buf); const o=buf[6], f=300+430*o;
+    g.clearRect(0,0,W,H); g.drawImage(mask,0,0);
+    const seen=SHOW*sm(0,.85,o); if(seen<=0.001) return;
+    tx.globalCompositeOperation='source-over'; tx.clearRect(0,0,W,H); tx.drawImage(fc,0,0);
+    const wipe=tx.createLinearGradient(0,f-28,0,f+28); wipe.addColorStop(0,'#000'); wipe.addColorStop(1,'rgba(0,0,0,0)');
+    tx.globalCompositeOperation='destination-in'; tx.fillStyle=wipe; tx.fillRect(0,0,W,H);
+    g.globalAlpha=seen; g.drawImage(tc,0,0); g.globalAlpha=1;
+    const on=sm(0,.07,o)*(1-sm(.9,1,o));                                   // the scan line, only while it travels
+    if(on>0){ tx.globalCompositeOperation='source-over'; tx.clearRect(0,0,W,H);
+      const glow=tx.createLinearGradient(0,f-16,0,f+16); glow.addColorStop(0,'rgba(255,128,36,0)'); glow.addColorStop(.5,'rgba(255,128,36,.45)'); glow.addColorStop(1,'rgba(255,128,36,0)');
+      tx.fillStyle=glow; tx.fillRect(325,f-16,380,32); tx.fillStyle='rgba(225,236,255,.95)'; tx.fillRect(325,f-1.2,380,2.4);
+      tx.globalCompositeOperation='destination-in'; tx.drawImage(vc,0,0);
+      g.globalAlpha=on; g.globalCompositeOperation='lighter'; g.drawImage(tc,0,0); g.globalCompositeOperation='source-over'; g.globalAlpha=1; }
+  };
+  const demo=new URLSearchParams(location.search).get('demo');
+  if(demo!==null||matchMedia('(prefers-reduced-motion: reduce)').matches){ paint(demo!==null?+demo:2); return; }
+  SOUND.button();
+  let seen=true; new IntersectionObserver(([e])=>seen=e.isIntersecting).observe(c);
+  const loop=ms=>{ if(seen) paint(window.HD_WAIT?0:Math.max(0,(ms-(window.HD_T0||0))/1000-(window.HD_T0?1.2:0))); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+
 (async()=>{
   const cv=document.getElementById('c');
   const [helmet,face,blinkImg]=await Promise.all([load(HELMET),load(FACE),load(BLINK)]);
@@ -1204,7 +1242,7 @@ function reveal(t,buf){
   
   const mask=blackFace(cleanHelmet(helmet));
   const gl=cv.getContext('webgl2',{antialias:false});
-  if(!gl){const i=new Image();i.src=mask.toDataURL();i.style.width='100%';cv.replaceWith(i);return;}
+  if(!gl){ scan2D(cv,mask,face,helmet); return; }
   const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
     if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;};
   const pr=gl.createProgram();
