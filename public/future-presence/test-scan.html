@@ -1213,17 +1213,19 @@ function scan2D(cv,mask,face,helmet){
   fx.globalCompositeOperation='destination-in'; fx.drawImage(vc,0,0);
   const [tc,tx]=canvas2d(W,H), buf=new Float32Array(108);
   const paint=t=>{
-    reveal(t,buf); const o=buf[6], f=300+430*o;
+    reveal(t,buf); const o=buf[6], f=300+430*o;                        // the scan line sweeps across the face, left to right, as in the 3D version
     g.clearRect(0,0,W,H); g.drawImage(mask,0,0);
     const seen=SHOW*sm(0,.85,o); if(seen<=0.001) return;
     tx.globalCompositeOperation='source-over'; tx.clearRect(0,0,W,H); tx.drawImage(fc,0,0);
-    const wipe=tx.createLinearGradient(0,f-28,0,f+28); wipe.addColorStop(0,'#000'); wipe.addColorStop(1,'rgba(0,0,0,0)');
+    const wipe=tx.createLinearGradient(f-28,0,f+28,0); wipe.addColorStop(0,'#000'); wipe.addColorStop(1,'rgba(0,0,0,0)');
     tx.globalCompositeOperation='destination-in'; tx.fillStyle=wipe; tx.fillRect(0,0,W,H);
     g.globalAlpha=seen; g.drawImage(tc,0,0); g.globalAlpha=1;
-    const on=sm(0,.07,o)*(1-sm(.9,1,o));                                   // the scan line, only while it travels
+    const on=sm(0,.07,o)*(1-sm(.9,1,o));                                   // only while it travels
     if(on>0){ tx.globalCompositeOperation='source-over'; tx.clearRect(0,0,W,H);
-      const glow=tx.createLinearGradient(0,f-16,0,f+16); glow.addColorStop(0,'rgba(255,128,36,0)'); glow.addColorStop(.5,'rgba(255,128,36,.45)'); glow.addColorStop(1,'rgba(255,128,36,0)');
-      tx.fillStyle=glow; tx.fillRect(325,f-16,380,32); tx.fillStyle='rgba(225,236,255,.95)'; tx.fillRect(325,f-1.2,380,2.4);
+      const wake=tx.createLinearGradient(f-120,0,f,0); wake.addColorStop(0,'rgba(255,190,140,0)'); wake.addColorStop(.8,'rgba(255,190,140,.10)'); wake.addColorStop(1,'rgba(255,190,140,.16)');
+      tx.fillStyle=wake; for(let y=318;y<800;y+=9) tx.fillRect(f-120,y,120,2);       // fine scan lines across the face behind it
+      const glow=tx.createLinearGradient(f-15,0,f+15,0); glow.addColorStop(0,'rgba(255,128,36,0)'); glow.addColorStop(.5,'rgba(255,128,36,.4)'); glow.addColorStop(1,'rgba(255,128,36,0)');
+      tx.fillStyle=glow; tx.fillRect(f-15,300,30,500); tx.fillStyle='rgba(220,236,255,.95)'; tx.fillRect(f-1.2,300,2.4,500);
       tx.globalCompositeOperation='destination-in'; tx.drawImage(vc,0,0);
       g.globalAlpha=on; g.globalCompositeOperation='lighter'; g.drawImage(tc,0,0); g.globalCompositeOperation='source-over'; g.globalAlpha=1; }
   };
