@@ -90,7 +90,7 @@ footer .big em{font-style:normal;color:var(--acc)}
 <header><div class="wrap">
   <a class="logo" href="#home">Humantic<b>.</b><small>Digital</small></a>
   <nav aria-label="القائمة">
-    <a href="#home">الرئيسية</a><a href="#features">المزايا</a><a href="#pricing">الأسعار</a><a href="#about">من نحن</a><a href="https://www.humanticdigital.sa/Presence-Board-Short">AI Board</a><a href="#contact">تواصل معنا</a>
+    <a href="#home">الرئيسية</a><a href="#features">المزايا</a><a href="#pricing">الأسعار</a><a href="#about">من نحن</a><a href="#ai-board" class="abx-top" role="button" data-board="/Presence-Board-Short" style="white-space:nowrap">AI Board</a><a href="#contact">تواصل معنا</a>
   </nav>
   <a id="cmp" href="/Presence" lang="en" hreflang="en">English</a>
 </div></header>
@@ -252,6 +252,26 @@ const gets=[
 document.getElementById('gets').innerHTML=gets.map(g=>`<div class="card"><h3>${g[0]}</h3><p>${g[1]}</p><p class="en">${g[2]}</p></div>`).join('');
 
 }
+</script>
+<style id="abx-css">
+  #abx-view{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0a0a0a;color:#fff}
+  #abx-view[open]{display:flex;flex-direction:column}
+  #abx-view .abx-bar{display:flex;justify-content:flex-end;padding:8px 12px;border-bottom:1px solid #222}
+  #abx-view .abx-bar button{font:inherit;font-size:15px;color:#fff;background:transparent;border:1px solid #4a4a4a;border-radius:99px;padding:8px 20px;min-height:44px;cursor:pointer}
+  #abx-view .abx-bar button:hover{border-color:#f07a32}
+  #abx-view iframe{flex:1;width:100%;border:0;background:#0a0a0a}
+  html.abx-lock{overflow:hidden}
+</style>
+<dialog id="abx-view" aria-label="AI Board"><div class="abx-bar"><button type="button">إغلاق</button></div><iframe title="AI Board"></iframe></dialog>
+<script id="abx-js">
+(()=>{
+  const top=document.querySelector('.abx-top'), view=document.getElementById('abx-view'); if(!top||!view) return;
+  const frame=view.querySelector('iframe'), root=document.documentElement;
+  top.addEventListener('click',e=>{ e.preventDefault(); frame.src=top.dataset.board; view.showModal(); root.classList.add('abx-lock'); });
+  view.querySelector('.abx-bar button').addEventListener('click',()=>view.close());
+  view.addEventListener('close',()=>{ frame.src='about:blank'; root.classList.remove('abx-lock'); });
+  frame.addEventListener('load',()=>{ try{ frame.contentWindow.addEventListener('keydown',e=>{ if(e.key==='Escape') view.close(); }); }catch(_){} });
+})();
 </script>
 </body>
 </html>
