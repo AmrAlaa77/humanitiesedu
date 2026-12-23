@@ -1781,5 +1781,72 @@ function reveal(t,buf){
   frame.addEventListener('load',()=>{ try{ frame.contentWindow.addEventListener('keydown',e=>{ if(e.key==='Escape') view.close(); }); }catch(_){} });
 })();
 </script>
+<style id="bk-css">
+  /* Book your assessment: a short form that opens WhatsApp Business with the answers filled in */
+  #bk-view{width:min(560px,calc(100% - 32px));max-height:calc(100% - 32px);margin:auto;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--charcoal);color:var(--white);overflow:auto}
+  #bk-view::backdrop{background:rgba(10,10,10,.82)}
+  #bk-view form{padding:clamp(26px,5vw,44px)}
+  #bk-view h2{margin:0;font-size:clamp(24px,3.4vw,30px);font-weight:300;line-height:1.2}
+  #bk-view .bk-lede{margin:10px 0 28px;color:var(--soft);font-size:15px;line-height:1.6}
+  #bk-view label{display:block;margin-top:18px;font-size:14px;color:var(--soft)}
+  #bk-view label small{color:var(--dim);font-size:13px;margin-inline-start:6px}
+  #bk-view input,#bk-view textarea{display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:12px 14px;min-height:46px;font:inherit;font-size:16px;color:var(--white);background:var(--black);border:1px solid var(--line);border-radius:4px}
+  #bk-view textarea{min-height:88px;resize:vertical}
+  #bk-view input:focus,#bk-view textarea:focus{outline:2px solid var(--ember);outline-offset:1px;border-color:var(--ember)}
+  #bk-view [aria-invalid="true"]{border-color:var(--ember)}
+  #bk-view .bk-row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  @media(max-width:520px){#bk-view .bk-row{grid-template-columns:1fr}}
+  #bk-view .bk-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:30px}
+  #bk-view .bk-send{font:inherit;font-size:16px;color:#fff;background:var(--orange);border:1px solid var(--orange);border-radius:4px;padding:13px 30px;min-height:48px;cursor:pointer}
+  #bk-view .bk-send:hover{background:var(--ember);border-color:var(--ember)}
+  #bk-view .bk-close{font:inherit;font-size:15px;color:var(--soft);background:none;border:0;padding:10px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  #bk-view .bk-close:hover{color:var(--white)}
+  #bk-view .bk-msg{margin:16px 0 0;min-height:1.4em;font-size:14px;color:var(--soft)}
+  html.bk-lock{overflow:hidden}
+</style>
+<dialog id="bk-view" aria-labelledby="bk-title">
+  <form id="bk-form" novalidate>
+    <h2 id="bk-title">Book your assessment</h2>
+    <p class="bk-lede">Leave your details. WhatsApp opens with them filled in, and we reply to confirm your date.</p>
+    <label>Name<input name="name" type="text" autocomplete="name" required></label>
+    <div class="bk-row">
+      <label>Mobile<input name="mobile" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+966 5X XXX XXXX" dir="ltr"></label>
+      <label>Email<small>optional</small><input name="email" type="email" autocomplete="email" dir="ltr"></label>
+    </div>
+    <label>Organisation and role<small>optional</small><input name="org" type="text" autocomplete="organization-title"></label>
+    <label>Preferred date or time<small>optional</small><input name="when" type="text" placeholder="For example, a weekday morning in January"></label>
+    <label>Anything we should know<small>optional</small><textarea name="note" rows="3"></textarea></label>
+    <div class="bk-act"><button type="submit" class="bk-send">Send on WhatsApp</button><button type="button" class="bk-close">Close</button></div>
+    <p class="bk-msg" id="bk-msg" role="status" aria-live="polite"></p>
+  </form>
+</dialog>
+<script id="bk-js">
+(()=>{
+  const open=document.getElementById('pricing'), view=document.getElementById('bk-view'); if(!open||!view||!view.showModal) return;
+  const f=document.getElementById('bk-form'), msg=document.getElementById('bk-msg'), root=document.documentElement;
+  open.addEventListener('click',e=>{ e.preventDefault(); msg.textContent=''; view.showModal(); root.classList.add('bk-lock'); setTimeout(()=>f.name.focus(),30); });
+  view.querySelector('.bk-close').addEventListener('click',()=>view.close());
+  view.addEventListener('click',e=>{ if(e.target===view) view.close(); });
+  view.addEventListener('close',()=>root.classList.remove('bk-lock'));
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const v=k=>f[k].value.trim(), n=v('name'), m=v('mobile'), em=v('email');
+    [f.name,f.mobile,f.email].forEach(i=>i.removeAttribute('aria-invalid'));
+    let bad=null, why='';
+    if(!n){ bad=f.name; why='Please add your name.'; }
+    else if(!/^\+?[0-9 ()-]{7,}$/.test(m)){ bad=f.mobile; why='Please add a mobile number we can reach on WhatsApp.'; }
+    else if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ bad=f.email; why='Please check your email address.'; }
+    if(bad){ bad.setAttribute('aria-invalid','true'); bad.focus(); msg.textContent=why; return; }
+    const lines=['Hello Humantic, I would like to book a PRESENCE assessment.','Name: '+n,'Mobile: '+m];
+    if(em) lines.push('Email: '+em);
+    if(v('org')) lines.push('Organisation and role: '+v('org'));
+    if(v('when')) lines.push('Preferred date or time: '+v('when'));
+    if(v('note')) lines.push('Note: '+v('note'));
+    const url='https://wa.me/966594339420?text='+encodeURIComponent(lines.join('\n'));
+    const w=window.open(url,'_blank','noopener'); if(!w) location.href=url;
+    msg.textContent='WhatsApp is opening with your details. Press send there to finish.';
+  });
+})();
+</script>
 </body>
 </html>
