@@ -1,0 +1,110 @@
+<script id="lang-ar">
+(()=>{
+  const root=document.documentElement, btn=document.getElementById('lang-btn'); if(!btn) return;
+  const $=s=>[...document.querySelectorAll(s)];
+  const ORD=['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة'];
+  const WA='https://wa.me/966594339420?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%87%D9%8A%D9%88%D9%85%D8%A7%D9%86%D8%AA%D9%83%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AB%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AE%D8%B5%D9%85%20%D8%A8%D8%A7%D9%84%D8%AA%D9%85%D9%88%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%B4%D8%AA%D8%B1%D9%83.';
+  const GAP_TITLE=['الفجوة بين اللي تقصده..','وكيف تستقبلك القاعة.'];
+  // [selector, mode ('t' text, 'h' html), list of Arabic strings in page order; null keeps the English]
+  const OPS=[
+    ['nav[aria-label=Main] a','t',['الرئيسية','المزايا','الأسعار','من نحن',null,'تواصل معنا']],
+    ['.hero h1 .l1','t',['– مستقبل –']],
+    ['.hero h1 .l2','t',['الحضور الإنساني']],
+    ['.s1 strong','h',['أقرب للإنسان بشوي..<br>وأوسع في الممكن بكثير.']],
+    ['.s2','h',['<strong>دقّة الآلة.. <em>بنبض إنسان.</em></strong>ذكاؤنا يقرأ أبعد من الأرقام، لين يوصل للإنسان نفسه: للأنظمة اللي تشكّل صحته وعافيته ونموه.']],
+    ['.proof .tags span','t',['العلوم الطبية','علم الأعصاب','العلوم السلوكية','الذكاء الاصطناعي']],
+    ['.proof .more','t',['كلّمنا على واتساب']],
+    ['.pw h3','t',['طريقك للشهادات التنفيذية البريطانية']],
+    ['.pw-lede','t',['الشهادة التنفيذية في القيادة الاستراتيجية والسلوك المؤسسي']],
+    ['.pw-chips li','t',['معتمدة في المملكة المتحدة','للسعوديين','ممولة جزئيًا']],
+    ['.pw-quote','t',['إذا خلّصت هذا البرنامج تصير مؤهَّل لها. متوقّع إطلاقها في السعودية بعد الربع الثاني من 2027. سجّل الحين واحجز مقعدك.']],
+    ['.badges-lg li span','t',['ترخيص ريادي من وزارة الاستثمار السعودية','عبر بوابة رؤية 2030','معتمد من الجهة البريطانية للتطوير المهني المستمر (CPD)']],
+    ['.wordmark h2 > span[aria-hidden]','h',['<span class="w"><i style="--i:0">ذكاء</i></span> <span class="w"><i style="--i:1">علّمناه</i></span> <span class="w"><i style="--i:2">وش</i></span> <span class="w"><i style="--i:3">يعني</i></span> <span class="w"><i style="--i:4">إنسان.</i></span>']],
+    ['.belief .eyebrow','t',['قناعتنا']],
+    ['#belief-title > span','t',['كل ما تقدّمت الآلة..']],
+    ['#belief-title .flow','t',['زادت حاجتها للإنسان.']],
+    ['.belief .copy','h',['الآلة توسّع نظرنا، والإنسان يعرف وين يوجّهه. نجمع دقّة الآلة مع علوم السلوك، عشان اللي يقرأه الذكاء الاصطناعي فيك ما يظل أرقام محبوسة في خوارزمية، بل يصير وضوح تشوفه وتفهمه وتكبر منه.']],
+    ['.pulse-line','h',['إيقاع الإنسان ودقّة الآلة في نبض واحد ما ينقطع، خط واحد يمشي لقدّام دايم.<span>ذكاءان.. ونبض واحد.</span>']],
+    ['.nx-eye','t',['الإنسان والآلة','ليش هيومانتك','الرحلة','وش تطلع فيه']],
+    ['#nx-core','h',['الآلة تحسب.. <b>والإنسان يحس.</b>']],
+    ['.nx-half h3','t',['الإنسان يحس','الآلة تحسب']],
+    ['.nx-half p','t',['نبدأ بالناس، مو بالأرقام. مشاعرهم وسلوكهم وتجاربهم اللي عاشوها هي اللي تعطي الذكاء معناه.','اللي يفوتنا، ما يفوت الآلة: كل لقطة، كل حركة، كل رمشة. والخبير يضيف السياق والعناية، ويسأل الأسئلة اللي ما يجاوبها أي رقم.']],
+    ['.t-eye','t',['جهات وشركات اشتغلنا معها']],
+    ['.m-track ul','L',null],
+    ['#nx-vision','h',['مساهمتنا في <b>رؤية 2030</b>']],
+    ['.nx-sub','t',['وين قدّمنا برامجنا في المملكة']],
+    ['.nx-vc .k','t',['التعليم','تنمية القدرات البشرية','NextGen 2030 · الشباب السعودي','السياحة والتراث','الرعاية الصحية']],
+    ['.nx-vc .t','t',['قطاع التعليم','برنامج التطوير الوظيفي السعودي','برنامج تطوير التدريب التعاوني','الهيئة الملكية لمحافظة العلا','مبادرة التحول الصحي']],
+    ['.nx-vc .b','h',['نعمل مع الجامعات السعودية، ومنها جامعة الملك سعود بن عبدالعزيز للعلوم الصحية، من خلال برنامج التدريب التعاوني لاحتضان المواهب.','توسّع استراتيجي يضم أكثر من 70 شهادة بريطانية في التطوير المهني المستمر (CPD) بمجال التطوير الوظيفي، ممولة بالكامل، ومرتبطة بمبادرة قوية للسعودة.','أطلقته وزارة الحرس الوطني – الشؤون الصحية، بالتعاون مع جامعة الأمير سطام بن عبدالعزيز.','برامج تعليمية لتأهيل الرواة، المواهب المحلية الشابة اللي يرافقون الزوار في مواقع العلا.','على مدى 2024–2025، في مختلف مناطق المملكة: الرياض وجدة والطائف والأحساء.<em>مستشفى الملك سلمان التخصصي</em><em>مستشفى الملك عبدالله التخصصي للأطفال</em><em>مدينة الملك عبدالعزيز الطبية</em><em>مراكز الرعاية الصحية الأولية – مدينة الملك عبدالعزيز الطبية</em>']],
+    ['.gap .nx-side > *','t',['كلنا نتزعزع أحيانًا... وتتلخبط الأمور لما نفقد ثباتنا، وما عاد نقدر نكون على طبيعتنا قدّام الناس، فإمّا نبالغ عشان نعوّض، أو ننسحب.','«الحضور القيادي» يكشف لك العلم اللي ورا هذا الانفصال. سلوكياتك اللي تتكرر تحكي قصة تخصّك أنت بس، لكن يمكن للحين ما تعرف كيف تقراها.','من خلال علم السلوك والحضور، نوريك الفجوة بين اللي قصدته واللي وصل فعلًا، وكيف تأثّر على اللي حولك، ووش اللي يعيقك، عشان تتجاوزه وتكبر.']],
+    ['.gap .two > p[data-reveal=right]','t',['تشخيص سلوكي يبنيه الذكاء الاصطناعي بدقّته، ويقراه مختصون بخبرتهم، ويتصقّل حتى بعد ما يخلص البرنامج بوقت طويل، من خلال عضوية نادي هيومانتك المفتوحة لكل من ينضم. للقادة اللي عندهم الكفاءة أصلًا، وجاهزين يكون حضورهم واضح ما يخفى على أحد.']],
+    ['#features .eyebrow','t',['وش الفرق اللي يصنعه الذكاء الاصطناعي']],
+    ['#features h2','h',['كل ما تقود أو تتواصل أو تقدّم.. <b>خلّ حضورك معك.</b>']],
+    ['#features .sub','t',['برنامج للحضور التنفيذي يجمع دقّة الذكاء الاصطناعي وخبرة الإنسان، للقادة وأصحاب الطموح والإمكانات العالية اللي يبون كلامهم ينسمع، ويكسبون الثقة، ويظلون في البال.']],
+    ['#nx-path','h',['ست مراحل.. <b>وأنت أنت.</b>']],
+    ['.nx-steps .t','t',['الفحص الذكي.','قراءتان.. وصورة وحدة.','علم يبقى معك.','الجذر.. مو العَرَض.','تمرين يثبت.','أنت.. قريب منّا دايم.']],
+    ['.nx-steps .s','t',['قياس قبل أي تفسير.','المختصون يقرونها لك مثل ما هي بالضبط.','معرفة تظل معك.','من وين بدأت فعلًا.','ثلاثة أيام في الرياض، مع مجموعة صغيرة من القياديين.','هيومانتك بلس يخلّيك قريب.']],
+    ['.nx-steps .m > span > span','h',[
+      '45 دقيقة. يتم تسجيلك مباشرة في مواقف ولحظات مختلفة: إحاطة لمجلس إدارة، سؤال صعب، قاعة هادية. صوتك وسرعة كلامك وكلماتك وتعابير وجهك تنقاس على اثني عشر مؤشرًا للحضور.<br><br><strong>نقرأ اللي بداخلك، مو بس اللي يبان.</strong><br>الذكاء الاصطناعي ما يقيس بس كلمات الحشو والتواصل البصري ونبرة الصوت، بل يرصد معيقات الحضور والثقة لقطة بلقطة، عبر أكثر من عرض تقديمي.',
+      'ساعة مع مختص سلوكي، إنسان مو برنامج. تشوفون مع بعض وين يضعف حضورك، ووش يعني هذا قدّام جمهور معيّن، وأهم ثلاث تغييرات يُتوقّع ترفع درجتك بأسرع وقت. وتطلع بخطة مكتوبة.<br><br><strong>الآلة تقرأ الأنماط، مو اللحظات.</strong><br>مدرَّبة على السلوك الإنساني، ويربط طريقة كلامك بطريقة تفكيرك وتفاعلك تحت الضغط.',
+      'منهجنا قائم على أسس علوم الإنسان في أكثر من تخصص، ويعرّفك على كل جوانب الحضور الحقيقي… معرفة تظل معك.<br><br>ووقت للتطبيق بين الجلسات، عشان تتمرّن في حياتك الفعلية، وبعدها ترجع لتقييم مفصّل.',
+      'ما جينا نصلّح صوتك أو شكلك.<br><br>نقرأ ليش تنكمش، أو تكبّر نفسك، التواصل اللي يضيع أو يُبنى، والنمط اللي تحت هذا كله. جلسة فردية. الجذر، مو العَرَض.<br><br><strong>وبعد الأرقام، يجي دور الإنسان.</strong><br>أطباؤنا وخبراؤنا السلوكيون يقرون اللي ورا الأرقام ويوصلون لجذر التحدي.',
+      'تتكلم، وتتصوّر، وتعيد نفس اللحظة لين تثبت العادة الجديدة معك حتى تحت الضغط. للمشاركين من القياديين فقط، وبدون مراقبين.<br><br><strong>ملاحظات تخصّك أنت بس.</strong><br>تمارين خاصة ودقيقة مفصّلة لك، ومعها ستة أشهر من هيومانتك بلس.<br><br><strong>مزايا.</strong><br>شهادات بريطانية لك ولعائلتك.<br>أولوية دخول VIP للدفعات اللي بعدها.<br><a href="https://wa.me/966594339420" target="_blank" rel="noopener">لتفاصيل أكثر، كلّمنا واتساب.</a>',
+      'هيومانتك بلس يستمر ستة أشهر. كل ثلاثة أشهر تحصل على قراءة جديدة مقارنة بنقطة بدايتك أنت، أو جلسة فردية مع مختصك. المقياس ثابت، وأنت اللي تتقدّم.<br><br>لما تكمّل برنامجين، تقدر تنضم لمجلس هيومانتك لمدة سنة: شبكتنا للتنفيذيين ودائرة المساهمين في رؤية 2030، ونتشارك معك في مبادراتنا نحو إكسبو 2030.']],
+    ['#nx-gain','h',['استثمار في حضورك.. <b>بنتائج تشوفها.</b>']],
+    ['.nx-gains:not(.nx-invest) .nx-gain h3','t',['تقييم الحضور بالذكاء الاصطناعي','تقييم سلوكي من أطبائنا','هيومانتك بلس · ستة أشهر','الأهلية للشهادات البريطانية']],
+    ['.nx-gains:not(.nx-invest) .nx-gain p','t',['قياس دقيق عبر عرضين تقديميين','يقرون اللي ورا الأرقام ويوصلون لجذر التحدي','قراءة جديدة كل ثلاثة أشهر، أو جلسة فردية. وتقدر تعزم فرد من عائلتك أو صديق كل شهر.','لك، أو لموهبة حقيقية في عائلتك']],
+    ['.price h3','t',['الاستثمار']],
+    ['.price .fig','t',['خصم بتمويل مشترك يوصل إلى 75%']],
+    ['.price p:not(.fig)','t',['من 1,000 إلى 2,500 ريال شامل ضريبة القيمة المضافة، حسب البرنامج، للمواطنين السعوديين والجهات السعودية. متاح من أواخر 2026 إلى بداية 2027.']],
+    ['.price .go','t',['اعرف أكثر']],
+    ['.nx-invest .nx-gain:not(.price) h3','t',['مجلس هيومانتك']],
+    ['.nx-invest .meet','t',['شبكة التنفيذيين · لمدة سنة']],
+    ['.nx-invest .nx-gain:not(.price) p:not(.meet)','t',['سنة كاملة داخل شبكتنا للتنفيذيين ودائرة المساهمين في رؤية 2030. نتشارك معك في مبادراتنا نحو إكسبو 2030.']],
+    ['#ccore h3','h',['نوصل للجوهر.<b>والجوهر هو <em>أنت.</em></b>']],
+    ['footer .btn','t',['احجز تقييمك']],
+    ['footer .note','t',['اسألنا عن الأسعار.']],
+    ['.lastpage h2 > span','t',['أبعد من اللي يشوفه الناس..']],
+    ['.lastpage .flow','t',['وأعمق، لين حقيقتك.']]
+  ];
+  const LOGOS=['سفارة الولايات المتحدة الأمريكية','سفارة المملكة العربية السعودية','الوكالة الألمانية للتعاون الدولي (GIZ)','جامعة الملك فهد للبترول والمعادن','جامعة الأمير سطام بن عبدالعزيز','مستشفى الملك سلمان التخصصي','مستشفى الملك عبدالله التخصصي للأطفال','مدينة الملك عبدالعزيز الطبية','Google','مبادلة','أم القرى للتنمية والإعمار','عبد اللطيف جميل','Unilever','Mars'];
+
+  const saved=new Map(); let fontOn=false, scr=[];
+  const keep=(el,mode)=>{ if(!saved.has(el)) saved.set(el,{m:mode,v:mode==='h'?el.innerHTML:el.textContent}); };
+  const put=(el,mode,val)=>{ keep(el,mode); if(mode==='h') el.innerHTML=val; else el.textContent=val; };
+  const stage=()=>{ // the journey panel follows the stage that is picked
+    const steps=$('.nx-steps li'), i=Math.max(0,steps.findIndex(l=>l.classList.contains('on'))), li=steps[i], p=document.querySelector('.nx-panel'); if(!li||!p) return;
+    const ar=root.lang==='ar', more=li.querySelector('.m>span>span');
+    p.querySelector('.st').textContent=ar?'المرحلة '+ORD[i]:'Stage 0'+(i+1);
+    p.querySelector('h3').textContent=li.querySelector('.t').textContent;
+    p.querySelector('.l').textContent=li.querySelector('.s').textContent;
+    p.querySelector('.nx-extra').innerHTML=more?more.innerHTML:''; };
+  // single Arabic letters that still join: a joiner (U+200D) on the sides that connect
+  const NOJOIN='اأإآٱدذرزوؤة', isAr=c=>/[\u0621-\u064A\u0671-\u06D3]/.test(c), isMark=c=>/[\u064B-\u065F\u0670]/.test(c);
+  const letters=w=>{ const g=[]; for(const c of w){ if(isMark(c)&&g.length) g[g.length-1]+=c; else g.push(c); }
+    return g.map((c,k)=>{ const base=c[0], prev=g[k-1]&&g[k-1][0], next=g[k+1]&&g[k+1][0];
+      const before=prev&&isAr(prev)&&!NOJOIN.includes(prev)&&isAr(base), after=next&&isAr(next)&&!NOJOIN.includes(base)&&isAr(base);
+      return (before?'\u200D':'')+c+(after?'\u200D':''); }); };
+  const title=()=>{ const t=document.querySelector('.nx-title'); if(!t) return; const ar=root.lang==='ar';
+    if(ar){ let i=0; [...t.children].forEach((line,k)=>{ keep(line,'h'); line.innerHTML=GAP_TITLE[k].split(' ').map(w=>'<span class="w" style="--i:'+(i++)+'">'+letters(w).map(c=>'<span class="l">'+c+'</span>').join('')+'</span>').join(' '); i+=1; }); t.dataset.en=t.getAttribute('aria-label')||''; t.setAttribute('aria-label',GAP_TITLE.join(' ')); }
+    else { [...t.children].forEach(line=>{ const s=saved.get(line); if(s) line.innerHTML=s.v; }); if(t.dataset.en) t.setAttribute('aria-label',t.dataset.en); } };
+  const apply=ar=>{
+    if(ar&&!fontOn){ fontOn=true; const l=document.createElement('link'); l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap'; document.head.append(l); }
+    root.lang=ar?'ar':'en'; root.dir=ar?'rtl':'ltr';
+    if(ar){ $('[data-scramble]').forEach(e=>{ e.removeAttribute('data-scramble'); scr.push(e); }); }
+    else { scr.forEach(e=>e.setAttribute('data-scramble','')); scr=[]; }
+    OPS.forEach(([sel,mode,list])=>{
+      const els=$(sel);
+      if(mode==='L'){ els.forEach(ul=>[...ul.children].forEach((li,i)=>{ if(ar) put(li,'t',LOGOS[i]||li.textContent); else { const s=saved.get(li); if(s) li.textContent=s.v; } })); return; }
+      els.forEach((el,i)=>{ if(ar){ const v=list[i]; if(v!=null) put(el,mode,v); } else { const s=saved.get(el); if(s){ if(s.m==='h') el.innerHTML=s.v; else el.textContent=s.v; } } }); });
+    const w=document.querySelector('.wordmark h2'); if(w){ if(ar){ w.dataset.en=w.getAttribute('aria-label')||''; w.setAttribute('aria-label','ذكاء علّمناه وش يعني إنسان.'); } else if(w.dataset.en) w.setAttribute('aria-label',w.dataset.en); }
+    const go=document.querySelector('.price .go'); if(go){ if(ar){ go.dataset.en=go.href; go.href=WA; } else if(go.dataset.en) go.href=go.dataset.en; }
+    title(); stage();
+    btn.textContent=ar?'English':'العربية'; btn.setAttribute('lang',ar?'en':'ar'); btn.setAttribute('aria-label',ar?'Switch to English':'التبديل إلى العربية');
+    try{ localStorage.setItem('hd-lang',ar?'ar':'en'); }catch(e){}
+    dispatchEvent(new Event('resize')); };
+  btn.addEventListener('click',()=>apply(root.lang!=='ar'));
+  const want=/[?&#]lang=ar|#ar$/.test(location.search+location.hash)||(()=>{try{return localStorage.getItem('hd-lang')==='ar'}catch(e){return false}})();
+  if(want){ const go=()=>apply(true); document.readyState==='complete'?setTimeout(go,300):addEventListener('load',()=>setTimeout(go,300)); }
+})();
+</script>
