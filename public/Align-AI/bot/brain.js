@@ -90,7 +90,7 @@
 })();
 
 /* the Align-AI title carries the same passing light as the pulse in the logo */
-(()=>{const st=document.createElement('style');st.textContent="@keyframes aipulse{0%{background-position:-150% 0,0 0}75%,100%{background-position:250% 0,0 0}}.hero h1{background:linear-gradient(100deg,transparent 34%,#8fdcd6 44%,#f0ffff 50%,#8fdcd6 56%,transparent 66%) -150% 0/250% 100% no-repeat,linear-gradient(90deg,#12a79f,#4bbcb4) 0 0/100% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-bottom:.14em;margin-bottom:-.14em;width:fit-content;animation:aipulse 10s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.hero h1{animation:none}}";document.head.append(st)})();
+(()=>{const st=document.createElement('style');st.textContent="@keyframes aipulse{0%{background-position:250% 0,0 0}75%,100%{background-position:-150% 0,0 0}}.hero h1{background:linear-gradient(100deg,transparent 34%,#8fdcd6 44%,#f0ffff 50%,#8fdcd6 56%,transparent 66%) -150% 0/250% 100% no-repeat,linear-gradient(90deg,#12a79f,#4bbcb4) 0 0/100% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-bottom:.14em;margin-bottom:-.14em;width:fit-content;background-position:250% 0,0 0;animation:aipulse 10s ease-in-out infinite;direction:ltr}@media (prefers-reduced-motion:reduce){.hero h1{animation:none}}";document.head.append(st)})();
 
 /* the line under the title is in the same teal as Align-AI */
 (()=>{const st=document.createElement("style");st.textContent="html body .hero .tagline{color:#12a79f}";document.head.append(st)})();
