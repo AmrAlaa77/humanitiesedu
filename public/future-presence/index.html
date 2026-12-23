@@ -69,6 +69,7 @@
   .proof>div:first-child .tags span{flex:1 1 auto;text-align:center} .proof>div:first-child .more{text-align:center}
   @media (min-width:901px){ .proof>div:first-child{display:flex;flex-direction:column;align-items:stretch;width:min(100%,340px)} .proof>div:first-child .more{margin-top:26px} .proof>div:first-child .tags{justify-content:center} }
   .stats{display:grid;grid-template-columns:1fr;gap:clamp(12px,2vw,22px)}
+  @media (min-width:901px){ .proof{grid-template-columns:340px minmax(0,1fr);column-gap:2cm} .proof>.stats{width:100%;max-width:none;justify-self:stretch;margin:0} }  /* the certificate box starts 2cm after the pills */
   .stat{position:relative;overflow:hidden;border:1px solid #3d3d3d;aspect-ratio:1.06;padding:22px 20px 18px;display:flex;flex-direction:column;justify-content:space-between}
   .stat::before{content:"";position:absolute;top:0;right:10%;width:24%;height:2px;background:linear-gradient(90deg,transparent,var(--ember),transparent);animation:glint 6s ease-in-out infinite}
   .stat:last-child::before{animation-delay:-3s}
@@ -76,8 +77,9 @@
   .stat.pw{aspect-ratio:auto;min-height:clamp(270px,21vw,320px);padding:clamp(24px,2.6vw,34px);justify-content:flex-start;gap:0}
   .stat.pw h3{margin:0 0 12px;color:var(--white);font-size:clamp(22px,2.2vw,30px);font-weight:300;line-height:1.2}
   .stat.pw .pw-lede{margin:0;max-width:none;color:var(--soft);font-size:clamp(15px,1.25vw,17px);line-height:1.5}
-  .stat.pw .pw-chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:22px 0 0;padding:0}
-  .stat.pw .pw-chips li{padding:8px 16px;border:1px solid rgba(240,122,50,.45);border-radius:999px;color:var(--ember);font-size:14px}
+  .stat.pw .pw-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;margin:22px 0 18px;padding:0}
+  @media (max-width:600px){ .stat.pw .pw-chips{grid-template-columns:1fr} }
+  .stat.pw .pw-chips li{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:12px 4px;border:1px solid rgba(240,122,50,.45);border-radius:6px;color:var(--ember);font-size:13.5px;white-space:nowrap}
   .stat.pw .pw-quote{max-width:none;margin:auto 0 0;padding:4px 0 4px 18px;border-left:2px solid var(--ember);color:var(--soft);font-size:clamp(14px,1.2vw,16px);line-height:1.6}
   @keyframes glint{50%{transform:translateX(-260%)}}
   .stat b{font-weight:300;font-size:clamp(36px,4.6vw,60px);letter-spacing:-.03em;text-align:right;font-variant-numeric:tabular-nums}
@@ -157,6 +159,9 @@
   .ct .cr h3 b em{font-style:normal;color:#F07A32}
   footer{padding-top:clamp(70px,8vw,110px);padding-bottom:56px;text-align:center;overflow:clip}
   footer>*{position:relative}
+  .ft-contact{display:flex;flex-direction:column;align-items:center;gap:6px;margin:44px auto 0;max-width:46ch;font-style:normal;font-size:15px;line-height:1.6;color:var(--soft)}
+  .ft-contact a{color:#fff;display:inline-flex;align-items:center;gap:10px;min-height:44px}
+  .ft-contact a:hover{color:var(--ember)}
   footer>.aurora{position:absolute}
   footer h2{margin:0 auto 34px}
   footer h2 span{text-wrap:balance}
@@ -547,7 +552,7 @@
       <a class="more" href="https://wa.me/966594339420" target="_blank" rel="noopener" data-reveal style="--d:.12s">Chat on WhatsApp</a>
     </div>
     <div class="stats">
-      <div class="stat pw" data-reveal><h3>Pathway to British executive certificates</h3><p class="pw-lede">Executive Certificate in Strategic Leadership and Organizational Behavior.</p><ul class="pw-chips"><li>UK accredited</li><li>For Saudis</li><li>Partially funded</li></ul><p class="pw-quote">Completing this programme qualifies you. Expected to launch in Saudi Arabia after Q2 2027. Register now to reserve your seat.</p></div>
+      <div class="stat pw" data-reveal><h3>Pathway to British executive certificates</h3><p class="pw-lede">Executive Certificate in Strategic Leadership and Organizational Behavior.</p><ul class="pw-chips"><li>UK accredited</li><li>Saudi nationals</li><li>Partially funded</li></ul><p class="pw-quote">Completing this programme qualifies you. Expected to launch in Saudi Arabia after Q2 2027. Register now to reserve your seat.</p></div>
     </div>
   </section>
     <ul class="badges badges-lg"><li><span>Entrepreneurial licence from the Saudi Ministry of Investment</span></li><li><span>Through the Vision 2030 portal</span></li><li><span>Accredited by the British body for Continuing Professional Development</span></li></ul>
@@ -643,8 +648,13 @@
 <footer id="contact" data-seen>
   <i class="aurora" aria-hidden="true"></i>
   <section class="ct" id="ctrack" aria-label="We get to the core of it"><div class="st"><canvas id="cc" aria-hidden="true"></canvas><div class="cr" id="ccore"><h3>We get to the core of it.<b>And the core is <em>you.</em></b></h3></div></div></section>
-  <div data-reveal style="--d:.35s"><span class="cta"><a class="btn" id="pricing" href="#contact">Book your assessment</a></span></div>
+  <div data-reveal style="--d:.35s"><span class="cta"><a class="btn" id="pricing" href="https://wa.me/966594339420" target="_blank" rel="noopener">Book your assessment</a></span></div>
   <p class="note" data-reveal style="--d:.45s">Ask us about pricing.</p>
+  <address class="ft-contact" data-reveal style="--d:.55s">
+    <a href="https://wa.me/966594339420" target="_blank" rel="noopener">WhatsApp <bdi dir="ltr">+966 59 433 9420</bdi></a>
+    <a href="tel:+966594339420">Phone <bdi dir="ltr">+966 59 433 9420</bdi></a>
+    <span>King Abdulaziz Ibn Abdulrahman Saud Branch Road, 7930, Al Sahafah, Riyadh 13321</span>
+  </address>
   <div class="lastpage">
     <h2><span data-reveal style="display:block">Beyond what others see.</span> <em data-reveal style="--d:.2s"><span class="flow">Into who you are.</span></em></h2>
   </div>
