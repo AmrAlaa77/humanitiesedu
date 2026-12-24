@@ -97,3 +97,10 @@
 
 /* the stain keeps creeping down the card, past where the falling tea stops, while the cup pours */
 (()=>{const st=document.createElement("style");st.textContent="html body #chaos::before{height:220px}html body #chaos.spill::before{transition:opacity .6s 2.1s,transform 4.8s 2.1s cubic-bezier(.25,.6,.35,1)}";document.head.append(st)})();
+
+/* "Why Align-AI?" title above the first tap-to-open row of the overview */
+(function(){
+ const st=document.createElement('style');st.textContent=".why-ttl{margin-top:26px;font:600 clamp(1.45rem,2.4vw,1.8rem)/1.3 var(--disp);color:var(--teal-d)}.why-ttl+.smart{margin-top:10px}";document.head.appendChild(st);
+ const put=()=>{const d=document.querySelector('#overview .split .smart');if(!d)return;const ar=document.documentElement.lang==='ar',txt=ar?'ليش Align-AI؟':'Why Align-AI?';const p=d.previousElementSibling;if(p&&p.classList.contains('why-ttl')){if(p.textContent!==txt)p.textContent=txt;return}const h=document.createElement('h3');h.className='why-ttl';h.textContent=txt;d.before(h)};
+ put();new MutationObserver(put).observe(document.body,{childList:true,subtree:true});
+})();
