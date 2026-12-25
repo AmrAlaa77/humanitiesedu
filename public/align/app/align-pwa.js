@@ -16,12 +16,15 @@
   var say = function (s) { if (typeof toast === 'function') toast(s); };
   var isOwn = function () { return ls.get(OWN) === '1'; };
   var standalone = function () {
+    if (window.ALIGN_DEVICE_PREVIEW === true) return true;
     return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   };
+  /* In the Claude page preview there is nothing to install, so those parts stay off. */
+  var PREVIEW = window.ALIGN_DEVICE_PREVIEW === true;
   var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
   /* ---------- offline support ---------- */
-  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  if (!PREVIEW && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {});
     });
