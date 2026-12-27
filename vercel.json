@@ -1,13 +1,33 @@
 {
   "redirects": [
     {
+      "source": "/profile",
+      "destination": "/profile/",
+      "permanent": false
+    },
+    {
+      "source": "/Profile",
+      "destination": "/profile/",
+      "permanent": false
+    },
+    {
       "source": "/brochure",
-      "destination": "/brochure/",
+      "destination": "/profile/",
+      "permanent": false
+    },
+    {
+      "source": "/brochure/",
+      "destination": "/profile/",
       "permanent": false
     },
     {
       "source": "/Brochure",
-      "destination": "/brochure/",
+      "destination": "/profile/",
+      "permanent": false
+    },
+    {
+      "source": "/Brochure/",
+      "destination": "/profile/",
       "permanent": false
     },
     {
@@ -555,15 +575,15 @@
       "destination": "/referral/index.html"
     },
     {
-      "source": "/brochure/",
-      "destination": "/brochure/index.html"
+      "source": "/profile/",
+      "destination": "/profile/index.html"
     },
     {
       "source": "/Align-AI/",
       "destination": "/Align-AI/index.html"
     },
     {
-      "source": "/((?!brochure|Align-AI|align-ai|healthcare|presence-board|Presence-Board|saudi-university-en|Saudi-University-EN|saudi-university-ar|Saudi-University-AR|future|present-human-ai|human-ai-intelligence-ar|humantic-digital|experience|amex-role-cards|AmEx-Role-Cards|amex-storytelling|AmEx-Storytelling|amex-proposal|amex-partnership|game-on-kits|who-we-are|align|b2b-b2g|B2B-B2G).*)",
+      "source": "/((?!profile/|profile$|Align-AI|align-ai|healthcare|presence-board|Presence-Board|saudi-university-en|Saudi-University-EN|saudi-university-ar|Saudi-University-AR|future|present-human-ai|human-ai-intelligence-ar|humantic-digital|experience|amex-role-cards|AmEx-Role-Cards|amex-storytelling|AmEx-Storytelling|amex-proposal|amex-partnership|game-on-kits|who-we-are|align|b2b-b2g|B2B-B2G).*)",
       "destination": "/index.html"
     }
   ]
