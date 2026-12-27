@@ -152,7 +152,7 @@ async function start(){
  function size(){const w=stage.offsetWidth,h=stage.offsetHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;HIGH=LOW+Math.max(1.3,1.12/C.aspect);wide=w>=1000;holoU.uRes.value.set(w*dpr,h*dpr);
   const span=HIGH-LOW,d=span/2/Math.tan(T.MathUtils.degToRad(10));C.position.set(0,(LOW+HIGH)/2,d);C.lookAt(0,(LOW+HIGH)/2,0);C.updateProjectionMatrix()}
  addEventListener('resize',size);size();
- let lk=0;const PV=new T.Vector3(); /* lk: people on the left are linked to him, so he stays on the right and faces them */
+ let lk=0,side=1;/* side to side, tied to the sections and not to the length of the page: right beside the headline, left behind the initiatives, right for the road, left again after the big words, middle at the close */let pK=null,pAt=-1e9,pM=0;const path=(a,m)=>{const n=performance.now();if(!pK||n-pAt>300||Math.abs(m-pM)>4){pAt=n;pM=m;const at=(id,e,f)=>{const q=document.getElementById(id);if(!q||q.offsetParent===null||m<=0)return null;const r=q.getBoundingClientRect();return clamp(((e?r.bottom:r.top)+scrollY-innerHeight*f)/m)},z=[at('initiatives',0,.45),at('initiatives',1,.95),at('road',0,.3),at('human',1,.55)];pK=z.some(x=>x===null)?0:z}return pK?[[0,wide?a:0],[pK[0],-a],[pK[1],-a],[pK[2],a],[pK[3],-a],[1,0]]:[[0,wide?a:0],[.32,-a],[.64,a],[1,0]]};const PV=new T.Vector3(); /* lk: people on the left are linked to him, so he stays on the right and faces them */
  let mx=0,my=0,tx=0,ty=0,rev=reduce?1:0,last=performance.now(),snap=false;
  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1},{passive:true});
  stage.classList.add('on');
@@ -164,10 +164,10 @@ async function start(){
      right at two thirds, then settling in the middle, with one slow turn along the way and a slight nod. He starts on the
      right, beside the headline, and ends facing you. Same easing constants as the original. */
   const q=snap&&!reduce,sm=q?1-Math.exp(-4.5*real):1,kx=q?1-Math.exp(-3.2*real):1,t=now/1000;snap=true;cp=lerp(cp,p,sm);
-  lk=lerp(lk,window.HUMAN_LINK||0,1-Math.exp(-3*real));
+  lk=lerp(lk,window.HUMAN_LINK||0,1-Math.exp(-3*real));side=lerp(side,window.HUMAN_SIDE||1,1-Math.exp(-2.4*real));
   const a=wide?.245:.13,X=(HIGH-LOW)*C.aspect,ro=holder.rotation;
-  px=lerp(px,(reduce?(wide?a:0):key([[0,wide?a:0],[.32,-a],[.64,a],[1,0]],cp))*X*(1-lk)+(wide?.25:0)*X*lk,kx);if(H)px=X*(wide?.07:.02);holder.position.x=px;
-  ro.y=reduce?.1:.2+cp*(Math.PI*2-.15)+Math.sin(t*.3)*.08+mx*.1;if(lk>.001)ro.y=lerp(ro.y,Math.round(cp)*Math.PI*2-.22+Math.sin(t*.3)*.06,lk*lk*(3-2*lk));ro.x=reduce?0:Math.sin(t*.15)*.06+cp*.06+my*.03;ro.z=0;if(H){ro.y=(reduce?0:Math.sin(t*.3)*.04+mx*.05)-.02;ro.x=0}
+  px=lerp(px,(reduce?(wide?a:0):key(path(a,m),cp))*X*(1-lk)+(wide?.25*side:0)*X*lk,kx);if(H)px=X*(wide?.07:.02);holder.position.x=px;window.__BX=px/X;
+  ro.y=reduce?.1:.2+cp*(Math.PI*2-.15)+Math.sin(t*.3)*.08+mx*.1;if(lk>.001)ro.y=lerp(ro.y,Math.round(cp)*Math.PI*2-.22*side+Math.sin(t*.3)*.06,lk*lk*(3-2*lk));ro.x=reduce?0:Math.sin(t*.15)*.06+cp*.06+my*.03;ro.z=0;if(H){ro.y=(reduce?0:Math.sin(t*.3)*.04+mx*.05)-.02;ro.x=0}
   if(sing&&turn){const w=1-ss(.1,.2,cp)*(1-ss(.36,.46,cp));sing.setEffectiveWeight(w);turn.setEffectiveWeight(1-w)}
   if(!reduce||!frame.done){mixer.update(reduce?.6:H?dt*.4:dt);frame.done=1}
   {const q=bye&&bye.offsetParent!==null?bye.getBoundingClientRect():null;endT=q&&q.height?ss(.12,.8,(innerHeight-q.top)/Math.min(q.height,innerHeight)):0;end=reduce?endT:lerp(end,endT,1-Math.exp(-3.4*real))}
