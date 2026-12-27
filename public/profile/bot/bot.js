@@ -152,7 +152,20 @@ async function start(){
  function size(){const w=stage.offsetWidth,h=stage.offsetHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;HIGH=LOW+Math.max(1.3,1.12/C.aspect);wide=w>=1000;holoU.uRes.value.set(w*dpr,h*dpr);
   const span=HIGH-LOW,d=span/2/Math.tan(T.MathUtils.degToRad(10));C.position.set(0,(LOW+HIGH)/2,d);C.lookAt(0,(LOW+HIGH)/2,0);C.updateProjectionMatrix()}
  addEventListener('resize',size);size();
- let lk=0,side=1;/* side to side, tied to the sections and not to the length of the page: right beside the headline, left behind the initiatives, right for the road, left again after the big words, middle at the close */let pK=null,pAt=-1e9,pM=0;const path=(a,m)=>{const n=performance.now();if(!pK||n-pAt>300||Math.abs(m-pM)>4){pAt=n;pM=m;const at=(id,e,f)=>{const q=document.getElementById(id);if(!q||q.offsetParent===null||m<=0)return null;const r=q.getBoundingClientRect();return clamp(((e?r.bottom:r.top)+scrollY-innerHeight*f)/m)},z=[at('initiatives',0,.45),at('initiatives',1,.95),at('road',0,.3),at('human',1,.55)];pK=z.some(x=>x===null)?0:z}return pK?[[0,wide?.17:0],[pK[0],-a],[pK[1],-a],[pK[2],a],[pK[3],-a],[1,0]]:[[0,wide?.17:0],[.32,-a],[.64,a],[1,0]]};const PV=new T.Vector3(); /* lk: people on the left are linked to him, so he stays on the right and faces them */
+ let lk=0,side=1;/* side to side, tied to the sections and not to the length of the page: right beside the headline, left behind the initiatives, right for the road, left again after the big words, middle at the close *//* where he stands and how he is turned depend on the scroll position alone, so every place on the page looks the same going down and going up */
+ const TAU=Math.PI*2;let KX=null,KR=null,kAt=-1e9,kM=0,kW=0;const keys=(a,m)=>{const n=performance.now();if(KX&&n-kAt<300&&Math.abs(m-kM)<4&&kW===innerWidth)return;kAt=n;kM=m;kW=innerWidth;
+  const v=innerHeight,box=id=>{const q=document.getElementById(id);if(!q||q.offsetParent===null)return null;const r=q.getBoundingClientRect();return{t:r.top+scrollY,h:r.height}},I=box('initiatives'),Rd=box('road'),Hu=box('human'),h0=wide?.17:0,rt=wide?.25:0,X=[],Y=[];
+  const put=(L,y,val)=>{const f=clamp(y/m);if(!L.length||f>L[L.length-1][0]+.0005)L.push([f,val])};
+  if(!I||!Rd||!Hu||m<=0){ZN=[[0,0]];KX=[[0,h0],[.32,-a],[.64,a],[1,0]];KR=[[0,-.2],[1,TAU+.05]];return}
+  const hp=p=>Hu.t-.72*v+p*(Hu.h-.28*v),rs=Rd.t;
+  put(X,0,h0);put(X,I.t-.45*v,-a);put(X,Math.max(I.t-.4*v,rs-1.05*v),-a);put(X,rs-.4*v,rt);put(X,hp(.44),rt);put(X,hp(.62),-rt);put(X,hp(1),-rt);put(X,(hp(1)+m)/2,wide?.12:0);put(X,m-1,0);X.push([1.001,0]);
+  put(Y,0,.2);put(Y,rs-.4*v,TAU-.26);put(Y,hp(.44),TAU-.26);put(Y,hp(.62),TAU+.26);put(Y,hp(1),TAU+.26);put(Y,m-1,TAU+.04);Y.push([1.001,TAU+.04]);KX=X;KR=Y;
+  /* the same gesture at the same pace, but every place starts it from its own fixed moment, whichever way you arrive */
+  ZN=[[0,0],[(I.t-.95*v)*.22/m,9.6],[(I.t-.75*v)/m,3],[(rs-.75*v)/m,.2],[hp(.02)/m,11.4],[hp(.53)/m,3],[(hp(1)+.1*v)/m,9.6],[(m-.55*v)/m,18.9]]};
+ let ZN=[[0,0]],zone=0,acts=null,on=0;const gesture=(c,dt)=>{if(!sing)return;if(!acts){const b=mixer.clipAction(sing.getClip().clone());b.play();b.setEffectiveWeight(0);acts=[sing,b];sing.setEffectiveWeight(1);turn&&turn.setEffectiveWeight(0)}
+  let z=0;for(let i=0;i<ZN.length;i++)if(c>=ZN[i][0]+(i===zone?-.004:i===zone+1?.004:0))z=i;
+  if(z!==zone){zone=z;on^=1;acts[on].time=(ZN[z]||ZN[0])[1]}
+  acts.forEach((a,i)=>{const w=a.getEffectiveWeight();a.enabled=true;a.setEffectiveWeight(Math.max(0,Math.min(1,w+(i===on?1:-1)*dt/.55)))});window.__ZN=zone};const PV=new T.Vector3(); /* lk: people on the left are linked to him, so he stays on the right and faces them */
  let mx=0,my=0,tx=0,ty=0,rev=reduce?1:0,last=performance.now(),snap=false;
  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1},{passive:true});
  stage.classList.add('on');
@@ -164,11 +177,10 @@ async function start(){
      right at two thirds, then settling in the middle, with one slow turn along the way and a slight nod. He starts on the
      right, beside the headline, and ends facing you. Same easing constants as the original. */
   const q=snap&&!reduce,sm=q?1-Math.exp(-4.5*real):1,kx=q?1-Math.exp(-3.2*real):1,t=now/1000;snap=true;cp=lerp(cp,p,sm);
-  lk=lerp(lk,window.HUMAN_LINK||0,1-Math.exp(-3*real));side=lerp(side,window.HUMAN_SIDE||1,1-Math.exp(-2.4*real));
   const a=wide?.245:.13,X=(HIGH-LOW)*C.aspect,ro=holder.rotation;
-  px=lerp(px,(reduce?(wide?.17:0):key(path(a,m),cp))*X*(1-lk)+(wide?.25*side:0)*X*lk,kx);if(H)px=X*(wide?.07:.02);holder.position.x=px;window.__BX=px/X;window.__RY=ro.y;
-  ro.y=reduce?.1:.2+cp*(Math.PI*2-.15)+Math.sin(t*.3)*.08+mx*.1;if(lk>.001)ro.y=lerp(ro.y,Math.round(cp)*Math.PI*2-.22*side+Math.sin(t*.3)*.06,lk*lk*(3-2*lk));ro.x=reduce?0:Math.sin(t*.15)*.06+cp*.06+my*.03;ro.z=0;if(H){ro.y=(reduce?0:Math.sin(t*.3)*.04+mx*.05)-.02;ro.x=0}
-  if(sing&&turn){const w=1-ss(.1,.2,cp)*(1-ss(.36,.46,cp));sing.setEffectiveWeight(w);turn.setEffectiveWeight(1-w)}
+  keys(a,m);px=lerp(px,(reduce?(wide?.17:0):key(KX,cp))*X,kx);if(H)px=X*(wide?.07:.02);holder.position.x=px;window.__BX=px/X;
+  ro.y=reduce?.1:key(KR,cp)+Math.sin(t*.3)*.08+mx*.1;window.__RY=ro.y;ro.x=reduce?0:Math.sin(t*.15)*.06+cp*.06+my*.03;ro.z=0;if(H){ro.y=(reduce?0:Math.sin(t*.3)*.04+mx*.05)-.02;ro.x=0}
+  if(!reduce)gesture(cp,real);else if(turn)turn.setEffectiveWeight(0);
   if(!reduce||!frame.done){mixer.update(reduce?.6:H?dt*.4:dt);frame.done=1}
   {const q=bye&&bye.offsetParent!==null?bye.getBoundingClientRect():null;endT=q&&q.height?ss(.12,.8,(innerHeight-q.top)/Math.min(q.height,innerHeight)):0;end=reduce?endT:lerp(end,endT,1-Math.exp(-3.4*real))}
   holder.updateMatrixWorld(true);hold(t);
