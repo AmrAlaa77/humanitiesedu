@@ -184,7 +184,7 @@ async function start(){
   if(!document.documentElement.classList.contains('solo'))R.render(S,C);requestAnimationFrame(frame)})(last);
 }
 /* on phones he starts just under the hero button, however long the text above it is */
-let lowAt=0,lowV=.5;const low=()=>{if(performance.now()-lowAt>400){lowAt=performance.now();const c=document.querySelector('.hero .cta'),st=document.getElementById('bot');if(c&&c.offsetParent&&st){const r=st.getBoundingClientRect(),f=(c.getBoundingClientRect().bottom+scrollY-r.top)/(r.height||1);lowV=Math.max(.5,Math.min(1.1,f+.02)*window.__SPAN-window.__K)}}return lowV};
+let lowAt=0,lowV=.5;const low=()=>{if(performance.now()-lowAt>400){lowAt=performance.now();const c=document.querySelector('.hero h1'),st=document.getElementById('bot');if(c&&c.offsetParent&&st){const r=st.getBoundingClientRect(),f=(c.getBoundingClientRect().bottom+scrollY-r.top)/(r.height||1);lowV=Math.max(-.46,Math.min(1,(f+.03-1)*window.__SPAN+1.165))/* the top of his head sits just under the headline, on any phone */}}return lowV};
 const go=()=>start().catch(fail);document.readyState==='complete'?go():addEventListener('load',go);
 
 })();
