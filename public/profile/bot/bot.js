@@ -175,14 +175,16 @@ async function start(){
   {const f=(t*(.85+.25*cp))%1,b=Math.exp(-Math.pow((f-.18)/.07,2))+.45*Math.exp(-Math.pow((f-.42)/.08,2)),g=ss(.02,.3,cp);beat.scale.y=reduce?1:lerp(.8,.9,g)+b*lerp(.22,.4,g);holoU.uBeat.value=reduce?0:b;prop.scale.setScalar(.6*(reduce?1:1+b*lerp(.03,.07,g)))}
   /* keep the lower edge on the waist even when he bends */
   holder.updateMatrixWorld(true);const e=reduce?1:1-Math.exp(-4*real);
-  if(hips){hips.getWorldPosition(v);dip=dip===null?v.y:lerp(dip,v.y,e);const span=HIGH-LOW;
+  if(hips){hips.getWorldPosition(v);dip=dip===null?v.y:lerp(dip,v.y,e);const span=HIGH-LOW;window.__SPAN=span;window.__K=.686*span-.5;
    /* at the closing section the top edge of the card meets his chest, just under the pulse, whatever the screen */
    let sp=span,top=HIGH;if(H){sp=Math.max(1.38,(wide?1.12:1.1)/C.aspect);top=LOW+sp}if(end>.001&&card){const S0=stage.getBoundingClientRect(),h=S0.height||1,fc=Math.min(.86,Math.max(.4,(card.getBoundingClientRect().top-S0.top)/h)),fh=wide?.1:Math.min(fc-.3,Math.max(.1,(said.getBoundingClientRect().bottom-S0.top)/h+.015));
     chest=chest===null?prop.position.y:lerp(chest,prop.position.y,reduce?1:1-Math.exp(-1.6*real));const cy0=chest-.085,z=Math.min(span*1.25,Math.max(.95,(1.47-cy0)/(fc-fh)));sp=lerp(span,z,end);top=lerp(HIGH,cy0+fc*z,end)}
-   const cy=top+(wide||H?0:.5*(1-ss(0,.1,cp))*(1-end))-sp/2+(dip-.06)*(1-end);C.position.y=cy;C.position.z=sp/2/Math.tan(T.MathUtils.degToRad(10));C.lookAt(0,cy,0)}
+   const cy=top+(wide||H?0:low()*(1-ss(0,.1,cp))*(1-end))-sp/2+(dip-.06)*(1-end);C.position.y=cy;C.position.z=sp/2/Math.tan(T.MathUtils.degToRad(10));C.lookAt(0,cy,0)}
   if(window.HUMAN_LINK){C.updateMatrixWorld();prop.getWorldPosition(PV).project(C);const q=stage.getBoundingClientRect();window.BOT_CHEST=[q.left+(PV.x+1)/2*q.width,q.top+(1-PV.y)/2*q.height]}
   if(!document.documentElement.classList.contains('solo'))R.render(S,C);requestAnimationFrame(frame)})(last);
 }
+/* on phones he starts just under the hero button, however long the text above it is */
+let lowAt=0,lowV=.5;const low=()=>{if(performance.now()-lowAt>400){lowAt=performance.now();const c=document.querySelector('.hero .cta'),st=document.getElementById('bot');if(c&&c.offsetParent&&st){const r=st.getBoundingClientRect(),f=(c.getBoundingClientRect().bottom+scrollY-r.top)/(r.height||1);lowV=Math.max(.5,Math.min(1.1,f+.02)*window.__SPAN-window.__K)}}return lowV};
 const go=()=>start().catch(fail);document.readyState==='complete'?go():addEventListener('load',go);
 
 })();
