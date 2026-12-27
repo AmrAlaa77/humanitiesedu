@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Game On Kits</title>
+<style>html{color-scheme:light}body{margin:0;background:#f5f7f6;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<style>
+  
+
+
+
+
+
+
+
+
+
+
+  :root {
+    --bg: #f5f7f6;
+    --surface: #ffffff;
+    --surface-2: #eef2f1;
+    --border: rgba(11,18,32,0.12);
+    --border-soft: rgba(11,18,32,0.07);
+    --text: #0b1220;
+    --text-dim: #46536b;
+    --text-faint: #6b7688;
+    --emerald: #0d78a2;
+    --cyan: #0e77a1;
+    --grad-a: #0d78a2;
+    --grad-b: #0788bb;
+    --step: color-mix(in srgb, #0d78a2 50%, #fff);
+  }
+    :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #020617; --surface: #0b1220; --surface-2: #0e1626;
+    --border: rgba(255,255,255,0.12); --border-soft: rgba(255,255,255,0.07);
+    --text: #f1f5f9; --text-dim: #a3b0c2; --text-faint: #6b7688;
+    --emerald: #2b94d6; --cyan: #20a0f0; --grad-a: #2b94d6; --grad-b: #20a0f0;
+    --step: #5db5eb;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    padding-inline: 24px;
+    padding-block: 56px;
+  }
+  .sheet { max-width: 836px; margin: 0 auto; }
+  p { margin: 0; }
+  h1, h2, h3 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; letter-spacing: 0; text-wrap: balance; margin: 0; }
+  .eyebrow { font-family: 'JetBrains Mono', 'SF Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-faint); }
+
+  .masthead { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-bottom: 28px; border-bottom: 1px solid var(--border); }
+  .wordmark { display: flex; align-items: center; gap: 12px; }
+  .mark { width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0; background: linear-gradient(135deg, var(--grad-a), var(--grad-b)); display: flex; align-items: center; justify-content: center; }
+  .mark svg { width: 20px; height: 20px; }
+  .wordmark-text { font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 19px; line-height: 1.1; }
+  .wordmark-sub { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.24em; color: var(--emerald); margin-top: 2px; }
+
+  .hero { padding-block: 44px 40px; border-bottom: 1px solid var(--border); }
+  .hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.1; max-width: 18ch; margin-top: 14px; }
+  .hero h1 .accent { background: linear-gradient(90deg, var(--grad-a), var(--grad-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero .lede { margin-top: 18px; font-size: 16px; line-height: 1.7; color: var(--text-dim); max-width: 60ch; }
+
+  /* video hero under a teal gradient (same treatment as the Who We Are page) */
+  .hero.hero-media { position: relative; isolation: isolate; overflow: hidden; border-radius: 18px; border-bottom: 0; margin-top: 8px; padding: 170px 24px 48px; color: #fff; background: #0e3a6e; }
+  .hero-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -3; }
+  .hm-photo { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 55% 50%; z-index: -4; transform-origin: 60% 55%; animation: kenburns 18s ease-in-out infinite alternate; will-change: transform; }
+  @keyframes kenburns { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.14) translate(-2.5%, -1.5%); } }
+  /* hero slideshow: 13 photos crossfade, each with a slow push-in (5s each, 65s loop) */
+  .hm-slides { position: absolute; inset: 0; z-index: -4; overflow: hidden; background: #0e3a6e; }
+  .hm-slides img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 40%; opacity: 0; transform-origin: 55% 50%; animation: slideshow 60s linear infinite both; will-change: opacity, transform; }
+  @keyframes slideshow {
+    0%    { opacity: 0; transform: scale(1); }
+    2%    { opacity: 1; }
+    7.7%  { opacity: 1; }
+    9.6%  { opacity: 0; transform: scale(1.13); }
+    100%  { opacity: 0; transform: scale(1.13); }
+  }
+  @media (prefers-reduced-motion: reduce) { .hm-slides img { animation: none; } .hm-slides img[src$="k6.jpg"] { opacity: 1; } }  .hm-wash { position: absolute; inset: 0; z-index: -2; background: radial-gradient(60% 70% at 8% 95%, rgba(93,181,235,0.30) 0%, rgba(93,181,235,0) 70%), linear-gradient(115deg, rgba(43,148,214,0.50) 0%, rgba(19,144,193,0.52) 34%, rgba(7,136,187,0.78) 58%, rgba(14,58,110,0.93) 100%); }
+  .hm-lines { animation: linepulse 4.5s ease-in-out infinite alternate; }
+  @keyframes linepulse { from { opacity: 0.32; } to { opacity: 0.62; } }
+  .hm-content { animation: rise 900ms cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes rise { from { transform: translateY(14px); } to { transform: translateY(0); } }
+  .source { transition: transform .2s ease, border-color .2s ease; }
+  .source:hover { transform: translateY(-3px); border-color: var(--emerald); }
+  .step .n, .day { transition: transform .2s ease; }
+  .day:hover { transform: translateY(-3px); }
+  .hm-lines { position: absolute; top: 24px; left: 0; width: 100%; height: 120px; z-index: -1; opacity: 0.5; }
+  .hm-content { position: relative; }
+  .hero-media .eyebrow { color: rgba(255,255,255,0.85); }
+  .hero-media h1 { color: #fff; max-width: none; text-shadow: 0 1px 12px rgba(2,6,23,0.18); }
+  .hero-media h1 .aqua { color: #20a2f3; }
+  .hero-media .lede { color: rgba(255,255,255,0.92); }
+  @media (min-width: 720px) {
+    .hero.hero-media { padding: 76px 40px 64px; }
+    .hm-lines { top: 0; bottom: 0; width: 36%; height: 100%; }
+    .hm-content { width: 60%; margin-left: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hm-photo, .hm-lines, .hm-content { animation: none; } .source, .day { transition: none; } }
+
+  /* CPD member badge, left side of the hero */
+  .hm-badge { position: absolute; z-index: 1; top: 30px; right: 20px; width: 84px; height: auto; max-width: none; opacity: 0.92; filter: drop-shadow(0 2px 10px rgba(2,6,23,0.25)); pointer-events: none; }
+  @media (min-width: 720px) { .hm-badge { top: auto; right: auto; left: 44px; bottom: 40px; width: 150px; } }
+  /* big statement title */
+  .section.statement { padding-block: 56px; }
+  .statement-title { font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-weight: 500; font-size: clamp(20px, 4.1vw, 36px); line-height: 1.22; letter-spacing: 0; text-wrap: balance; max-width: none; }
+  .statement-title .accent { background: linear-gradient(90deg, var(--grad-a), var(--grad-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .section { padding-block: 32px; border-bottom: 1px solid var(--border); }
+  .section:last-of-type { border-bottom: none; }
+  .section-label { background: var(--surface); border: 1px solid var(--border-soft); border-radius: 12px; padding: 14px 16px; margin-bottom: 18px; }
+  .section-label h2 { margin-top: 8px; font-style: italic; font-weight: 500; font-size: clamp(20px, 3vw, 26px); line-height: 1.35; }
+  .body-text { font-size: 15px; line-height: 1.7; color: var(--text-dim); max-width: 64ch; }
+  .body-text + .body-text { margin-top: 14px; }
+  .body-text strong { color: var(--text); font-weight: 600; }
+
+  /* sources */
+  .sources { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .source { padding: 14px 16px; border: 1px solid var(--border-soft); border-radius: 10px; background: var(--surface); }
+  .source .k { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--emerald); }
+  .source .v { margin-top: 6px; font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; font-weight: 600; line-height: 1.25; }
+
+  /* who we are intro */
+  .stat-line { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+  .stat-num { font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; font-weight: 600; background: linear-gradient(90deg, var(--grad-a), var(--grad-b)); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
+  .stat-label { font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; color: var(--text); max-width: 26ch; line-height: 1.3; }
+  .pullquote { margin-top: 4px; padding: 26px 28px; background: var(--surface); border: 1px solid var(--border-soft); border-radius: 14px; }
+  .bigquote { font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-weight: 500; font-size: clamp(20px, 3vw, 26px); line-height: 1.35; color: var(--text); max-width: 34ch; margin-top: 4px; }
+  /* learn-more accordions (+ / -): show a peek, hide the rest of the list */
+  .acc-toggle { cursor: pointer; }
+  .acc-toggle:focus-visible { outline: 2px solid var(--emerald); outline-offset: 4px; border-radius: 10px; }
+  .acc-sum { display: flex; align-items: flex-start; gap: 14px; border-radius: 10px; }
+  .acc-sum > :first-child { flex: 1; min-width: 0; }
+  .acc:not(.open) li.more:not(.m2) { display: none; }
+  .acc:not(.open) li.m2 { -webkit-mask-image: linear-gradient(#000 0%, transparent 85%); mask-image: linear-gradient(#000 0%, transparent 85%); pointer-events: none; }
+  .acc:not(.peek):not(.open) > .acc-body { display: none; }
+  .acc:not(.peek) > .acc-body { margin-top: 18px; }
+  .acc.peek > .acc-body { position: relative; }
+  .acc.peek:not(.open) > .acc-body { max-height: 210px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+  .acc.peek.acts:not(.open) > .acc-body { max-height: 470px; }
+  .acc.peek.pts:not(.open) > .acc-body { max-height: 128px; }
+  @media (max-width: 620px) { .acc.peek.pts:not(.open) > .acc-body { max-height: 300px; } }
+  @media (max-width: 620px) { .acc.peek.acts:not(.open) > .acc-body { max-height: 620px; } }
+  .acc-foot { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 12px; }
+  .acc-hint { font-size: 14px; font-weight: 600; color: var(--emerald); line-height: 26px; }
+  .learn-more { flex-shrink: 0; margin-inline-start: auto; width: 26px; height: 26px; line-height: 24px; text-align: center; border-radius: 50%; border: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; font-size: 15px; color: var(--text-faint); }
+  .acc-foot .learn-more { margin-inline-start: 0; }
+  .learn-more::before { content: '+'; }
+  .acc.open .acc-toggle .learn-more::before { content: '\2212'; }
+  .acc.open .acc-toggle .learn-more { background: var(--surface-2); }
+  .acc-toggle:hover .learn-more { border-color: var(--emerald); color: var(--emerald); }
+  /* reflect / connect / align */
+  .steps { display: flex; flex-direction: column; border: 1px solid var(--border-soft); border-radius: 8px; overflow: hidden; }
+  .step { display: grid; grid-template-columns: 56px 150px 1fr; }
+  .step .n { background: var(--step); color: var(--text); font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 13px; display: grid; place-items: center; padding: 14px 0; }
+  .step .t { background: var(--surface-2); color: var(--text); font-weight: 500; font-size: 13px; display: flex; align-items: center; padding: 14px; }
+  .step .d { background: var(--surface-2); color: var(--text-dim); font-size: 14px; line-height: 1.65; padding: 14px 18px; display: flex; align-items: center; }
+
+  .outcome { margin-top: 18px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--border-soft); border-radius: 14px; }
+  .outcome .lede { font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-weight: 500; font-size: 19px; line-height: 1.4; color: var(--text); max-width: 44ch; }
+  .outcome p + p { margin-top: 10px; }
+
+  /* format */
+  .days { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 620px) { .days { grid-template-columns: repeat(2, minmax(0, 1fr)); } .days > .day:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+  .day { padding: 16px; border: 1px solid var(--border-soft); border-radius: 10px; background: var(--surface); }
+  .day .h { font-family: 'Source Serif 4', Georgia, serif; font-size: 15px; font-weight: 600; }
+  .day .m { margin-top: 4px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: var(--emerald); }
+  .day .b { margin-top: 8px; font-size: 13px; line-height: 1.6; color: var(--text-dim); }
+
+  .chip-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .chip { font-size: 11px; font-weight: 600; color: var(--emerald); background: color-mix(in srgb, var(--emerald) 10%, transparent); border: 1px solid color-mix(in srgb, var(--emerald) 25%, transparent); padding: 6px 11px; border-radius: 999px; }
+
+  /* retreat programme */
+  .list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; line-height: 1.6; color: var(--text-dim); max-width: 64ch; }
+  .list li::marker { color: var(--emerald); }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .two h3 { font-size: 16px; margin-bottom: 10px; }
+  .tbl-wrap { overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 10px; background: var(--surface); }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .tbl th { text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--emerald); padding: 12px 16px; background: var(--surface-2); }
+  .tbl td { padding: 11px 16px; border-top: 1px solid var(--border-soft); color: var(--text-dim); vertical-align: top; }
+  .tbl td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--text); font-weight: 600; }
+  .tbl.pairs td:first-child { white-space: normal; width: 34px; color: var(--emerald); }
+  .tbl.pairs td:nth-child(2) { color: var(--text); font-weight: 500; }
+  .qline { margin-top: 14px; font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-weight: 500; font-size: 17px; line-height: 1.4; color: var(--text); max-width: 52ch; }
+  .day-title { font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; font-weight: 600; margin: 22px 0 10px; }
+  .day-title:first-of-type { margin-top: 0; }
+  .stack { display: flex; flex-direction: column; gap: 12px; }
+  .day .list { margin-top: 8px; font-size: 13px; gap: 4px; }
+  .day .h.grad { display: inline-block; max-width: 100%; background: linear-gradient(90deg, var(--grad-a), var(--grad-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .day .sub { margin-top: 10px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-faint); }
+  .sst { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; min-width: 0; }
+  .sst .day { padding: 12px 14px; }
+  .sst .day .h { color: var(--text); font-size: 15px; }
+  .days > * { min-width: 0; }
+  
+  .footer { margin-top: 36px; padding-top: 22px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+  .footer .eyebrow { line-height: 1.8; }
+
+  @media (max-width: 640px) {
+    .step { grid-template-columns: 44px 1fr; }
+    .step .d { grid-column: 1 / -1; }
+  }
+  /* companies rail */
+  .rail { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .rail-track { display: flex; width: max-content; gap: 12px; animation: railscroll 190s linear infinite; }
+  .rail:hover .rail-track { animation-play-state: paused; }
+  .rail-item { font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 18px; white-space: nowrap; color: var(--text); background: var(--surface); border: 1px solid var(--border-soft); border-radius: 999px; padding: 12px 24px; }
+  @keyframes railscroll { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 6px)); } }
+  @media (prefers-reduced-motion: reduce) { .rail { -webkit-mask-image: none; mask-image: none; overflow-x: auto; } .rail-track { animation: none; } }
+</style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap"><style>
+:root{--bg:transparent;--surface:rgb(255 255 255/.88);--surface-2:#eef6fb;--border:oklch(60% .1 232/.3);--border-soft:oklch(60% .1 232/.34);--text:#6b7280;--text-dim:#6b7280;--text-faint:#7a828e;--emerald:#0a7ba8;--cyan:#0a7ba8;--grad-a:#0a7ba8;--grad-b:#0a7ba8;--step:#8cd8f7;color-scheme:light}
+html{background:#f6fafe}body{font-family:"Hanken Grotesk",system-ui,sans-serif!important;padding-block:34px 70px!important}.sheet{max-width:1120px!important}
+h1,h2,h3,.source .v,.stat-num,.stat-label,.bigquote,.statement-title,.step .n,.outcome .lede,.sheet *{font-family:"Hanken Grotesk",system-ui,sans-serif!important}.section-label h2,.statement-title,.bigquote,.outcome .lede{font-style:normal!important;font-weight:300!important;letter-spacing:-.015em!important}.statement-title .accent{font-weight:500}
+.eyebrow,.source .k,.day .m,.chip,.learn-more,[class*="mono"],.wordmark-sub{font-family:"Hanken Grotesk",system-ui,sans-serif!important;letter-spacing:.01em!important;text-transform:none!important;font-size:14px!important}
+.accent{background:none!important;-webkit-text-fill-color:#0a7ba8!important;color:#0a7ba8!important}.day,.source,.pullquote,.outcome,.section-label{border-radius:16px!important}
+.hero.hero-media{padding:64px 48px 60px!important;border-radius:20px!important;min-height:clamp(540px,56vw,680px);display:flex;align-items:center;background:none!important}
+.hm-wash{background:none!important}.hm-content{text-shadow:0 0 2px rgb(4 36 60/.5),0 1px 14px rgb(4 36 60/.7)}
+.hm-content{width:min(40%,430px)!important;margin:0!important}.rca{margin-top:22px}.rca p{font-size:clamp(18px,1.9vw,23px);font-weight:300;line-height:1.4;letter-spacing:-.01em;color:#6b7280;margin:0 0 14px}.rca b{font-weight:600;color:#0a7ba8}.hm-small{display:block;width:104px;height:auto;margin:0 0 22px;animation:lp 4.5s ease-in-out infinite alternate}@keyframes lp{from{opacity:.55}to{opacity:1}}
+.hero-media h1{font-size:clamp(25px,2.7vw,35px)!important;line-height:1.2!important;font-weight:300!important;letter-spacing:-.02em!important}.hero-media h1 .aqua{font-weight:500;white-space:nowrap}.hero-media .eyebrow{text-wrap:balance;line-height:1.45}.hero-media .lede{font-size:15.5px!important;line-height:1.6!important}.hero-media h1 .aqua{color:#c6eeff!important}
+@media(min-width:721px){.hero.hero-media{align-items:stretch!important;padding:42px 48px 44px!important}.hm-content{display:flex;flex-direction:column}.hm-content .hm-small{margin-bottom:16px}.hero-media .hm-content{width:100%!important}.hm-content h1{max-width:470px!important}.hm-content .lede{margin-top:auto!important;padding-top:90px;max-width:min(800px,54vw)!important;text-wrap:balance}}
+.hm-slides .sl{position:absolute;inset:0;opacity:0;animation:still 54s linear infinite both}@keyframes still{0%{opacity:0}1.114%{opacity:1}5.553%{opacity:1}6.847%{opacity:0}100%{opacity:0}}
+.hm-slides img{animation:none!important;transform:none!important;opacity:1!important}.hm-slides .bl{display:none!important}.hm-slides{background:linear-gradient(105deg,rgb(5 66 106/.7) 0,rgb(9 78 122/.7) 50%,rgb(24 104 152/.7) 100%)!important}
+.hm-slides .ph{left:auto!important;right:0!important;width:45%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:var(--at,50%) 50%!important;--m:linear-gradient(90deg,#0000 0,rgb(0 0 0/.08) 9%,rgb(0 0 0/.3) 20%,rgb(0 0 0/.62) 32%,rgb(0 0 0/.88) 44%,#000 56%);-webkit-mask:var(--m);mask:var(--m)}
+@media(prefers-reduced-motion:reduce){.hm-slides .sl{animation:none}.hm-slides .sl:has([src$="k6.jpg"]){opacity:1}}
+@media(max-width:720px){body{padding-inline:16px!important}.hero.hero-media{padding:268px 22px 34px!important;min-height:0}.hm-content{width:auto!important}.hm-small{width:78px;margin-bottom:16px}.hm-wash{background:none!important}.hm-slides .ph{width:100%!important;height:auto!important;max-height:310px;inset:0 0 auto 0!important;margin:0!important;object-fit:cover!important;object-position:50% 22%!important;-webkit-mask:var(--mp)!important;mask:var(--mp)!important;--mp:linear-gradient(#000 50%,rgb(0 0 0/.93) 60%,rgb(0 0 0/.74) 70%,rgb(0 0 0/.46) 80%,rgb(0 0 0/.18) 90%,#0000)}.hm-slides .bl{height:100%!important}}
+@media(prefers-reduced-motion:reduce){.hm-small{animation:none}}
+
+.mta{display:block;width:100%;height:auto;border-radius:16px;margin:20px 0 4px}
+/* computers: photos in a row along the top, melting down into the blue; the words sit underneath, once */
+@keyframes trio{0%{opacity:0}3%{opacity:1}16.67%{opacity:1}19.67%{opacity:0}100%{opacity:0}}
+@media(max-width:820px){.hm-slides .more{display:none!important}.hm-slides .sl{animation:still 54s linear infinite both}}@keyframes stillp{0%{opacity:0}1.2%{opacity:1}6.25%{opacity:1}7.5%{opacity:0}100%{opacity:0}}
+@media(min-width:821px){
+.hero.hero-media{display:block!important;min-height:0!important;padding:clamp(410px,39.5vw,625px) clamp(34px,3.6vw,64px) clamp(38px,3.4vw,56px)!important}
+.hm-slides .ph{width:100%!important;--m:linear-gradient(#000 54%,rgb(0 0 0/.96) 60%,rgb(0 0 0/.86) 67%,rgb(0 0 0/.69) 74%,rgb(0 0 0/.48) 81%,rgb(0 0 0/.27) 87%,rgb(0 0 0/.11) 93%,rgb(0 0 0/.03) 97%,#0000)}
+.hm-content{width:auto!important;max-width:none!important;height:auto!important;display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:clamp(36px,5vw,90px);align-items:end}
+.hm-content>*{grid-column:1}.hm-content .hm-small{margin-bottom:14px}.hm-content h1{max-width:none!important}.hm-content .lede{grid-column:2;grid-row:1/9;align-self:end;margin:0!important;padding:0!important;max-width:none!important}
+}
+</style><script>addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]');if(a){a.target='_blank';a.rel='noopener'}},true)</script><style id="oneatatime">
+/* one photo at a time, full width, dissolving into the next and into the blue */
+@media(min-width:821px){.hm-slides{display:block!important}
+.hm-slides .sl{position:absolute!important;inset:0 0 auto 0!important;height:clamp(500px,49vw,790px);animation:still 54s linear infinite both;--m:linear-gradient(#000 60%,rgb(0 0 0/.93) 66%,rgb(0 0 0/.78) 73%,rgb(0 0 0/.55) 80%,rgb(0 0 0/.31) 87%,rgb(0 0 0/.12) 93%,#0000);-webkit-mask:var(--m);mask:var(--m)}
+.hm-slides .ph{width:100%!important;height:100%!important;object-position:50% var(--y)!important;-webkit-mask:none!important;mask:none!important}
+.hm-slides .bk{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important}
+.hm-slides .tall .ph{width:min(66%,calc(clamp(500px,49vw,790px)*1.16))!important;left:0!important;right:0!important;margin-inline:auto!important;--s:linear-gradient(90deg,#0000,rgb(0 0 0/.5) 9%,#000 20% 80%,rgb(0 0 0/.5) 91%,#0000);-webkit-mask:var(--s)!important;mask:var(--s)!important}}
+/* this one stands whole, so the pieces on the floor show above the words */
+@media(min-width:821px){.hm-slides .whole{--m:linear-gradient(#000 74%,rgb(0 0 0/.93) 80%,rgb(0 0 0/.66) 86%,rgb(0 0 0/.28) 92%,#0000 98%)}.hm-slides .whole .ph{height:var(--ph,90%)!important;width:min(100%,calc(clamp(500px,49vw,790px)*var(--pw,1.02)))!important;left:0!important;right:0!important;margin-inline:auto!important;--s:linear-gradient(90deg,#0000,rgb(0 0 0/.5) 8%,#000 17% 83%,rgb(0 0 0/.5) 92%,#0000),linear-gradient(#000 93%,#0000);-webkit-mask:var(--s)!important;mask:var(--s)!important;-webkit-mask-composite:source-in!important;mask-composite:intersect!important}}
+@media(min-width:821px){.hm-slides .slim .ph{width:calc(clamp(500px,49vw,790px)*.8)!important}}
+@media(max-width:820px){.hm-slides .bk{display:none}}@media(max-width:720px){.hm-slides .slim .ph{object-position:50% 14%!important}}
+@media(prefers-reduced-motion:reduce){.hm-slides .sl{animation:none!important;opacity:0!important}.hm-slides .sl:first-child{opacity:1!important}}
+</style><style id="deep">
+/* full-bleed photos: taller picture area, so faces and kit both clear the words */
+@media(min-width:900px){.hm-slides .deep{height:clamp(600px,66vw,930px)!important;--m:linear-gradient(#000 60%,rgb(0 0 0/.9) 66%,rgb(0 0 0/.68) 72%,rgb(0 0 0/.42) 78%,rgb(0 0 0/.25) 84%,rgb(0 0 0/.12) 91%,#0000)!important}}
+@media(min-width:900px){.hm-slides .low{--m:linear-gradient(#000 63%,rgb(0 0 0/.88) 69%,rgb(0 0 0/.62) 75%,rgb(0 0 0/.38) 81%,rgb(0 0 0/.2) 88%,rgb(0 0 0/.08) 94%,#0000)!important}}
+</style><style id="zoom">
+/* each photo drifts closer, the next one drifts back; the top edge holds, so no face is cut */
+.hm-slides .sl .ph{transform-origin:50% 0!important;animation:zin 54s linear infinite both!important;animation-delay:inherit!important}
+.hm-slides .sl:nth-child(even) .ph{animation-name:zout!important}
+@keyframes zin{0%{scale:1}6.847%{scale:1.13}100%{scale:1.13}}@keyframes zout{0%{scale:1.13}6.847%{scale:1}100%{scale:1}}
+@media(prefers-reduced-motion:reduce){.hm-slides .sl .ph{animation:none!important}}
+</style><div class="sheet">
+
+  <header class="masthead">
+    <div class="eyebrow">Gamified Team Building Kits</div>
+  </header>
+
+  <section class="hero hero-media">
+    <div class="hm-slides" aria-hidden="true"><div class="sl" style="animation-delay:-0.6s;--y:60%"><img class="ph" src="img/k0.jpg" alt="" width="2000" height="1341"></div><div class="sl" style="animation-delay:-51.6s;--y:0%"><img class="ph" src="img/k6.jpg" alt="" width="2000" height="1333"></div><div class="sl deep" style="animation-delay:-48.6s;--y:45%"><img class="ph" src="img/k10.jpg" alt="" width="1614" height="2000"></div><div class="sl" style="animation-delay:-45.6s;--y:0%"><img class="ph" src="img/k12.jpg" alt="" width="2000" height="1579" loading="lazy"></div><div class="sl deep" style="animation-delay:-42.6s;--y:40%"><img class="ph" src="img/k7.jpg" alt="" width="2000" height="1505" loading="lazy"></div><div class="sl" style="animation-delay:-39.6s;--y:30%"><img class="ph" src="img/k22.jpg" alt="" width="2000" height="1510" loading="lazy"></div><div class="sl" style="animation-delay:-36.6s;--y:0%"><img class="ph" src="img/k25.jpg" alt="" width="1600" height="927" loading="lazy"></div><div class="sl deep" style="animation-delay:-33.6s;--y:60%"><img class="ph" src="img/k30.jpg" alt="" width="1600" height="1067" loading="lazy"></div><div class="sl deep" style="animation-delay:-30.6s;--y:75%"><img class="ph" src="img/k27.jpg" alt="" width="861" height="748" loading="lazy"></div><div class="sl deep" style="animation-delay:-27.6s;--y:70%"><img class="ph" src="img/k23.jpg" alt="" width="1500" height="1693" loading="lazy"></div><div class="sl" style="animation-delay:-24.6s;--y:0%"><img class="ph" src="img/k8.jpg" alt="" width="2000" height="1500" loading="lazy"></div><div class="sl" style="animation-delay:-21.6s;--y:15%"><img class="ph" src="img/k24.jpg" alt="" width="1200" height="800" loading="lazy"></div><div class="sl deep low" style="animation-delay:-18.6s;--y:0%"><img class="ph" src="img/k31.jpg" alt="" width="1700" height="1570" loading="lazy"></div><div class="sl deep" style="animation-delay:-15.6s;--y:45%"><img class="ph" src="img/k29.jpg" alt="" width="1900" height="1318" loading="lazy"></div><div class="sl" style="animation-delay:-12.6s;--y:70%"><img class="ph" src="img/k3.jpg" alt="" width="2000" height="1333" loading="lazy"></div><div class="sl deep" style="animation-delay:-9.6s;--y:100%"><img class="ph" src="img/k26.jpg" alt="" width="2002" height="1318" loading="lazy"></div><div class="sl deep" style="animation-delay:-6.6s;--y:60%"><img class="ph" src="img/k9.jpg" alt="" width="1531" height="1715" loading="lazy"></div><div class="sl deep" style="animation-delay:-3.6s;--y:60%"><img class="ph" src="img/k4.jpg" alt="" width="2000" height="1979" loading="lazy"></div>
+    </div>
+    <div class="hm-wash" aria-hidden="true"></div>
+    
+    <div class="hm-content"><svg class="hm-small" aria-hidden="true" viewBox="35 165 530 215" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"><path d="M35 304C95 309 125 316 160 313C205 310 208 178 238 178S285 366 314 366S350 238 375 238S405 303 440 303S520 294 565 288"/></svg>
+      <div class="eyebrow">Game On&trade; &middot; Turning Business Strategy into Operational Action</div>
+      <h1>UK-engineered MTa kits we tested in <span class="aqua">top Fortune 500s</span></h1>
+      <p class="lede">
+        A gamified team-building retreat that helps your people see how they really work, communicate and respond in real time, agree what needs to be adjusted, and leave with commitments they own.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:36px;">
+    <div class="section-label"><div class="eyebrow">Our Approach</div></div>
+    <p class="body-text">
+      Our multidisciplinary Saudi-British team brings together expertise in medicine, physiology,
+      neuroscience, learning, researching and developing, HSE, and certified behavioural analysis &mdash;
+      <strong>backed by a distinguished global network of collaborators, including Fortune 500
+      organisations and leading British accreditation bodies across London and Scotland.</strong>
+    </p>
+  </section>
+
+  
+
+
+  <section class="section">
+    <div class="section-label">
+      <div class="eyebrow">Our difference</div>
+      <h2>Seven reasons Game On&trade; changes how teams work.</h2>
+    </div>
+    <div class="acc peek"><div class="acc-body"><div class="days" style="margin-top:12px;">
+      <div class="day">
+        <div class="m">REASON 1</div>
+        <div class="h">We know GCC culture from the inside, from Al Nahyan-family companies to royal hospitals of Saudi Arabia</div>
+        <p class="b">We craft science-backed wellbeing plans and productivity-enhancing solutions tailored to Gulf workforces, including companies chaired by the UAE&rsquo;s ruling Al Nahyan family (a collaboration of 4 years and ongoing) and royal hospitals across Saudi Arabia. GCC-based collaborators include RTA, Mubadala, Google Dubai, Emirates NBD, King Salman Hospital and King Abdulaziz Medical City.</p>
+      </div>
+      <div class="day">
+        <div class="m">REASON 2</div>
+        <div class="h">Two decades inside Fortune 500 boardrooms, built into every activity</div>
+        <p class="b">We have worked with Saudi Aramco, Microsoft, Google, PepsiCo and Nestl&eacute;. What we learned first-hand about their best practices, strategies and excellence-driven cultures shapes every challenge we design.</p>
+      </div>
+      <div class="day">
+        <div class="m">REASON 3</div>
+        <div class="h">Strategy is won on behaviour, not on plans</div>
+        <p class="b">When an organisation enters a multi-year transformation, success depends less on the plan and more on how leaders and teams behave. Our sessions create alignment, ownership and behavioural clarity.</p>
+      </div>
+      <div class="day">
+        <div class="m">REASON 4</div>
+        <div class="h">It shows real behaviour in action</div>
+        <p class="b">Shared tasks bring communication styles, decision habits and stress responses into plain view. Certified behavioural analysts and biology specialists observe on the day, so teams work with real data, not self-reported assumptions. Everything is designed around how people behave under stress and cognitive load, and measured through our behavioural assessment and productivity metrics.</p>
+      </div>
+      <div class="day">
+        <div class="m">REASON 5</div>
+        <div class="h">People learn by doing, then debrief straight away</div>
+        <p class="b">Real challenges in a Safe Lab, with a debrief after every round, so teams test new behaviours without real-world consequences and take the lesson back to work.</p>
+      </div>
+      <div class="day">
+        <div class="m">REASON 6</div>
+        <div class="h">It builds trust and puts different viewpoints to work</div>
+        <p class="b">Mixed roles rely on each other to solve the same challenge, so differences in how people think show up early and the team learns to use them. Collaboration becomes something the team lives, not a slide topic.</p>
+      </div>
+      <div class="day">
+        <div class="m">REASON 7</div>
+        <div class="h">Built around your priorities, ending in commitments</div>
+        <p class="b">Scenarios are tailored to your strategy and context, and each session produces something concrete: shared priorities, agreed behaviours and personal commitments that get tracked afterwards.</p>
+      </div>
+    </div></div><div class="acc-foot acc-toggle" role="button" tabindex="0" aria-expanded="false"><span class="acc-hint">Learn more</span><span class="learn-more" aria-hidden="true"></span></div></div>
+  </section>
+
+  <section class="section statement">
+    <h2 class="statement-title">Game On&trade; doesn&rsquo;t tell them how to work.<br><span class="accent">It lets them discover how to win &mdash; together.</span></h2>
+  </section>
+
+  <section class="section">
+    <div class="section-label">
+      <div class="eyebrow">Companies</div>
+      <h2>Experience drawn from the organisations we have worked with.</h2>
+    </div>
+    <div class="rail" aria-label="Companies"><div class="rail-track"><span class="rail-item">RTA</span><span class="rail-item">Mubadala</span><span class="rail-item">Google Dubai</span><span class="rail-item">Emirates NBD</span><span class="rail-item">Saudi Aramco</span><span class="rail-item">Microsoft</span><span class="rail-item">Google</span><span class="rail-item">PepsiCo</span><span class="rail-item">Nestl&eacute;</span><span class="rail-item">Unilever</span><span class="rail-item">Mars Incorporated</span><span class="rail-item">Siemens</span><span class="rail-item">Philip Morris International</span><span class="rail-item">Shell</span><span class="rail-item">BP</span><span class="rail-item">Valeo</span><span class="rail-item">Maersk Drilling</span><span class="rail-item">Nabors</span><span class="rail-item">Kuwait Energy</span><span class="rail-item">BG Group</span><span class="rail-item">Ma&rsquo;aden</span><span class="rail-item">Abdul Latif Jameel Alsalehiya</span><span class="rail-item">Umm Al Qura for Development and Construction</span><span class="rail-item">Alnafitha IT</span><span class="rail-item">SGS Aviation Services</span><span class="rail-item">Saudi Amad for Airport Services &amp; Transport Support (SAAS)</span><span class="rail-item">Ministry of National Guard Health Affairs</span><span class="rail-item">King Salman Hospital</span><span class="rail-item">King Abdulaziz Medical City</span><span class="rail-item">King Abdullah Medical City</span><span class="rail-item">King Saud bin Abdulaziz University for Health Sciences</span><span class="rail-item">King Fahd University of Petroleum and Minerals</span><span class="rail-item">Royal Commission for AlUla</span><span class="rail-item">U.S. Embassy</span><span class="rail-item">Embassy of Saudi Arabia</span><span class="rail-item">GIZ German Cooperation</span><span aria-hidden="true" style="display:contents"><span class="rail-item">RTA</span><span class="rail-item">Mubadala</span><span class="rail-item">Google Dubai</span><span class="rail-item">Emirates NBD</span><span class="rail-item">Saudi Aramco</span><span class="rail-item">Microsoft</span><span class="rail-item">Google</span><span class="rail-item">PepsiCo</span><span class="rail-item">Nestl&eacute;</span><span class="rail-item">Unilever</span><span class="rail-item">Mars Incorporated</span><span class="rail-item">Siemens</span><span class="rail-item">Philip Morris International</span><span class="rail-item">Shell</span><span class="rail-item">BP</span><span class="rail-item">Valeo</span><span class="rail-item">Maersk Drilling</span><span class="rail-item">Nabors</span><span class="rail-item">Kuwait Energy</span><span class="rail-item">BG Group</span><span class="rail-item">Ma&rsquo;aden</span><span class="rail-item">Abdul Latif Jameel Alsalehiya</span><span class="rail-item">Umm Al Qura for Development and Construction</span><span class="rail-item">Alnafitha IT</span><span class="rail-item">SGS Aviation Services</span><span class="rail-item">Saudi Amad for Airport Services &amp; Transport Support (SAAS)</span><span class="rail-item">Ministry of National Guard Health Affairs</span><span class="rail-item">King Salman Hospital</span><span class="rail-item">King Abdulaziz Medical City</span><span class="rail-item">King Abdullah Medical City</span><span class="rail-item">King Saud bin Abdulaziz University for Health Sciences</span><span class="rail-item">King Fahd University of Petroleum and Minerals</span><span class="rail-item">Royal Commission for AlUla</span><span class="rail-item">U.S. Embassy</span><span class="rail-item">Embassy of Saudi Arabia</span><span class="rail-item">GIZ German Cooperation</span></span></div></div>
+  </section>
+
+  <section class="section">
+    <div class="section-label">
+      <div class="eyebrow">Our Philosophy</div>
+      <h2>Where biology, behavioural science and business meet.</h2>
+    </div>
+    <div class="acc peek"><div class="acc-body">
+<div class="pullquote">
+      <p class="body-text">
+        We blend corporate business principles and insights with practical psychology and human psychology
+        (the science of the self) and physiology (the medical science of how the human body works), through
+        proprietary intellectual property &mdash; UK-accredited content and assessments &mdash; exclusively
+        developed and owned by our founder.
+      </p>
+      <p class="body-text">
+        We make the invisible human factors of performance visible, discussable and actionable. Applying
+        behavioural science and workplace psychology, we help organisations understand how their people think,
+        communicate, respond under pressure and make decisions, so they can reflect, connect and align.
+      </p>
+      <div class="chip-row">
+        <span class="chip">Organizational Behavior &amp; Team Dynamics Assessment</span>
+        <span class="chip">Behavioral Risk &amp; Productivity Metrics</span>
+        <span class="chip">Global Alliances</span>
+      </div>
+    </div>
+    </div><div class="acc-foot acc-toggle" role="button" tabindex="0" aria-expanded="false"><span class="acc-hint">Learn more</span><span class="learn-more" aria-hidden="true"></span></div></div>
+  </section>
+
+  <section class="section">
+    <div class="section-label">
+      <div class="eyebrow">The Simulation</div>
+      <h2>The &ldquo;Safe Lab&rdquo; for leaders and teams.</h2>
+    </div>
+    <p class="body-text" style="margin-top:0;">This is an interactive operational environment built for trial and feedback, not a passive presentation. Teams navigate high-fidelity scenarios in a controlled setup where they can test approaches, make calls, disagree, and see outcomes unfold.</p>
+<div class="eyebrow" style="margin-top:28px;">Engineered hands-on practice</div>
+<p class="body-text" style="margin-top:8px;">Live behavioural laboratories. We strip away theoretical slides and replace them with high-fidelity physical challenges that turn abstract strategic priorities into something teams can test, decide on and see play out.</p>
+<img class="mta" src="img/k19.jpg" width="2000" height="1335" loading="lazy" alt="A team around a table building a structure from red, yellow and green MTa kit parts and rope">
+<div class="days" style="margin-top:16px;">
+  <div class="day"><div class="m">POINT 1</div><div class="h">Operational friction and drag, made physical</div><p class="b">Operational friction and drag are not just discussed on slides. Siloed communication, delayed handoffs and resource hoarding show up instantly as physical obstacles, restricted information channels or bottlenecks during the challenge.</p></div>
+  <div class="day"><div class="m">POINT 2</div><div class="h">Strategy turned into hands-on practice</div><p class="b">Precision-engineered kits pressure-test how teams communicate, solve problems and execute under constraints. Boardroom concepts such as decision speed, cross-silo handoffs and resource allocation become visible challenges.</p></div>
+</div>
+<div class="acc peek pts" style="margin-top:12px;"><div class="acc-body"><div class="days">
+  <div class="day"><div class="m">POINT 3</div><div class="h">Safe-space risk taking</div><p class="b">By experiencing the immediate consequences of misaligned priorities in a risk-free setup, teams fail fast, recalibrate without fear and lock in high-performance execution habits.</p></div>
+  <div class="day"><div class="m">POINT 4</div><div class="h">Sustained post-event alignment</div><p class="b">We convert real-time observational data into a binding Team Charter and habit commitments for lasting execution. In the room, the team decides what matters most, so the goals are theirs from the start. Through behavioural analysis and performance enhancement assessment, we gauge progress 3 to 30 days after the event and confirm that real change has taken hold.</p></div>
+</div>
+</div><div class="acc-foot acc-toggle" role="button" tabindex="0" aria-expanded="false"><span class="acc-hint">Learn more</span><span class="learn-more" aria-hidden="true"></span></div></div>
+    <p class="body-text">We simulate high-pressure, day-to-day operations, then coach the team through what follows.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-label">
+      <h2>Experiential activities customised to your own people and culture</h2>
+    </div>
+    <div class="acc peek acts"><div class="acc-body"><div class="stack">
+  <div class="day"><div class="m">ACTIVITY 01</div><div class="h grad">Shared Truths Gallery Walk</div>
+    <p class="b">Posters: our non-negotiables, our biggest risks, the trade-offs we face.</p>
+    <div class="sub">Output</div><ul class="list"><li>&ldquo;Top 10 truths we agree to work from&rdquo;</li></ul></div>
+  <div class="day"><div class="m">ACTIVITY 02</div><div class="h grad">Turning Priorities into Behaviours</div>
+    <p class="b">Mixed small groups map priorities, the behaviours they require, and the risks if behaviours don&rsquo;t change.</p>
+    <div class="sub">Output</div><ul class="list"><li>3&ndash;5 shared priorities, each with the behaviour shift it needs</li></ul></div>
+  <div class="day"><div class="m">ACTIVITY 03</div><div class="h grad">Pressure Simulation: &ldquo;Systems Under Strain&rdquo;</div>
+    <p class="b">Teams respond to rapid scenario injects: capability gaps, resistance, timing changes and stakeholder friction.</p>
+    <div class="sub">Output</div><ul class="list"><li>Decision principles and escalation rules: what we decide together, what we delegate</li></ul></div>
+  <div class="day"><div class="m">ACTIVITY 04</div><div class="h grad">Reset Button: Recovering When It Gets Tense</div>
+    <p class="b">A role-play that brings out what the team really resorts to when things spike: freezing, nerve spikes, avoidance and the glitches where communication drops out. Each person learns to spot what happens to them in the moment, and the team practises a reset. Nobody is judged in front of the group; personal feedback is kept for a private one-to-one afterwards.</p>
+    <div class="sub">Output</div><ul class="list"><li>Early warning signs, reset phrases, and how teammates step in</li></ul></div>
+  <div class="day"><div class="m">ACTIVITY 05</div><div class="h grad">Outdoor Team Challenge</div>
+    <p class="b">Navigation and problem-solving with a rotating lead, limited information and limited resources.</p>
+    <div class="sub">Output</div><ul class="list"><li>Observed behaviours (trust, delegation, decision speed), taken into the debrief</li></ul></div>
+  <div class="day"><div class="m">ACTIVITY 06</div><div class="h grad">Open Circle: &ldquo;Where we slow ourselves down&rdquo;</div>
+    <p class="b">The inner circle speaks while the outer circle listens, then they swap.</p>
+    <div class="sub">Output</div><ul class="list"><li>5 &ldquo;stop doing&rdquo; patterns, with permission to challenge each other</li></ul></div>
+  <div class="day"><div class="m">ACTIVITY 07</div><div class="h grad">Commitment Lab: Amplify / Start / Stop</div>
+    <p class="b">Each person commits to one behaviour to amplify, one to start and one to stop.</p>
+    <div class="sub">Output</div><ul class="list"><li>Signed individual commitments tied to the team&rsquo;s shared priorities</li></ul></div>
+  <div class="day"><div class="m">ACTIVITY 08</div><div class="h grad">Team Charter Sprint</div>
+    <p class="b">Draft the charter sections: decision-making, how we challenge each other, accountability and follow-up rhythm.</p>
+    <div class="sub">Output</div><ul class="list"><li>A first-version team charter, ready to use</li></ul></div>
+</div></div><div class="acc-foot acc-toggle" role="button" tabindex="0" aria-expanded="false"><span class="acc-hint">Learn more</span><span class="learn-more" aria-hidden="true"></span></div></div>
+  </section>
+
+  <section class="section">
+    <div class="section-label">
+      <div class="eyebrow">Your team&rsquo;s journey</div>
+      <h2>See it, talk it through, agree it.</h2>
+    </div>
+    <div class="rca"><p><b>Reflect</b> on the behaviours that either enable or block transformation.</p><p><b>Connect</b> through open dialogue across functions, and build the trust the team needs.</p><p><b>Align</b> on enterprise-level priorities, so everyone pulls the same way.</p></div>
+    <div class="outcome">
+      <p class="lede">The result is a shared leadership and team charter and a collective commitment.</p>
+      <p class="body-text">Every leader and team leaves ready to execute their strategy with absolute clarity and purpose.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-label">
+      <div class="eyebrow">Design philosophy</div>
+      <h2>&ldquo;This is not a conference. This is not training.&rdquo;</h2>
+    </div>
+    <div class="acc peek"><div class="acc-body">
+<div class="days">
+      <div class="day"><div class="m">PRINCIPLE</div><div class="h">Strategy-led, not activity-led</div><p class="b">Every activity starts from your strategic priorities, so nothing is included just because it is fun.</p></div>
+      <div class="day"><div class="m">PRINCIPLE</div><div class="h">Experiential, not theoretical</div><p class="b">We work with what your people actually live through, and we barely lecture.</p></div>
+      <div class="day"><div class="m">PRINCIPLE</div><div class="h">Behavioural, not informational</div><p class="b">We work on how people act under pressure, not just on what they know.</p></div>
+      <div class="day"><div class="m">PRINCIPLE</div><div class="h">Open dialogue, not lectures</div><p class="b">Short inputs, then the team shares the talking, so ideas come from the room rather than only from the front. Our questions help teams rethink the old ways of working that held them back and agree new ones, aligned as one team.</p></div>
+    </div>
+<div class="days" style="margin-top:14px;">      <div class="day"><div class="m">HOW IT RUNS</div><div class="h">High structure, low lecture</div><p class="b">Short framing inputs of 20&ndash;30 minutes, each followed by facilitated work.</p></div>      <div class="day"><div class="m">HOW IT RUNS</div><div class="h">Mixed formats</div><p class="b">Silent reflection, focus groups, cross-table synthesis and plenary decisions.</p></div>      <div class="day"><div class="m">HOW IT RUNS</div><div class="h">Decisions captured live</div><p class="b">A visible digital priority wall, a behaviour commitments board and a draft charter built in real time.</p></div>    </div>
+    <p class="body-text">A retreat for leaders and their teams, built around reflection, dialogue and alignment, complemented by team-based activities that support connection and shared understanding. It gives people a space to step away from daily operations and reflect on shared priorities, direction and purpose.</p>
+    </div><div class="acc-foot acc-toggle" role="button" tabindex="0" aria-expanded="false"><span class="acc-hint">Learn more</span><span class="learn-more" aria-hidden="true"></span></div></div>
+  </section>
+
+  <section class="section">
+    <div class="section-label">
+      <div class="eyebrow">Leaders &amp; teams &middot; Connect</div>
+      <h2>Why a retreat for teams?</h2>
+    </div>
+    <div class="acc"><div class="acc-sum acc-toggle" role="button" tabindex="0" aria-expanded="false"><div><p class="bigquote">Teams rarely stall on skill. They stall on connection.</p><div style="margin-top:14px;"><p class="body-text">
+        Most teams know what they have to deliver. Far fewer have stopped to look at <strong>how</strong> they deliver it
+        together &mdash; how they share information, disagree, lean on each other under pressure, and recover when
+        something goes wrong.
+      </p><p class="body-text" style="margin-top:14px;">A team retreat creates that pause. Away from inboxes and reporting lines, people &hellip;</p></div></div><span class="learn-more" aria-hidden="true"></span></div><div class="acc-body">
+<p class="body-text" style="margin-top:0;">&hellip; meet as people first and job
+        titles second. Working through a shared challenge in a low-stakes setting, they show how they naturally
+        communicate, decide and support one another &mdash; patterns that are hard to see in a meeting room and easy to
+        see in a game.
+      </p>
+      <p class="body-text">
+        Trust built this way is practical, not sentimental. Teams leave with a common language for how they work,
+        honest feedback they can act on, and agreements they wrote themselves &mdash; which is why they hold when the
+        work gets busy again.
+      </p>
+      <p class="body-text"><strong>Connect is where a group of capable individuals becomes a team.</strong></p>
+      <div class="chip-row">
+        <span class="chip">Connection-led, not activity-led</span>
+        <span class="chip">Play with purpose</span>
+        <span class="chip">Debrief every round</span>
+        <span class="chip">Everyone contributes</span>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section">
+    <div class="section-label">
+      <div class="eyebrow">Leaders &amp; teams &middot; Objectives &amp; outcomes</div>
+      <h2>Leaders and teams leave connected, with agreements they made themselves.</h2>
+    </div>
+    <div class="acc peek" style="margin-top:18px;"><div class="acc-body">
+      <div class="tbl-wrap"><table class="tbl pairs">
+        <thead><tr><th>#</th><th>Objective</th><th>Outcome</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Practise collaboration and interdependence under time pressure</td><td>Practical commitments to sustain connection after the retreat</td></tr>
+          <tr><td>2</td><td>Build trust and psychological safety</td><td>Stronger relationships and mutual understanding</td></tr>
+          <tr><td>3</td><td>Understand how each person communicates, decides and contributes</td><td>A shared team language for how we work</td></tr>
+          <tr><td>4</td><td>Strengthen cross-functional relationships and reduce silos</td><td>Faster decisions and fewer handoff delays</td></tr>
+          <tr><td>5</td><td>Agree how the team will work together from here</td><td>A team charter with working agreements</td></tr>
+        </tbody>
+      </table></div>
+    </div><div class="acc-foot acc-toggle" role="button" tabindex="0" aria-expanded="false"><span class="acc-hint">Learn more</span><span class="learn-more" aria-hidden="true"></span></div></div>
+  </section>
+
+  <section class="section statement">
+    <h2 class="statement-title">A retreat without follow-up is <span class="accent">a missed opportunity.</span></h2>
+  </section>
+
+  <section class="section">
+    <div class="section-label">
+      <div class="eyebrow">What happens after?</div>
+      <h2>What we track after the retreat.</h2>
+    </div>
+    <div class="acc peek"><div class="acc-body"><p class="body-text">A retreat sets the baseline; follow-through ensures lasting habit changes.</p>
+<div class="tbl-wrap" style="margin-top:16px;">
+  <table class="tbl">
+    <thead><tr><th>Metric</th><th>Focus</th><th>Real-world impact</th></tr></thead>
+    <tbody>
+      <tr><td>Alignment</td><td>Agreement on shared goals, trade-offs and expectations</td><td>Less friction across departments</td></tr>
+      <tr><td>Ownership</td><td>Demonstration of agreed Amplify / Start / Stop habits</td><td>Clear personal accountability</td></tr>
+      <tr><td>Decision speed</td><td>Speed and clarity of decision-making under stress</td><td>Faster transition from planning to execution</td></tr>
+      <tr><td>Collaboration</td><td>Quality of communication and conflict resolution across teams</td><td>Fewer operational delays</td></tr>
+    </tbody>
+  </table>
+</div></div><div class="acc-foot acc-toggle" role="button" tabindex="0" aria-expanded="false"><span class="acc-hint">Learn more</span><span class="learn-more" aria-hidden="true"></span></div></div>
+  </section>
+
+  <section class="section">
+    <div class="section-label">
+      <div class="eyebrow">Let&rsquo;s design yours</div>
+      <h2>Tell us your objectives. We&rsquo;ll build the day around your people.</h2>
+    </div>
+    <p class="body-text">A short discovery call is all it takes: your goals, your team, your culture. Within 3&ndash;5 working days you receive a tailored plan.</p>
+    <div class="rca"><p><b>Brief:</b> we listen to your objectives.</p><p><b>Design:</b> we tailor scenarios to your strategy and culture.</p><p><b>Deliver and follow up:</b> we run the event, then put sustainability solutions in place and assess them within 3 to 30 days.</p></div>
+  </section>
+
+  <footer class="footer">
+    <div>
+      <div class="eyebrow">Gamified Team Building Kits</div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    document.querySelectorAll('.acc-toggle').forEach(function (t) {
+      function flip() {
+        var a = t.closest('.acc');
+        var open = a.classList.toggle('open');
+        a.querySelectorAll('.acc-toggle').forEach(function (x) { x.setAttribute('aria-expanded', open ? 'true' : 'false'); });
+        var h = a.querySelector('.acc-foot .acc-hint');
+        if (h) h.textContent = open ? 'Show less' : 'Learn more';
+      }
+      t.addEventListener('click', flip);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+    });
+  })();
+</script>
+</body>
+</html>
