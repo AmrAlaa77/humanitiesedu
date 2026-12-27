@@ -139,20 +139,57 @@ async function start(){
   B[h+'Hand'].getWorldPosition(va);B[h+'HandMiddle1'].getWorldPosition(vb);(h==='Right'?pR:pL).copy(va).lerp(vb,.8)},pR=new T.Vector3(),pL=new T.Vector3();
  const cradle=t=>{maj.position.copy(pR).lerp(pL,.5);maj.position.z+=.02;maj.position.y+=.20+(reduce?0:Math.sin(t*.72)*.008)};
  const calm={Spine:.6,Spine1:.6,Spine2:.6,Neck:.45,Head:.3,LeftShoulder:.7,RightShoulder:.7},hq=new T.Euler();
- const hold=t=>{if(!can)return;/* the original animation moves his body; only the arms are kept down at his sides */
-  if(H)square(t);B.Hips.updateWorldMatrix(true,true);if(H){offer('Right',-1,t*.8);offer('Left',1,t*.8);cradle(t)}else{hang('Right',-1,t*.8);hang('Left',1,t*.8+.7)}
+ const hold=(t,dt)=>{if(!can)return;/* the original animation moves his body; only the arms are kept down at his sides */
+  if(H)square(t);if(H)B.Hips.updateWorldMatrix(true,true);if(H){offer('Right',-1,t*.8);offer('Left',1,t*.8);cradle(t)}else live(t,dt);
   if(H){maj.userData.air(reduce?0:t);maj.scale.setScalar(.74);maj.rotation.set(.32,(reduce?.1:Math.sin(t*.35)*.22),0);mjLogo.quaternion.copy(maj.quaternion).invert();mjSeat.forEach(g=>{g.position.y=.004+(g.userData.my&&!reduce?.03+Math.sin(t*1.6)*.014:g.userData.my?.03:0)})}
   /* the heart is fixed to his ribs: it turns and leans with him, and fades when he turns that side away */
   B.Spine2.updateWorldMatrix(true,false);prop.position.copy(heart).applyMatrix4(B.Spine2.matrixWorld);
   va.copy(hFront).transformDirection(B.Spine2.matrixWorld);vb.copy(hUp).transformDirection(B.Spine2.matrixWorld);vb.addScaledVector(va,-vb.dot(va)).normalize();vc.crossVectors(vb,va);
   prop.quaternion.setFromRotationMatrix(m4.makeBasis(vc,vb,va));
   const see=H?0:ss(.5,.78,vd.copy(C.position).sub(prop.position).normalize().dot(va));beatMat.opacity=see;prop.visible=see>.01;holoU.uSee.value=see;holoU.uHeart.value.copy(prop.position)};
+ /* his poses, in his own frame: [outwards, up, forwards] for the upper arm, forearm and hand, where the palm looks, how firmly, and how closed the fingers are.
+    "lead" is the arm next to the text he is showing */
+ const EASE={u:[.2,-.97,.04],f:[.06,-.93,.34],h:[.03,-.95,.3],n:[0,0,0],r:0,c:.07},
+  P_SHOW={u:[.42,-.84,.34],f:[.62,.22,.75],h:[.7,.2,.68],n:[0,.92,.4],r:1,c:.05},P_HEART={u:[.3,-.9,.3],f:[-.72,.5,.48],h:[-.93,.3,.12],n:[0,-.05,-1],r:.9,c:.05},
+  P_HELLO={u:[.62,-.62,.42],f:[.3,.93,.2],h:[.16,.98,.05],n:[0,0,1],r:1,c:.05},P_HIP={u:[.72,-.68,-.1],f:[-.62,-.66,.42],h:[-.7,-.62,.3],n:[0,0,0],r:0,c:.2},
+  P_CHIN={u:[.08,-.86,.5],f:[-.5,.82,.28],h:[-.34,.9,-.1],n:[-.3,.1,-1],r:.7,c:.3},P_REST={u:[.24,-.9,.3],f:[-.72,-.02,.68],h:[-.95,.05,.3],n:[0,-.6,-.6],r:.6,c:.12},
+  P_REACH={u:[.72,-.46,.5],f:[.8,.12,.56],h:[.86,.08,.5],n:[0,.75,.6],r:.8,c:.05};
+ /* lead arm, other arm, head: nod, turn towards the text, tilt */
+ const POSE={ease:[EASE,EASE,.05,.2,0],show:[P_SHOW,EASE,.05,.35,.05],heart:[EASE,P_HEART,.12,.12,-.08],hello:[P_HELLO,EASE,-.02,.1,.07],proud:[P_HIP,P_HIP,-.05,.25,0],
+  think:[P_CHIN,P_REST,.14,.3,.1],open:[P_SHOW,P_SHOW,-.02,.1,0],reach:[P_REACH,P_HIP,0,.42,.04]};
+ const V=()=>({u:new T.Vector3(...EASE.u),f:new T.Vector3(...EASE.f),h:new T.Vector3(...EASE.h),n:new T.Vector3(),r:0,c:.07}),arms={Right:V(),Left:V()},aa=new T.Vector3(),bn=new T.Vector3();
+ let gait=0,step=0,stand=1,look=[.05,0,0],pose='ease',side0=1,heroW=0;
+ const limb=(h,x,t)=>{const A=arms[h],Q=holder.quaternion,w=(v,o)=>o.set(v.x*x,v.y,v.z).normalize().applyQuaternion(Q);neutral(h);
+  aim(B[h+'Arm'],B[h+'ForeArm'],w(A.u,wt));w(A.f,aa);aim(B[h+'ForeArm'],B[h+'Hand'],aa);if(A.r>.02){w(A.n,bn);roll(B[h+'ForeArm'],h,aa,bn,.8*A.r)}
+  w(A.h,hx);aim(B[h+'Hand'],B[h+'HandMiddle1'],hx);if(A.r>.02){aa.copy(hx);roll(B[h+'Hand'],h,aa,bn,A.r)}palmN(h,hn);curl(h,A.c,.12)};
+ const keep=['Hips','Spine','Spine1','Spine2','Neck','Head','LeftShoulder','RightShoulder'],was={};keep.forEach(k=>was[k]=new T.Quaternion());
+ const live=(t,dt)=>{keep.forEach(k=>B[k]&&was[k].copy(B[k].quaternion));square(t);const e=reduce?1:1-Math.exp(-3.6*dt),D=POSE[pose]||POSE.ease,lead=side0>0?'Right':'Left',sw=reduce?0:Math.sin(step)*gait;
+  const to=[D[2],-side0*D[3],D[4]*side0];look=look.map((v,i)=>lerp(v,to[i]*(i?stand:1),e));
+  B.Head.quaternion.multiply(tq.setFromEuler(te.set(look[0]-.08,look[1]*.7+.10,look[2])));B.Neck.quaternion.multiply(tq.setFromEuler(te.set(0,look[1]*.3,look[2]*.5)));
+  B.Spine1.quaternion.multiply(tq.setFromEuler(te.set(.02+.06*gait,look[1]*.18-sw*.12,-look[2]*.4)));
+  keep.forEach(k=>B[k]&&heroW>.001&&B[k].quaternion.slerp(was[k],heroW));B.Hips.updateWorldMatrix(true,true);
+  [['Right',-1],['Left',1]].forEach(([h,x])=>{const A=arms[h],G=h===lead?D[0]:D[1],g=stand*(1-heroW),br=reduce?0:Math.sin(t*.8+(x>0?.7:0))*.02,s=sw*x*.42;
+   ['u','f','h','n'].forEach(k=>{const E=EASE[k],q=G[k];aa.set(lerp(E[0],q[0],g),lerp(E[1],q[1],g)+(k==='f'?br*g:0),lerp(E[2],q[2],g)+(k==='n'?0:br+s*(k==='u'?1:1.15)));A[k].lerp(aa,k==='n'?1:Math.min(1,e*1.6))});
+   A.r=lerp(A.r,G.r*g,e*.9+.02);A.c=lerp(A.c,lerp(EASE.c,G.c,g),e);limb(h,x,t)})};
  let hips=null,head=null;fbx.traverse(o=>{if(!hips&&/Hips$/.test(o.name))hips=o;if(!head&&/Head$/.test(o.name))head=o});const v=new T.Vector3();let dip=null;
  let wide=true,cp=0,px=0,end=0,endT=0;const bye=document.getElementById('hello'),card=bye&&bye.querySelector('.mc'),said=bye&&bye.querySelector('.ht');let chest=null;const LOW=.14;let HIGH=1.72; /* waist to just above the head: nothing below the waist is ever in view */
  function size(){const w=stage.offsetWidth,h=stage.offsetHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;HIGH=LOW+Math.max(1.3,1.12/C.aspect);wide=w>=1000;holoU.uRes.value.set(w*dpr,h*dpr);
   const span=HIGH-LOW,d=span/2/Math.tan(T.MathUtils.degToRad(10));C.position.set(0,(LOW+HIGH)/2,d);C.lookAt(0,(LOW+HIGH)/2,0);C.updateProjectionMatrix()}
  addEventListener('resize',size);size();
- let lk=0,side=1;/* side to side, tied to the sections and not to the length of the page: right beside the headline, left behind the initiatives, right for the road, left again after the big words, middle at the close */let pK=null,pAt=-1e9,pM=0;const path=(a,m)=>{const n=performance.now();if(!pK||n-pAt>300||Math.abs(m-pM)>4){pAt=n;pM=m;const at=(id,e,f)=>{const q=document.getElementById(id);if(!q||q.offsetParent===null||m<=0)return null;const r=q.getBoundingClientRect();return clamp(((e?r.bottom:r.top)+scrollY-innerHeight*f)/m)},z=[at('initiatives',0,.45),at('initiatives',1,.95),at('road',0,.3),at('human',1,.55)];pK=z.some(x=>x===null)?0:z}return pK?[[0,wide?a:0],[pK[0],-a],[pK[1],-a],[pK[2],a],[pK[3],-a],[1,0]]:[[0,wide?a:0],[.32,-a],[.64,a],[1,0]]};const PV=new T.Vector3(); /* lk: people on the left are linked to him, so he stays on the right and faces them */
+ /* he crosses to the other side for every card. Each stop: where on the page it begins, which side, which pose, whole turns so far */
+ let list=null,lAt=-1e9,lH=0,lW=0,vx=0,ry=-.34,vr=0,tgt=0;const TAU=Math.PI*2;
+ const MOVES=['show','heart','reach','think','open','proud','hello'];
+ const stops=m=>{const n=performance.now(),vh=innerHeight;if(list&&n-lAt<400&&lH===m&&lW===innerWidth)return list;lAt=n;lH=m;lW=innerWidth;
+  const box=q=>{if(!q||q.offsetParent===null)return null;const r=q.getBoundingClientRect();return{t:r.top+scrollY,h:r.height}},id=i=>box(document.getElementById(i)),L=[{y:-1e9,s:1,p:'ease',k:0,hero:1}];
+  let s=1,c=0;const go=(y,side,p,k)=>{s=side;L.push({y,s:side,p:p||MOVES[c++%MOVES.length],k:k||0})},ini=id('initiatives'),road=id('road'),core=id('core'),bye1=id('hello');
+  if(!ini||!road){[.2,.4,.6,.8].forEach(f=>go(f*m,-s));go(.96*m,0,'ease');return list=L}
+  const run=b=>{const q=Math.max(1,Math.round(b.h/(vh*.62)));for(let i=0;i<q;i++)go(b.t+b.h*i/q-vh*.62,-s)};
+  const cards=[...document.querySelectorAll('#who .card')].map(box).filter(Boolean),rows=[...document.querySelectorAll('#who .two')].map(box).filter(Boolean);
+  (wide?rows:cards).forEach(b=>{if(wide&&b.h<vh*1.24){go(b.t-vh*.62,-s);go(b.t+b.h*.5-vh*.62,-s)}else run(b)});run(ini);if(s>0)go(ini.t+ini.h-vh*.98,-1);
+  const q=Math.max(2,Math.round(road.h/(vh*.55)));for(let i=0;i<q;i++)go(road.t+road.h*i/q-vh*.6,1,['reach','think','show','proud'][i%4],1);
+  const hu=id('human');if(hu){go(hu.t-vh*.6,1,'show',1);go(hu.t+hu.h*.5,-1,'heart',1)}
+  if(core)go(core.t-vh*.7,1,'open',1);if(bye1)go(bye1.t-vh*.55,0,'ease',2);return list=L};
+ const PV=new T.Vector3();
  let mx=0,my=0,tx=0,ty=0,rev=reduce?1:0,last=performance.now(),snap=false;
  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1},{passive:true});
  stage.classList.add('on');
@@ -164,14 +201,20 @@ async function start(){
      right at two thirds, then settling in the middle, with one slow turn along the way and a slight nod. He starts on the
      right, beside the headline, and ends facing you. Same easing constants as the original. */
   const q=snap&&!reduce,sm=q?1-Math.exp(-4.5*real):1,kx=q?1-Math.exp(-3.2*real):1,t=now/1000;snap=true;cp=lerp(cp,p,sm);
-  lk=lerp(lk,window.HUMAN_LINK||0,1-Math.exp(-3*real));side=lerp(side,window.HUMAN_SIDE||1,1-Math.exp(-2.4*real));
-  const a=wide?.245:.13,X=(HIGH-LOW)*C.aspect,ro=holder.rotation;
-  px=lerp(px,(reduce?(wide?a:0):key(path(a,m),cp))*X*(1-lk)+(wide?.25*side:0)*X*lk,kx);if(H)px=X*(wide?.07:.02);holder.position.x=px;window.__BX=px/X;
-  ro.y=reduce?.1:.2+cp*(Math.PI*2-.15)+Math.sin(t*.3)*.08+mx*.1;if(lk>.001)ro.y=lerp(ro.y,Math.round(cp)*Math.PI*2-.22*side+Math.sin(t*.3)*.06,lk*lk*(3-2*lk));ro.x=reduce?0:Math.sin(t*.15)*.06+cp*.06+my*.03;ro.z=0;if(H){ro.y=(reduce?0:Math.sin(t*.3)*.04+mx*.05)-.02;ro.x=0}
-  if(sing&&turn){const w=1-ss(.1,.2,cp)*(1-ss(.36,.46,cp));sing.setEffectiveWeight(w);turn.setEffectiveWeight(1-w)}
+  const a=wide?.25:.19,X=(HIGH-LOW)*C.aspect,ro=holder.rotation;
+  {const L=stops(m);let w=L[0];if(!reduce&&!H)for(const o of L)if(scrollY>=o.y)w=o;const hs=window.HUMAN_LINK&&!window.ROAD?(window.HUMAN_SIDE||1):0;
+   const sd1=hs||w.s;pose=hs?(hs>0?'show':'heart'):w.p;if(sd1)side0=sd1;tgt=(w.hero?(wide?.165:0):sd1*a)*X;heroW=0;if(w.hero&&!reduce)pose=['hello','heart','ease','think'][Math.floor(t/5.5)%4];
+   if(!q){px=tgt;vx=0}else{const W=2.7,n=Math.max(1,Math.ceil(real/.02)),h=Math.min(real,.25)/n;for(let i=0;i<n;i++){vx+=(W*W*(tgt-px)-2*W*vx)*h;px+=vx*h}}
+   const sp=vx/(X||1),u=clamp(Math.abs(sp)/.34);gait=u;stand=1-ss(.12,.6,u);step+=Math.abs(sp)*real*26;if(H)px=X*(wide?.07:.02);holder.position.x=px;holder.position.y=PIV-(reduce||H?0:Math.abs(Math.cos(step))*.022*u);
+   /* he looks where he is going, then turns back to the text; two long crossings carry one whole turn, like the 3D brain */
+   const g=(w.hero&&!wide?0:-.34*sd1)+Math.sign(sp)*u*.95+TAU*w.k;if(Math.abs(g-ry)>TAU*1.6)ry+=Math.round((g-ry)/TAU)*TAU;
+   {const W=4,n=Math.max(1,Math.ceil(real/.02)),h=Math.min(real,.25)/n;if(!q){ry=g;vr=0}else for(let i=0;i<n;i++){vr+=(W*W*(g-ry)-2*W*vr)*h;vr=Math.max(-4.6,Math.min(4.6,vr));ry+=vr*h}}
+   ro.y=reduce?.1:ry+Math.sin(t*.3)*.05+mx*.08;ro.x=reduce?0:Math.sin(t*.15)*.03+my*.03+heroW*0;ro.z=reduce?0:-sp*.09+Math.sin(step)*.018*u;
+   if(H){ro.y=(reduce?0:Math.sin(t*.3)*.04+mx*.05)-.02;ro.x=0;ro.z=0}window.__BX=px/X;window.__RY=ry;window.__PS=pose}
+  if(sing&&turn){sing.setEffectiveWeight(1);turn.setEffectiveWeight(0)}
   if(!reduce||!frame.done){mixer.update(reduce?.6:H?dt*.4:dt);frame.done=1}
   {const q=bye&&bye.offsetParent!==null?bye.getBoundingClientRect():null;endT=q&&q.height?ss(.12,.8,(innerHeight-q.top)/Math.min(q.height,innerHeight)):0;end=reduce?endT:lerp(end,endT,1-Math.exp(-3.4*real))}
-  holder.updateMatrixWorld(true);hold(t);
+  holder.updateMatrixWorld(true);hold(t,real);
   {const f=(t*(.85+.25*cp))%1,b=Math.exp(-Math.pow((f-.18)/.07,2))+.45*Math.exp(-Math.pow((f-.42)/.08,2)),g=ss(.02,.3,cp);beat.scale.y=reduce?1:lerp(.8,.9,g)+b*lerp(.22,.4,g);holoU.uBeat.value=reduce?0:b;prop.scale.setScalar(.6*(reduce?1:1+b*lerp(.03,.07,g)))}
   /* keep the lower edge on the waist even when he bends */
   holder.updateMatrixWorld(true);const e=reduce?1:1-Math.exp(-4*real);
