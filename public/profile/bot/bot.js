@@ -56,8 +56,8 @@ async function start(){
  col+=cPink*smoothstep(rv-.08,rv,rd)*(1.-step(.999,uReveal));
  /* clear glass over the heart */
  float hd=distance(vW,uHeart);
- float glass=smoothstep(.09,.2+.015*uBeat,hd);
- gl_FragColor=vec4(col,gl_FragColor.a*cell*edge*uOpacity*mix(1.,mix(.2,1.,glass),uSee));
+ float glass=smoothstep(.05,.19+.015*uBeat,hd);col=mix(col,vec3(.36,.86,1.),(1.-glass)*.55*uSee);
+ gl_FragColor=vec4(col,gl_FragColor.a*cell*edge*uOpacity*mix(1.,mix(.55,1.,glass),uSee));
 }
 #include <dithering_fragment>`);
   };
